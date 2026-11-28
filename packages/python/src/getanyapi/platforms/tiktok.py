@@ -3656,7 +3656,7 @@ class TiktokNamespace:
         each labelled with where it came from. Returns the creator's profile stats
         and linked social accounts alongside.
 
-        Price: $0.00096 per request plus $0 per result (maximum $0.00096).
+        Price: $0.00119 per request plus $0 per result (maximum $0.00119).
 
         Example:
             res = client.tiktok.profile_contact(handle="gordonramsayofficial")
@@ -4789,7 +4789,7 @@ class AsyncTiktokNamespace:
         each labelled with where it came from. Returns the creator's profile stats
         and linked social accounts alongside.
 
-        Price: $0.00096 per request plus $0 per result (maximum $0.00096).
+        Price: $0.00119 per request plus $0 per result (maximum $0.00119).
 
         Example:
             res = client.tiktok.profile_contact(handle="gordonramsayofficial")
