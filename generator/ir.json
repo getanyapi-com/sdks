@@ -38276,7 +38276,7 @@
       "category": "social",
       "description": "Fetch a single Facebook post by URL with its text and engagement counts (likes, comments, shares, views).",
       "pricing": {
-        "priceUsd": 0.00071,
+        "priceUsd": 0.0007,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -70552,7 +70552,7 @@
       "operationId": "linkedin_company_thin",
       "name": "LinkedIn Company (basic)",
       "category": "social",
-      "description": "Basic company: name, description, employee count, industry, logo, website, tagline. No follower count, founded year, office locations, or funding data - for those use linkedin.company.",
+      "description": "Basic company: name, description, employee count, industry, logo, website, tagline, plus follower count and founded year when available. No office locations or funding data - for those use linkedin.company.",
       "pricing": {
         "priceUsd": 0.00076,
         "baseUsd": null,
@@ -132194,7 +132194,7 @@
       "operationId": "tiktok_photos",
       "name": "TikTok Photos",
       "category": "social",
-      "description": "Get every image in a TikTok photo-mode (slideshow) post by URL, in order, with pixel dimensions and both the clean and watermarked variant of each. Videos carry no images - use tiktok.video_download for those.",
+      "description": "Get every image in a TikTok photo-mode (slideshow) post by URL, in order, with pixel dimensions. Every image comes without TikTok's watermark, and the watermarked version of each is included too when the serving source has it. Videos carry no images - use tiktok.video_download for those.",
       "pricing": {
         "priceUsd": 0.00118,
         "baseUsd": null,
@@ -132244,7 +132244,8 @@
             "items": {
               "kind": "string",
               "enum": [
-                "authorFollowers"
+                "authorFollowers",
+                "watermarkedImage"
               ],
               "default": null,
               "format": null
@@ -132377,7 +132378,7 @@
                   },
                   "watermarkedImage": {
                     "kind": "string",
-                    "description": "The same image carrying TikTok's watermark and the creator's handle. Signed and short-lived on the same terms as image.",
+                    "description": "The same image carrying TikTok's watermark and the creator's handle. Signed and short-lived on the same terms as image. Absent when the serving source does not return it.",
                     "enum": null,
                     "default": null,
                     "format": "uri"
@@ -133028,8 +133029,8 @@
       "category": "social",
       "description": "Find the public contact email behind a TikTok creator's profile: the address written into the bio plus any published on the site the profile links to, each labelled with where it came from. Returns the creator's profile stats and linked social accounts alongside.",
       "pricing": {
-        "priceUsd": 0.00119,
-        "baseUsd": 0.00119,
+        "priceUsd": 0.00096,
+        "baseUsd": 0.00096,
         "perItemUsd": 0,
         "perItemUnit": "result"
       },
@@ -138250,7 +138251,7 @@
       "operationId": "tiktok_video_download",
       "name": "TikTok Video Download",
       "category": "social",
-      "description": "Get the playable media files behind a TikTok video URL: the clean no-watermark MP4, the watermarked one TikTok's own save button produces, and the cover image, with duration and pixel dimensions. A photo-mode post has no video: for one, videoUrl and sdVideoUrl carry the post's music (an audio file) and watermarkedUrl is usually absent, or the call may answer not found; use tiktok.photos for its images.",
+      "description": "Get the playable media files behind a TikTok video URL: the clean no-watermark MP4 and the cover image, with duration and pixel dimensions, plus the watermarked MP4 TikTok's own save button produces when the serving source has it. A photo-mode post has no video: for one, videoUrl and sdVideoUrl carry the post's music (an audio file) and watermarkedUrl is usually absent, or the call may answer not found; use tiktok.photos for its images.",
       "pricing": {
         "priceUsd": 0.00078,
         "baseUsd": null,

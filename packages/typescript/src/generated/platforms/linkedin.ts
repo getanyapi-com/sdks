@@ -7778,7 +7778,7 @@ export class LinkedinNamespace {
   /**
    * LinkedIn Company (basic)
    *
-   * Basic company: name, description, employee count, industry, logo, website, tagline. No follower count, founded year, office locations, or funding data - for those use linkedin.company.
+   * Basic company: name, description, employee count, industry, logo, website, tagline, plus follower count and founded year when available. No office locations or funding data - for those use linkedin.company.
    *
    * Price: $0.00076 per request.
    *
