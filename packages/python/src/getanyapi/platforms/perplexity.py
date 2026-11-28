@@ -36,14 +36,14 @@ class PerplexitySearchData(BaseModel):
     model_config = ConfigDict(populate_by_name=True)
 
     answer: str = Field(
-        description="The web-grounded answer as text. Populated whenever the provider has data for the entity."
+        description="The answer as text. Populated whenever the provider has data for the entity."
     )
     answer_markdown: str = Field(
         alias="answerMarkdown",
         description="The answer in Markdown when the engine returns a Markdown rendering, otherwise the same text as answer. Populated whenever the provider has data for the entity.",
     )
     citations: list[PerplexitySearchCitation] = Field(
-        description="Sources cited by the answer. Populated whenever the provider has data for the entity."
+        description="Sources cited by the answer. Empty when Perplexity answered without citing any pages."
     )
     prompt: str = Field(description="The prompt answered by Perplexity.")
 
@@ -79,8 +79,8 @@ class PerplexityNamespace:
     ) -> RunResult[PerplexitySearchData]:
         """Perplexity Search
 
-        Ask Perplexity a web-grounded question and receive an answer with source
-        citations.
+        Ask Perplexity a web-grounded question and receive its answer, with source
+        citations when Perplexity cites pages.
 
         Price: $0.00006 per request plus $0.0108 per result (maximum $0.0109).
 
@@ -107,8 +107,8 @@ class AsyncPerplexityNamespace:
     ) -> RunResult[PerplexitySearchData]:
         """Perplexity Search
 
-        Ask Perplexity a web-grounded question and receive an answer with source
-        citations.
+        Ask Perplexity a web-grounded question and receive its answer, with source
+        citations when Perplexity cites pages.
 
         Price: $0.00006 per request plus $0.0108 per result (maximum $0.0109).
 

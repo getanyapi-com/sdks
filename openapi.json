@@ -214191,7 +214191,7 @@
     },
     "/v1/run/perplexity.search": {
       "post": {
-        "description": "Ask Perplexity a web-grounded question and receive an answer with source citations.\n\n**Price:** billed per result - \\$0.06 per 1,000 requests base + \\$10.80 per 1,000 results, capped at \\$10.90 per 1,000 requests.\n\n**Routing:** one lane serves this API today, so a failed attempt has nowhere to fail over to. Payment outcome follows the selected rail's settlement policy.\n\n**Catalog:** [Perplexity Search pricing and uptime](https://getanyapi.com/api/perplexity/search) - live USD price, lane routing, and measured 30-day uptime. [Every Perplexity endpoint](https://getanyapi.com/api/perplexity).",
+        "description": "Ask Perplexity a web-grounded question and receive its answer, with source citations when Perplexity cites pages.\n\n**Price:** billed per result - \\$0.06 per 1,000 requests base + \\$10.80 per 1,000 results, capped at \\$10.90 per 1,000 requests.\n\n**Routing:** one lane serves this API today, so a failed attempt has nowhere to fail over to. Payment outcome follows the selected rail's settlement policy.\n\n**Catalog:** [Perplexity Search pricing and uptime](https://getanyapi.com/api/perplexity/search) - live USD price, lane routing, and measured 30-day uptime. [Every Perplexity endpoint](https://getanyapi.com/api/perplexity).",
         "operationId": "perplexity_search",
         "parameters": [
           {
@@ -214357,7 +214357,7 @@
                                   "additionalProperties": false,
                                   "properties": {
                                     "answer": {
-                                      "description": "The web-grounded answer as text. Populated whenever the provider has data for the entity.",
+                                      "description": "The answer as text. Populated whenever the provider has data for the entity.",
                                       "type": "string",
                                       "x-anyapi-must-populate": true
                                     },
@@ -214367,7 +214367,7 @@
                                       "x-anyapi-must-populate": true
                                     },
                                     "citations": {
-                                      "description": "Sources cited by the answer. Populated whenever the provider has data for the entity.",
+                                      "description": "Sources cited by the answer. Empty when Perplexity answered without citing any pages.",
                                       "items": {
                                         "properties": {
                                           "createdUtc": {
@@ -214394,9 +214394,7 @@
                                         ],
                                         "type": "object"
                                       },
-                                      "minItems": 1,
-                                      "type": "array",
-                                      "x-anyapi-must-populate": true
+                                      "type": "array"
                                     },
                                     "prompt": {
                                       "description": "The prompt answered by Perplexity.",
@@ -214414,7 +214412,7 @@
                               ]
                             },
                             "found": {
-                              "description": "Whether Perplexity returned a web-grounded answer.",
+                              "description": "Whether Perplexity returned an answer.",
                               "type": "boolean"
                             },
                             "reason": {

@@ -64,7 +64,7 @@ export interface PerplexitySearchCitation {
  */
 export interface PerplexitySearchData {
   /**
-   * The web-grounded answer as text. Populated whenever the provider has data for the entity.
+   * The answer as text. Populated whenever the provider has data for the entity.
    */
   answer: string;
   /**
@@ -72,7 +72,7 @@ export interface PerplexitySearchData {
    */
   answerMarkdown: string;
   /**
-   * Sources cited by the answer. Populated whenever the provider has data for the entity.
+   * Sources cited by the answer. Empty when Perplexity answered without citing any pages.
    */
   citations: PerplexitySearchCitation[];
   /**
@@ -91,7 +91,7 @@ export class PerplexityNamespace {
   /**
    * Perplexity Search
    *
-   * Ask Perplexity a web-grounded question and receive an answer with source citations.
+   * Ask Perplexity a web-grounded question and receive its answer, with source citations when Perplexity cites pages.
    *
    * Price: $0.00006 per request plus $0.0108 per result (maximum $0.0109).
    *
