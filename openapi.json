@@ -93878,11 +93878,21 @@
                 "additionalProperties": false,
                 "anyOf": [
                   {
+                    "properties": {
+                      "url": {
+                        "minLength": 1
+                      }
+                    },
                     "required": [
                       "url"
                     ]
                   },
                   {
+                    "properties": {
+                      "pageId": {
+                        "minLength": 1
+                      }
+                    },
                     "required": [
                       "pageId"
                     ]
@@ -182554,7 +182564,7 @@
     },
     "/v1/run/linkedin.profile_thin": {
       "post": {
-        "description": "Lightweight profile: name, avatar, location, followers, public id, current company, and a basic experience/education list (company + dates; job titles, the current-role flag and the connections label only where the source and the profile show them; no descriptions or skills; past companies may be redacted). For full experience detail, skills, certifications, and verified flags use linkedin.profile.\n\n**Price:** \\$0.74 per 1,000 requests (flat per request - same cost regardless of results returned).\n\n**Routing:** 6 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Profile (basic) pricing and uptime](https://getanyapi.com/api/linkedin/profile-thin) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
+        "description": "Lightweight profile: name, avatar, location, about text, followers, public id, current company, and a basic experience/education list (company + dates; job titles, the current-role flag and the connections label only where the source and the profile show them; no per-role descriptions or skills; past companies may be redacted). For full experience detail, skills, certifications, and verified flags use linkedin.profile.\n\n**Price:** \\$0.73 per 1,000 requests (flat per request - same cost regardless of results returned).\n\n**Routing:** 6 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Profile (basic) pricing and uptime](https://getanyapi.com/api/linkedin/profile-thin) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
         "operationId": "linkedin_profile_thin",
         "parameters": [
           {
@@ -183234,7 +183244,7 @@
         },
         "x-payment-info": {
           "price": {
-            "amount": "0.000740",
+            "amount": "0.000730",
             "currency": "USD",
             "mode": "fixed"
           },
@@ -183276,7 +183286,7 @@
                 ]
               },
               "pricing": {
-                "amount": "0.001740",
+                "amount": "0.001730",
                 "currency": "USD",
                 "minimumUsd": "0.001000",
                 "mode": "fixed",
@@ -183308,7 +183318,7 @@
                 ]
               },
               "pricing": {
-                "amount": "0.000740",
+                "amount": "0.000730",
                 "currency": "USD",
                 "minimumUsd": null,
                 "mode": "fixed",
@@ -307300,11 +307310,21 @@
                 "additionalProperties": false,
                 "anyOf": [
                   {
+                    "properties": {
+                      "url": {
+                        "minLength": 1
+                      }
+                    },
                     "required": [
                       "url"
                     ]
                   },
                   {
+                    "properties": {
+                      "id": {
+                        "minLength": 1
+                      }
+                    },
                     "required": [
                       "id"
                     ]
@@ -337090,7 +337110,7 @@
     },
     "/v1/run/web.scrape": {
       "post": {
-        "description": "Scrape any web page and get its content back as clean Markdown (or HTML, or raw HTML) plus title and metadata.\n\n**Price:** \\$0.70 per 1,000 requests (flat per request - same cost regardless of results returned).\n\n**Routing:** 5 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Web Scrape pricing and uptime](https://getanyapi.com/api/web/scrape) - live USD price, lane routing, and measured 30-day uptime. [Every Web endpoint](https://getanyapi.com/api/web).",
+        "description": "Scrape any web page and get its content back as clean Markdown (or HTML, or raw HTML) plus title and metadata.\n\n**Price:** \\$0.70 per 1,000 requests (flat per request - same cost regardless of results returned).\n\n**Routing:** 4 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Web Scrape pricing and uptime](https://getanyapi.com/api/web/scrape) - live USD price, lane routing, and measured 30-day uptime. [Every Web endpoint](https://getanyapi.com/api/web).",
         "operationId": "web_scrape",
         "parameters": [
           {
@@ -354692,11 +354712,21 @@
                 "additionalProperties": false,
                 "anyOf": [
                   {
+                    "properties": {
+                      "url": {
+                        "minLength": 1
+                      }
+                    },
                     "required": [
                       "url"
                     ]
                   },
                   {
+                    "properties": {
+                      "id": {
+                        "minLength": 1
+                      }
+                    },
                     "required": [
                       "id"
                     ]
