@@ -6443,7 +6443,7 @@ class LinkedinNamespace:
         employee count and range, follower count, founded year, headquarters and
         office locations, funding data, tagline, logo, website, and specialities.
 
-        Price: $0.00104 per request.
+        Price: $0.00103 per request.
 
         Example:
             res = client.linkedin.company(url="https://www.linkedin.com/company/stripe")
@@ -7439,7 +7439,7 @@ class AsyncLinkedinNamespace:
         employee count and range, follower count, founded year, headquarters and
         office locations, funding data, tagline, logo, website, and specialities.
 
-        Price: $0.00104 per request.
+        Price: $0.00103 per request.
 
         Example:
             res = client.linkedin.company(url="https://www.linkedin.com/company/stripe")
