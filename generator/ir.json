@@ -69366,7 +69366,7 @@
       "category": "social",
       "description": "Fetch a full LinkedIn company page by URL: name, description, industry, employee count and range, follower count, founded year, headquarters and office locations, funding data, tagline, logo, website, and specialities.",
       "pricing": {
-        "priceUsd": 0.00103,
+        "priceUsd": 0.00104,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -70399,7 +70399,7 @@
       "category": "social",
       "description": "Post text and link only. No engagement counts, author details, media, or reaction breakdown - for those use linkedin.company_posts.",
       "pricing": {
-        "priceUsd": 0.00113,
+        "priceUsd": 0.00114,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -70554,7 +70554,7 @@
       "category": "social",
       "description": "Basic company: name, description, employee count, industry, logo, website, tagline, plus follower count and founded year when available. No office locations or funding data - for those use linkedin.company.",
       "pricing": {
-        "priceUsd": 0.00076,
+        "priceUsd": 0.00077,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -72931,7 +72931,7 @@
       "category": "data",
       "description": "Cheap job index: title, company, location, posted date, URL. No description, salary, applicant counts, or seniority - for those use linkedin.jobs.",
       "pricing": {
-        "priceUsd": 0.00049,
+        "priceUsd": 0.0005,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -73214,7 +73214,7 @@
       "category": "social",
       "description": "Fetch a single LinkedIn post or article by URL (title, text, author, like and comment counts, publish date).",
       "pricing": {
-        "priceUsd": 0.00054,
+        "priceUsd": 0.00055,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -73406,7 +73406,7 @@
       "category": "social",
       "description": "List comments on a LinkedIn post - full text, commenter name/URL/job title, timestamps, and engagement.",
       "pricing": {
-        "priceUsd": 0.00285,
+        "priceUsd": 0.0029,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -73982,7 +73982,7 @@
       "category": "social",
       "description": "Fetch a rich LinkedIn member profile by URL: name, headline, avatar, location, connections and followers, current position, and full work experience with job titles, descriptions, dates, employment/workplace type, and per-role skills, plus education, skills, certifications, honors and awards, languages, projects, publications, and verified/premium/open-to-work flags.",
       "pricing": {
-        "priceUsd": 0.00221,
+        "priceUsd": 0.00222,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -76677,7 +76677,7 @@
       "category": "social",
       "description": "Lightweight profile: name, avatar, location, about text, followers, public id, current company, and a basic experience/education list (company + dates; job titles, the current-role flag and the connections label only where the source and the profile show them; no per-role descriptions or skills; past companies may be redacted). For full experience detail, skills, certifications, and verified flags use linkedin.profile.",
       "pricing": {
-        "priceUsd": 0.00072,
+        "priceUsd": 0.00073,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -79525,7 +79525,7 @@
       "category": "social",
       "description": "Search public LinkedIn posts with rich author, engagement, attachment, and poll details.",
       "pricing": {
-        "priceUsd": 0.00227,
+        "priceUsd": 0.00228,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -108128,7 +108128,7 @@
                   },
                   "selftext": {
                     "kind": "string",
-                    "description": "Body text of a self post, as Markdown. Empty on a link post, which has no body.",
+                    "description": "Body text the author wrote: Reddit Markdown, or plain text with the formatting lost, depending on the source. A link, image, video or gallery post can carry body text too. Empty when the post has none, and on a crosspost, which has no body of its own; some sources return it empty on every post that is not a text post, and some give a crosspost the original post's body.",
                     "enum": null,
                     "default": null,
                     "format": null
@@ -108149,7 +108149,7 @@
                   },
                   "url": {
                     "kind": "string",
-                    "description": "The post's destination link: the external URL for a link post, the media URL for an image, gallery or video post, or the thread URL for a text post. A text post that also carries an image may give either its thread URL or the image URL. Populated whenever the provider has data for the entity.",
+                    "description": "The post's destination link: the external URL for a link post, the media URL for an image, gallery or video post, or the thread URL for a text post. On a crosspost a source may give the original post's destination, its thread, its media file or its gallery page. Some sources give a video post's thread URL instead of its v.redd.it link. A text post that also carries an image may give either its thread URL or the image URL. permalink always holds this post's own thread. Populated whenever the provider has data for the entity.",
                     "enum": null,
                     "default": null,
                     "format": null
@@ -108587,7 +108587,7 @@
                   },
                   "selftext": {
                     "kind": "string",
-                    "description": "Body text of a self post, as Markdown. Empty on a link post, which has no body.",
+                    "description": "Body text the author wrote: Reddit Markdown, or plain text with the formatting lost, depending on the source. A link, image, video or gallery post can carry body text too. Empty when the post has none, and on a crosspost, which has no body of its own; some sources return it empty on every post that is not a text post, and some give a crosspost the original post's body.",
                     "enum": null,
                     "default": null,
                     "format": null
@@ -108615,7 +108615,7 @@
                   },
                   "url": {
                     "kind": "string",
-                    "description": "The post's destination link: the external URL for a link post, the media URL for an image, gallery or video post, or the thread URL for a text post. A text post that also carries an image may give either its thread URL or the image URL. Populated whenever the provider has data for the entity.",
+                    "description": "The post's destination link: the external URL for a link post, the media URL for an image, gallery or video post, or the thread URL for a text post. On a crosspost a source may give the original post's destination, its thread, its media file or its gallery page. Some sources give a video post's thread URL instead of its v.redd.it link. A text post that also carries an image may give either its thread URL or the image URL. permalink always holds this post's own thread. Populated whenever the provider has data for the entity.",
                     "enum": null,
                     "default": null,
                     "format": null
@@ -108881,7 +108881,7 @@
                   },
                   "selftext": {
                     "kind": "string",
-                    "description": "Body text of a self post, as Markdown. Empty on a link post, which has no body.",
+                    "description": "Body text the author wrote: Reddit Markdown, or plain text with the formatting lost, depending on the source. A link, image, video or gallery post can carry body text too. Empty when the post has none, and on a crosspost, which has no body of its own; some sources return it empty on every post that is not a text post, and some give a crosspost the original post's body.",
                     "enum": null,
                     "default": null,
                     "format": null
@@ -108902,7 +108902,7 @@
                   },
                   "url": {
                     "kind": "string",
-                    "description": "The post's destination link: the external URL for a link post, the media URL for an image, gallery or video post, or the thread URL for a text post. A text post that also carries an image may give either its thread URL or the image URL. Populated whenever the provider has data for the entity.",
+                    "description": "The post's destination link: the external URL for a link post, the media URL for an image, gallery or video post, or the thread URL for a text post. On a crosspost a source may give the original post's destination, its thread, its media file or its gallery page. Some sources give a video post's thread URL instead of its v.redd.it link. A text post that also carries an image may give either its thread URL or the image URL. permalink always holds this post's own thread. Populated whenever the provider has data for the entity.",
                     "enum": null,
                     "default": null,
                     "format": null
@@ -109647,7 +109647,7 @@
                   },
                   "selftext": {
                     "kind": "string",
-                    "description": "Body text of a self post, as Markdown. Empty on a link post, which has no body.",
+                    "description": "Body text the author wrote: Reddit Markdown, or plain text with the formatting lost, depending on the source. A link, image, video or gallery post can carry body text too. Empty when the post has none, and on a crosspost, which has no body of its own; some sources return it empty on every post that is not a text post, and some give a crosspost the original post's body.",
                     "enum": null,
                     "default": null,
                     "format": null
@@ -109675,7 +109675,7 @@
                   },
                   "url": {
                     "kind": "string",
-                    "description": "The post's destination link: the external URL for a link post, the media URL for an image, gallery or video post, or the thread URL for a text post. A text post that also carries an image may give either its thread URL or the image URL. Populated whenever the provider has data for the entity.",
+                    "description": "The post's destination link: the external URL for a link post, the media URL for an image, gallery or video post, or the thread URL for a text post. On a crosspost a source may give the original post's destination, its thread, its media file or its gallery page. Some sources give a video post's thread URL instead of its v.redd.it link. A text post that also carries an image may give either its thread URL or the image URL. permalink always holds this post's own thread. Populated whenever the provider has data for the entity.",
                     "enum": null,
                     "default": null,
                     "format": null
