@@ -5363,7 +5363,7 @@ class LinkedinProfileThinData(BaseModel):
     current_position: list[LinkedinProfileThinCurrentPosition] | None = Field(
         default=None,
         alias="currentPosition",
-        description="The member's current role as the serving source reports it: one entry, or an empty list when the profile shows no current employer. Null when the serving source does not publish it.",
+        description="The member's current role as the serving source reports it: one entry, or an empty list when the source returned no current role, which does not always mean the member has none. Null when the serving source does not publish it.",
     )
     education: list[LinkedinProfileThinEducation] | None = Field(
         default=None, description="Education entries."
@@ -6968,10 +6968,13 @@ class LinkedinNamespace:
 
         Lightweight profile: name, avatar, location, about text, followers, public
         id, current company, and a basic experience/education list (company + dates;
-        job titles, the current-role flag and the connections label only where the
-        source and the profile show them; no per-role descriptions or skills; past
-        companies may be redacted). For full experience detail, skills,
-        certifications, and verified flags use linkedin.profile.
+        headline, job titles, the current-role flag and the connections label only
+        where the source and the profile show them, so name headline or
+        currentPosition in requireFields when you need them; no per-role
+        descriptions or skills; past companies may be redacted). How much work
+        history comes back varies by source and may be only the latest role. For the
+        full work history, skills, certifications, and verified flags use
+        linkedin.profile.
 
         Price: $0.00072 per request.
 
@@ -7964,10 +7967,13 @@ class AsyncLinkedinNamespace:
 
         Lightweight profile: name, avatar, location, about text, followers, public
         id, current company, and a basic experience/education list (company + dates;
-        job titles, the current-role flag and the connections label only where the
-        source and the profile show them; no per-role descriptions or skills; past
-        companies may be redacted). For full experience detail, skills,
-        certifications, and verified flags use linkedin.profile.
+        headline, job titles, the current-role flag and the connections label only
+        where the source and the profile show them, so name headline or
+        currentPosition in requireFields when you need them; no per-role
+        descriptions or skills; past companies may be redacted). How much work
+        history comes back varies by source and may be only the latest role. For the
+        full work history, skills, certifications, and verified flags use
+        linkedin.profile.
 
         Price: $0.00072 per request.
 
