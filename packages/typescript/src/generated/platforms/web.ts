@@ -459,7 +459,7 @@ export class WebNamespace {
    *
    * Scrape any web page and get its content back as clean Markdown (or HTML, or raw HTML) plus title and metadata.
    *
-   * Price: $0.0007 per request.
+   * Price: $0.00063 per request.
    *
    * @example
    * const res = await client.web.scrape({ url: "https://example.com", formats: ["markdown", "html"], onlyMainContent: false });

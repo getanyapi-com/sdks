@@ -34831,7 +34831,7 @@
       "category": "social",
       "description": "List the Meta Ad Library ads a company is running by page ID or company name (creative text, format, platforms, and run dates) with cursor pagination.",
       "pricing": {
-        "priceUsd": 0.00101,
+        "priceUsd": 0.00102,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -48312,7 +48312,7 @@
       "category": "search",
       "description": "Run a Google web search and get the organic results (title, link, snippet, position) as clean JSON. Returns about 10 results per call - Google stopped honoring bulk result counts in September 2025, so a limit above 10 is accepted but returns no more than a page. Send page 2, 3, ... to walk further, or use google.search_100 for up to 100 ranked results in one call, which is normally cheaper past roughly 20 results.",
       "pricing": {
-        "priceUsd": 0.0005,
+        "priceUsd": 0.00044,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -58919,7 +58919,7 @@
       "category": "social",
       "description": "Look up the contact email and phone number an Instagram creator or business publishes on its profile, including the address behind the profile's Email button that public profile lookups do not return.",
       "pricing": {
-        "priceUsd": 0.00169,
+        "priceUsd": 0.00168,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -79525,7 +79525,7 @@
       "category": "social",
       "description": "Search public LinkedIn posts with rich author, engagement, attachment, and poll details.",
       "pricing": {
-        "priceUsd": 0.00228,
+        "priceUsd": 0.00227,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -82816,10 +82816,12 @@
               "enum": [
                 "city",
                 "countryCode",
+                "image",
                 "neighborhood",
                 "permanentlyClosed",
                 "plusCode",
                 "postalCode",
+                "priceLevel",
                 "state",
                 "street"
               ],
@@ -83374,7 +83376,7 @@
       "category": "data",
       "description": "Search Google Maps for places matching a query and location: up to 20 normalized place records with ratings, addresses, and contact basics per request.",
       "pricing": {
-        "priceUsd": 0.00126,
+        "priceUsd": 0.00121,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -83481,6 +83483,7 @@
                 "city",
                 "countryCode",
                 "hours",
+                "image",
                 "permanentlyClosed",
                 "postalCode",
                 "priceLevel",
@@ -95125,7 +95128,7 @@
       "category": "search",
       "description": "Ask Perplexity a web-grounded question and receive its answer, with source citations when Perplexity cites pages.",
       "pricing": {
-        "priceUsd": 0.0025,
+        "priceUsd": 0.002,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -133029,8 +133032,8 @@
       "category": "social",
       "description": "Find the public contact email behind a TikTok creator's profile: the address written into the bio plus any published on the site the profile links to, each labelled with where it came from. Returns the creator's profile stats and linked social accounts alongside.",
       "pricing": {
-        "priceUsd": 0.00096,
-        "baseUsd": 0.00096,
+        "priceUsd": 0.00119,
+        "baseUsd": 0.00119,
         "perItemUsd": 0,
         "perItemUnit": "result"
       },
@@ -137726,7 +137729,7 @@
       "category": "social",
       "description": "Fetch a single TikTok video by URL with its caption and engagement counts (views, likes, comments, shares, saves).",
       "pricing": {
-        "priceUsd": 0.00036,
+        "priceUsd": 0.0003,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -137782,6 +137785,7 @@
               "kind": "string",
               "enum": [
                 "authorFollowers",
+                "authorImage",
                 "authorVerified",
                 "comments",
                 "likes",
@@ -146008,7 +146012,7 @@
       "category": "social",
       "description": "Get an X (Twitter) account's profile Posts-tab timeline by handle. Results follow profile order: a pinned post may appear first, followed by otherwise reverse-chronological authored posts, reposts, quotes, and self-thread continuations.",
       "pricing": {
-        "priceUsd": 0.00042,
+        "priceUsd": 0.00043,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -149918,7 +149922,7 @@
       "category": "search",
       "description": "Scrape any web page and get its content back as clean Markdown (or HTML, or raw HTML) plus title and metadata.",
       "pricing": {
-        "priceUsd": 0.0007,
+        "priceUsd": 0.00063,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -154389,6 +154393,8 @@
             "items": {
               "kind": "string",
               "enum": [
+                "authorAvatarUrl",
+                "authorId",
                 "nextCursor"
               ],
               "default": null,

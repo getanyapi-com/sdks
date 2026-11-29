@@ -690,6 +690,7 @@ class TiktokVideoInput(TypedDict, total=False):
         list[
             Literal[
                 "authorFollowers",
+                "authorImage",
                 "authorVerified",
                 "comments",
                 "likes",
@@ -3657,7 +3658,7 @@ class TiktokNamespace:
         each labelled with where it came from. Returns the creator's profile stats
         and linked social accounts alongside.
 
-        Price: $0.00096 per request plus $0 per result (maximum $0.00096).
+        Price: $0.00119 per request plus $0 per result (maximum $0.00119).
 
         Example:
             res = client.tiktok.profile_contact(handle="gordonramsayofficial")
@@ -4224,7 +4225,7 @@ class TiktokNamespace:
         Fetch a single TikTok video by URL with its caption and engagement counts
         (views, likes, comments, shares, saves).
 
-        Price: $0.00036 per request.
+        Price: $0.0003 per request.
 
         Example:
             res = client.tiktok.video(url="https://www.tiktok.com/@mrbeast/video/7654638524729216287?_r=1&u_code=elgjf3ff8cajhk&preview_pb=0&sharer_language=en&_d=elh6737j6kjl71&share_item_id=7654638524729216287&source=h5_m")
@@ -4792,7 +4793,7 @@ class AsyncTiktokNamespace:
         each labelled with where it came from. Returns the creator's profile stats
         and linked social accounts alongside.
 
-        Price: $0.00096 per request plus $0 per result (maximum $0.00096).
+        Price: $0.00119 per request plus $0 per result (maximum $0.00119).
 
         Example:
             res = client.tiktok.profile_contact(handle="gordonramsayofficial")
@@ -5359,7 +5360,7 @@ class AsyncTiktokNamespace:
         Fetch a single TikTok video by URL with its caption and engagement counts
         (views, likes, comments, shares, saves).
 
-        Price: $0.00036 per request.
+        Price: $0.0003 per request.
 
         Example:
             res = client.tiktok.video(url="https://www.tiktok.com/@mrbeast/video/7654638524729216287?_r=1&u_code=elgjf3ff8cajhk&preview_pb=0&sharer_language=en&_d=elh6737j6kjl71&share_item_id=7654638524729216287&source=h5_m")
