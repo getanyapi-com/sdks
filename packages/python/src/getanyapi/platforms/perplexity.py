@@ -82,7 +82,7 @@ class PerplexityNamespace:
         Ask Perplexity a web-grounded question and receive its answer, with source
         citations when Perplexity cites pages.
 
-        Price: $0.00006 per request plus $0.0108 per result (maximum $0.0109).
+        Price: $0.0025 per request.
 
         Example:
             res = client.perplexity.search(prompt="What is AnyAPI at getanyapi.com, and what does it offer?")
@@ -110,7 +110,7 @@ class AsyncPerplexityNamespace:
         Ask Perplexity a web-grounded question and receive its answer, with source
         citations when Perplexity cites pages.
 
-        Price: $0.00006 per request plus $0.0108 per result (maximum $0.0109).
+        Price: $0.0025 per request.
 
         Example:
             res = client.perplexity.search(prompt="What is AnyAPI at getanyapi.com, and what does it offer?")
