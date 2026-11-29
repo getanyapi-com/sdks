@@ -4668,7 +4668,7 @@
       "category": "shop",
       "description": "Search Amazon from any search or category URL and get up to 20 matching products (title, price, rating, and thumbnail) in one normalized response.",
       "pricing": {
-        "priceUsd": 0.00075,
+        "priceUsd": 0.0013,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -51611,7 +51611,7 @@
       "category": "travel",
       "description": "Search Google Hotels by destination and dates and get hotels with their Google property ID, nightly price, rating, review count, coordinates, star class and photos as normalized JSON.",
       "pricing": {
-        "priceUsd": 0.0015,
+        "priceUsd": 0.0048,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -58919,7 +58919,7 @@
       "category": "social",
       "description": "Look up the contact email and phone number an Instagram creator or business publishes on its profile, including the address behind the profile's Email button that public profile lookups do not return.",
       "pricing": {
-        "priceUsd": 0.00168,
+        "priceUsd": 0.00169,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -63958,7 +63958,7 @@
       "category": "social",
       "description": "List an Instagram account's reels by handle with cursor pagination (caption, plays, likes, comments).",
       "pricing": {
-        "priceUsd": 0.00061,
+        "priceUsd": 0.0006,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -79525,7 +79525,7 @@
       "category": "social",
       "description": "Search public LinkedIn posts with rich author, engagement, attachment, and poll details.",
       "pricing": {
-        "priceUsd": 0.00227,
+        "priceUsd": 0.00228,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -108373,7 +108373,7 @@
       "category": "social",
       "description": "Fetch posts from a subreddit listing (hot, new, or top).",
       "pricing": {
-        "priceUsd": 0.00037,
+        "priceUsd": 0.00038,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -108669,7 +108669,7 @@
       "category": "social",
       "description": "Search posts within a single subreddit by query, sort, and timeframe.",
       "pricing": {
-        "priceUsd": 0.00034,
+        "priceUsd": 0.00035,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -133939,7 +133939,7 @@
       "category": "social",
       "description": "List a TikTok creator's recent videos (views, likes, comments) by handle with cursor pagination.",
       "pricing": {
-        "priceUsd": 0.00058,
+        "priceUsd": 0.00056,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -138029,7 +138029,7 @@
       "category": "social",
       "description": "List the comments on a TikTok video by URL with cursor pagination (text, author, likes, reply count).",
       "pricing": {
-        "priceUsd": 0.00059,
+        "priceUsd": 0.00057,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -138253,7 +138253,7 @@
       "category": "social",
       "description": "Get the playable media files behind a TikTok video URL: the clean no-watermark MP4 and the cover image, with duration and pixel dimensions, plus the watermarked MP4 TikTok's own save button produces when the serving source has it. A photo-mode post has no video: for one, videoUrl and sdVideoUrl carry the post's music (an audio file) and watermarkedUrl is usually absent, or the call may answer not found; use tiktok.photos for its images.",
       "pricing": {
-        "priceUsd": 0.00078,
+        "priceUsd": 0.00079,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -143935,7 +143935,7 @@
       "category": "social",
       "description": "Fetch the replies to any X (Twitter) post URL as structured records: author, text, and engagement. An empty result is valid and does not assert whether the target post exists.",
       "pricing": {
-        "priceUsd": 0.00032,
+        "priceUsd": 0.0003,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -145620,7 +145620,7 @@
       "category": "social",
       "description": "Fetch a single Twitter/X tweet by URL with its full text and engagement counts (likes, retweets, replies, quotes, bookmarks, views).",
       "pricing": {
-        "priceUsd": 0.0002,
+        "priceUsd": 0.00019,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -146008,7 +146008,7 @@
       "category": "social",
       "description": "Get an X (Twitter) account's profile Posts-tab timeline by handle. Results follow profile order: a pinned post may appear first, followed by otherwise reverse-chronological authored posts, reposts, quotes, and self-thread continuations.",
       "pricing": {
-        "priceUsd": 0.00043,
+        "priceUsd": 0.00042,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -146341,7 +146341,7 @@
       "category": "social",
       "description": "Get the tweets and replies authored by an X (Twitter) account, with engagement, views, language, and cursor pagination. Every call returns one full native page of about 20 tweets; follow nextCursor for more.",
       "pricing": {
-        "priceUsd": 0.00031,
+        "priceUsd": 0.0003,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null

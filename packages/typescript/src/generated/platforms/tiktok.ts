@@ -4463,7 +4463,7 @@ export class TiktokNamespace {
    *
    * List a TikTok creator's recent videos (views, likes, comments) by handle with cursor pagination.
    *
-   * Price: $0.00058 per request.
+   * Price: $0.00056 per request.
    *
    * @example
    * const res = await client.tiktok.profileVideos({ handle: "zachking" });
@@ -4850,7 +4850,7 @@ export class TiktokNamespace {
    *
    * List the comments on a TikTok video by URL with cursor pagination (text, author, likes, reply count).
    *
-   * Price: $0.00059 per request.
+   * Price: $0.00057 per request.
    *
    * @example
    * const res = await client.tiktok.videoComments({ url: "https://www.tiktok.com/@zachking/video/7650468599424945422?_r=1&u_code=f0hj7d780760m9&preview_pb=0&sharer_language=en&_d=f0hj7blh067h71&share_item_id=7650468599424945422&source=h5_m" });
@@ -4890,7 +4890,7 @@ export class TiktokNamespace {
    *
    * Get the playable media files behind a TikTok video URL: the clean no-watermark MP4 and the cover image, with duration and pixel dimensions, plus the watermarked MP4 TikTok's own save button produces when the serving source has it. A photo-mode post has no video: for one, videoUrl and sdVideoUrl carry the post's music (an audio file) and watermarkedUrl is usually absent, or the call may answer not found; use tiktok.photos for its images.
    *
-   * Price: $0.00078 per request.
+   * Price: $0.00079 per request.
    *
    * @example
    * const res = await client.tiktok.videoDownload({ url: "https://www.tiktok.com/@mrbeast/video/7654638524729216287" });
