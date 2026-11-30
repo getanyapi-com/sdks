@@ -22,7 +22,7 @@ export interface PinterestPinInput {
    */
   ignoreSources?: string[];
   /**
-   * Numeric Pinterest pin id, the number in the pin URL (https://www.pinterest.com/pin/<id>/), e.g. 101049585382283341. Pinterest Search returns it as id. Send this or url.
+   * Numeric Pinterest pin id, the number in the pin URL (https://www.pinterest.com/pin/<id>/), e.g. 101049585382283341. A Pinterest Search result whose id is all digits can be sent here; a result whose id is an opaque token starting with e1_ cannot. Send this or url.
    */
   pinId?: string;
   /**
@@ -196,6 +196,9 @@ export interface PinterestSearchItem {
    * The pin's full description text, or null when the source does not provide it.
    */
   description?: string | null;
+  /**
+   * Usually the numeric Pinterest pin id, the number in https://www.pinterest.com/pin/<id>/, which Pinterest Pin accepts as pinId. Some results carry an opaque token starting with e1_ instead; Pinterest Pin does not accept it, and that result's url may not open the pin.
+   */
   id: string;
   /**
    * URL of the pin's full-size image; for a video pin, its cover image.
@@ -206,7 +209,7 @@ export interface PinterestSearchItem {
    */
   title: string;
   /**
-   * Populated whenever the provider has data for the entity.
+   * Link to the pin on Pinterest. When id is an opaque e1_ token, this link may not open the pin. Populated whenever the provider has data for the entity.
    */
   url: string;
   /**
