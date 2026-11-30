@@ -4395,7 +4395,7 @@
       "category": "shop",
       "description": "Pull customer reviews for any Amazon product by ASIN or URL: rating, title, text, date, and verified-purchase badge.",
       "pricing": {
-        "priceUsd": 0.0013,
+        "priceUsd": 0.016,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -35348,7 +35348,7 @@
       "category": "social",
       "description": "Fetch full details for a single Facebook event by ID or URL (name, schedule, venue, hosts, and attendance) as normalized JSON.",
       "pricing": {
-        "priceUsd": 0.00119,
+        "priceUsd": 0.00038,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -38276,7 +38276,7 @@
       "category": "social",
       "description": "Fetch a single Facebook post by URL with its text and engagement counts (likes, comments, shares, views).",
       "pricing": {
-        "priceUsd": 0.00069,
+        "priceUsd": 0.0012,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -51611,7 +51611,7 @@
       "category": "travel",
       "description": "Search Google Hotels by destination and dates and get hotels with their Google property ID, nightly price, rating, review count, coordinates, star class and photos as normalized JSON.",
       "pricing": {
-        "priceUsd": 0.0048,
+        "priceUsd": 0.0015,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -73982,7 +73982,7 @@
       "category": "social",
       "description": "Fetch a rich LinkedIn member profile by URL: name, headline, avatar, location, connections and followers, current position, and full work experience with job titles, descriptions, dates, employment/workplace type, and per-role skills, plus education, skills, certifications, honors and awards, languages, projects, publications, and verified/premium/open-to-work flags.",
       "pricing": {
-        "priceUsd": 0.00217,
+        "priceUsd": 0.00218,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -82719,7 +82719,7 @@
       "category": "data",
       "description": "Look up a place on Google Maps by name or search query (optionally scoped to a location) and get the best-matching place with available address, contact, rating, and coordinate details as normalized JSON.",
       "pricing": {
-        "priceUsd": 0.00098,
+        "priceUsd": 0.001,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null

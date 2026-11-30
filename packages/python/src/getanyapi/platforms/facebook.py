@@ -3069,7 +3069,7 @@ class FacebookNamespace:
         Fetch full details for a single Facebook event by ID or URL (name, schedule,
         venue, hosts, and attendance) as normalized JSON.
 
-        Price: $0.00119 per request.
+        Price: $0.00038 per request.
 
         Example:
             res = client.facebook.event_details(id="4045709448982422")
@@ -3419,7 +3419,7 @@ class FacebookNamespace:
         Fetch a single Facebook post by URL with its text and engagement counts
         (likes, comments, shares, views).
 
-        Price: $0.00069 per request.
+        Price: $0.0012 per request.
 
         Example:
             res = client.facebook.post(url="https://www.facebook.com/reel/2166091230582141/")
@@ -3924,7 +3924,7 @@ class AsyncFacebookNamespace:
         Fetch full details for a single Facebook event by ID or URL (name, schedule,
         venue, hosts, and attendance) as normalized JSON.
 
-        Price: $0.00119 per request.
+        Price: $0.00038 per request.
 
         Example:
             res = client.facebook.event_details(id="4045709448982422")
@@ -4274,7 +4274,7 @@ class AsyncFacebookNamespace:
         Fetch a single Facebook post by URL with its text and engagement counts
         (likes, comments, shares, views).
 
-        Price: $0.00069 per request.
+        Price: $0.0012 per request.
 
         Example:
             res = client.facebook.post(url="https://www.facebook.com/reel/2166091230582141/")
