@@ -998,7 +998,7 @@ export class TiktokShopNamespace {
    *
    * Get TikTok Shop search autocomplete terms for a keyword: the long-tail queries shoppers actually type, for keyword and demand research.
    *
-   * Price: $0.00095 per request.
+   * Price: $0.00094 per request.
    *
    * @example
    * const res = await client.tiktokShop.searchSuggestions({ query: "ashwagandha gummies", country: "US" });

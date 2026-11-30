@@ -8144,7 +8144,7 @@ export class LinkedinNamespace {
    *
    * Lightweight profile: name, avatar, location, about text, followers, public id, current company, and a basic experience/education list (company + dates; headline, job titles, the current-role flag and the connections label only where the source and the profile show them, so name headline or currentPosition in requireFields when you need them; no per-role descriptions or skills; past companies may be redacted). How much work history comes back varies by source and may be only the latest role. For the full work history, skills, certifications, and verified flags use linkedin.profile.
    *
-   * Price: $0.00068 per request.
+   * Price: $0.00067 per request.
    *
    * @example
    * const res = await client.linkedin.profileThin({ url: "https://www.linkedin.com/in/williamhgates" });
@@ -8161,7 +8161,7 @@ export class LinkedinNamespace {
    *
    * LinkedIn company search with Sales Navigator's account filters: one call returns a page of up to 25 companies matching filters on industry, headquarters location, headcount, and follower count, with industries and headquarters locations to exclude. Each company comes with name, industry, size, description, and logo, and its url opens the company page and can be passed to linkedin.company for the full record. To search companies by keyword use linkedin.search_companies; to find people at matching companies use linkedin.search_leads.
    *
-   * Price: $0.07 per request.
+   * Price: $0.06 per request.
    *
    * @example
    * const res = await client.linkedin.searchAccounts({ companyHeadcount: ["D"], industry: ["Software Development"], location: "United States" });

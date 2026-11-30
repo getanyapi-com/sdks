@@ -32080,7 +32080,7 @@
       "category": "shop",
       "description": "Look up one Etsy listing by id and get its price, images, description, rating, reviews count, shop, category, variations, stock, ship-from country, favorites and materials in one normalized response.",
       "pricing": {
-        "priceUsd": 0.0009,
+        "priceUsd": 0.00187,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -58919,7 +58919,7 @@
       "category": "social",
       "description": "Look up the contact email and phone number an Instagram creator or business publishes on its profile, including the address behind the profile's Email button that public profile lookups do not return.",
       "pricing": {
-        "priceUsd": 0.00165,
+        "priceUsd": 0.00164,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -76677,7 +76677,7 @@
       "category": "social",
       "description": "Lightweight profile: name, avatar, location, about text, followers, public id, current company, and a basic experience/education list (company + dates; headline, job titles, the current-role flag and the connections label only where the source and the profile show them, so name headline or currentPosition in requireFields when you need them; no per-role descriptions or skills; past companies may be redacted). How much work history comes back varies by source and may be only the latest role. For the full work history, skills, certifications, and verified flags use linkedin.profile.",
       "pricing": {
-        "priceUsd": 0.00068,
+        "priceUsd": 0.00067,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -77082,7 +77082,7 @@
       "category": "social",
       "description": "LinkedIn company search with Sales Navigator's account filters: one call returns a page of up to 25 companies matching filters on industry, headquarters location, headcount, and follower count, with industries and headquarters locations to exclude. Each company comes with name, industry, size, description, and logo, and its url opens the company page and can be passed to linkedin.company for the full record. To search companies by keyword use linkedin.search_companies; to find people at matching companies use linkedin.search_leads.",
       "pricing": {
-        "priceUsd": 0.07,
+        "priceUsd": 0.06,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -95128,7 +95128,7 @@
       "category": "search",
       "description": "Ask Perplexity a web-grounded question and receive its answer, with source citations when Perplexity cites pages.",
       "pricing": {
-        "priceUsd": 0.002,
+        "priceUsd": 0.0025,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -140298,7 +140298,7 @@
       "category": "shop",
       "description": "Get TikTok Shop search autocomplete terms for a keyword: the long-tail queries shoppers actually type, for keyword and demand research.",
       "pricing": {
-        "priceUsd": 0.00095,
+        "priceUsd": 0.00094,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null

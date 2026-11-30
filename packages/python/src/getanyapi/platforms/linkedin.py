@@ -6976,7 +6976,7 @@ class LinkedinNamespace:
         full work history, skills, certifications, and verified flags use
         linkedin.profile.
 
-        Price: $0.00068 per request.
+        Price: $0.00067 per request.
 
         Example:
             res = client.linkedin.profile_thin(url="https://www.linkedin.com/in/williamhgates")
@@ -7003,7 +7003,7 @@ class LinkedinNamespace:
         keyword use linkedin.search_companies; to find people at matching companies
         use linkedin.search_leads.
 
-        Price: $0.07 per request.
+        Price: $0.06 per request.
 
         Example:
             res = client.linkedin.search_accounts(companyHeadcount=["D"], industry=["Software Development"], location="United States")
@@ -7975,7 +7975,7 @@ class AsyncLinkedinNamespace:
         full work history, skills, certifications, and verified flags use
         linkedin.profile.
 
-        Price: $0.00068 per request.
+        Price: $0.00067 per request.
 
         Example:
             res = client.linkedin.profile_thin(url="https://www.linkedin.com/in/williamhgates")
@@ -8002,7 +8002,7 @@ class AsyncLinkedinNamespace:
         keyword use linkedin.search_companies; to find people at matching companies
         use linkedin.search_leads.
 
-        Price: $0.07 per request.
+        Price: $0.06 per request.
 
         Example:
             res = client.linkedin.search_accounts(companyHeadcount=["D"], industry=["Software Development"], location="United States")
