@@ -4099,7 +4099,7 @@ export class TiktokNamespace {
    *
    * List the replies to a TikTok comment with cursor pagination (text, author, likes).
    *
-   * Price: $0.00058 per request.
+   * Price: $0.00059 per request.
    *
    * @example
    * const res = await client.tiktok.commentReplies({ commentId: "7623828115408274207", url: "https://www.tiktok.com/@stoolpresidente/video/7623818255903329566" });
@@ -4330,7 +4330,7 @@ export class TiktokNamespace {
    *
    * Fetch a TikTok creator's public profile (followers, likes, bio, verification) by handle.
    *
-   * Price: $0.0003 per request.
+   * Price: $0.00031 per request.
    *
    * @example
    * const res = await client.tiktok.profile({ handle: "zachking" });
@@ -4464,7 +4464,7 @@ export class TiktokNamespace {
    *
    * List a TikTok creator's recent videos (views, likes, comments) by handle with cursor pagination.
    *
-   * Price: $0.00056 per request.
+   * Price: $0.00055 per request.
    *
    * @example
    * const res = await client.tiktok.profileVideos({ handle: "zachking" });
@@ -4584,7 +4584,7 @@ export class TiktokNamespace {
    *
    * Search TikTok for photo-mode (slideshow) posts by keyword, with every image in each post plus view, like and comment counts. tiktok.search_keyword returns videos and drops these.
    *
-   * Price: $0.0012 per request.
+   * Price: $0.0018 per request.
    *
    * @example
    * const res = await client.tiktok.searchPhotos({ query: "latte art" });
@@ -4851,7 +4851,7 @@ export class TiktokNamespace {
    *
    * List the comments on a TikTok video by URL with cursor pagination (text, author, likes, reply count).
    *
-   * Price: $0.00057 per request.
+   * Price: $0.00056 per request.
    *
    * @example
    * const res = await client.tiktok.videoComments({ url: "https://www.tiktok.com/@zachking/video/7650468599424945422?_r=1&u_code=f0hj7d780760m9&preview_pb=0&sharer_language=en&_d=f0hj7blh067h71&share_item_id=7650468599424945422&source=h5_m" });

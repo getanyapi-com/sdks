@@ -189,7 +189,7 @@ export class BookingNamespace {
    * Price: $0.0008 per request.
    *
    * @example
-   * const res = await client.booking.search({ query: "New York", adults: 2, checkIn: "2026-12-29", checkOut: "2026-12-31", limit: 3 });
+   * const res = await client.booking.search({ query: "New York", adults: 2, checkIn: "2026-12-30", checkOut: "2027-01-01", limit: 3 });
    */
   search(
     input: BookingSearchInput,

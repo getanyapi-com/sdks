@@ -3717,7 +3717,7 @@ export class FacebookNamespace {
    *
    * Fetch full details for a single Facebook event by ID or URL (name, schedule, venue, hosts, and attendance) as normalized JSON.
    *
-   * Price: $0.00118 per request.
+   * Price: $0.00119 per request.
    *
    * @example
    * const res = await client.facebook.eventDetails({ id: "4045709448982422" });
@@ -3828,7 +3828,7 @@ export class FacebookNamespace {
    *
    * Fetch recent posts from any public Facebook group by URL: text, author, reactions, and comment counts.
    *
-   * Price: $0.00071 per request.
+   * Price: $0.00119 per request.
    *
    * @example
    * const res = await client.facebook.groupPosts({ url: "https://www.facebook.com/groups/instantpotcommunity/" });
