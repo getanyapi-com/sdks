@@ -7072,7 +7072,7 @@ class LinkedinNamespace:
         profile and can be passed to linkedin.profile for the full record. For full
         profiles in one call use linkedin.search_profiles.
 
-        Price: $0.07 per request.
+        Price: $0.06 per request.
 
         Example:
             res = client.linkedin.search_leads(currentCompanies=["Google"], query="engineer")
@@ -8071,7 +8071,7 @@ class AsyncLinkedinNamespace:
         profile and can be passed to linkedin.profile for the full record. For full
         profiles in one call use linkedin.search_profiles.
 
-        Price: $0.07 per request.
+        Price: $0.06 per request.
 
         Example:
             res = client.linkedin.search_leads(currentCompanies=["Google"], query="engineer")

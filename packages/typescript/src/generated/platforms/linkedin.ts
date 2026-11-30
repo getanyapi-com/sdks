@@ -8212,7 +8212,7 @@ export class LinkedinNamespace {
    *
    * LinkedIn lead search with Sales Navigator's search and filters: one call returns a page of up to 25 people matching a keyword and Sales Navigator lead filters (location, job title, current and past company, school, seniority, function, company size, and more), or the results of a Sales Navigator lead-search URL you built yourself. Each lead comes with name, current positions, location, summary, and photo, and its url opens the profile and can be passed to linkedin.profile for the full record. For full profiles in one call use linkedin.search_profiles.
    *
-   * Price: $0.07 per request.
+   * Price: $0.06 per request.
    *
    * @example
    * const res = await client.linkedin.searchLeads({ currentCompanies: ["Google"], query: "engineer" });

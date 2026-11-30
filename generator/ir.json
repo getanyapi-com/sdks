@@ -49564,7 +49564,7 @@
       "category": "search",
       "description": "List the ads a company is running from the Google Ads Transparency Center by domain or advertiser ID (creative ID, format, ad URL, and first/last shown dates) with cursor pagination.",
       "pricing": {
-        "priceUsd": 0.0006,
+        "priceUsd": 0.00058,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -78631,7 +78631,7 @@
       "category": "social",
       "description": "LinkedIn lead search with Sales Navigator's search and filters: one call returns a page of up to 25 people matching a keyword and Sales Navigator lead filters (location, job title, current and past company, school, seniority, function, company size, and more), or the results of a Sales Navigator lead-search URL you built yourself. Each lead comes with name, current positions, location, summary, and photo, and its url opens the profile and can be passed to linkedin.profile for the full record. For full profiles in one call use linkedin.search_profiles.",
       "pricing": {
-        "priceUsd": 0.07,
+        "priceUsd": 0.06,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -134577,7 +134577,7 @@
       "category": "social",
       "description": "Search TikTok by keyword and get matching videos (caption, views, likes, comments, shares) as normalized JSON.",
       "pricing": {
-        "priceUsd": 0.00034,
+        "priceUsd": 0.00059,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -138535,7 +138535,7 @@
       "category": "social",
       "description": "Fetch the caption track TikTok itself published for a video, as TikTok wrote it. It is the cheapest way to get the words, and it is only as good as TikTok's own transcription: it mishears names and uncommon words, and many videos - especially non-English ones - have no caption track at all, which comes back as not found. When you need the words to be right, or there is no track to read, tiktok.video_transcript_full transcribes the audio with AnyAPI's own speech-to-text instead.",
       "pricing": {
-        "priceUsd": 0.00109,
+        "priceUsd": 0.00108,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -152202,7 +152202,7 @@
       "category": "video",
       "description": "Fetch a YouTube channel's stats (subscribers, video count, total views, description) and the links on its About page, by handle or channel ID.",
       "pricing": {
-        "priceUsd": 0.00025,
+        "priceUsd": 0.00023,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -153490,7 +153490,7 @@
       "category": "video",
       "description": "List the regular videos on a YouTube channel's Videos tab by handle or channel ID, with cursor pagination (title, views, length, publish time). Shorts are not included; use youtube.channel_shorts for them and youtube.channel_lives for live streams.",
       "pricing": {
-        "priceUsd": 0.00057,
+        "priceUsd": 0.00055,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -155234,7 +155234,7 @@
       "category": "video",
       "description": "Fetch a YouTube video or Short's metadata (title, channel, views, likes, duration, publish date) by URL or ID.",
       "pricing": {
-        "priceUsd": 0.00041,
+        "priceUsd": 0.00039,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -155470,7 +155470,7 @@
       "category": "video",
       "description": "List the comments on a YouTube video or Short by URL with cursor pagination (text, author, likes, reply count).",
       "pricing": {
-        "priceUsd": 0.00058,
+        "priceUsd": 0.00054,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -156066,7 +156066,7 @@
       "category": "video",
       "description": "Fetch a YouTube video or Short transcript with timed segments and its provenance: whether the words are creator-written captions or machine speech recognition.",
       "pricing": {
-        "priceUsd": 0.00199,
+        "priceUsd": 0.00198,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
