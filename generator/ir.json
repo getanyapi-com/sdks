@@ -4395,7 +4395,7 @@
       "category": "shop",
       "description": "Pull customer reviews for any Amazon product by ASIN or URL: rating, title, text, date, and verified-purchase badge.",
       "pricing": {
-        "priceUsd": 0.016,
+        "priceUsd": 0.0013,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -58293,7 +58293,7 @@
       "category": "social",
       "description": "Fetch an Instagram account's public profile (followers, posts, bio, verification) by handle.",
       "pricing": {
-        "priceUsd": 0.00048,
+        "priceUsd": 0.00046,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -72932,7 +72932,7 @@
       "category": "data",
       "description": "Cheap job index: title, company, location, posted date, URL. No description, salary, applicant counts, or seniority - for those use linkedin.jobs.",
       "pricing": {
-        "priceUsd": 0.00044,
+        "priceUsd": 0.00043,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -74637,7 +74637,7 @@
       "category": "social",
       "description": "List the comments a LinkedIn member has left on other people's posts - the comment text, its permalink and timestamp, plus the post it was left on and that post's author and engagement.",
       "pricing": {
-        "priceUsd": 0.0029,
+        "priceUsd": 0.00386,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -76678,7 +76678,7 @@
       "category": "social",
       "description": "Lightweight profile: name, avatar, location, about text, followers, public id, current company, and a basic experience/education list (company + dates; headline, job titles, the current-role flag and the connections label only where the source and the profile show them, so name headline or currentPosition in requireFields when you need them; no per-role descriptions or skills; past companies may be redacted). How much work history comes back varies by source and may be only the latest role. For the full work history, skills, certifications, and verified flags use linkedin.profile.",
       "pricing": {
-        "priceUsd": 0.00064,
+        "priceUsd": 0.00063,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -79526,7 +79526,7 @@
       "category": "social",
       "description": "Search public LinkedIn posts with rich author, engagement, attachment, and poll details.",
       "pricing": {
-        "priceUsd": 0.00228,
+        "priceUsd": 0.004,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -154328,7 +154328,7 @@
       "category": "video",
       "description": "Search YouTube and get matching videos (title, channel, views, length, publish time) as normalized JSON.",
       "pricing": {
-        "priceUsd": 0.00019,
+        "priceUsd": 0.00016,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null

@@ -6686,7 +6686,7 @@ class LinkedinNamespace:
         Cheap job index: title, company, location, posted date, URL. No description,
         salary, applicant counts, or seniority - for those use linkedin.jobs.
 
-        Price: $0.00044 per request.
+        Price: $0.00043 per request.
 
         Example:
             res = client.linkedin.jobs_thin(limit=3, location="United States", query="software engineer", workplaceType="remote")
@@ -6839,7 +6839,7 @@ class LinkedinNamespace:
         comment text, its permalink and timestamp, plus the post it was left on and
         that post's author and engagement.
 
-        Price: $0.0029 per request.
+        Price: $0.00386 per request.
 
         Example:
             res = client.linkedin.profile_comments(limit=10, url="https://www.linkedin.com/in/jeffweiner08")
@@ -6976,7 +6976,7 @@ class LinkedinNamespace:
         full work history, skills, certifications, and verified flags use
         linkedin.profile.
 
-        Price: $0.00064 per request.
+        Price: $0.00063 per request.
 
         Example:
             res = client.linkedin.profile_thin(url="https://www.linkedin.com/in/williamhgates")
@@ -7138,7 +7138,7 @@ class LinkedinNamespace:
         Search public LinkedIn posts with rich author, engagement, attachment, and
         poll details.
 
-        Price: $0.00228 per request.
+        Price: $0.004 per request.
 
         Example:
             res = client.linkedin.search_posts_full(datePosted="last-week", limit=10, query="artificial intelligence", sort="relevance")
@@ -7685,7 +7685,7 @@ class AsyncLinkedinNamespace:
         Cheap job index: title, company, location, posted date, URL. No description,
         salary, applicant counts, or seniority - for those use linkedin.jobs.
 
-        Price: $0.00044 per request.
+        Price: $0.00043 per request.
 
         Example:
             res = client.linkedin.jobs_thin(limit=3, location="United States", query="software engineer", workplaceType="remote")
@@ -7838,7 +7838,7 @@ class AsyncLinkedinNamespace:
         comment text, its permalink and timestamp, plus the post it was left on and
         that post's author and engagement.
 
-        Price: $0.0029 per request.
+        Price: $0.00386 per request.
 
         Example:
             res = client.linkedin.profile_comments(limit=10, url="https://www.linkedin.com/in/jeffweiner08")
@@ -7975,7 +7975,7 @@ class AsyncLinkedinNamespace:
         full work history, skills, certifications, and verified flags use
         linkedin.profile.
 
-        Price: $0.00064 per request.
+        Price: $0.00063 per request.
 
         Example:
             res = client.linkedin.profile_thin(url="https://www.linkedin.com/in/williamhgates")
@@ -8137,7 +8137,7 @@ class AsyncLinkedinNamespace:
         Search public LinkedIn posts with rich author, engagement, attachment, and
         poll details.
 
-        Price: $0.00228 per request.
+        Price: $0.004 per request.
 
         Example:
             res = client.linkedin.search_posts_full(datePosted="last-week", limit=10, query="artificial intelligence", sort="relevance")

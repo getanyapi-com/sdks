@@ -5310,7 +5310,7 @@ class InstagramNamespace:
         Fetch an Instagram account's public profile (followers, posts, bio,
         verification) by handle.
 
-        Price: $0.00048 per request.
+        Price: $0.00046 per request.
 
         Example:
             res = client.instagram.profile(handle="nasa")
@@ -6717,7 +6717,7 @@ class AsyncInstagramNamespace:
         Fetch an Instagram account's public profile (followers, posts, bio,
         verification) by handle.
 
-        Price: $0.00048 per request.
+        Price: $0.00046 per request.
 
         Example:
             res = client.instagram.profile(handle="nasa")
