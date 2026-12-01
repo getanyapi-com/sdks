@@ -11749,7 +11749,7 @@
       "category": "search",
       "description": "Ask ChatGPT a web-grounded question and receive an answer with source citations. ChatGPT composes each answer per request, so the same prompt returns different wording and a different source set.",
       "pricing": {
-        "priceUsd": 0.0024,
+        "priceUsd": 0.0018,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -107881,7 +107881,7 @@
       "category": "social",
       "description": "Search Reddit posts across all subreddits by query.",
       "pricing": {
-        "priceUsd": 0.00035,
+        "priceUsd": 0.00034,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -151837,7 +151837,7 @@
       "category": "data",
       "description": "Search Yelp for businesses by keyword and location: up to 20 listings with ratings, categories, and core business info per request.",
       "pricing": {
-        "priceUsd": 0.0025,
+        "priceUsd": 0.0035,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null

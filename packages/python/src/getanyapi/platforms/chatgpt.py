@@ -266,7 +266,7 @@ class ChatgptNamespace:
         citations. ChatGPT composes each answer per request, so the same prompt
         returns different wording and a different source set.
 
-        Price: $0.0024 per request.
+        Price: $0.0018 per request.
 
         Example:
             res = client.chatgpt.search(prompt="What is AnyAPI at getanyapi.com, and what does it offer?")
@@ -295,7 +295,7 @@ class AsyncChatgptNamespace:
         citations. ChatGPT composes each answer per request, so the same prompt
         returns different wording and a different source set.
 
-        Price: $0.0024 per request.
+        Price: $0.0018 per request.
 
         Example:
             res = client.chatgpt.search(prompt="What is AnyAPI at getanyapi.com, and what does it offer?")
