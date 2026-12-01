@@ -1916,7 +1916,7 @@ class TwitterNamespace:
         reverse-chronological authored posts, reposts, quotes, and self-thread
         continuations.
 
-        Price: $0.00041 per request.
+        Price: $0.0004 per request.
 
         Example:
             res = client.twitter.user_posts(handle="levelsio")
@@ -2456,7 +2456,7 @@ class AsyncTwitterNamespace:
         reverse-chronological authored posts, reposts, quotes, and self-thread
         continuations.
 
-        Price: $0.00041 per request.
+        Price: $0.0004 per request.
 
         Example:
             res = client.twitter.user_posts(handle="levelsio")

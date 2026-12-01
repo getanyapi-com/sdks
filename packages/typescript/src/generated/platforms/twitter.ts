@@ -2258,7 +2258,7 @@ export class TwitterNamespace {
    *
    * Get an X (Twitter) account's profile Posts-tab timeline by handle. Results follow profile order: a pinned post may appear first, followed by otherwise reverse-chronological authored posts, reposts, quotes, and self-thread continuations.
    *
-   * Price: $0.00041 per request.
+   * Price: $0.0004 per request.
    *
    * @example
    * const res = await client.twitter.userPosts({ handle: "levelsio" });

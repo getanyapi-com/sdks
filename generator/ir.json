@@ -11749,7 +11749,7 @@
       "category": "search",
       "description": "Ask ChatGPT a web-grounded question and receive an answer with source citations. ChatGPT composes each answer per request, so the same prompt returns different wording and a different source set.",
       "pricing": {
-        "priceUsd": 0.0018,
+        "priceUsd": 0.0024,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -63455,7 +63455,7 @@
       "category": "social",
       "description": "List an Instagram account's recent posts (likes, comments, captions) by handle with cursor pagination.",
       "pricing": {
-        "priceUsd": 0.00062,
+        "priceUsd": 0.00061,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -72932,7 +72932,7 @@
       "category": "data",
       "description": "Cheap job index: title, company, location, posted date, URL. No description, salary, applicant counts, or seniority - for those use linkedin.jobs.",
       "pricing": {
-        "priceUsd": 0.00045,
+        "priceUsd": 0.00044,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -73664,7 +73664,7 @@
       "category": "social",
       "description": "List who reacted to a LinkedIn post - reactor name, profile URL, job title, and reaction type. Lead-gen grade.",
       "pricing": {
-        "priceUsd": 0.0029,
+        "priceUsd": 0.00386,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -76678,7 +76678,7 @@
       "category": "social",
       "description": "Lightweight profile: name, avatar, location, about text, followers, public id, current company, and a basic experience/education list (company + dates; headline, job titles, the current-role flag and the connections label only where the source and the profile show them, so name headline or currentPosition in requireFields when you need them; no per-role descriptions or skills; past companies may be redacted). How much work history comes back varies by source and may be only the latest role. For the full work history, skills, certifications, and verified flags use linkedin.profile.",
       "pricing": {
-        "priceUsd": 0.00064,
+        "priceUsd": 0.00063,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -111070,7 +111070,7 @@
       "category": "social",
       "description": "Search RedNote (Xiaohongshu) notes by keyword and return normalized note records with pagination.",
       "pricing": {
-        "priceUsd": 0.01,
+        "priceUsd": 0.012,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -146014,7 +146014,7 @@
       "category": "social",
       "description": "Get an X (Twitter) account's profile Posts-tab timeline by handle. Results follow profile order: a pinned post may appear first, followed by otherwise reverse-chronological authored posts, reposts, quotes, and self-thread continuations.",
       "pricing": {
-        "priceUsd": 0.00041,
+        "priceUsd": 0.0004,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null

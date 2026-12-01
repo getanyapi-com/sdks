@@ -6663,7 +6663,7 @@ export class InstagramNamespace {
    *
    * List an Instagram account's recent posts (likes, comments, captions) by handle with cursor pagination.
    *
-   * Price: $0.00062 per request.
+   * Price: $0.00061 per request.
    *
    * @example
    * const res = await client.instagram.userPosts({ handle: "nasa" });
