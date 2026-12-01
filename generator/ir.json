@@ -63959,7 +63959,7 @@
       "category": "social",
       "description": "List an Instagram account's reels by handle with cursor pagination (caption, plays, likes, comments).",
       "pricing": {
-        "priceUsd": 0.0006,
+        "priceUsd": 0.00061,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -79526,7 +79526,7 @@
       "category": "social",
       "description": "Search public LinkedIn posts with rich author, engagement, attachment, and poll details.",
       "pricing": {
-        "priceUsd": 0.004,
+        "priceUsd": 0.00227,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -111528,7 +111528,7 @@
       "category": "social",
       "description": "List notes posted by a RedNote (Xiaohongshu) user and return normalized note records with pagination.",
       "pricing": {
-        "priceUsd": 0.012,
+        "priceUsd": 0.01,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -143726,7 +143726,7 @@
       "category": "social",
       "description": "Fetch a Twitter/X account's public profile (followers, tweets, bio, verification) by handle.",
       "pricing": {
-        "priceUsd": 0.0001,
+        "priceUsd": 0.00008,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -154328,7 +154328,7 @@
       "category": "video",
       "description": "Search YouTube and get matching videos (title, channel, views, length, publish time) as normalized JSON.",
       "pricing": {
-        "priceUsd": 0.00016,
+        "priceUsd": 0.00015,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null

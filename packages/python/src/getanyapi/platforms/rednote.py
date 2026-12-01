@@ -744,7 +744,7 @@ class RednoteNamespace:
         List notes posted by a RedNote (Xiaohongshu) user and return normalized note
         records with pagination.
 
-        Price: $0.012 per request.
+        Price: $0.01 per request.
 
         Example:
             res = client.rednote.user_notes(userId="56b0a4491c07df6365277af7")
@@ -969,7 +969,7 @@ class AsyncRednoteNamespace:
         List notes posted by a RedNote (Xiaohongshu) user and return normalized note
         records with pagination.
 
-        Price: $0.012 per request.
+        Price: $0.01 per request.
 
         Example:
             res = client.rednote.user_notes(userId="56b0a4491c07df6365277af7")
