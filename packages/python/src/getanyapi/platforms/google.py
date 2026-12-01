@@ -1318,7 +1318,7 @@ class GoogleNamespace:
         per call whatever the number of links; a call usually answers in under 30
         seconds and can take about a minute.
 
-        Price: $0.00009 per request.
+        Price: $0.0005 per request.
 
         Example:
             res = client.google.resolve_links(urls=["https://www.google.com/goto?url=CAESXAHEIkXX-k1JDF6Qm-ZU80RgctK1e1kdU0lHAgJ3GmEYXJNuaDgsSFU8mZVr16FAhiZU72RhtPVNfgRmzgSrpkhv_3XB4FyHiTxWRGeAJxe08-tV3aHUReJ4kC6m", "https://www.google.com/goto?url=CAESWwHEIkXXUR3b8PmwqSp-vpUo7COcGYqs-lcvqN4jG_We2j1tLsoCdGeHmqS3QgYaD-ZgCuRLp_DiuWLobg_oiXpEk7o6rEZVKMB7sLza0I6uWpYgj3_rJwO5POs"])
@@ -1747,7 +1747,7 @@ class AsyncGoogleNamespace:
         per call whatever the number of links; a call usually answers in under 30
         seconds and can take about a minute.
 
-        Price: $0.00009 per request.
+        Price: $0.0005 per request.
 
         Example:
             res = client.google.resolve_links(urls=["https://www.google.com/goto?url=CAESXAHEIkXX-k1JDF6Qm-ZU80RgctK1e1kdU0lHAgJ3GmEYXJNuaDgsSFU8mZVr16FAhiZU72RhtPVNfgRmzgSrpkhv_3XB4FyHiTxWRGeAJxe08-tV3aHUReJ4kC6m", "https://www.google.com/goto?url=CAESWwHEIkXXUR3b8PmwqSp-vpUo7COcGYqs-lcvqN4jG_We2j1tLsoCdGeHmqS3QgYaD-ZgCuRLp_DiuWLobg_oiXpEk7o6rEZVKMB7sLza0I6uWpYgj3_rJwO5POs"])

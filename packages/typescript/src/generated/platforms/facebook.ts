@@ -3680,7 +3680,7 @@ export class FacebookNamespace {
    *
    * List the Meta Ad Library ads a company is running by page ID or company name (creative text, format, platforms, and run dates) with cursor pagination.
    *
-   * Price: $0.00109 per request.
+   * Price: $0.0011 per request.
    *
    * @example
    * const res = await client.facebook.companyAds({ pageId: "15087023444", sortBy: "recent" });
@@ -4014,7 +4014,7 @@ export class FacebookNamespace {
    *
    * Fetch a single Facebook post by URL with its text and engagement counts (likes, comments, shares, views).
    *
-   * Price: $0.00069 per request.
+   * Price: $0.0007 per request.
    *
    * @example
    * const res = await client.facebook.post({ url: "https://www.facebook.com/reel/2166091230582141/" });
