@@ -4464,7 +4464,7 @@ export class TiktokNamespace {
    *
    * List a TikTok creator's recent videos (views, likes, comments) by handle with cursor pagination.
    *
-   * Price: $0.00054 per request.
+   * Price: $0.00053 per request.
    *
    * @example
    * const res = await client.tiktok.profileVideos({ handle: "zachking" });
@@ -4544,7 +4544,7 @@ export class TiktokNamespace {
    *
    * Search TikTok by keyword and get matching videos (caption, views, likes, comments, shares) as normalized JSON.
    *
-   * Price: $0.00059 per request.
+   * Price: $0.0006 per request.
    *
    * @example
    * const res = await client.tiktok.searchKeyword({ query: "cooking", datePosted: 0, sortBy: "relevance" });
