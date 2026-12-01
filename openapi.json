@@ -90651,7 +90651,7 @@
     },
     "/v1/run/facebook.post": {
       "post": {
-        "description": "Fetch a single Facebook post by URL with its text and engagement counts (likes, comments, shares, views).\n\n**Price:** \\$0.69 per 1,000 requests (flat per request - same cost regardless of results returned).\n\n**Routing:** 4 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Post pricing and uptime](https://getanyapi.com/api/facebook/post) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
+        "description": "Fetch a single Facebook post by URL with its text and engagement counts (likes, comments, shares, views).\n\n**Price:** \\$0.69 per 1,000 requests (flat per request - same cost regardless of results returned).\n\n**Routing:** 5 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Post pricing and uptime](https://getanyapi.com/api/facebook/post) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
         "operationId": "facebook_post",
         "parameters": [
           {
@@ -96691,7 +96691,12 @@
                                           },
                                           "image": {
                                             "description": "Image URL of the photo.",
-                                            "type": "string"
+                                            "type": "string",
+                                            "x-anyapi-domain": [
+                                              "fbcdn.net",
+                                              "cdninstagram.com",
+                                              "fbsbx.com"
+                                            ]
                                           },
                                           "type": {
                                             "description": "Kind of attachment, e.g. \"photo\".",
@@ -96699,7 +96704,8 @@
                                           },
                                           "url": {
                                             "description": "Canonical Facebook URL of the photo.",
-                                            "type": "string"
+                                            "type": "string",
+                                            "x-anyapi-domain": "facebook.com"
                                           }
                                         },
                                         "type": "object"
@@ -96712,7 +96718,12 @@
                                     },
                                     "authorImage": {
                                       "description": "Profile picture URL of the page or profile that posted.",
-                                      "type": "string"
+                                      "type": "string",
+                                      "x-anyapi-domain": [
+                                        "fbcdn.net",
+                                        "cdninstagram.com",
+                                        "fbsbx.com"
+                                      ]
                                     },
                                     "imagesCount": {
                                       "description": "Number of images attached to the post. Null when the source does not report it.",
@@ -96731,7 +96742,8 @@
                                           },
                                           "authorUrl": {
                                             "description": "Canonical profile URL of the post's author, with tracking query params stripped. Empty when the upstream omits it.",
-                                            "type": "string"
+                                            "type": "string",
+                                            "x-anyapi-domain": "facebook.com"
                                           },
                                           "commentCount": {
                                             "description": "Total number of comments on the post.",
@@ -96748,7 +96760,12 @@
                                           },
                                           "image": {
                                             "description": "URL of the post's primary image, a signed CDN URL whose query must be kept. Empty for text-only or video posts.",
-                                            "type": "string"
+                                            "type": "string",
+                                            "x-anyapi-domain": [
+                                              "fbcdn.net",
+                                              "cdninstagram.com",
+                                              "fbsbx.com"
+                                            ]
                                           },
                                           "reactionCount": {
                                             "description": "Total number of reactions on the post.",
@@ -96765,6 +96782,7 @@
                                           "url": {
                                             "description": "Canonical URL of the post. A post with no page path keeps the query that identifies it (permalink.php?story_fbid=...&id=...). Populated whenever the provider has data for the entity.",
                                             "type": "string",
+                                            "x-anyapi-domain": "facebook.com",
                                             "x-anyapi-must-populate": true
                                           }
                                         },
@@ -173613,7 +173631,7 @@
     },
     "/v1/run/linkedin.job": {
       "post": {
-        "description": "Fetch one LinkedIn job posting by URL: title, full description, location, salary when disclosed, applicant count, employment and workplace type, seniority, benefits, industries, apply links, posting and expiry dates, the hiring team, the applicant tracking system behind it, and the hiring company with its size, follower count, website and description.\n\n**Price:** \\$1.45 per 1,000 requests (flat per request - same cost regardless of results returned).\n\n**Routing:** 2 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Job pricing and uptime](https://getanyapi.com/api/linkedin/job) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
+        "description": "Fetch one LinkedIn job posting by URL: title, full description, location, salary when disclosed, applicant count, employment and workplace type, seniority, benefits, industries, apply links, posting and expiry dates, the hiring team, the applicant tracking system behind it, and the hiring company with its size, follower count, website and description.\n\n**Price:** \\$1.50 per 1,000 requests (flat per request - same cost regardless of results returned).\n\n**Routing:** one lane serves this API today, so a failed attempt has nowhere to fail over to. Payment outcome follows the selected rail's settlement policy.\n\n**Catalog:** [LinkedIn Job pricing and uptime](https://getanyapi.com/api/linkedin/job) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
         "operationId": "linkedin_job",
         "parameters": [
           {
@@ -174244,7 +174262,7 @@
         },
         "x-payment-info": {
           "price": {
-            "amount": "0.001450",
+            "amount": "0.001500",
             "currency": "USD",
             "mode": "fixed"
           },
@@ -174286,7 +174304,7 @@
                 ]
               },
               "pricing": {
-                "amount": "0.002450",
+                "amount": "0.002500",
                 "currency": "USD",
                 "minimumUsd": "0.001000",
                 "mode": "fixed",
@@ -174318,7 +174336,7 @@
                 ]
               },
               "pricing": {
-                "amount": "0.001450",
+                "amount": "0.001500",
                 "currency": "USD",
                 "minimumUsd": null,
                 "mode": "fixed",
@@ -178308,7 +178326,7 @@
     },
     "/v1/run/linkedin.profile": {
       "post": {
-        "description": "Fetch a rich LinkedIn member profile by URL: name, headline, avatar, location, connections and followers, current position, and full work experience with job titles, descriptions, dates, employment/workplace type, and per-role skills, plus education, skills, certifications, honors and awards, languages, projects, publications, and verified/premium/open-to-work flags.\n\n**Price:** \\$2.16 per 1,000 requests (flat per request - same cost regardless of results returned).\n\n**Routing:** 5 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Profile pricing and uptime](https://getanyapi.com/api/linkedin/profile) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
+        "description": "Fetch a rich LinkedIn member profile by URL: name, headline, avatar, location, connections and followers, current position, and full work experience with job titles, descriptions, dates, employment/workplace type, and per-role skills, plus education, skills, certifications, honors and awards, languages, projects, publications, and verified/premium/open-to-work flags.\n\n**Price:** \\$2.17 per 1,000 requests (flat per request - same cost regardless of results returned).\n\n**Routing:** 4 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Profile pricing and uptime](https://getanyapi.com/api/linkedin/profile) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
         "operationId": "linkedin_profile",
         "parameters": [
           {
@@ -179126,7 +179144,7 @@
         },
         "x-payment-info": {
           "price": {
-            "amount": "0.002160",
+            "amount": "0.002170",
             "currency": "USD",
             "mode": "fixed"
           },
@@ -179168,7 +179186,7 @@
                 ]
               },
               "pricing": {
-                "amount": "0.003160",
+                "amount": "0.003170",
                 "currency": "USD",
                 "minimumUsd": "0.001000",
                 "mode": "fixed",
@@ -179200,7 +179218,7 @@
                 ]
               },
               "pricing": {
-                "amount": "0.002160",
+                "amount": "0.002170",
                 "currency": "USD",
                 "minimumUsd": null,
                 "mode": "fixed",
@@ -188684,7 +188702,7 @@
     },
     "/v1/run/linkedin.search_profiles": {
       "post": {
-        "description": "Search LinkedIn profiles by keyword with optional location and job-title filters. Each match returns a full profile record: name, headline, location, current position, work experience, education, and skills, plus the profile URL, handle, and id. For a cheaper name/headline/URL-only search use linkedin.search_profiles_thin; add emails with linkedin.search_profiles_email.\n\n**Price:** billed per result - \\$96.00 per 1,000 requests base + \\$4.80 per 1,000 results, capped at \\$216.00 per 1,000 requests.\n\n**Routing:** one lane serves this API today, so a failed attempt has nowhere to fail over to. Payment outcome follows the selected rail's settlement policy.\n\n**Catalog:** [LinkedIn Profile Search pricing and uptime](https://getanyapi.com/api/linkedin/search-profiles) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
+        "description": "Search LinkedIn profiles by keyword with optional location and job-title filters. Each match returns a full profile record: name, headline, location, current position, work experience, education, and skills, plus the profile URL, handle, and id. For a cheaper name/headline/URL-only search use linkedin.search_profiles_thin; add emails with linkedin.search_profiles_email.\n\n**Price:** \\$95.00 per 1,000 requests (flat per request - same cost regardless of results returned).\n\n**Routing:** 2 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Profile Search pricing and uptime](https://getanyapi.com/api/linkedin/search-profiles) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
         "operationId": "linkedin_search_profiles",
         "parameters": [
           {
@@ -189578,10 +189596,9 @@
         },
         "x-payment-info": {
           "price": {
+            "amount": "0.095000",
             "currency": "USD",
-            "max": "0.216000",
-            "min": "0.096000",
-            "mode": "dynamic"
+            "mode": "fixed"
           },
           "protocols": [
             {
@@ -189621,11 +189638,10 @@
                 ]
               },
               "pricing": {
+                "amount": "0.096000",
                 "currency": "USD",
-                "max": "0.217000",
-                "min": "0.097000",
                 "minimumUsd": "0.001000",
-                "mode": "dynamic",
+                "mode": "fixed",
                 "quoteBasis": "floor"
               },
               "protocol": {
@@ -189654,11 +189670,10 @@
                 ]
               },
               "pricing": {
+                "amount": "0.095000",
                 "currency": "USD",
-                "max": "0.216000",
-                "min": "0.096000",
                 "minimumUsd": null,
-                "mode": "dynamic",
+                "mode": "fixed",
                 "quoteBasis": "floor"
               },
               "protocol": {
@@ -190692,7 +190707,7 @@
     },
     "/v1/run/linkedin.search_profiles_thin": {
       "post": {
-        "description": "Cheap people search: name/handle, headline, VANITY profile URL, location. No full profile or email - for full profiles per hit use linkedin.search_profiles, add emails with linkedin.search_profiles_email.\n\n**Price:** \\$32.00 per 1,000 requests (flat per request - same cost regardless of results returned).\n\n**Routing:** 2 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Profile Search (basic) pricing and uptime](https://getanyapi.com/api/linkedin/search-profiles-thin) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
+        "description": "Cheap people search: name/handle, headline, VANITY profile URL, location. No full profile or email - for full profiles per hit use linkedin.search_profiles, add emails with linkedin.search_profiles_email.\n\n**Price:** \\$28.00 per 1,000 requests (flat per request - same cost regardless of results returned).\n\n**Routing:** 3 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Profile Search (basic) pricing and uptime](https://getanyapi.com/api/linkedin/search-profiles-thin) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
         "operationId": "linkedin_search_profiles_thin",
         "parameters": [
           {
@@ -191242,7 +191257,7 @@
         },
         "x-payment-info": {
           "price": {
-            "amount": "0.032000",
+            "amount": "0.028000",
             "currency": "USD",
             "mode": "fixed"
           },
@@ -191284,7 +191299,7 @@
                 ]
               },
               "pricing": {
-                "amount": "0.033000",
+                "amount": "0.029000",
                 "currency": "USD",
                 "minimumUsd": "0.001000",
                 "mode": "fixed",
@@ -191316,7 +191331,7 @@
                 ]
               },
               "pricing": {
-                "amount": "0.032000",
+                "amount": "0.028000",
                 "currency": "USD",
                 "minimumUsd": null,
                 "mode": "fixed",
@@ -295101,7 +295116,7 @@
     },
     "/v1/run/tiktok.profile": {
       "post": {
-        "description": "Fetch a TikTok creator's public profile (followers, likes, bio, verification) by handle.\n\n**Price:** \\$0.31 per 1,000 requests (flat per request - same cost regardless of results returned).\n\n**Routing:** 8 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [TikTok Profile pricing and uptime](https://getanyapi.com/api/tiktok/profile) - live USD price, lane routing, and measured 30-day uptime. [Every TikTok endpoint](https://getanyapi.com/api/tiktok).",
+        "description": "Fetch a TikTok creator's public profile (followers, likes, bio, verification) by handle.\n\n**Price:** \\$0.30 per 1,000 requests (flat per request - same cost regardless of results returned).\n\n**Routing:** 9 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [TikTok Profile pricing and uptime](https://getanyapi.com/api/tiktok/profile) - live USD price, lane routing, and measured 30-day uptime. [Every TikTok endpoint](https://getanyapi.com/api/tiktok).",
         "operationId": "tiktok_profile",
         "parameters": [
           {
@@ -295629,7 +295644,7 @@
         },
         "x-payment-info": {
           "price": {
-            "amount": "0.000310",
+            "amount": "0.000300",
             "currency": "USD",
             "mode": "fixed"
           },
@@ -295671,7 +295686,7 @@
                 ]
               },
               "pricing": {
-                "amount": "0.001310",
+                "amount": "0.001300",
                 "currency": "USD",
                 "minimumUsd": "0.001000",
                 "mode": "fixed",
@@ -295703,7 +295718,7 @@
                 ]
               },
               "pricing": {
-                "amount": "0.000310",
+                "amount": "0.000300",
                 "currency": "USD",
                 "minimumUsd": null,
                 "mode": "fixed",
@@ -295732,7 +295747,7 @@
     },
     "/v1/run/tiktok.profile_contact": {
       "post": {
-        "description": "Find the public contact email behind a TikTok creator's profile: the address written into the bio plus any published on the site the profile links to, each labelled with where it came from. Returns the creator's profile stats and linked social accounts alongside.\n\n**Price:** billed per result - \\$1.19 per 1,000 requests base + \\$0.00 per 1,000 results, capped at \\$1.19 per 1,000 requests.\n\n**Routing:** 2 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [TikTok Profile Contact Info pricing and uptime](https://getanyapi.com/api/tiktok/profile-contact) - live USD price, lane routing, and measured 30-day uptime. [Every TikTok endpoint](https://getanyapi.com/api/tiktok).",
+        "description": "Find the public contact email behind a TikTok creator's profile: the address written into the bio plus any published on the site the profile links to, each labelled with where it came from. Returns the creator's profile stats and linked social accounts alongside.\n\n**Price:** billed per result - \\$0.96 per 1,000 requests base + \\$0.00 per 1,000 results, capped at \\$0.96 per 1,000 requests.\n\n**Routing:** 3 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [TikTok Profile Contact Info pricing and uptime](https://getanyapi.com/api/tiktok/profile-contact) - live USD price, lane routing, and measured 30-day uptime. [Every TikTok endpoint](https://getanyapi.com/api/tiktok).",
         "operationId": "tiktok_profile_contact",
         "parameters": [
           {
@@ -296310,8 +296325,8 @@
         "x-payment-info": {
           "price": {
             "currency": "USD",
-            "max": "0.001190",
-            "min": "0.001190",
+            "max": "0.000960",
+            "min": "0.000960",
             "mode": "dynamic"
           },
           "protocols": [
@@ -296353,8 +296368,8 @@
               },
               "pricing": {
                 "currency": "USD",
-                "max": "0.002190",
-                "min": "0.002190",
+                "max": "0.001960",
+                "min": "0.001960",
                 "minimumUsd": "0.001000",
                 "mode": "dynamic",
                 "quoteBasis": "floor"
@@ -296386,8 +296401,8 @@
               },
               "pricing": {
                 "currency": "USD",
-                "max": "0.001190",
-                "min": "0.001190",
+                "max": "0.000960",
+                "min": "0.000960",
                 "minimumUsd": null,
                 "mode": "dynamic",
                 "quoteBasis": "floor"
@@ -354653,7 +354668,7 @@
     },
     "/v1/run/youtube.video_transcript": {
       "post": {
-        "description": "Fetch the transcript/captions of a YouTube video or Short by URL or ID.\n\n**Price:** \\$0.63 per 1,000 requests (flat per request - same cost regardless of results returned).\n\n**Routing:** 8 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [YouTube Video Transcript pricing and uptime](https://getanyapi.com/api/youtube/video-transcript) - live USD price, lane routing, and measured 30-day uptime. [Every YouTube endpoint](https://getanyapi.com/api/youtube).",
+        "description": "Fetch the transcript/captions of a YouTube video or Short by URL or ID.\n\n**Price:** \\$0.62 per 1,000 requests (flat per request - same cost regardless of results returned).\n\n**Routing:** 8 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [YouTube Video Transcript pricing and uptime](https://getanyapi.com/api/youtube/video-transcript) - live USD price, lane routing, and measured 30-day uptime. [Every YouTube endpoint](https://getanyapi.com/api/youtube).",
         "operationId": "youtube_video_transcript",
         "parameters": [
           {
@@ -355155,7 +355170,7 @@
         },
         "x-payment-info": {
           "price": {
-            "amount": "0.000630",
+            "amount": "0.000620",
             "currency": "USD",
             "mode": "fixed"
           },
@@ -355197,7 +355212,7 @@
                 ]
               },
               "pricing": {
-                "amount": "0.001630",
+                "amount": "0.001620",
                 "currency": "USD",
                 "minimumUsd": "0.001000",
                 "mode": "fixed",
@@ -355229,7 +355244,7 @@
                 ]
               },
               "pricing": {
-                "amount": "0.000630",
+                "amount": "0.000620",
                 "currency": "USD",
                 "minimumUsd": null,
                 "mode": "fixed",

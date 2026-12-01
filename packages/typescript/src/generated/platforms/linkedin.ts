@@ -7848,7 +7848,7 @@ export class LinkedinNamespace {
    *
    * Fetch one LinkedIn job posting by URL: title, full description, location, salary when disclosed, applicant count, employment and workplace type, seniority, benefits, industries, apply links, posting and expiry dates, the hiring team, the applicant tracking system behind it, and the hiring company with its size, follower count, website and description.
    *
-   * Price: $0.00145 per request.
+   * Price: $0.0015 per request.
    *
    * @example
    * const res = await client.linkedin.job({ url: "https://www.linkedin.com/jobs/view/4431721875/" });
@@ -8007,7 +8007,7 @@ export class LinkedinNamespace {
    *
    * Fetch a rich LinkedIn member profile by URL: name, headline, avatar, location, connections and followers, current position, and full work experience with job titles, descriptions, dates, employment/workplace type, and per-role skills, plus education, skills, certifications, honors and awards, languages, projects, publications, and verified/premium/open-to-work flags.
    *
-   * Price: $0.00216 per request.
+   * Price: $0.00217 per request.
    *
    * @example
    * const res = await client.linkedin.profile({ url: "https://www.linkedin.com/in/patrickcollison" });
@@ -8286,7 +8286,7 @@ export class LinkedinNamespace {
    *
    * Search LinkedIn profiles by keyword with optional location and job-title filters. Each match returns a full profile record: name, headline, location, current position, work experience, education, and skills, plus the profile URL, handle, and id. For a cheaper name/headline/URL-only search use linkedin.search_profiles_thin; add emails with linkedin.search_profiles_email.
    *
-   * Price: $0.096 per request plus $0.0048 per result (maximum $0.216).
+   * Price: $0.095 per request.
    *
    * @example
    * const res = await client.linkedin.searchProfiles({ query: "engineer", currentCompanies: ["Google"], limit: 3 });
@@ -8320,7 +8320,7 @@ export class LinkedinNamespace {
    *
    * Cheap people search: name/handle, headline, VANITY profile URL, location. No full profile or email - for full profiles per hit use linkedin.search_profiles, add emails with linkedin.search_profiles_email.
    *
-   * Price: $0.032 per request.
+   * Price: $0.028 per request.
    *
    * @example
    * const res = await client.linkedin.searchProfilesThin({ query: "recruiter" });

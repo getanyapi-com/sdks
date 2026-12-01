@@ -3635,7 +3635,7 @@ class TiktokNamespace:
         Fetch a TikTok creator's public profile (followers, likes, bio,
         verification) by handle.
 
-        Price: $0.00031 per request.
+        Price: $0.0003 per request.
 
         Example:
             res = client.tiktok.profile(handle="zachking")
@@ -3658,7 +3658,7 @@ class TiktokNamespace:
         each labelled with where it came from. Returns the creator's profile stats
         and linked social accounts alongside.
 
-        Price: $0.00119 per request plus $0 per result (maximum $0.00119).
+        Price: $0.00096 per request plus $0 per result (maximum $0.00096).
 
         Example:
             res = client.tiktok.profile_contact(handle="gordonramsayofficial")
@@ -4770,7 +4770,7 @@ class AsyncTiktokNamespace:
         Fetch a TikTok creator's public profile (followers, likes, bio,
         verification) by handle.
 
-        Price: $0.00031 per request.
+        Price: $0.0003 per request.
 
         Example:
             res = client.tiktok.profile(handle="zachking")
@@ -4793,7 +4793,7 @@ class AsyncTiktokNamespace:
         each labelled with where it came from. Returns the creator's profile stats
         and linked social accounts alongside.
 
-        Price: $0.00119 per request plus $0 per result (maximum $0.00119).
+        Price: $0.00096 per request plus $0 per result (maximum $0.00096).
 
         Example:
             res = client.tiktok.profile_contact(handle="gordonramsayofficial")

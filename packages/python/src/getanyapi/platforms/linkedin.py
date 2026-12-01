@@ -6620,7 +6620,7 @@ class LinkedinNamespace:
         hiring team, the applicant tracking system behind it, and the hiring company
         with its size, follower count, website and description.
 
-        Price: $0.00145 per request.
+        Price: $0.0015 per request.
 
         Example:
             res = client.linkedin.job(url="https://www.linkedin.com/jobs/view/4431721875/")
@@ -6817,7 +6817,7 @@ class LinkedinNamespace:
         awards, languages, projects, publications, and verified/premium/open-to-work
         flags.
 
-        Price: $0.00216 per request.
+        Price: $0.00217 per request.
 
         Example:
             res = client.linkedin.profile(url="https://www.linkedin.com/in/patrickcollison")
@@ -7163,7 +7163,7 @@ class LinkedinNamespace:
         linkedin.search_profiles_thin; add emails with
         linkedin.search_profiles_email.
 
-        Price: $0.096 per request plus $0.0048 per result (maximum $0.216).
+        Price: $0.095 per request.
 
         Example:
             res = client.linkedin.search_profiles(currentCompanies=["Google"], limit=3, query="engineer")
@@ -7218,7 +7218,7 @@ class LinkedinNamespace:
         full profile or email - for full profiles per hit use
         linkedin.search_profiles, add emails with linkedin.search_profiles_email.
 
-        Price: $0.032 per request.
+        Price: $0.028 per request.
 
         Example:
             res = client.linkedin.search_profiles_thin(query="recruiter")
@@ -7619,7 +7619,7 @@ class AsyncLinkedinNamespace:
         hiring team, the applicant tracking system behind it, and the hiring company
         with its size, follower count, website and description.
 
-        Price: $0.00145 per request.
+        Price: $0.0015 per request.
 
         Example:
             res = client.linkedin.job(url="https://www.linkedin.com/jobs/view/4431721875/")
@@ -7816,7 +7816,7 @@ class AsyncLinkedinNamespace:
         awards, languages, projects, publications, and verified/premium/open-to-work
         flags.
 
-        Price: $0.00216 per request.
+        Price: $0.00217 per request.
 
         Example:
             res = client.linkedin.profile(url="https://www.linkedin.com/in/patrickcollison")
@@ -8162,7 +8162,7 @@ class AsyncLinkedinNamespace:
         linkedin.search_profiles_thin; add emails with
         linkedin.search_profiles_email.
 
-        Price: $0.096 per request plus $0.0048 per result (maximum $0.216).
+        Price: $0.095 per request.
 
         Example:
             res = client.linkedin.search_profiles(currentCompanies=["Google"], limit=3, query="engineer")
@@ -8217,7 +8217,7 @@ class AsyncLinkedinNamespace:
         full profile or email - for full profiles per hit use
         linkedin.search_profiles, add emails with linkedin.search_profiles_email.
 
-        Price: $0.032 per request.
+        Price: $0.028 per request.
 
         Example:
             res = client.linkedin.search_profiles_thin(query="recruiter")

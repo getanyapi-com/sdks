@@ -72015,7 +72015,7 @@
       "category": "data",
       "description": "Fetch one LinkedIn job posting by URL: title, full description, location, salary when disclosed, applicant count, employment and workplace type, seniority, benefits, industries, apply links, posting and expiry dates, the hiring team, the applicant tracking system behind it, and the hiring company with its size, follower count, website and description.",
       "pricing": {
-        "priceUsd": 0.00145,
+        "priceUsd": 0.0015,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -73983,7 +73983,7 @@
       "category": "social",
       "description": "Fetch a rich LinkedIn member profile by URL: name, headline, avatar, location, connections and followers, current position, and full work experience with job titles, descriptions, dates, employment/workplace type, and per-role skills, plus education, skills, certifications, honors and awards, languages, projects, publications, and verified/premium/open-to-work flags.",
       "pricing": {
-        "priceUsd": 0.00216,
+        "priceUsd": 0.00217,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -80010,10 +80010,10 @@
       "category": "social",
       "description": "Search LinkedIn profiles by keyword with optional location and job-title filters. Each match returns a full profile record: name, headline, location, current position, work experience, education, and skills, plus the profile URL, handle, and id. For a cheaper name/headline/URL-only search use linkedin.search_profiles_thin; add emails with linkedin.search_profiles_email.",
       "pricing": {
-        "priceUsd": 0.216,
-        "baseUsd": 0.096,
-        "perItemUsd": 0.0048,
-        "perItemUnit": "result"
+        "priceUsd": 0.095,
+        "baseUsd": null,
+        "perItemUsd": null,
+        "perItemUnit": null
       },
       "tsNamespace": "linkedin",
       "tsMethod": "searchProfiles",
@@ -81433,7 +81433,7 @@
       "category": "social",
       "description": "Cheap people search: name/handle, headline, VANITY profile URL, location. No full profile or email - for full profiles per hit use linkedin.search_profiles, add emails with linkedin.search_profiles_email.",
       "pricing": {
-        "priceUsd": 0.032,
+        "priceUsd": 0.028,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -132821,7 +132821,7 @@
       "category": "social",
       "description": "Fetch a TikTok creator's public profile (followers, likes, bio, verification) by handle.",
       "pricing": {
-        "priceUsd": 0.00031,
+        "priceUsd": 0.0003,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -133034,8 +133034,8 @@
       "category": "social",
       "description": "Find the public contact email behind a TikTok creator's profile: the address written into the bio plus any published on the site the profile links to, each labelled with where it came from. Returns the creator's profile stats and linked social accounts alongside.",
       "pricing": {
-        "priceUsd": 0.00119,
-        "baseUsd": 0.00119,
+        "priceUsd": 0.00096,
+        "baseUsd": 0.00096,
         "perItemUsd": 0,
         "perItemUnit": "result"
       },
@@ -155913,7 +155913,7 @@
       "category": "video",
       "description": "Fetch the transcript/captions of a YouTube video or Short by URL or ID.",
       "pricing": {
-        "priceUsd": 0.00063,
+        "priceUsd": 0.00062,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
