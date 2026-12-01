@@ -4295,7 +4295,7 @@ class TiktokNamespace:
         usually absent, or the call may answer not found; use tiktok.photos for its
         images.
 
-        Price: $0.00077 per request.
+        Price: $0.00076 per request.
 
         Example:
             res = client.tiktok.video_download(url="https://www.tiktok.com/@mrbeast/video/7654638524729216287")
@@ -5430,7 +5430,7 @@ class AsyncTiktokNamespace:
         usually absent, or the call may answer not found; use tiktok.photos for its
         images.
 
-        Price: $0.00077 per request.
+        Price: $0.00076 per request.
 
         Example:
             res = client.tiktok.video_download(url="https://www.tiktok.com/@mrbeast/video/7654638524729216287")
