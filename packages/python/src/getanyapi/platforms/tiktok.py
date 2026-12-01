@@ -4321,7 +4321,7 @@ class TiktokNamespace:
         track to read, tiktok.video_transcript_full transcribes the audio with
         AnyAPI's own speech-to-text instead.
 
-        Price: $0.00108 per request.
+        Price: $0.00109 per request.
 
         Example:
             res = client.tiktok.video_transcript(url="https://www.tiktok.com/@washingtonpost/video/7609177768793787679")
@@ -5456,7 +5456,7 @@ class AsyncTiktokNamespace:
         track to read, tiktok.video_transcript_full transcribes the audio with
         AnyAPI's own speech-to-text instead.
 
-        Price: $0.00108 per request.
+        Price: $0.00109 per request.
 
         Example:
             res = client.tiktok.video_transcript(url="https://www.tiktok.com/@washingtonpost/video/7609177768793787679")
