@@ -8320,7 +8320,7 @@ export class LinkedinNamespace {
    *
    * Cheap people search: name/handle, headline, VANITY profile URL, location. No full profile or email - for full profiles per hit use linkedin.search_profiles, add emails with linkedin.search_profiles_email.
    *
-   * Price: $0.028 per request.
+   * Price: $0.032 per request.
    *
    * @example
    * const res = await client.linkedin.searchProfilesThin({ query: "recruiter" });

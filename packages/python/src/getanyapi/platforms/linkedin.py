@@ -7218,7 +7218,7 @@ class LinkedinNamespace:
         full profile or email - for full profiles per hit use
         linkedin.search_profiles, add emails with linkedin.search_profiles_email.
 
-        Price: $0.028 per request.
+        Price: $0.032 per request.
 
         Example:
             res = client.linkedin.search_profiles_thin(query="recruiter")
@@ -8217,7 +8217,7 @@ class AsyncLinkedinNamespace:
         full profile or email - for full profiles per hit use
         linkedin.search_profiles, add emails with linkedin.search_profiles_email.
 
-        Price: $0.028 per request.
+        Price: $0.032 per request.
 
         Example:
             res = client.linkedin.search_profiles_thin(query="recruiter")
