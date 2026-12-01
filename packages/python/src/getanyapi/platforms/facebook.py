@@ -3069,7 +3069,7 @@ class FacebookNamespace:
         Fetch full details for a single Facebook event by ID or URL (name, schedule,
         venue, hosts, and attendance) as normalized JSON.
 
-        Price: $0.00039 per request.
+        Price: $0.00038 per request.
 
         Example:
             res = client.facebook.event_details(id="4045709448982422")
@@ -3199,7 +3199,7 @@ class FacebookNamespace:
         Fetch recent posts from any public Facebook group by URL: text, author,
         reactions, and comment counts.
 
-        Price: $0.0012 per request.
+        Price: $0.00119 per request.
 
         Example:
             res = client.facebook.group_posts(url="https://www.facebook.com/groups/instantpotcommunity/")
@@ -3419,7 +3419,7 @@ class FacebookNamespace:
         Fetch a single Facebook post by URL with its text and engagement counts
         (likes, comments, shares, views).
 
-        Price: $0.0007 per request.
+        Price: $0.00068 per request.
 
         Example:
             res = client.facebook.post(url="https://www.facebook.com/reel/2166091230582141/")
@@ -3570,7 +3570,7 @@ class FacebookNamespace:
         List a Facebook page's recent posts by URL or page id with cursor pagination
         (text, author, publication time, permalink).
 
-        Price: $0.0012 per request.
+        Price: $0.00118 per request.
 
         Example:
             res = client.facebook.profile_posts(url="https://www.facebook.com/nike")
@@ -3924,7 +3924,7 @@ class AsyncFacebookNamespace:
         Fetch full details for a single Facebook event by ID or URL (name, schedule,
         venue, hosts, and attendance) as normalized JSON.
 
-        Price: $0.00039 per request.
+        Price: $0.00038 per request.
 
         Example:
             res = client.facebook.event_details(id="4045709448982422")
@@ -4054,7 +4054,7 @@ class AsyncFacebookNamespace:
         Fetch recent posts from any public Facebook group by URL: text, author,
         reactions, and comment counts.
 
-        Price: $0.0012 per request.
+        Price: $0.00119 per request.
 
         Example:
             res = client.facebook.group_posts(url="https://www.facebook.com/groups/instantpotcommunity/")
@@ -4274,7 +4274,7 @@ class AsyncFacebookNamespace:
         Fetch a single Facebook post by URL with its text and engagement counts
         (likes, comments, shares, views).
 
-        Price: $0.0007 per request.
+        Price: $0.00068 per request.
 
         Example:
             res = client.facebook.post(url="https://www.facebook.com/reel/2166091230582141/")
@@ -4425,7 +4425,7 @@ class AsyncFacebookNamespace:
         List a Facebook page's recent posts by URL or page id with cursor pagination
         (text, author, publication time, permalink).
 
-        Price: $0.0012 per request.
+        Price: $0.00118 per request.
 
         Example:
             res = client.facebook.profile_posts(url="https://www.facebook.com/nike")
