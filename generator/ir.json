@@ -9492,8 +9492,8 @@
       "outputTypeName": "BookingSearchData",
       "example": {
         "adults": 2,
-        "checkIn": "2026-12-30",
-        "checkOut": "2027-01-01",
+        "checkIn": "2026-12-31",
+        "checkOut": "2027-01-02",
         "limit": 3,
         "query": "New York"
       },
@@ -34831,7 +34831,7 @@
       "category": "social",
       "description": "List the Meta Ad Library ads a company is running by page ID or company name (creative text, format, platforms, and run dates) with cursor pagination.",
       "pricing": {
-        "priceUsd": 0.0011,
+        "priceUsd": 0.00109,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -38276,7 +38276,7 @@
       "category": "social",
       "description": "Fetch a single Facebook post by URL with its text and engagement counts (likes, comments, shares, views).",
       "pricing": {
-        "priceUsd": 0.0012,
+        "priceUsd": 0.00069,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -47579,7 +47579,7 @@
       "category": "search",
       "description": "Search Google News by keyword and get fresh articles (headlines, sources, links, and publish times) as clean JSON.",
       "pricing": {
-        "priceUsd": 0.0008,
+        "priceUsd": 0.00078,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -50335,8 +50335,8 @@
       "inputTypeName": "GoogleFlightsCalendarInput",
       "outputTypeName": "GoogleFlightsCalendarData",
       "example": {
-        "departureDateFrom": "2026-12-30",
-        "departureDateTo": "2027-01-28",
+        "departureDateFrom": "2026-12-31",
+        "departureDateTo": "2027-01-29",
         "destination": "LHR",
         "origin": "JFK"
       },
@@ -50626,7 +50626,7 @@
       "inputTypeName": "GoogleFlightsSearchInput",
       "outputTypeName": "GoogleFlightsSearchData",
       "example": {
-        "departureDate": "2026-12-30",
+        "departureDate": "2026-12-31",
         "destination": "LHR",
         "origin": "JFK"
       },
@@ -51027,8 +51027,8 @@
       "inputTypeName": "GoogleHotelsDetailsInput",
       "outputTypeName": "GoogleHotelsDetailsData",
       "example": {
-        "checkIn": "2026-12-30",
-        "checkOut": "2027-01-01",
+        "checkIn": "2026-12-31",
+        "checkOut": "2027-01-02",
         "country": "us",
         "propertyToken": "ChcImaG28Zbom8uuARoKL20vMDNncTd2NBAB"
       },
@@ -51611,7 +51611,7 @@
       "category": "travel",
       "description": "Search Google Hotels by destination and dates and get hotels with their Google property ID, nightly price, rating, review count, coordinates, star class and photos as normalized JSON.",
       "pricing": {
-        "priceUsd": 0.0015,
+        "priceUsd": 0.0048,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -51625,8 +51625,8 @@
       "inputTypeName": "GoogleHotelsSearchInput",
       "outputTypeName": "GoogleHotelsSearchData",
       "example": {
-        "checkIn": "2026-12-30",
-        "checkOut": "2027-01-01",
+        "checkIn": "2026-12-31",
+        "checkOut": "2027-01-02",
         "country": "us",
         "query": "hotels near times square new york"
       },
@@ -57519,7 +57519,7 @@
       "category": "social",
       "description": "Fetch a single Instagram post or reel by URL (media URLs, like count, owner, type) as normalized JSON. Turn on hostVideo to also get the post's video on a hosted MP4 link that plays without an Instagram session, charged as an extra on top of the price. If you want the spoken words as well, instagram.reel_transcript transcribes the same reel.",
       "pricing": {
-        "priceUsd": 0.00033,
+        "priceUsd": 0.00044,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -58292,7 +58292,7 @@
       "category": "social",
       "description": "Fetch an Instagram account's public profile (followers, posts, bio, verification) by handle.",
       "pricing": {
-        "priceUsd": 0.0005,
+        "priceUsd": 0.00048,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -58919,7 +58919,7 @@
       "category": "social",
       "description": "Look up the contact email and phone number an Instagram creator or business publishes on its profile, including the address behind the profile's Email button that public profile lookups do not return.",
       "pricing": {
-        "priceUsd": 0.00164,
+        "priceUsd": 0.00163,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -69366,7 +69366,7 @@
       "category": "social",
       "description": "Fetch a full LinkedIn company page by URL: name, description, industry, employee count and range, follower count, founded year, headquarters and office locations, funding data, tagline, logo, website, and specialities.",
       "pricing": {
-        "priceUsd": 0.00103,
+        "priceUsd": 0.00101,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -69715,7 +69715,7 @@
       "category": "social",
       "description": "List the employees of a LinkedIn company by name or company URL, with optional job-title filtering.",
       "pricing": {
-        "priceUsd": 0.006,
+        "priceUsd": 0.02,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -72931,7 +72931,7 @@
       "category": "data",
       "description": "Cheap job index: title, company, location, posted date, URL. No description, salary, applicant counts, or seniority - for those use linkedin.jobs.",
       "pricing": {
-        "priceUsd": 0.00049,
+        "priceUsd": 0.00047,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -83376,7 +83376,7 @@
       "category": "data",
       "description": "Search Google Maps for places matching a query and location: up to 20 normalized place records with ratings, addresses, and contact basics per request.",
       "pricing": {
-        "priceUsd": 0.00118,
+        "priceUsd": 0.00115,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -133943,7 +133943,7 @@
       "category": "social",
       "description": "List a TikTok creator's recent videos (views, likes, comments) by handle with cursor pagination.",
       "pricing": {
-        "priceUsd": 0.00055,
+        "priceUsd": 0.00054,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -138034,7 +138034,7 @@
       "category": "social",
       "description": "List the comments on a TikTok video by URL with cursor pagination (text, author, likes, reply count).",
       "pricing": {
-        "priceUsd": 0.00056,
+        "priceUsd": 0.00054,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -145625,7 +145625,7 @@
       "category": "social",
       "description": "Fetch a single Twitter/X tweet by URL with its full text and engagement counts (likes, retweets, replies, quotes, bookmarks, views).",
       "pricing": {
-        "priceUsd": 0.00018,
+        "priceUsd": 0.00016,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -146013,7 +146013,7 @@
       "category": "social",
       "description": "Get an X (Twitter) account's profile Posts-tab timeline by handle. Results follow profile order: a pinned post may appear first, followed by otherwise reverse-chronological authored posts, reposts, quotes, and self-thread continuations.",
       "pricing": {
-        "priceUsd": 0.00043,
+        "priceUsd": 0.00042,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -147401,8 +147401,8 @@
       "outputTypeName": "VrboListingData",
       "example": {
         "adults": 2,
-        "checkIn": "2026-12-30",
-        "checkOut": "2027-01-02",
+        "checkIn": "2026-12-31",
+        "checkOut": "2027-01-03",
         "propertyId": "69764328"
       },
       "input": {
@@ -148175,8 +148175,8 @@
       "outputTypeName": "VrboSearchData",
       "example": {
         "adults": 2,
-        "checkIn": "2026-12-30",
-        "checkOut": "2027-01-02",
+        "checkIn": "2026-12-31",
+        "checkOut": "2027-01-03",
         "location": "Lake Tahoe"
       },
       "input": {
@@ -155235,7 +155235,7 @@
       "category": "video",
       "description": "Fetch a YouTube video or Short's metadata (title, channel, views, likes, duration, publish date) by URL or ID.",
       "pricing": {
-        "priceUsd": 0.00039,
+        "priceUsd": 0.00037,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -155912,7 +155912,7 @@
       "category": "video",
       "description": "Fetch the transcript/captions of a YouTube video or Short by URL or ID.",
       "pricing": {
-        "priceUsd": 0.00067,
+        "priceUsd": 0.00064,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null

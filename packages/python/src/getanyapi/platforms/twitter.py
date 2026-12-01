@@ -1873,7 +1873,7 @@ class TwitterNamespace:
         Fetch a single Twitter/X tweet by URL with its full text and engagement
         counts (likes, retweets, replies, quotes, bookmarks, views).
 
-        Price: $0.00018 per request.
+        Price: $0.00016 per request.
 
         Example:
             res = client.twitter.tweet(url="https://x.com/SpaceX/status/1732824684683784516")
@@ -1916,7 +1916,7 @@ class TwitterNamespace:
         reverse-chronological authored posts, reposts, quotes, and self-thread
         continuations.
 
-        Price: $0.00043 per request.
+        Price: $0.00042 per request.
 
         Example:
             res = client.twitter.user_posts(handle="levelsio")
@@ -2413,7 +2413,7 @@ class AsyncTwitterNamespace:
         Fetch a single Twitter/X tweet by URL with its full text and engagement
         counts (likes, retweets, replies, quotes, bookmarks, views).
 
-        Price: $0.00018 per request.
+        Price: $0.00016 per request.
 
         Example:
             res = client.twitter.tweet(url="https://x.com/SpaceX/status/1732824684683784516")
@@ -2456,7 +2456,7 @@ class AsyncTwitterNamespace:
         reverse-chronological authored posts, reposts, quotes, and self-thread
         continuations.
 
-        Price: $0.00043 per request.
+        Price: $0.00042 per request.
 
         Example:
             res = client.twitter.user_posts(handle="levelsio")

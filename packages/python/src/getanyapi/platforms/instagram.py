@@ -5224,7 +5224,7 @@ class InstagramNamespace:
         extra on top of the price. If you want the spoken words as well,
         instagram.reel_transcript transcribes the same reel.
 
-        Price: $0.00033 per request.
+        Price: $0.00044 per request.
 
         Example:
             res = client.instagram.post(url="https://www.instagram.com/reel/DWzrfE2kaY8/")
@@ -5310,7 +5310,7 @@ class InstagramNamespace:
         Fetch an Instagram account's public profile (followers, posts, bio,
         verification) by handle.
 
-        Price: $0.0005 per request.
+        Price: $0.00048 per request.
 
         Example:
             res = client.instagram.profile(handle="nasa")
@@ -5332,7 +5332,7 @@ class InstagramNamespace:
         publishes on its profile, including the address behind the profile's Email
         button that public profile lookups do not return.
 
-        Price: $0.00164 per request.
+        Price: $0.00163 per request.
 
         Example:
             res = client.instagram.profile_contact(handle="eminenceorganics")
@@ -6631,7 +6631,7 @@ class AsyncInstagramNamespace:
         extra on top of the price. If you want the spoken words as well,
         instagram.reel_transcript transcribes the same reel.
 
-        Price: $0.00033 per request.
+        Price: $0.00044 per request.
 
         Example:
             res = client.instagram.post(url="https://www.instagram.com/reel/DWzrfE2kaY8/")
@@ -6717,7 +6717,7 @@ class AsyncInstagramNamespace:
         Fetch an Instagram account's public profile (followers, posts, bio,
         verification) by handle.
 
-        Price: $0.0005 per request.
+        Price: $0.00048 per request.
 
         Example:
             res = client.instagram.profile(handle="nasa")
@@ -6739,7 +6739,7 @@ class AsyncInstagramNamespace:
         publishes on its profile, including the address behind the profile's Email
         button that public profile lookups do not return.
 
-        Price: $0.00164 per request.
+        Price: $0.00163 per request.
 
         Example:
             res = client.instagram.profile_contact(handle="eminenceorganics")
