@@ -817,7 +817,7 @@ export class RednoteNamespace {
    *
    * List notes posted by a RedNote (Xiaohongshu) user and return normalized note records with pagination.
    *
-   * Price: $0.01 per request.
+   * Price: $0.012 per request.
    *
    * @example
    * const res = await client.rednote.userNotes({ userId: "56b0a4491c07df6365277af7" });
