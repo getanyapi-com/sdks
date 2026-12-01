@@ -58919,7 +58919,7 @@
       "category": "social",
       "description": "Look up the contact email and phone number an Instagram creator or business publishes on its profile, including the address behind the profile's Email button that public profile lookups do not return.",
       "pricing": {
-        "priceUsd": 0.00163,
+        "priceUsd": 0.00162,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -95128,7 +95128,7 @@
       "category": "search",
       "description": "Ask Perplexity a web-grounded question and receive its answer, with source citations when Perplexity cites pages.",
       "pricing": {
-        "priceUsd": 0.0025,
+        "priceUsd": 0.002,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -133033,8 +133033,8 @@
       "category": "social",
       "description": "Find the public contact email behind a TikTok creator's profile: the address written into the bio plus any published on the site the profile links to, each labelled with where it came from. Returns the creator's profile stats and linked social accounts alongside.",
       "pricing": {
-        "priceUsd": 0.00096,
-        "baseUsd": 0.00096,
+        "priceUsd": 0.00119,
+        "baseUsd": 0.00119,
         "perItemUsd": 0,
         "perItemUnit": "result"
       },
@@ -134578,7 +134578,7 @@
       "category": "social",
       "description": "Search TikTok by keyword and get matching videos (caption, views, likes, comments, shares) as normalized JSON.",
       "pricing": {
-        "priceUsd": 0.0006,
+        "priceUsd": 0.00059,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -146013,7 +146013,7 @@
       "category": "social",
       "description": "Get an X (Twitter) account's profile Posts-tab timeline by handle. Results follow profile order: a pinned post may appear first, followed by otherwise reverse-chronological authored posts, reposts, quotes, and self-thread continuations.",
       "pricing": {
-        "priceUsd": 0.00042,
+        "priceUsd": 0.00041,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -155912,7 +155912,7 @@
       "category": "video",
       "description": "Fetch the transcript/captions of a YouTube video or Short by URL or ID.",
       "pricing": {
-        "priceUsd": 0.00064,
+        "priceUsd": 0.00063,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
