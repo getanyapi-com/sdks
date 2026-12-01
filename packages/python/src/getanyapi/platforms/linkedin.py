@@ -6464,7 +6464,7 @@ class LinkedinNamespace:
         List the employees of a LinkedIn company by name or company URL, with
         optional job-title filtering.
 
-        Price: $0.02 per request.
+        Price: $0.006 per request.
 
         Example:
             res = client.linkedin.company_employees(company="stripe", limit=3)
@@ -6976,7 +6976,7 @@ class LinkedinNamespace:
         full work history, skills, certifications, and verified flags use
         linkedin.profile.
 
-        Price: $0.00063 per request.
+        Price: $0.00064 per request.
 
         Example:
             res = client.linkedin.profile_thin(url="https://www.linkedin.com/in/williamhgates")
@@ -7463,7 +7463,7 @@ class AsyncLinkedinNamespace:
         List the employees of a LinkedIn company by name or company URL, with
         optional job-title filtering.
 
-        Price: $0.02 per request.
+        Price: $0.006 per request.
 
         Example:
             res = client.linkedin.company_employees(company="stripe", limit=3)
@@ -7975,7 +7975,7 @@ class AsyncLinkedinNamespace:
         full work history, skills, certifications, and verified flags use
         linkedin.profile.
 
-        Price: $0.00063 per request.
+        Price: $0.00064 per request.
 
         Example:
             res = client.linkedin.profile_thin(url="https://www.linkedin.com/in/williamhgates")
