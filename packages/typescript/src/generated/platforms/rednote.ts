@@ -743,7 +743,7 @@ export class RednoteNamespace {
    *
    * Search RedNote (Xiaohongshu) notes by keyword and return normalized note records with pagination.
    *
-   * Price: $0.012 per request.
+   * Price: $0.01 per request.
    *
    * @example
    * const res = await client.rednote.search({ query: "coffee", sort: "general" });
