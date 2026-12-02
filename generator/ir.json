@@ -34053,7 +34053,7 @@
       "category": "social",
       "description": "Search the Meta Ad Library by keyword and get matching ads (advertiser, creative text, CTA, platforms, and run dates) with cursor pagination.",
       "pricing": {
-        "priceUsd": 0.00079,
+        "priceUsd": 0.0011,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -47580,7 +47580,7 @@
       "category": "search",
       "description": "Search Google News by keyword and get fresh articles (headlines, sources, links, and publish times) as clean JSON.",
       "pricing": {
-        "priceUsd": 0.00078,
+        "priceUsd": 0.00076,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -58130,7 +58130,7 @@
       "category": "social",
       "description": "List the comments on an Instagram post or reel by URL with cursor pagination (text, author, likes).",
       "pricing": {
-        "priceUsd": 0.00068,
+        "priceUsd": 0.00069,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -70215,7 +70215,7 @@
       "category": "social",
       "description": "List a LinkedIn company page's recent posts by URL: full text, canonical link, publish date, author, engagement counts with a per-reaction breakdown, and attached media.",
       "pricing": {
-        "priceUsd": 0.00386,
+        "priceUsd": 0.0025,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -73631,7 +73631,7 @@
       "category": "social",
       "description": "List comments on a LinkedIn post - full text, commenter name/URL/job title, timestamps, and engagement.",
       "pricing": {
-        "priceUsd": 0.00285,
+        "priceUsd": 0.00228,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -73888,7 +73888,7 @@
       "category": "social",
       "description": "List who reacted to a LinkedIn post - reactor name, profile URL, job title, and reaction type. Lead-gen grade.",
       "pricing": {
-        "priceUsd": 0.00386,
+        "priceUsd": 0.0025,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -74207,7 +74207,7 @@
       "category": "social",
       "description": "Fetch a rich LinkedIn member profile by URL: name, headline, avatar, location, connections and followers, current position, and full work experience with job titles, descriptions, dates, employment/workplace type, and per-role skills, plus education, skills, certifications, honors and awards, languages, projects, publications, and verified/premium/open-to-work flags.",
       "pricing": {
-        "priceUsd": 0.00213,
+        "priceUsd": 0.00175,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -75257,7 +75257,7 @@
       "category": "social",
       "description": "Fetch recent public LinkedIn profile posts with enriched author, engagement, article, newsletter, media, annotation, repost, and social activity details.",
       "pricing": {
-        "priceUsd": 0.005,
+        "priceUsd": 0.004,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -76135,7 +76135,7 @@
       "category": "social",
       "description": "Fetch recent public LinkedIn profile posts with portable identity, author, engagement, article, image, video, and repost fields.",
       "pricing": {
-        "priceUsd": 0.005,
+        "priceUsd": 0.004,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -76537,7 +76537,7 @@
       "category": "social",
       "description": "List the posts a LinkedIn member has reacted to - the reaction, its timestamp, and the full post it was made on with author and engagement.",
       "pricing": {
-        "priceUsd": 0.0029,
+        "priceUsd": 0.0025,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -80234,10 +80234,10 @@
       "category": "social",
       "description": "Search LinkedIn profiles by keyword with optional location and job-title filters. Each match returns a full profile record: name, headline, location, current position, work experience, education, and skills, plus the profile URL, handle, and id. For a cheaper name/headline/URL-only search use linkedin.search_profiles_thin; add emails with linkedin.search_profiles_email.",
       "pricing": {
-        "priceUsd": 0.216,
-        "baseUsd": 0.096,
-        "perItemUsd": 0.0048,
-        "perItemUnit": "result"
+        "priceUsd": 0.095,
+        "baseUsd": null,
+        "perItemUsd": null,
+        "perItemUnit": null
       },
       "tsNamespace": "linkedin",
       "tsMethod": "searchProfiles",
@@ -144165,7 +144165,7 @@
       "category": "social",
       "description": "Fetch the replies to any X (Twitter) post URL as structured records: author, text, and engagement. An empty result is valid and does not assert whether the target post exists.",
       "pricing": {
-        "priceUsd": 0.00027,
+        "priceUsd": 0.00025,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -145850,7 +145850,7 @@
       "category": "social",
       "description": "Fetch a single Twitter/X tweet by URL with its full text and engagement counts (likes, retweets, replies, quotes, bookmarks, views).",
       "pricing": {
-        "priceUsd": 0.00016,
+        "priceUsd": 0.00014,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -155696,7 +155696,7 @@
       "category": "video",
       "description": "List the comments on a YouTube video or Short by URL with cursor pagination (text, author, likes, reply count).",
       "pricing": {
-        "priceUsd": 0.00049,
+        "priceUsd": 0.00047,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -156137,7 +156137,7 @@
       "category": "video",
       "description": "Fetch the transcript/captions of a YouTube video or Short by URL or ID.",
       "pricing": {
-        "priceUsd": 0.00058,
+        "priceUsd": 0.00057,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
