@@ -706,7 +706,7 @@ class MapsNamespace:
         a location) and get the best-matching place with available address, contact,
         rating, and coordinate details as normalized JSON.
 
-        Price: $0.001 per request.
+        Price: $0.00095 per request.
 
         Example:
             res = client.maps.place(location="San Francisco, CA", query="Blue Bottle Coffee")
@@ -842,7 +842,7 @@ class AsyncMapsNamespace:
         a location) and get the best-matching place with available address, contact,
         rating, and coordinate details as normalized JSON.
 
-        Price: $0.001 per request.
+        Price: $0.00095 per request.
 
         Example:
             res = client.maps.place(location="San Francisco, CA", query="Blue Bottle Coffee")

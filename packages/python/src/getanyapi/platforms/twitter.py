@@ -1649,7 +1649,7 @@ class TwitterNamespace:
         text, and engagement. An empty result is valid and does not assert whether
         the target post exists.
 
-        Price: $0.00029 per request.
+        Price: $0.00027 per request.
 
         Example:
             res = client.twitter.replies(url="https://x.com/jack/status/20")
@@ -2187,7 +2187,7 @@ class AsyncTwitterNamespace:
         text, and engagement. An empty result is valid and does not assert whether
         the target post exists.
 
-        Price: $0.00029 per request.
+        Price: $0.00027 per request.
 
         Example:
             res = client.twitter.replies(url="https://x.com/jack/status/20")
