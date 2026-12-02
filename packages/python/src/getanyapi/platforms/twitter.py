@@ -1961,7 +1961,7 @@ class TwitterNamespace:
         engagement, views, language, and cursor pagination. Every call returns one
         full native page of about 20 tweets; follow nextCursor for more.
 
-        Price: $0.00027 per request.
+        Price: $0.0003 per request.
 
         Example:
             res = client.twitter.user_tweets(handle="levelsio")
@@ -2501,7 +2501,7 @@ class AsyncTwitterNamespace:
         engagement, views, language, and cursor pagination. Every call returns one
         full native page of about 20 tweets; follow nextCursor for more.
 
-        Price: $0.00027 per request.
+        Price: $0.0003 per request.
 
         Example:
             res = client.twitter.user_tweets(handle="levelsio")
