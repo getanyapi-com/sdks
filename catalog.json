@@ -11243,36 +11243,13 @@
         "from": {
           "model": "flat",
           "unit": "request",
-          "maxUsd": 0.00068,
-          "maxPer1kUsd": 0.68
+          "maxUsd": 0.0007,
+          "maxPer1kUsd": 0.7
         },
         "failoverMaxUsd": 0.0032,
         "failoverMaxPer1kUsd": 3.2
       },
       "lanes": [
-        {
-          "pricing": {
-            "model": "flat",
-            "unit": "request",
-            "maxUsd": 0.00068,
-            "maxPer1kUsd": 0.68
-          },
-          "source": {
-            "id": "anonymous-giraffe-5e3cbaa1",
-            "name": "Giraffe",
-            "kind": "anonymous",
-            "artworkKey": "giraffe"
-          },
-          "health": {
-            "window": "30d",
-            "uptimePct": 98.98910349101425,
-            "latencyP50Ms": 2111,
-            "uptimeSample": 77456,
-            "latencySample": 78938,
-            "requests": 79745,
-            "servedRequests": 78938
-          }
-        },
         {
           "pricing": {
             "model": "flat",
@@ -20183,21 +20160,36 @@
         "from": {
           "model": "flat",
           "unit": "request",
-          "maxUsd": 0.00045,
-          "maxPer1kUsd": 0.45,
-          "addons": [
-            {
-              "id": "hosting",
-              "label": "hosted MP4 link",
-              "field": "hostVideo",
-              "usd": 0.0045
-            }
-          ]
+          "maxUsd": 0.00044,
+          "maxPer1kUsd": 0.44
         },
         "failoverMaxUsd": 0.00638,
         "failoverMaxPer1kUsd": 6.38
       },
       "lanes": [
+        {
+          "pricing": {
+            "model": "flat",
+            "unit": "request",
+            "maxUsd": 0.00044,
+            "maxPer1kUsd": 0.44
+          },
+          "source": {
+            "id": "anonymous-giraffe-5e3cbaa1",
+            "name": "Giraffe",
+            "kind": "anonymous",
+            "artworkKey": "giraffe"
+          },
+          "health": {
+            "window": "30d",
+            "uptimePct": 98.24821401428788,
+            "latencyP50Ms": 1718,
+            "uptimeSample": 26316,
+            "latencySample": 45254,
+            "requests": 46071,
+            "servedRequests": 45254
+          }
+        },
         {
           "pricing": {
             "model": "flat",
@@ -21030,8 +21022,8 @@
         "from": {
           "model": "flat",
           "unit": "request",
-          "maxUsd": 0.00045,
-          "maxPer1kUsd": 0.45
+          "maxUsd": 0.00044,
+          "maxPer1kUsd": 0.44
         },
         "failoverMaxUsd": 0.0024,
         "failoverMaxPer1kUsd": 2.4
@@ -21041,8 +21033,8 @@
           "pricing": {
             "model": "flat",
             "unit": "request",
-            "maxUsd": 0.00045,
-            "maxPer1kUsd": 0.45
+            "maxUsd": 0.00044,
+            "maxPer1kUsd": 0.44
           },
           "source": {
             "id": "anonymous-tiger-6f8f398d",
@@ -21058,6 +21050,29 @@
             "latencySample": 33612,
             "requests": 34403,
             "servedRequests": 33612
+          }
+        },
+        {
+          "pricing": {
+            "model": "flat",
+            "unit": "request",
+            "maxUsd": 0.00044,
+            "maxPer1kUsd": 0.44
+          },
+          "source": {
+            "id": "anonymous-giraffe-5e3cbaa1",
+            "name": "Giraffe",
+            "kind": "anonymous",
+            "artworkKey": "giraffe"
+          },
+          "health": {
+            "window": "30d",
+            "uptimePct": 99.30232558139535,
+            "latencyP50Ms": 2573,
+            "uptimeSample": 15050,
+            "latencySample": 34461,
+            "requests": 34616,
+            "servedRequests": 34461
           }
         },
         {
@@ -23939,13 +23954,36 @@
         "from": {
           "model": "flat",
           "unit": "request",
-          "maxUsd": 0.00061,
-          "maxPer1kUsd": 0.61
+          "maxUsd": 0.0006,
+          "maxPer1kUsd": 0.6
         },
         "failoverMaxUsd": 0.0032,
         "failoverMaxPer1kUsd": 3.2
       },
       "lanes": [
+        {
+          "pricing": {
+            "model": "flat",
+            "unit": "request",
+            "maxUsd": 0.0006,
+            "maxPer1kUsd": 0.6
+          },
+          "source": {
+            "id": "anonymous-giraffe-5e3cbaa1",
+            "name": "Giraffe",
+            "kind": "anonymous",
+            "artworkKey": "giraffe"
+          },
+          "health": {
+            "window": "30d",
+            "uptimePct": 97.7082901912059,
+            "latencyP50Ms": 2375,
+            "uptimeSample": 14487,
+            "latencySample": 31620,
+            "requests": 32165,
+            "servedRequests": 31620
+          }
+        },
         {
           "pricing": {
             "model": "flat",
@@ -24397,6 +24435,29 @@
         "failoverMaxPer1kUsd": 3.2
       },
       "lanes": [
+        {
+          "pricing": {
+            "model": "flat",
+            "unit": "request",
+            "maxUsd": 0.0006,
+            "maxPer1kUsd": 0.6
+          },
+          "source": {
+            "id": "anonymous-giraffe-5e3cbaa1",
+            "name": "Giraffe",
+            "kind": "anonymous",
+            "artworkKey": "giraffe"
+          },
+          "health": {
+            "window": "30d",
+            "uptimePct": 97.98161719041113,
+            "latencyP50Ms": 3887,
+            "uptimeSample": 16102,
+            "latencySample": 37871,
+            "requests": 38267,
+            "servedRequests": 37871
+          }
+        },
         {
           "pricing": {
             "model": "flat",
@@ -27903,6 +27964,40 @@
             "maxPer1kUsd": 0.8
           },
           "source": {
+            "id": "anonymous-quokka",
+            "name": "Quokka",
+            "kind": "anonymous",
+            "artworkKey": "quokka"
+          },
+          "health": {
+            "window": "30d",
+            "uptimePct": 70.36290322580645,
+            "latencyP50Ms": 1512,
+            "uptimeSample": 1488,
+            "latencySample": 1192,
+            "requests": 1763,
+            "servedRequests": 1192
+          },
+          "fields": [
+            "author",
+            "authorUrl",
+            "comments",
+            "createdUtc",
+            "image",
+            "likes",
+            "text",
+            "title",
+            "url"
+          ]
+        },
+        {
+          "pricing": {
+            "model": "flat",
+            "unit": "request",
+            "maxUsd": 0.0008,
+            "maxPer1kUsd": 0.8
+          },
+          "source": {
             "id": "anonymous-badger",
             "name": "Badger",
             "kind": "anonymous",
@@ -27988,42 +28083,6 @@
           "fields": [
             "author",
             "authorImage",
-            "authorUrl",
-            "comments",
-            "createdUtc",
-            "image",
-            "likes",
-            "text",
-            "title",
-            "url"
-          ]
-        }
-      ],
-      "notServingSources": [
-        {
-          "pricing": {
-            "model": "flat",
-            "unit": "request",
-            "maxUsd": 0.0008,
-            "maxPer1kUsd": 0.8
-          },
-          "source": {
-            "id": "anonymous-quokka",
-            "name": "Quokka",
-            "kind": "anonymous",
-            "artworkKey": "quokka"
-          },
-          "health": {
-            "window": "30d",
-            "uptimePct": 70.36290322580645,
-            "latencyP50Ms": 1512,
-            "uptimeSample": 1488,
-            "latencySample": 1192,
-            "requests": 1763,
-            "servedRequests": 1192
-          },
-          "fields": [
-            "author",
             "authorUrl",
             "comments",
             "createdUtc",
@@ -29470,6 +29529,49 @@
           "pricing": {
             "model": "flat",
             "unit": "request",
+            "maxUsd": 0.0008,
+            "maxPer1kUsd": 0.8
+          },
+          "source": {
+            "id": "anonymous-chameleon-21ed4cb2",
+            "name": "Chameleon",
+            "kind": "anonymous",
+            "artworkKey": "chameleon"
+          },
+          "health": {
+            "window": "30d",
+            "uptimePct": 88.52322286951262,
+            "latencyP50Ms": 6999,
+            "uptimeSample": 157065,
+            "latencySample": 155694,
+            "requests": 232042,
+            "servedRequests": 155694
+          },
+          "fields": [
+            "about",
+            "avatarUrl",
+            "company",
+            "companyLinkedinUrl",
+            "companyName",
+            "companyUrl",
+            "currentPosition",
+            "education",
+            "endDate",
+            "experience",
+            "followers",
+            "headline",
+            "location",
+            "name",
+            "publicIdentifier",
+            "school",
+            "schoolUrl",
+            "startDate"
+          ]
+        },
+        {
+          "pricing": {
+            "model": "flat",
+            "unit": "request",
             "maxUsd": 0.0012,
             "maxPer1kUsd": 1.2
           },
@@ -29552,51 +29654,6 @@
             "startDate",
             "text",
             "url"
-          ]
-        }
-      ],
-      "notServingSources": [
-        {
-          "pricing": {
-            "model": "flat",
-            "unit": "request",
-            "maxUsd": 0.0008,
-            "maxPer1kUsd": 0.8
-          },
-          "source": {
-            "id": "anonymous-chameleon-21ed4cb2",
-            "name": "Chameleon",
-            "kind": "anonymous",
-            "artworkKey": "chameleon"
-          },
-          "health": {
-            "window": "30d",
-            "uptimePct": 88.52322286951262,
-            "latencyP50Ms": 6999,
-            "uptimeSample": 157065,
-            "latencySample": 155694,
-            "requests": 232042,
-            "servedRequests": 155694
-          },
-          "fields": [
-            "about",
-            "avatarUrl",
-            "company",
-            "companyLinkedinUrl",
-            "companyName",
-            "companyUrl",
-            "currentPosition",
-            "education",
-            "endDate",
-            "experience",
-            "followers",
-            "headline",
-            "location",
-            "name",
-            "publicIdentifier",
-            "school",
-            "schoolUrl",
-            "startDate"
           ]
         }
       ],
@@ -46797,55 +46854,6 @@
           "pricing": {
             "model": "flat",
             "unit": "request",
-            "maxUsd": 0.0008,
-            "maxPer1kUsd": 0.8
-          },
-          "source": {
-            "id": "anonymous-quokka",
-            "name": "Quokka",
-            "kind": "anonymous",
-            "artworkKey": "quokka"
-          },
-          "health": {
-            "window": "30d",
-            "uptimePct": 58.98064867811393,
-            "latencyP50Ms": 2663,
-            "uptimeSample": 7338,
-            "latencySample": 4609,
-            "requests": 7859,
-            "servedRequests": 4609
-          },
-          "fields": [
-            "author",
-            "authorImage",
-            "authorName",
-            "authorUserId",
-            "caption",
-            "comments",
-            "createdUtc",
-            "durationSeconds",
-            "hashtags",
-            "id",
-            "image",
-            "likes",
-            "nextCursor",
-            "paidPartnership",
-            "region",
-            "saves",
-            "shares",
-            "soundAuthor",
-            "soundClipId",
-            "soundTitle",
-            "url",
-            "videoUrl",
-            "videos",
-            "views"
-          ]
-        },
-        {
-          "pricing": {
-            "model": "flat",
-            "unit": "request",
             "maxUsd": 0.0012,
             "maxPer1kUsd": 1.2
           },
@@ -46985,6 +46993,55 @@
             "image",
             "likes",
             "locationName",
+            "paidPartnership",
+            "region",
+            "saves",
+            "shares",
+            "soundAuthor",
+            "soundClipId",
+            "soundTitle",
+            "url",
+            "videoUrl",
+            "videos",
+            "views"
+          ]
+        },
+        {
+          "pricing": {
+            "model": "flat",
+            "unit": "request",
+            "maxUsd": 0.0008,
+            "maxPer1kUsd": 0.8
+          },
+          "source": {
+            "id": "anonymous-quokka",
+            "name": "Quokka",
+            "kind": "anonymous",
+            "artworkKey": "quokka"
+          },
+          "health": {
+            "window": "30d",
+            "uptimePct": 58.98064867811393,
+            "latencyP50Ms": 2663,
+            "uptimeSample": 7338,
+            "latencySample": 4609,
+            "requests": 7859,
+            "servedRequests": 4609
+          },
+          "fields": [
+            "author",
+            "authorImage",
+            "authorName",
+            "authorUserId",
+            "caption",
+            "comments",
+            "createdUtc",
+            "durationSeconds",
+            "hashtags",
+            "id",
+            "image",
+            "likes",
+            "nextCursor",
             "paidPartnership",
             "region",
             "saves",
@@ -49479,13 +49536,36 @@
         "from": {
           "model": "flat",
           "unit": "request",
-          "maxUsd": 0.00107,
-          "maxPer1kUsd": 1.07
+          "maxUsd": 0.00106,
+          "maxPer1kUsd": 1.06
         },
         "failoverMaxUsd": 0.032,
         "failoverMaxPer1kUsd": 32
       },
       "lanes": [
+        {
+          "pricing": {
+            "model": "flat",
+            "unit": "request",
+            "maxUsd": 0.00106,
+            "maxPer1kUsd": 1.06
+          },
+          "source": {
+            "id": "anonymous-owl-2ea373ed",
+            "name": "Owl",
+            "kind": "anonymous",
+            "artworkKey": "owl"
+          },
+          "health": {
+            "window": "30d",
+            "uptimePct": 100,
+            "latencyP50Ms": 1561,
+            "uptimeSample": 88,
+            "latencySample": 488,
+            "requests": 488,
+            "servedRequests": 488
+          }
+        },
         {
           "pricing": {
             "model": "flat",
@@ -49507,29 +49587,6 @@
             "latencySample": 5566,
             "requests": 5651,
             "servedRequests": 5566
-          }
-        },
-        {
-          "pricing": {
-            "model": "flat",
-            "unit": "request",
-            "maxUsd": 0.00108,
-            "maxPer1kUsd": 1.08
-          },
-          "source": {
-            "id": "anonymous-owl-2ea373ed",
-            "name": "Owl",
-            "kind": "anonymous",
-            "artworkKey": "owl"
-          },
-          "health": {
-            "window": "30d",
-            "uptimePct": 100,
-            "latencyP50Ms": 1561,
-            "uptimeSample": 88,
-            "latencySample": 488,
-            "requests": 488,
-            "servedRequests": 488
           }
         },
         {
