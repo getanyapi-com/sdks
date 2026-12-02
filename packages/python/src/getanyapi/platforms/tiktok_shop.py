@@ -837,7 +837,7 @@ class TiktokShopNamespace:
         List every product of a TikTok Shop store by URL (title, price, sales, and
         rating per product plus shop-level stats) with cursor pagination.
 
-        Price: $0.0012 per request.
+        Price: $0.00119 per request.
 
         Example:
             res = client.tiktok_shop.shop_products(url="https://www.tiktok.com/shop/store/goli-nutrition/7495794203056835079")
@@ -1059,7 +1059,7 @@ class AsyncTiktokShopNamespace:
         List every product of a TikTok Shop store by URL (title, price, sales, and
         rating per product plus shop-level stats) with cursor pagination.
 
-        Price: $0.0012 per request.
+        Price: $0.00119 per request.
 
         Example:
             res = client.tiktok_shop.shop_products(url="https://www.tiktok.com/shop/store/goli-nutrition/7495794203056835079")

@@ -57520,7 +57520,7 @@
       "category": "social",
       "description": "Fetch a single Instagram post or reel by URL (media URLs, like count, owner, type) as normalized JSON. Turn on hostVideo to also get the post's video on a hosted MP4 link that plays without an Instagram session, charged as an extra on top of the price. If you want the spoken words as well, instagram.reel_transcript transcribes the same reel.",
       "pricing": {
-        "priceUsd": 0.00044,
+        "priceUsd": 0.00045,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -58293,7 +58293,7 @@
       "category": "social",
       "description": "Fetch an Instagram account's public profile (followers, posts, bio, verification) by handle.",
       "pricing": {
-        "priceUsd": 0.00046,
+        "priceUsd": 0.00047,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -63455,7 +63455,7 @@
       "category": "social",
       "description": "List an Instagram account's recent posts (likes, comments, captions) by handle with cursor pagination.",
       "pricing": {
-        "priceUsd": 0.0006,
+        "priceUsd": 0.00061,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -63959,7 +63959,7 @@
       "category": "social",
       "description": "List an Instagram account's reels by handle with cursor pagination (caption, plays, likes, comments).",
       "pricing": {
-        "priceUsd": 0.0006,
+        "priceUsd": 0.00061,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -72015,7 +72015,7 @@
       "category": "data",
       "description": "Fetch one LinkedIn job posting by URL: title, full description, location, salary when disclosed, applicant count, employment and workplace type, seniority, benefits, industries, apply links, posting and expiry dates, the hiring team, the applicant tracking system behind it, and the hiring company with its size, follower count, website and description.",
       "pricing": {
-        "priceUsd": 0.0015,
+        "priceUsd": 0.00149,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -133944,7 +133944,7 @@
       "category": "social",
       "description": "List a TikTok creator's recent videos (views, likes, comments) by handle with cursor pagination.",
       "pricing": {
-        "priceUsd": 0.00053,
+        "priceUsd": 0.00054,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -140423,7 +140423,7 @@
       "category": "shop",
       "description": "List every product of a TikTok Shop store by URL (title, price, sales, and rating per product plus shop-level stats) with cursor pagination.",
       "pricing": {
-        "priceUsd": 0.0012,
+        "priceUsd": 0.00119,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -155913,7 +155913,7 @@
       "category": "video",
       "description": "Fetch the transcript/captions of a YouTube video or Short by URL or ID.",
       "pricing": {
-        "priceUsd": 0.00061,
+        "priceUsd": 0.0006,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null

@@ -4464,7 +4464,7 @@ export class TiktokNamespace {
    *
    * List a TikTok creator's recent videos (views, likes, comments) by handle with cursor pagination.
    *
-   * Price: $0.00053 per request.
+   * Price: $0.00054 per request.
    *
    * @example
    * const res = await client.tiktok.profileVideos({ handle: "zachking" });
