@@ -5224,7 +5224,7 @@ class InstagramNamespace:
         extra on top of the price. If you want the spoken words as well,
         instagram.reel_transcript transcribes the same reel.
 
-        Price: $0.00045 per request.
+        Price: $0.00044 per request.
 
         Example:
             res = client.instagram.post(url="https://www.instagram.com/reel/DWzrfE2kaY8/")
@@ -5245,7 +5245,7 @@ class InstagramNamespace:
         List the comments on an Instagram post or reel by URL with cursor pagination
         (text, author, likes).
 
-        Price: $0.00069 per request.
+        Price: $0.00068 per request.
 
         Example:
             res = client.instagram.post_comments(url="https://www.instagram.com/reel/DWzrfE2kaY8/")
@@ -5310,7 +5310,7 @@ class InstagramNamespace:
         Fetch an Instagram account's public profile (followers, posts, bio,
         verification) by handle.
 
-        Price: $0.00045 per request.
+        Price: $0.00044 per request.
 
         Example:
             res = client.instagram.profile(handle="nasa")
@@ -5431,7 +5431,7 @@ class InstagramNamespace:
         Search Instagram for users, hashtags, or places by keyword and get matching
         results with names, counts, and links.
 
-        Price: $0.0032 per request.
+        Price: $0.00126 per request.
 
         Example:
             res = client.instagram.search(query="nasa")
@@ -5881,7 +5881,7 @@ class InstagramNamespace:
         List an Instagram account's recent posts (likes, comments, captions) by
         handle with cursor pagination.
 
-        Price: $0.00061 per request.
+        Price: $0.0006 per request.
 
         Example:
             res = client.instagram.user_posts(handle="nasa")
@@ -5925,7 +5925,7 @@ class InstagramNamespace:
         List an Instagram account's reels by handle with cursor pagination (caption,
         plays, likes, comments).
 
-        Price: $0.00061 per request.
+        Price: $0.0006 per request.
 
         Example:
             res = client.instagram.user_reels(handle="nasa")
@@ -6631,7 +6631,7 @@ class AsyncInstagramNamespace:
         extra on top of the price. If you want the spoken words as well,
         instagram.reel_transcript transcribes the same reel.
 
-        Price: $0.00045 per request.
+        Price: $0.00044 per request.
 
         Example:
             res = client.instagram.post(url="https://www.instagram.com/reel/DWzrfE2kaY8/")
@@ -6652,7 +6652,7 @@ class AsyncInstagramNamespace:
         List the comments on an Instagram post or reel by URL with cursor pagination
         (text, author, likes).
 
-        Price: $0.00069 per request.
+        Price: $0.00068 per request.
 
         Example:
             res = client.instagram.post_comments(url="https://www.instagram.com/reel/DWzrfE2kaY8/")
@@ -6717,7 +6717,7 @@ class AsyncInstagramNamespace:
         Fetch an Instagram account's public profile (followers, posts, bio,
         verification) by handle.
 
-        Price: $0.00045 per request.
+        Price: $0.00044 per request.
 
         Example:
             res = client.instagram.profile(handle="nasa")
@@ -6838,7 +6838,7 @@ class AsyncInstagramNamespace:
         Search Instagram for users, hashtags, or places by keyword and get matching
         results with names, counts, and links.
 
-        Price: $0.0032 per request.
+        Price: $0.00126 per request.
 
         Example:
             res = client.instagram.search(query="nasa")
@@ -7288,7 +7288,7 @@ class AsyncInstagramNamespace:
         List an Instagram account's recent posts (likes, comments, captions) by
         handle with cursor pagination.
 
-        Price: $0.00061 per request.
+        Price: $0.0006 per request.
 
         Example:
             res = client.instagram.user_posts(handle="nasa")
@@ -7332,7 +7332,7 @@ class AsyncInstagramNamespace:
         List an Instagram account's reels by handle with cursor pagination (caption,
         plays, likes, comments).
 
-        Price: $0.00061 per request.
+        Price: $0.0006 per request.
 
         Example:
             res = client.instagram.user_reels(handle="nasa")

@@ -6122,7 +6122,7 @@ export class InstagramNamespace {
    *
    * Fetch a single Instagram post or reel by URL (media URLs, like count, owner, type) as normalized JSON. Turn on hostVideo to also get the post's video on a hosted MP4 link that plays without an Instagram session, charged as an extra on top of the price. If you want the spoken words as well, instagram.reel_transcript transcribes the same reel.
    *
-   * Price: $0.00045 per request.
+   * Price: $0.00044 per request.
    *
    * @example
    * const res = await client.instagram.post({ url: "https://www.instagram.com/reel/DWzrfE2kaY8/" });
@@ -6139,7 +6139,7 @@ export class InstagramNamespace {
    *
    * List the comments on an Instagram post or reel by URL with cursor pagination (text, author, likes).
    *
-   * Price: $0.00069 per request.
+   * Price: $0.00068 per request.
    *
    * @example
    * const res = await client.instagram.postComments({ url: "https://www.instagram.com/reel/DWzrfE2kaY8/" });
@@ -6199,7 +6199,7 @@ export class InstagramNamespace {
    *
    * Fetch an Instagram account's public profile (followers, posts, bio, verification) by handle.
    *
-   * Price: $0.00045 per request.
+   * Price: $0.00044 per request.
    *
    * @example
    * const res = await client.instagram.profile({ handle: "nasa" });
@@ -6290,7 +6290,7 @@ export class InstagramNamespace {
    *
    * Search Instagram for users, hashtags, or places by keyword and get matching results with names, counts, and links.
    *
-   * Price: $0.0032 per request.
+   * Price: $0.00126 per request.
    *
    * @example
    * const res = await client.instagram.search({ query: "nasa" });
@@ -6663,7 +6663,7 @@ export class InstagramNamespace {
    *
    * List an Instagram account's recent posts (likes, comments, captions) by handle with cursor pagination.
    *
-   * Price: $0.00061 per request.
+   * Price: $0.0006 per request.
    *
    * @example
    * const res = await client.instagram.userPosts({ handle: "nasa" });
@@ -6700,7 +6700,7 @@ export class InstagramNamespace {
    *
    * List an Instagram account's reels by handle with cursor pagination (caption, plays, likes, comments).
    *
-   * Price: $0.00061 per request.
+   * Price: $0.0006 per request.
    *
    * @example
    * const res = await client.instagram.userReels({ handle: "nasa" });
