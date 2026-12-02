@@ -30707,8 +30707,8 @@
             "application/json": {
               "example": {
                 "adults": 2,
-                "checkIn": "2026-12-31",
-                "checkOut": "2027-01-02",
+                "checkIn": "2027-01-01",
+                "checkOut": "2027-01-03",
                 "limit": 3,
                 "query": "New York"
               },
@@ -30716,8 +30716,8 @@
                 "additionalProperties": false,
                 "example": {
                   "adults": 2,
-                  "checkIn": "2026-12-31",
-                  "checkOut": "2027-01-02",
+                  "checkIn": "2027-01-01",
+                  "checkOut": "2027-01-03",
                   "limit": 3,
                   "query": "New York"
                 },
@@ -124215,16 +124215,16 @@
           "content": {
             "application/json": {
               "example": {
-                "departureDateFrom": "2026-12-31",
-                "departureDateTo": "2027-01-29",
+                "departureDateFrom": "2027-01-01",
+                "departureDateTo": "2027-01-30",
                 "destination": "LHR",
                 "origin": "JFK"
               },
               "schema": {
                 "additionalProperties": false,
                 "example": {
-                  "departureDateFrom": "2026-12-31",
-                  "departureDateTo": "2027-01-29",
+                  "departureDateFrom": "2027-01-01",
+                  "departureDateTo": "2027-01-30",
                   "destination": "LHR",
                   "origin": "JFK"
                 },
@@ -124920,14 +124920,14 @@
           "content": {
             "application/json": {
               "example": {
-                "departureDate": "2026-12-31",
+                "departureDate": "2027-01-01",
                 "destination": "LHR",
                 "origin": "JFK"
               },
               "schema": {
                 "additionalProperties": false,
                 "example": {
-                  "departureDate": "2026-12-31",
+                  "departureDate": "2027-01-01",
                   "destination": "LHR",
                   "origin": "JFK"
                 },
@@ -125727,16 +125727,16 @@
           "content": {
             "application/json": {
               "example": {
-                "checkIn": "2026-12-31",
-                "checkOut": "2027-01-02",
+                "checkIn": "2027-01-01",
+                "checkOut": "2027-01-03",
                 "country": "us",
                 "propertyToken": "ChcImaG28Zbom8uuARoKL20vMDNncTd2NBAB"
               },
               "schema": {
                 "additionalProperties": false,
                 "example": {
-                  "checkIn": "2026-12-31",
-                  "checkOut": "2027-01-02",
+                  "checkIn": "2027-01-01",
+                  "checkOut": "2027-01-03",
                   "country": "us",
                   "propertyToken": "ChcImaG28Zbom8uuARoKL20vMDNncTd2NBAB"
                 },
@@ -126728,16 +126728,16 @@
           "content": {
             "application/json": {
               "example": {
-                "checkIn": "2026-12-31",
-                "checkOut": "2027-01-02",
+                "checkIn": "2027-01-01",
+                "checkOut": "2027-01-03",
                 "country": "us",
                 "query": "hotels near times square new york"
               },
               "schema": {
                 "additionalProperties": false,
                 "example": {
-                  "checkIn": "2026-12-31",
-                  "checkOut": "2027-01-02",
+                  "checkIn": "2027-01-01",
+                  "checkOut": "2027-01-03",
                   "country": "us",
                   "query": "hotels near times square new york"
                 },
@@ -243587,7 +243587,7 @@
     },
     "/v1/run/rednote.profile": {
       "post": {
-        "description": "Look up a RedNote (Xiaohongshu) profile by user ID and return normalized profile details.\n\n**Price:** \\$10.00 per 1,000 requests (flat per request - same cost regardless of results returned).\n\n**Routing:** 2 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [RedNote (Xiaohongshu) Profile pricing and uptime](https://getanyapi.com/api/rednote/profile) - live USD price, lane routing, and measured 30-day uptime. [Every Rednote endpoint](https://getanyapi.com/api/rednote).",
+        "description": "Look up a RedNote (Xiaohongshu) profile by user ID and return normalized profile details.\n\n**Price:** \\$10.00 per 1,000 requests (flat per request - same cost regardless of results returned).\n\n**Routing:** 3 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [RedNote (Xiaohongshu) Profile pricing and uptime](https://getanyapi.com/api/rednote/profile) - live USD price, lane routing, and measured 30-day uptime. [Every Rednote endpoint](https://getanyapi.com/api/rednote).",
         "operationId": "rednote_profile",
         "parameters": [
           {
@@ -244210,7 +244210,7 @@
     },
     "/v1/run/rednote.search": {
       "post": {
-        "description": "Search RedNote (Xiaohongshu) notes by keyword and return normalized note records with pagination.\n\n**Price:** \\$10.00 per 1,000 requests (flat per request - same cost regardless of results returned).\n\n**Routing:** 2 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [RedNote (Xiaohongshu) Search pricing and uptime](https://getanyapi.com/api/rednote/search) - live USD price, lane routing, and measured 30-day uptime. [Every Rednote endpoint](https://getanyapi.com/api/rednote).",
+        "description": "Search RedNote (Xiaohongshu) notes by keyword and return normalized note records with pagination.\n\n**Price:** \\$10.00 per 1,000 requests (flat per request - same cost regardless of results returned).\n\n**Routing:** 3 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [RedNote (Xiaohongshu) Search pricing and uptime](https://getanyapi.com/api/rednote/search) - live USD price, lane routing, and measured 30-day uptime. [Every Rednote endpoint](https://getanyapi.com/api/rednote).",
         "operationId": "rednote_search",
         "parameters": [
           {
@@ -245481,7 +245481,7 @@
     },
     "/v1/run/rednote.user_notes": {
       "post": {
-        "description": "List notes posted by a RedNote (Xiaohongshu) user and return normalized note records with pagination.\n\n**Price:** \\$10.00 per 1,000 requests (flat per request - same cost regardless of results returned).\n\n**Routing:** one lane serves this API today, so a failed attempt has nowhere to fail over to. Payment outcome follows the selected rail's settlement policy.\n\n**Catalog:** [RedNote (Xiaohongshu) User Notes pricing and uptime](https://getanyapi.com/api/rednote/user-notes) - live USD price, lane routing, and measured 30-day uptime. [Every Rednote endpoint](https://getanyapi.com/api/rednote).",
+        "description": "List notes posted by a RedNote (Xiaohongshu) user and return normalized note records with pagination.\n\n**Price:** \\$10.00 per 1,000 requests (flat per request - same cost regardless of results returned).\n\n**Routing:** 2 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [RedNote (Xiaohongshu) User Notes pricing and uptime](https://getanyapi.com/api/rednote/user-notes) - live USD price, lane routing, and measured 30-day uptime. [Every Rednote endpoint](https://getanyapi.com/api/rednote).",
         "operationId": "rednote_user_notes",
         "parameters": [
           {
@@ -331912,16 +331912,16 @@
             "application/json": {
               "example": {
                 "adults": 2,
-                "checkIn": "2026-12-31",
-                "checkOut": "2027-01-03",
+                "checkIn": "2027-01-01",
+                "checkOut": "2027-01-04",
                 "propertyId": "69764328"
               },
               "schema": {
                 "additionalProperties": false,
                 "example": {
                   "adults": 2,
-                  "checkIn": "2026-12-31",
-                  "checkOut": "2027-01-03",
+                  "checkIn": "2027-01-01",
+                  "checkOut": "2027-01-04",
                   "propertyId": "69764328"
                 },
                 "properties": {
@@ -333016,16 +333016,16 @@
             "application/json": {
               "example": {
                 "adults": 2,
-                "checkIn": "2026-12-31",
-                "checkOut": "2027-01-03",
+                "checkIn": "2027-01-01",
+                "checkOut": "2027-01-04",
                 "location": "Lake Tahoe"
               },
               "schema": {
                 "additionalProperties": false,
                 "example": {
                   "adults": 2,
-                  "checkIn": "2026-12-31",
-                  "checkOut": "2027-01-03",
+                  "checkIn": "2027-01-01",
+                  "checkOut": "2027-01-04",
                   "location": "Lake Tahoe"
                 },
                 "properties": {
@@ -352784,7 +352784,7 @@
     },
     "/v1/run/youtube.video": {
       "post": {
-        "description": "Fetch a YouTube video or Short's metadata (title, channel, views, likes, duration, publish date) by URL or ID.\n\n**Price:** \\$0.36 per 1,000 requests (flat per request - same cost regardless of results returned).\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [YouTube Video pricing and uptime](https://getanyapi.com/api/youtube/video) - live USD price, lane routing, and measured 30-day uptime. [Every YouTube endpoint](https://getanyapi.com/api/youtube).",
+        "description": "Fetch a YouTube video or Short's metadata (title, channel, views, likes, duration, publish date) by URL or ID.\n\n**Price:** \\$0.35 per 1,000 requests (flat per request - same cost regardless of results returned).\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [YouTube Video pricing and uptime](https://getanyapi.com/api/youtube/video) - live USD price, lane routing, and measured 30-day uptime. [Every YouTube endpoint](https://getanyapi.com/api/youtube).",
         "operationId": "youtube_video",
         "parameters": [
           {
@@ -353334,7 +353334,7 @@
         },
         "x-payment-info": {
           "price": {
-            "amount": "0.000360",
+            "amount": "0.000350",
             "currency": "USD",
             "mode": "fixed"
           },
@@ -353376,7 +353376,7 @@
                 ]
               },
               "pricing": {
-                "amount": "0.001360",
+                "amount": "0.001350",
                 "currency": "USD",
                 "minimumUsd": "0.001000",
                 "mode": "fixed",
@@ -353408,7 +353408,7 @@
                 ]
               },
               "pricing": {
-                "amount": "0.000360",
+                "amount": "0.000350",
                 "currency": "USD",
                 "minimumUsd": null,
                 "mode": "fixed",

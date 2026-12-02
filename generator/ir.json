@@ -9492,8 +9492,8 @@
       "outputTypeName": "BookingSearchData",
       "example": {
         "adults": 2,
-        "checkIn": "2026-12-31",
-        "checkOut": "2027-01-02",
+        "checkIn": "2027-01-01",
+        "checkOut": "2027-01-03",
         "limit": 3,
         "query": "New York"
       },
@@ -50336,8 +50336,8 @@
       "inputTypeName": "GoogleFlightsCalendarInput",
       "outputTypeName": "GoogleFlightsCalendarData",
       "example": {
-        "departureDateFrom": "2026-12-31",
-        "departureDateTo": "2027-01-29",
+        "departureDateFrom": "2027-01-01",
+        "departureDateTo": "2027-01-30",
         "destination": "LHR",
         "origin": "JFK"
       },
@@ -50627,7 +50627,7 @@
       "inputTypeName": "GoogleFlightsSearchInput",
       "outputTypeName": "GoogleFlightsSearchData",
       "example": {
-        "departureDate": "2026-12-31",
+        "departureDate": "2027-01-01",
         "destination": "LHR",
         "origin": "JFK"
       },
@@ -51028,8 +51028,8 @@
       "inputTypeName": "GoogleHotelsDetailsInput",
       "outputTypeName": "GoogleHotelsDetailsData",
       "example": {
-        "checkIn": "2026-12-31",
-        "checkOut": "2027-01-02",
+        "checkIn": "2027-01-01",
+        "checkOut": "2027-01-03",
         "country": "us",
         "propertyToken": "ChcImaG28Zbom8uuARoKL20vMDNncTd2NBAB"
       },
@@ -51626,8 +51626,8 @@
       "inputTypeName": "GoogleHotelsSearchInput",
       "outputTypeName": "GoogleHotelsSearchData",
       "example": {
-        "checkIn": "2026-12-31",
-        "checkOut": "2027-01-02",
+        "checkIn": "2027-01-01",
+        "checkOut": "2027-01-03",
         "country": "us",
         "query": "hotels near times square new york"
       },
@@ -147402,8 +147402,8 @@
       "outputTypeName": "VrboListingData",
       "example": {
         "adults": 2,
-        "checkIn": "2026-12-31",
-        "checkOut": "2027-01-03",
+        "checkIn": "2027-01-01",
+        "checkOut": "2027-01-04",
         "propertyId": "69764328"
       },
       "input": {
@@ -148176,8 +148176,8 @@
       "outputTypeName": "VrboSearchData",
       "example": {
         "adults": 2,
-        "checkIn": "2026-12-31",
-        "checkOut": "2027-01-03",
+        "checkIn": "2027-01-01",
+        "checkOut": "2027-01-04",
         "location": "Lake Tahoe"
       },
       "input": {
@@ -155236,7 +155236,7 @@
       "category": "video",
       "description": "Fetch a YouTube video or Short's metadata (title, channel, views, likes, duration, publish date) by URL or ID.",
       "pricing": {
-        "priceUsd": 0.00036,
+        "priceUsd": 0.00035,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
