@@ -1301,7 +1301,7 @@ packages/python/      # py-runtime + py-emitter agents
 
 ## 8. What is intentionally OUT of scope for v1
 
-API-key management endpoints, x402 / MPP agent-payment rails, MCP, top-up, auto-topup,
+API-key management endpoints, x402 agent payments, MCP, top-up, auto-topup,
 operator/seller endpoints, OAuth. Not modeled in the SDK surface.
 
 ## 9. CI-guarded invariants (summary)
