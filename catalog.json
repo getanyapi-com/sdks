@@ -615,9 +615,9 @@
             "uptimePct": 99.44870117735003,
             "latencyP50Ms": 1478,
             "uptimeSample": 10702,
-            "latencySample": 12083,
-            "requests": 12144,
-            "servedRequests": 12083
+            "latencySample": 12093,
+            "requests": 12154,
+            "servedRequests": 12093
           },
           "fields": [
             "currency",
@@ -852,11 +852,11 @@
           "health": {
             "window": "30d",
             "uptimePct": 98.41441441441441,
-            "latencyP50Ms": 5250,
+            "latencyP50Ms": 5256,
             "uptimeSample": 2775,
-            "latencySample": 3547,
-            "requests": 3597,
-            "servedRequests": 3547
+            "latencySample": 3552,
+            "requests": 3602,
+            "servedRequests": 3552
           },
           "fields": [
             "currency",
@@ -1607,12 +1607,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 63.35329341317365,
+            "uptimePct": 63.30935251798561,
             "latencyP50Ms": 7743,
-            "uptimeSample": 835,
-            "latencySample": 674,
-            "requests": 1074,
-            "servedRequests": 674
+            "uptimeSample": 834,
+            "latencySample": 673,
+            "requests": 1073,
+            "servedRequests": 673
           },
           "fields": [
             "createdUtc",
@@ -2184,9 +2184,9 @@
             "uptimePct": 40.48551292090838,
             "latencyP50Ms": 103,
             "uptimeSample": 1277,
-            "latencySample": 1761,
-            "requests": 2739,
-            "servedRequests": 1761
+            "latencySample": 1768,
+            "requests": 2748,
+            "servedRequests": 1768
           },
           "fields": [
             "appId",
@@ -2344,9 +2344,9 @@
             "uptimePct": 91.44215530903328,
             "latencyP50Ms": 2140,
             "uptimeSample": 631,
-            "latencySample": 1208,
-            "requests": 1327,
-            "servedRequests": 1208
+            "latencySample": 1209,
+            "requests": 1328,
+            "servedRequests": 1209
           },
           "fields": [
             "appId",
@@ -3586,11 +3586,11 @@
           "health": {
             "window": "30d",
             "uptimePct": 69.64769647696477,
-            "latencyP50Ms": 1364,
+            "latencyP50Ms": 1367,
             "uptimeSample": 369,
-            "latencySample": 378,
-            "requests": 494,
-            "servedRequests": 378
+            "latencySample": 379,
+            "requests": 495,
+            "servedRequests": 379
           },
           "fields": [
             "address",
@@ -3723,9 +3723,9 @@
             "uptimePct": 80.46132971506105,
             "latencyP50Ms": 3245,
             "uptimeSample": 737,
-            "latencySample": 48566,
-            "requests": 51741,
-            "servedRequests": 48566
+            "latencySample": 48589,
+            "requests": 51768,
+            "servedRequests": 48589
           },
           "fields": [
             "displayUrl",
@@ -3762,9 +3762,9 @@
             "uptimePct": 98.92241379310344,
             "latencyP50Ms": 1934,
             "uptimeSample": 464,
-            "latencySample": 3622,
-            "requests": 3630,
-            "servedRequests": 3622
+            "latencySample": 3626,
+            "requests": 3634,
+            "servedRequests": 3626
           },
           "fields": [
             "displayUrl",
@@ -4288,9 +4288,9 @@
             "uptimePct": 98.23808448159023,
             "latencyP50Ms": 30081,
             "uptimeSample": 4427,
-            "latencySample": 9301,
-            "requests": 10233,
-            "servedRequests": 9301
+            "latencySample": 9302,
+            "requests": 10234,
+            "servedRequests": 9302
           },
           "fields": [
             "answer",
@@ -5432,12 +5432,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 91.7462482946794,
+            "uptimePct": 91.75627240143369,
             "latencyP50Ms": 358,
-            "uptimeSample": 5864,
-            "latencySample": 5451,
-            "requests": 5952,
-            "servedRequests": 5451
+            "uptimeSample": 5859,
+            "latencySample": 5447,
+            "requests": 5947,
+            "servedRequests": 5447
           },
           "fields": [
             "companyId",
@@ -6732,12 +6732,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 94.70524857626597,
+            "uptimePct": 94.70606340412435,
             "latencyP50Ms": 2031,
-            "uptimeSample": 6497,
-            "latencySample": 6634,
-            "requests": 6991,
-            "servedRequests": 6634
+            "uptimeSample": 6498,
+            "latencySample": 6635,
+            "requests": 6992,
+            "servedRequests": 6635
           },
           "fields": [
             "authorImage",
@@ -7160,11 +7160,11 @@
           "health": {
             "window": "30d",
             "uptimePct": 100,
-            "latencyP50Ms": 1604,
+            "latencyP50Ms": 2660,
             "uptimeSample": 117,
-            "latencySample": 232,
-            "requests": 233,
-            "servedRequests": 232
+            "latencySample": 417,
+            "requests": 448,
+            "servedRequests": 417
           },
           "fields": [
             "bestOfferAccepted",
@@ -7442,12 +7442,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 98.75528604484161,
+            "uptimePct": 98.7560800574117,
             "latencyP50Ms": 2868,
-            "uptimeSample": 12533,
-            "latencySample": 14165,
-            "requests": 14321,
-            "servedRequests": 14165
+            "uptimeSample": 12541,
+            "latencySample": 14173,
+            "requests": 14329,
+            "servedRequests": 14173
           },
           "fields": [
             "bidCount",
@@ -7585,12 +7585,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.50893274717052,
+            "uptimePct": 99.5092311287684,
             "latencyP50Ms": 1237,
-            "uptimeSample": 42764,
-            "latencySample": 43899,
-            "requests": 44109,
-            "servedRequests": 43899
+            "uptimeSample": 42790,
+            "latencySample": 43925,
+            "requests": 44135,
+            "servedRequests": 43925
           },
           "fields": [
             "bestOfferAccepted",
@@ -7951,12 +7951,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.67801545525815,
-            "latencyP50Ms": 6128,
-            "uptimeSample": 35716,
-            "latencySample": 45228,
-            "requests": 45368,
-            "servedRequests": 45228
+            "uptimePct": 99.67805151175811,
+            "latencyP50Ms": 6130,
+            "uptimeSample": 35720,
+            "latencySample": 45248,
+            "requests": 45388,
+            "servedRequests": 45248
           },
           "fields": [
             "catchAll",
@@ -7987,12 +7987,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.80285155510694,
-            "latencyP50Ms": 4168,
-            "uptimeSample": 63404,
-            "latencySample": 88502,
-            "requests": 88659,
-            "servedRequests": 88502
+            "uptimePct": 99.80159989841914,
+            "latencyP50Ms": 4170,
+            "uptimeSample": 63004,
+            "latencySample": 88108,
+            "requests": 88265,
+            "servedRequests": 88108
           },
           "fields": [
             "catchAll",
@@ -8052,11 +8052,11 @@
           "health": {
             "window": "30d",
             "uptimePct": 100,
-            "latencyP50Ms": 2906,
+            "latencyP50Ms": 2914,
             "uptimeSample": 325,
-            "latencySample": 926,
-            "requests": 928,
-            "servedRequests": 926
+            "latencySample": 927,
+            "requests": 929,
+            "servedRequests": 927
           },
           "fields": [
             "companyDomain",
@@ -8114,11 +8114,11 @@
           "health": {
             "window": "30d",
             "uptimePct": 100,
-            "latencyP50Ms": 733,
-            "uptimeSample": 404,
-            "latencySample": 537,
-            "requests": 537,
-            "servedRequests": 537
+            "latencyP50Ms": 737,
+            "uptimeSample": 400,
+            "latencySample": 533,
+            "requests": 533,
+            "servedRequests": 533
           },
           "fields": [
             "departmentCounts",
@@ -8175,10 +8175,10 @@
             "window": "30d",
             "uptimePct": 100,
             "latencyP50Ms": 392,
-            "uptimeSample": 2505,
-            "latencySample": 2584,
-            "requests": 2584,
-            "servedRequests": 2584
+            "uptimeSample": 2507,
+            "latencySample": 2586,
+            "requests": 2586,
+            "servedRequests": 2586
           },
           "fields": [
             "acceptAll",
@@ -8366,12 +8366,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.88596146283916,
+            "uptimePct": 99.88586721240506,
             "latencyP50Ms": 1335,
-            "uptimeSample": 25430,
-            "latencySample": 29923,
-            "requests": 29961,
-            "servedRequests": 29923
+            "uptimeSample": 25409,
+            "latencySample": 29902,
+            "requests": 29940,
+            "servedRequests": 29902
           },
           "fields": [
             "address",
@@ -9271,12 +9271,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.43737769080235,
-            "latencyP50Ms": 555,
-            "uptimeSample": 8176,
-            "latencySample": 8671,
-            "requests": 8825,
-            "servedRequests": 8671
+            "uptimePct": 99.43772154993277,
+            "latencyP50Ms": 556,
+            "uptimeSample": 8181,
+            "latencySample": 8676,
+            "requests": 8830,
+            "servedRequests": 8676
           },
           "fields": [
             "active",
@@ -9583,12 +9583,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 98.95360106608517,
+            "uptimePct": 98.95363275689755,
             "latencyP50Ms": 1433,
-            "uptimeSample": 132072,
-            "latencySample": 161138,
-            "requests": 162544,
-            "servedRequests": 161138
+            "uptimeSample": 132076,
+            "latencySample": 161144,
+            "requests": 162550,
+            "servedRequests": 161144
           },
           "fields": [
             "active",
@@ -9825,12 +9825,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.97339953892534,
-            "latencyP50Ms": 1163,
-            "uptimeSample": 11278,
-            "latencySample": 11401,
-            "requests": 11409,
-            "servedRequests": 11401
+            "uptimePct": 99.97330485851575,
+            "latencyP50Ms": 1164,
+            "uptimeSample": 11238,
+            "latencySample": 11361,
+            "requests": 11369,
+            "servedRequests": 11361
           },
           "fields": [
             "authorId",
@@ -9891,12 +9891,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 89.44909268716722,
-            "latencyP50Ms": 1515,
-            "uptimeSample": 9203,
-            "latencySample": 12037,
-            "requests": 13092,
-            "servedRequests": 12037
+            "uptimePct": 89.5274997309224,
+            "latencyP50Ms": 1533,
+            "uptimeSample": 9291,
+            "latencySample": 12269,
+            "requests": 13329,
+            "servedRequests": 12269
           }
         },
         {
@@ -9914,12 +9914,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.14909042345153,
+            "uptimePct": 99.14709998741529,
             "latencyP50Ms": 1293,
-            "uptimeSample": 524145,
-            "latencySample": 575190,
-            "requests": 579790,
-            "servedRequests": 575190
+            "uptimeSample": 524446,
+            "latencySample": 575945,
+            "requests": 580576,
+            "servedRequests": 575945
           },
           "fields": [
             "active",
@@ -9968,12 +9968,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.78901888735224,
+            "uptimePct": 99.79005379871408,
             "latencyP50Ms": 1963,
-            "uptimeSample": 99061,
-            "latencySample": 102952,
-            "requests": 103188,
-            "servedRequests": 102952
+            "uptimeSample": 99073,
+            "latencySample": 102978,
+            "requests": 103215,
+            "servedRequests": 102978
           },
           "fields": [
             "active",
@@ -10050,12 +10050,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 88.88888888888889,
-            "latencyP50Ms": 3590,
-            "uptimeSample": 108,
-            "latencySample": 102,
-            "requests": 114,
-            "servedRequests": 102
+            "uptimePct": 88.9908256880734,
+            "latencyP50Ms": 3601,
+            "uptimeSample": 109,
+            "latencySample": 103,
+            "requests": 115,
+            "servedRequests": 103
           }
         },
         {
@@ -10096,12 +10096,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.1213247718824,
-            "latencyP50Ms": 1741,
-            "uptimeSample": 2959,
-            "latencySample": 2955,
-            "requests": 2984,
-            "servedRequests": 2955
+            "uptimePct": 99.12162162162163,
+            "latencyP50Ms": 1742,
+            "uptimeSample": 2960,
+            "latencySample": 2956,
+            "requests": 2985,
+            "servedRequests": 2956
           },
           "fields": [
             "address",
@@ -10255,11 +10255,11 @@
           "health": {
             "window": "30d",
             "uptimePct": 99.79016087666123,
-            "latencyP50Ms": 5912,
+            "latencyP50Ms": 5913,
             "uptimeSample": 4289,
-            "latencySample": 5663,
-            "requests": 5676,
-            "servedRequests": 5663
+            "latencySample": 5667,
+            "requests": 5680,
+            "servedRequests": 5667
           },
           "fields": [
             "coverImage",
@@ -10465,9 +10465,9 @@
             "uptimePct": 98.0389370470371,
             "latencyP50Ms": 2082,
             "uptimeSample": 7037,
-            "latencySample": 14950,
-            "requests": 15135,
-            "servedRequests": 14950
+            "latencySample": 14968,
+            "requests": 15154,
+            "servedRequests": 14968
           }
         },
         {
@@ -10488,9 +10488,9 @@
             "uptimePct": 99.23511649493015,
             "latencyP50Ms": 3170,
             "uptimeSample": 85111,
-            "latencySample": 94554,
-            "requests": 95328,
-            "servedRequests": 94554
+            "latencySample": 94557,
+            "requests": 95331,
+            "servedRequests": 94557
           },
           "fields": [
             "authorId",
@@ -10747,12 +10747,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.8866754145294,
-            "latencyP50Ms": 2867,
-            "uptimeSample": 100596,
-            "latencySample": 104387,
-            "requests": 104506,
-            "servedRequests": 104387
+            "uptimePct": 99.88686211071634,
+            "latencyP50Ms": 2868,
+            "uptimeSample": 100762,
+            "latencySample": 104553,
+            "requests": 104672,
+            "servedRequests": 104553
           },
           "fields": [
             "attributes",
@@ -10917,12 +10917,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.50848044305988,
+            "uptimePct": 99.5085995085995,
             "latencyP50Ms": 3267,
-            "uptimeSample": 57780,
-            "latencySample": 86073,
-            "requests": 92240,
-            "servedRequests": 86073
+            "uptimeSample": 57794,
+            "latencySample": 86087,
+            "requests": 92254,
+            "servedRequests": 86087
           },
           "fields": [
             "about",
@@ -11079,11 +11079,11 @@
           "health": {
             "window": "30d",
             "uptimePct": 99.93346640053227,
-            "latencyP50Ms": 3434,
+            "latencyP50Ms": 3433,
             "uptimeSample": 1503,
-            "latencySample": 2353,
-            "requests": 2359,
-            "servedRequests": 2353
+            "latencySample": 2358,
+            "requests": 2364,
+            "servedRequests": 2358
           },
           "fields": [
             "id",
@@ -11265,12 +11265,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 98.9844146713019,
-            "latencyP50Ms": 2122,
-            "uptimeSample": 76803,
-            "latencySample": 78285,
-            "requests": 79089,
-            "servedRequests": 78285
+            "uptimePct": 98.98910349101425,
+            "latencyP50Ms": 2111,
+            "uptimeSample": 77456,
+            "latencySample": 78938,
+            "requests": 79745,
+            "servedRequests": 78938
           }
         },
         {
@@ -11288,12 +11288,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 84.75975975975976,
-            "latencyP50Ms": 2893,
-            "uptimeSample": 5328,
-            "latencySample": 4536,
-            "requests": 5359,
-            "servedRequests": 4536
+            "uptimePct": 84.7495779403489,
+            "latencyP50Ms": 2894,
+            "uptimeSample": 5331,
+            "latencySample": 4538,
+            "requests": 5362,
+            "servedRequests": 4538
           }
         },
         {
@@ -11311,12 +11311,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.94062604104731,
+            "uptimePct": 99.9406876686879,
             "latencyP50Ms": 2143,
-            "uptimeSample": 1185705,
-            "latencySample": 1186630,
-            "requests": 1187350,
-            "servedRequests": 1186630
+            "uptimeSample": 1185251,
+            "latencySample": 1186179,
+            "requests": 1186898,
+            "servedRequests": 1186179
           },
           "fields": [
             "authorId",
@@ -11354,11 +11354,11 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 28.807339449541285,
+            "uptimePct": 28.860294117647058,
             "latencyP50Ms": 2619,
-            "uptimeSample": 545,
+            "uptimeSample": 544,
             "latencySample": 164,
-            "requests": 639,
+            "requests": 638,
             "servedRequests": 164
           },
           "fields": [
@@ -11394,12 +11394,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 85.6896551724138,
-            "latencyP50Ms": 12734,
-            "uptimeSample": 580,
-            "latencySample": 508,
-            "requests": 607,
-            "servedRequests": 508
+            "uptimePct": 85.66493955094991,
+            "latencyP50Ms": 12808,
+            "uptimeSample": 579,
+            "latencySample": 507,
+            "requests": 606,
+            "servedRequests": 507
           },
           "fields": [
             "authorId",
@@ -11464,12 +11464,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.86074039688987,
+            "uptimePct": 99.86072423398329,
             "latencyP50Ms": 4115,
-            "uptimeSample": 68936,
-            "latencySample": 75744,
-            "requests": 75858,
-            "servedRequests": 75744
+            "uptimeSample": 68928,
+            "latencySample": 75746,
+            "requests": 75860,
+            "servedRequests": 75746
           },
           "fields": [
             "author",
@@ -11604,12 +11604,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.81416477390047,
+            "uptimePct": 99.81412639405204,
             "latencyP50Ms": 7276,
-            "uptimeSample": 4843,
-            "latencySample": 5894,
-            "requests": 5916,
-            "servedRequests": 5894
+            "uptimeSample": 4842,
+            "latencySample": 5893,
+            "requests": 5915,
+            "servedRequests": 5893
           },
           "fields": [
             "durationSeconds",
@@ -11687,12 +11687,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.38670196957825,
-            "latencyP50Ms": 3123,
-            "uptimeSample": 74026,
-            "latencySample": 81266,
-            "requests": 82288,
-            "servedRequests": 81266
+            "uptimePct": 99.38608090239362,
+            "latencyP50Ms": 3124,
+            "uptimeSample": 74114,
+            "latencySample": 81353,
+            "requests": 82376,
+            "servedRequests": 81353
           },
           "fields": [
             "about",
@@ -11728,12 +11728,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 98.97810218978103,
-            "latencyP50Ms": 3432,
-            "uptimeSample": 685,
-            "latencySample": 695,
-            "requests": 1002,
-            "servedRequests": 695
+            "uptimePct": 98.9795918367347,
+            "latencyP50Ms": 3431,
+            "uptimeSample": 686,
+            "latencySample": 696,
+            "requests": 1003,
+            "servedRequests": 696
           },
           "fields": [
             "about",
@@ -11905,12 +11905,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 97.07428879600917,
-            "latencyP50Ms": 1516,
-            "uptimeSample": 7417,
-            "latencySample": 17510,
-            "requests": 17742,
-            "servedRequests": 17510
+            "uptimePct": 97.10666666666667,
+            "latencyP50Ms": 1517,
+            "uptimeSample": 7500,
+            "latencySample": 17664,
+            "requests": 17896,
+            "servedRequests": 17664
           }
         },
         {
@@ -11928,12 +11928,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 90.56050698408554,
+            "uptimePct": 90.56017089959649,
             "latencyP50Ms": 3974,
-            "uptimeSample": 84263,
-            "latencySample": 91163,
-            "requests": 101386,
-            "servedRequests": 91163
+            "uptimeSample": 84260,
+            "latencySample": 91160,
+            "requests": 101383,
+            "servedRequests": 91160
           },
           "fields": [
             "author",
@@ -11967,12 +11967,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.74024747331633,
+            "uptimePct": 99.73992197659298,
             "latencyP50Ms": 3996,
-            "uptimeSample": 42348,
-            "latencySample": 46198,
-            "requests": 46323,
-            "servedRequests": 46198
+            "uptimeSample": 42295,
+            "latencySample": 46145,
+            "requests": 46270,
+            "servedRequests": 46145
           },
           "fields": [
             "author",
@@ -12112,12 +12112,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.75168422870962,
-            "latencyP50Ms": 2529,
-            "uptimeSample": 370496,
-            "latencySample": 378227,
-            "requests": 379155,
-            "servedRequests": 378227
+            "uptimePct": 99.75142035869962,
+            "latencyP50Ms": 2530,
+            "uptimeSample": 370505,
+            "latencySample": 378246,
+            "requests": 379175,
+            "servedRequests": 378246
           },
           "fields": [
             "authorId",
@@ -12153,12 +12153,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.85785358919688,
-            "latencyP50Ms": 3157,
-            "uptimeSample": 1407,
-            "latencySample": 1468,
-            "requests": 1472,
-            "servedRequests": 1468
+            "uptimePct": 99.85795454545455,
+            "latencyP50Ms": 3152,
+            "uptimeSample": 1408,
+            "latencySample": 1469,
+            "requests": 1473,
+            "servedRequests": 1469
           },
           "fields": [
             "authorId",
@@ -12263,12 +12263,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 97.45311870882628,
+            "uptimePct": 97.45316234483822,
             "latencyP50Ms": 286,
-            "uptimeSample": 116731,
-            "latencySample": 119466,
-            "requests": 122440,
-            "servedRequests": 119466
+            "uptimeSample": 116733,
+            "latencySample": 119475,
+            "requests": 122449,
+            "servedRequests": 119475
           },
           "fields": [
             "category",
@@ -12482,12 +12482,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 97.95401050153902,
-            "latencyP50Ms": 20447,
-            "uptimeSample": 22092,
-            "latencySample": 26063,
-            "requests": 26550,
-            "servedRequests": 26063
+            "uptimePct": 97.94881103648575,
+            "latencyP50Ms": 20459,
+            "uptimeSample": 22036,
+            "latencySample": 26025,
+            "requests": 26513,
+            "servedRequests": 26025
           },
           "fields": [
             "albumPreview",
@@ -12714,9 +12714,9 @@
             "uptimePct": 99.89837398373983,
             "latencyP50Ms": 3065,
             "uptimeSample": 1968,
-            "latencySample": 3235,
-            "requests": 3239,
-            "servedRequests": 3235
+            "latencySample": 3237,
+            "requests": 3241,
+            "servedRequests": 3237
           },
           "fields": [
             "author",
@@ -14537,12 +14537,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 83.34550980449458,
-            "latencyP50Ms": 18083,
-            "uptimeSample": 34219,
-            "latencySample": 32418,
-            "requests": 38425,
-            "servedRequests": 32418
+            "uptimePct": 83.34258907432847,
+            "latencyP50Ms": 18079,
+            "uptimeSample": 34213,
+            "latencySample": 32433,
+            "requests": 38440,
+            "servedRequests": 32433
           },
           "fields": [
             "answer",
@@ -14793,12 +14793,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 95.06581421587063,
+            "uptimePct": 95.06261046139961,
             "latencyP50Ms": 2424,
-            "uptimeSample": 26590,
-            "latencySample": 35316,
-            "requests": 36936,
-            "servedRequests": 35316
+            "uptimeSample": 26593,
+            "latencySample": 35319,
+            "requests": 36940,
+            "servedRequests": 35319
           },
           "fields": [
             "query",
@@ -14821,12 +14821,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 98.2462212991808,
+            "uptimePct": 98.24601892453266,
             "latencyP50Ms": 5009,
-            "uptimeSample": 8667,
-            "latencySample": 8969,
-            "requests": 9134,
-            "servedRequests": 8969
+            "uptimeSample": 8666,
+            "latencySample": 8968,
+            "requests": 9133,
+            "servedRequests": 8968
           },
           "fields": [
             "query",
@@ -15368,12 +15368,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 98.86558954967343,
-            "latencyP50Ms": 1445,
-            "uptimeSample": 5818,
-            "latencySample": 6389,
-            "requests": 6455,
-            "servedRequests": 6389
+            "uptimePct": 98.86870071991773,
+            "latencyP50Ms": 1434,
+            "uptimeSample": 5834,
+            "latencySample": 6422,
+            "requests": 6488,
+            "servedRequests": 6422
           }
         },
         {
@@ -15391,12 +15391,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.33375924066807,
-            "latencyP50Ms": 1201,
-            "uptimeSample": 10957,
-            "latencySample": 16135,
-            "requests": 16353,
-            "servedRequests": 16135
+            "uptimePct": 99.3361222262641,
+            "latencyP50Ms": 1202,
+            "uptimeSample": 10996,
+            "latencySample": 16218,
+            "requests": 16436,
+            "servedRequests": 16218
           }
         },
         {
@@ -15414,12 +15414,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 97.20704683567614,
+            "uptimePct": 97.20643236854627,
             "latencyP50Ms": 700,
-            "uptimeSample": 195492,
-            "latencySample": 220492,
-            "requests": 228017,
-            "servedRequests": 220492
+            "uptimeSample": 195449,
+            "latencySample": 220450,
+            "requests": 227975,
+            "servedRequests": 220450
           },
           "fields": [
             "createdUtc",
@@ -15446,12 +15446,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.94956088298125,
+            "uptimePct": 99.94955040508057,
             "latencyP50Ms": 1276,
-            "uptimeSample": 33704,
-            "latencySample": 46016,
-            "requests": 46037,
-            "servedRequests": 46016
+            "uptimeSample": 33697,
+            "latencySample": 46030,
+            "requests": 46051,
+            "servedRequests": 46030
           },
           "fields": [
             "image",
@@ -15828,12 +15828,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 96.85446193511822,
-            "latencyP50Ms": 8360,
-            "uptimeSample": 1580906,
-            "latencySample": 1773522,
-            "requests": 1856926,
-            "servedRequests": 1773522
+            "uptimePct": 96.85621470641811,
+            "latencyP50Ms": 8358,
+            "uptimeSample": 1581024,
+            "latencySample": 1773840,
+            "requests": 1857220,
+            "servedRequests": 1773840
           },
           "fields": [
             "link",
@@ -15892,12 +15892,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.9254765810792,
+            "uptimePct": 99.92547203166293,
             "latencyP50Ms": 1262,
-            "uptimeSample": 393165,
-            "latencySample": 476758,
-            "requests": 477083,
-            "servedRequests": 476758
+            "uptimeSample": 393141,
+            "latencySample": 476748,
+            "requests": 477073,
+            "servedRequests": 476748
           },
           "fields": [
             "link",
@@ -16197,12 +16197,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 88.68446638246952,
-            "latencyP50Ms": 1143,
-            "uptimeSample": 13371,
-            "latencySample": 14506,
-            "requests": 16522,
-            "servedRequests": 14506
+            "uptimePct": 88.69207772795217,
+            "latencyP50Ms": 1144,
+            "uptimeSample": 13380,
+            "latencySample": 14520,
+            "requests": 16538,
+            "servedRequests": 14520
           },
           "fields": [
             "geo",
@@ -16665,9 +16665,9 @@
             "uptimePct": 99.87141020145735,
             "latencyP50Ms": 844,
             "uptimeSample": 6999,
-            "latencySample": 8479,
-            "requests": 8505,
-            "servedRequests": 8479
+            "latencySample": 8494,
+            "requests": 8520,
+            "servedRequests": 8494
           }
         },
         {
@@ -16875,11 +16875,11 @@
           "health": {
             "window": "30d",
             "uptimePct": 98.52104664391354,
-            "latencyP50Ms": 9102,
+            "latencyP50Ms": 8990,
             "uptimeSample": 879,
-            "latencySample": 1074,
-            "requests": 1092,
-            "servedRequests": 1074
+            "latencySample": 1086,
+            "requests": 1104,
+            "servedRequests": 1086
           },
           "fields": [
             "advertiser",
@@ -17625,12 +17625,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.7129971299713,
-            "latencyP50Ms": 395,
-            "uptimeSample": 2439,
-            "latencySample": 2847,
-            "requests": 2854,
-            "servedRequests": 2847
+            "uptimePct": 99.71311475409836,
+            "latencyP50Ms": 394,
+            "uptimeSample": 2440,
+            "latencySample": 2852,
+            "requests": 2859,
+            "servedRequests": 2852
           },
           "fields": [
             "author",
@@ -18487,12 +18487,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.95495833646123,
-            "latencyP50Ms": 1145,
-            "uptimeSample": 13321,
-            "latencySample": 13330,
-            "requests": 13336,
-            "servedRequests": 13330
+            "uptimePct": 99.95495157294091,
+            "latencyP50Ms": 1146,
+            "uptimeSample": 13319,
+            "latencySample": 13328,
+            "requests": 13334,
+            "servedRequests": 13328
           },
           "fields": [
             "avatarUrl",
@@ -18774,9 +18774,9 @@
             "uptimePct": 99.93974693713596,
             "latencyP50Ms": 643,
             "uptimeSample": 4979,
-            "latencySample": 7270,
-            "requests": 7279,
-            "servedRequests": 7270
+            "latencySample": 7271,
+            "requests": 7280,
+            "servedRequests": 7271
           },
           "fields": [
             "author",
@@ -19120,12 +19120,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 98.34024896265561,
-            "latencyP50Ms": 2387,
-            "uptimeSample": 482,
-            "latencySample": 529,
-            "requests": 537,
-            "servedRequests": 529
+            "uptimePct": 98.27213822894169,
+            "latencyP50Ms": 2388,
+            "uptimeSample": 463,
+            "latencySample": 510,
+            "requests": 518,
+            "servedRequests": 510
           },
           "fields": [
             "handle",
@@ -19250,9 +19250,9 @@
             "uptimePct": 99.67873206254016,
             "latencyP50Ms": 2961,
             "uptimeSample": 4669,
-            "latencySample": 5329,
-            "requests": 5356,
-            "servedRequests": 5329
+            "latencySample": 5337,
+            "requests": 5364,
+            "servedRequests": 5337
           },
           "fields": [
             "handle",
@@ -19281,12 +19281,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 97.42069374444115,
+            "uptimePct": 97.41801454221695,
             "latencyP50Ms": 2795,
-            "uptimeSample": 6746,
-            "latencySample": 6611,
-            "requests": 6785,
-            "servedRequests": 6611
+            "uptimeSample": 6739,
+            "latencySample": 6608,
+            "requests": 6782,
+            "servedRequests": 6608
           },
           "fields": [
             "handle",
@@ -19435,12 +19435,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 98.53304867995519,
-            "latencyP50Ms": 7659,
-            "uptimeSample": 47309,
-            "latencySample": 63561,
-            "requests": 64492,
-            "servedRequests": 63561
+            "uptimePct": 98.53351365057898,
+            "latencyP50Ms": 7660,
+            "uptimeSample": 47324,
+            "latencySample": 63591,
+            "requests": 64522,
+            "servedRequests": 63591
           },
           "fields": [
             "avatarUrl",
@@ -19518,12 +19518,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 95.92799131704031,
-            "latencyP50Ms": 5944,
-            "uptimeSample": 26719,
-            "latencySample": 31315,
-            "requests": 32615,
-            "servedRequests": 31315
+            "uptimePct": 95.93027605296626,
+            "latencyP50Ms": 5945,
+            "uptimeSample": 26734,
+            "latencySample": 31343,
+            "requests": 32643,
+            "servedRequests": 31343
           },
           "fields": [
             "audioId",
@@ -19879,12 +19879,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.38347718865597,
-            "latencyP50Ms": 5530,
-            "uptimeSample": 811,
-            "latencySample": 2035,
-            "requests": 2079,
-            "servedRequests": 2035
+            "uptimePct": 99.38574938574939,
+            "latencyP50Ms": 5539,
+            "uptimeSample": 814,
+            "latencySample": 2038,
+            "requests": 2082,
+            "servedRequests": 2038
           },
           "fields": [
             "altText",
@@ -20090,12 +20090,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 98.65956893726195,
-            "latencyP50Ms": 6908,
-            "uptimeSample": 88479,
-            "latencySample": 101699,
-            "requests": 113543,
-            "servedRequests": 101699
+            "uptimePct": 98.65872675088703,
+            "latencyP50Ms": 6912,
+            "uptimeSample": 88498,
+            "latencySample": 101809,
+            "requests": 113664,
+            "servedRequests": 101809
           },
           "fields": [
             "id",
@@ -20119,12 +20119,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.28680590932247,
-            "latencyP50Ms": 2044,
-            "uptimeSample": 1963,
-            "latencySample": 2276,
-            "requests": 2904,
-            "servedRequests": 2276
+            "uptimePct": 99.28716904276986,
+            "latencyP50Ms": 2045,
+            "uptimeSample": 1964,
+            "latencySample": 2277,
+            "requests": 2906,
+            "servedRequests": 2277
           },
           "fields": [
             "durationSeconds",
@@ -20149,12 +20149,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 93.92265193370166,
-            "latencyP50Ms": 13857,
-            "uptimeSample": 543,
-            "latencySample": 517,
-            "requests": 598,
-            "servedRequests": 517
+            "uptimePct": 93.93382352941177,
+            "latencyP50Ms": 13863,
+            "uptimeSample": 544,
+            "latencySample": 518,
+            "requests": 599,
+            "servedRequests": 518
           },
           "fields": [
             "id",
@@ -20183,36 +20183,21 @@
         "from": {
           "model": "flat",
           "unit": "request",
-          "maxUsd": 0.00044,
-          "maxPer1kUsd": 0.44
+          "maxUsd": 0.00045,
+          "maxPer1kUsd": 0.45,
+          "addons": [
+            {
+              "id": "hosting",
+              "label": "hosted MP4 link",
+              "field": "hostVideo",
+              "usd": 0.0045
+            }
+          ]
         },
         "failoverMaxUsd": 0.00638,
         "failoverMaxPer1kUsd": 6.38
       },
       "lanes": [
-        {
-          "pricing": {
-            "model": "flat",
-            "unit": "request",
-            "maxUsd": 0.00044,
-            "maxPer1kUsd": 0.44
-          },
-          "source": {
-            "id": "anonymous-giraffe-5e3cbaa1",
-            "name": "Giraffe",
-            "kind": "anonymous",
-            "artworkKey": "giraffe"
-          },
-          "health": {
-            "window": "30d",
-            "uptimePct": 98.19547098600408,
-            "latencyP50Ms": 1710,
-            "uptimeSample": 25436,
-            "latencySample": 44367,
-            "requests": 45182,
-            "servedRequests": 44367
-          }
-        },
         {
           "pricing": {
             "model": "flat",
@@ -20236,12 +20221,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 83.54978354978356,
+            "uptimePct": 83.5515489733133,
             "latencyP50Ms": 2273,
-            "uptimeSample": 27951,
-            "latencySample": 54455,
-            "requests": 62649,
-            "servedRequests": 54455
+            "uptimeSample": 27954,
+            "latencySample": 54458,
+            "requests": 62652,
+            "servedRequests": 54458
           },
           "fields": [
             "altText",
@@ -20296,12 +20281,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 97.03325668779092,
+            "uptimePct": 97.03180013746861,
             "latencyP50Ms": 2214,
-            "uptimeSample": 71324,
-            "latencySample": 79593,
-            "requests": 82025,
-            "servedRequests": 79593
+            "uptimeSample": 71289,
+            "latencySample": 79558,
+            "requests": 81990,
+            "servedRequests": 79558
           },
           "fields": [
             "altText",
@@ -20409,12 +20394,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.5684116028968,
+            "uptimePct": 99.56855839898274,
             "latencyP50Ms": 1256,
-            "uptimeSample": 382077,
-            "latencySample": 397472,
-            "requests": 399229,
-            "servedRequests": 397472
+            "uptimeSample": 382207,
+            "latencySample": 397712,
+            "requests": 399469,
+            "servedRequests": 397712
           },
           "fields": [
             "audioId",
@@ -20473,11 +20458,11 @@
           "health": {
             "window": "30d",
             "uptimePct": 97.91137454134913,
-            "latencyP50Ms": 4966,
+            "latencyP50Ms": 4967,
             "uptimeSample": 3543,
-            "latencySample": 4435,
-            "requests": 4534,
-            "servedRequests": 4435
+            "latencySample": 4445,
+            "requests": 4544,
+            "servedRequests": 4445
           },
           "fields": [
             "audioId",
@@ -20533,12 +20518,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 97.78267307067279,
-            "latencyP50Ms": 2450,
-            "uptimeSample": 27691,
-            "latencySample": 28816,
-            "requests": 29434,
-            "servedRequests": 28816
+            "uptimePct": 97.78607145445322,
+            "latencyP50Ms": 2445,
+            "uptimeSample": 27598,
+            "latencySample": 28726,
+            "requests": 29341,
+            "servedRequests": 28726
           },
           "fields": [
             "audioId",
@@ -20616,12 +20601,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 97.86546833309929,
-            "latencyP50Ms": 1743,
-            "uptimeSample": 7121,
-            "latencySample": 14351,
-            "requests": 14543,
-            "servedRequests": 14351
+            "uptimePct": 97.86846164633292,
+            "latencyP50Ms": 1745,
+            "uptimeSample": 7131,
+            "latencySample": 14532,
+            "requests": 14724,
+            "servedRequests": 14532
           }
         },
         {
@@ -20662,12 +20647,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 98.08913430599698,
+            "uptimePct": 98.08704462319845,
             "latencyP50Ms": 1621,
-            "uptimeSample": 456547,
-            "latencySample": 483343,
-            "requests": 492406,
-            "servedRequests": 483343
+            "uptimeSample": 455996,
+            "latencySample": 482806,
+            "requests": 491870,
+            "servedRequests": 482806
           },
           "fields": [
             "author",
@@ -20733,12 +20718,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 98.83978483282354,
-            "latencyP50Ms": 1359,
-            "uptimeSample": 37924,
-            "latencySample": 43656,
-            "requests": 48564,
-            "servedRequests": 43656
+            "uptimePct": 98.83963184683141,
+            "latencyP50Ms": 1358,
+            "uptimeSample": 37919,
+            "latencySample": 43690,
+            "requests": 48578,
+            "servedRequests": 43690
           },
           "fields": [
             "author",
@@ -20937,12 +20922,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.61331146004218,
+            "uptimePct": 99.6135831381733,
             "latencyP50Ms": 1064,
-            "uptimeSample": 8534,
-            "latencySample": 20596,
-            "requests": 20694,
-            "servedRequests": 20596
+            "uptimeSample": 8540,
+            "latencySample": 20602,
+            "requests": 20700,
+            "servedRequests": 20602
           },
           "fields": [
             "avatarUrl",
@@ -21045,36 +21030,13 @@
         "from": {
           "model": "flat",
           "unit": "request",
-          "maxUsd": 0.00044,
-          "maxPer1kUsd": 0.44
+          "maxUsd": 0.00045,
+          "maxPer1kUsd": 0.45
         },
         "failoverMaxUsd": 0.0024,
         "failoverMaxPer1kUsd": 2.4
       },
       "lanes": [
-        {
-          "pricing": {
-            "model": "flat",
-            "unit": "request",
-            "maxUsd": 0.00044,
-            "maxPer1kUsd": 0.44
-          },
-          "source": {
-            "id": "anonymous-giraffe-5e3cbaa1",
-            "name": "Giraffe",
-            "kind": "anonymous",
-            "artworkKey": "giraffe"
-          },
-          "health": {
-            "window": "30d",
-            "uptimePct": 99.29634097305991,
-            "latencyP50Ms": 2578,
-            "uptimeSample": 14922,
-            "latencySample": 34289,
-            "requests": 34444,
-            "servedRequests": 34289
-          }
-        },
         {
           "pricing": {
             "model": "flat",
@@ -21091,11 +21053,11 @@
           "health": {
             "window": "30d",
             "uptimePct": 97.76403118757652,
-            "latencyP50Ms": 1538,
+            "latencyP50Ms": 1536,
             "uptimeSample": 15519,
-            "latencySample": 33541,
-            "requests": 34332,
-            "servedRequests": 33541
+            "latencySample": 33612,
+            "requests": 34403,
+            "servedRequests": 33612
           }
         },
         {
@@ -21154,9 +21116,9 @@
             "uptimePct": 99.8696558915537,
             "latencyP50Ms": 645,
             "uptimeSample": 7672,
-            "latencySample": 11487,
-            "requests": 11508,
-            "servedRequests": 11487
+            "latencySample": 11488,
+            "requests": 11509,
+            "servedRequests": 11488
           },
           "fields": [
             "avatarUrl",
@@ -21193,12 +21155,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.62561804615798,
+            "uptimePct": 99.62537146711067,
             "latencyP50Ms": 1151,
-            "uptimeSample": 379826,
-            "latencySample": 381042,
-            "requests": 382464,
-            "servedRequests": 381042
+            "uptimeSample": 379576,
+            "latencySample": 380794,
+            "requests": 382216,
+            "servedRequests": 380794
           },
           "fields": [
             "avatarUrl",
@@ -21494,12 +21456,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 96.6757364249379,
+            "uptimePct": 96.67671929513334,
             "latencyP50Ms": 1536,
-            "uptimeSample": 33812,
-            "latencySample": 55824,
-            "requests": 57104,
-            "servedRequests": 55824
+            "uptimeSample": 33822,
+            "latencySample": 55844,
+            "requests": 57124,
+            "servedRequests": 55844
           }
         },
         {
@@ -21543,9 +21505,9 @@
             "uptimePct": 99.85381282725992,
             "latencyP50Ms": 729,
             "uptimeSample": 37623,
-            "latencySample": 69190,
-            "requests": 69300,
-            "servedRequests": 69190
+            "latencySample": 69210,
+            "requests": 69320,
+            "servedRequests": 69210
           },
           "fields": [
             "bio",
@@ -21579,12 +21541,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.57620178103068,
-            "latencyP50Ms": 1293,
-            "uptimeSample": 482305,
-            "latencySample": 505407,
-            "requests": 507508,
-            "servedRequests": 505407
+            "uptimePct": 99.57619826622793,
+            "latencyP50Ms": 1294,
+            "uptimeSample": 482301,
+            "latencySample": 508983,
+            "requests": 511085,
+            "servedRequests": 508983
           },
           "fields": [
             "bio",
@@ -21621,9 +21583,9 @@
             "uptimePct": 99.82062780269058,
             "latencyP50Ms": 4397,
             "uptimeSample": 6690,
-            "latencySample": 6707,
-            "requests": 6720,
-            "servedRequests": 6707
+            "latencySample": 6708,
+            "requests": 6721,
+            "servedRequests": 6708
           },
           "fields": [
             "bio",
@@ -21854,12 +21816,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 95.09663518880306,
+            "uptimePct": 95.09725962977214,
             "latencyP50Ms": 7940,
-            "uptimeSample": 233921,
-            "latencySample": 301467,
-            "requests": 315694,
-            "servedRequests": 301467
+            "uptimeSample": 233910,
+            "latencySample": 301515,
+            "requests": 315740,
+            "servedRequests": 301515
           },
           "fields": [
             "audioId",
@@ -21914,9 +21876,9 @@
             "uptimePct": 91.40698005119246,
             "latencyP50Ms": 7141,
             "uptimeSample": 24613,
-            "latencySample": 27212,
-            "requests": 29498,
-            "servedRequests": 27212
+            "latencySample": 27214,
+            "requests": 29500,
+            "servedRequests": 27214
           },
           "fields": [
             "audioId",
@@ -21996,12 +21958,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 91.08727214066785,
-            "latencyP50Ms": 3247,
-            "uptimeSample": 12398,
-            "latencySample": 23494,
-            "requests": 24851,
-            "servedRequests": 23494
+            "uptimePct": 90.98294723294724,
+            "latencyP50Ms": 3249,
+            "uptimeSample": 12432,
+            "latencySample": 23516,
+            "requests": 24895,
+            "servedRequests": 23516
           },
           "fields": [
             "handle",
@@ -22028,12 +21990,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 98.73139377537213,
+            "uptimePct": 98.73267995944576,
             "latencyP50Ms": 1708,
-            "uptimeSample": 5912,
-            "latencySample": 7620,
-            "requests": 7695,
-            "servedRequests": 7620
+            "uptimeSample": 5918,
+            "latencySample": 7628,
+            "requests": 7703,
+            "servedRequests": 7628
           },
           "fields": [
             "bio",
@@ -22379,12 +22341,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 98.65824019829742,
+            "uptimePct": 98.65813797781584,
             "latencyP50Ms": 12907,
-            "uptimeSample": 682611,
-            "latencySample": 718703,
-            "requests": 728312,
-            "servedRequests": 718703
+            "uptimeSample": 682559,
+            "latencySample": 718688,
+            "requests": 728297,
+            "servedRequests": 718688
           },
           "fields": [
             "avatarUrl",
@@ -22459,12 +22421,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 94.93586061650393,
+            "uptimePct": 94.93634536230496,
             "latencyP50Ms": 1627,
-            "uptimeSample": 10446,
-            "latencySample": 11641,
-            "requests": 12247,
-            "servedRequests": 11641
+            "uptimeSample": 10447,
+            "latencySample": 11642,
+            "requests": 12248,
+            "servedRequests": 11642
           },
           "fields": [
             "address",
@@ -22553,12 +22515,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 98.3219202094094,
+            "uptimePct": 98.32239071006332,
             "latencyP50Ms": 12285,
-            "uptimeSample": 42787,
-            "latencySample": 46447,
-            "requests": 47255,
-            "servedRequests": 46447
+            "uptimeSample": 42799,
+            "latencySample": 46468,
+            "requests": 47276,
+            "servedRequests": 46468
           },
           "fields": [
             "avatarUrl",
@@ -22760,9 +22722,9 @@
             "uptimePct": 79.35536044362291,
             "latencyP50Ms": 527,
             "uptimeSample": 8656,
-            "latencySample": 8151,
-            "requests": 9956,
-            "servedRequests": 8151
+            "latencySample": 8152,
+            "requests": 9957,
+            "servedRequests": 8152
           },
           "fields": [
             "avatarUrl",
@@ -22792,9 +22754,9 @@
             "uptimePct": 51.96078431372549,
             "latencyP50Ms": 2244,
             "uptimeSample": 612,
-            "latencySample": 1129,
-            "requests": 1455,
-            "servedRequests": 1129
+            "latencySample": 1130,
+            "requests": 1456,
+            "servedRequests": 1130
           },
           "fields": [
             "avatarUrl",
@@ -22824,9 +22786,9 @@
             "uptimePct": 100,
             "latencyP50Ms": 416,
             "uptimeSample": 281,
-            "latencySample": 1134,
-            "requests": 1165,
-            "servedRequests": 1134
+            "latencySample": 1135,
+            "requests": 1166,
+            "servedRequests": 1135
           },
           "fields": [
             "avatarUrl",
@@ -22945,12 +22907,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.79896130005027,
+            "uptimePct": 99.79954898521673,
             "latencyP50Ms": 1659,
-            "uptimeSample": 11938,
-            "latencySample": 12929,
-            "requests": 12956,
-            "servedRequests": 12929
+            "uptimeSample": 11973,
+            "latencySample": 12965,
+            "requests": 12992,
+            "servedRequests": 12965
           },
           "fields": [
             "audioId",
@@ -22992,12 +22954,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 98.67831194929664,
+            "uptimePct": 98.67790320086594,
             "latencyP50Ms": 1265,
-            "uptimeSample": 12938,
-            "latencySample": 12966,
-            "requests": 13139,
-            "servedRequests": 12966
+            "uptimeSample": 12934,
+            "latencySample": 12962,
+            "requests": 13135,
+            "servedRequests": 12962
           },
           "fields": [
             "audioId",
@@ -23112,11 +23074,11 @@
           "health": {
             "window": "30d",
             "uptimePct": 98.30508474576271,
-            "latencyP50Ms": 1583,
+            "latencyP50Ms": 1582,
             "uptimeSample": 118,
-            "latencySample": 3232,
-            "requests": 3239,
-            "servedRequests": 3232
+            "latencySample": 3248,
+            "requests": 3255,
+            "servedRequests": 3248
           },
           "fields": [
             "avatarUrl",
@@ -23181,12 +23143,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 93.71069182389937,
+            "uptimePct": 93.63057324840764,
             "latencyP50Ms": 3362,
-            "uptimeSample": 159,
-            "latencySample": 150,
-            "requests": 160,
-            "servedRequests": 150
+            "uptimeSample": 157,
+            "latencySample": 148,
+            "requests": 158,
+            "servedRequests": 148
           },
           "fields": [
             "avatarUrl",
@@ -23499,12 +23461,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 71.13138102096336,
+            "uptimePct": 71.14061750119981,
             "latencyP50Ms": 4009,
-            "uptimeSample": 6249,
-            "latencySample": 6413,
-            "requests": 8222,
-            "servedRequests": 6413
+            "uptimeSample": 6251,
+            "latencySample": 6415,
+            "requests": 8224,
+            "servedRequests": 6415
           },
           "fields": [
             "audioId",
@@ -23552,9 +23514,9 @@
             "uptimePct": 99.37564986788007,
             "latencyP50Ms": 5026,
             "uptimeSample": 419316,
-            "latencySample": 417807,
-            "requests": 420518,
-            "servedRequests": 417807
+            "latencySample": 417811,
+            "requests": 420522,
+            "servedRequests": 417811
           },
           "fields": [
             "audioId",
@@ -23601,12 +23563,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.23719578641482,
+            "uptimePct": 99.23710341487043,
             "latencyP50Ms": 5736,
-            "uptimeSample": 8259,
-            "latencySample": 8259,
-            "requests": 8322,
-            "servedRequests": 8259
+            "uptimeSample": 8258,
+            "latencySample": 8258,
+            "requests": 8321,
+            "servedRequests": 8258
           },
           "fields": [
             "audioId",
@@ -23733,11 +23695,11 @@
           "health": {
             "window": "30d",
             "uptimePct": 95.44618215271389,
-            "latencyP50Ms": 12894,
+            "latencyP50Ms": 12899,
             "uptimeSample": 2174,
-            "latencySample": 2512,
-            "requests": 2696,
-            "servedRequests": 2512
+            "latencySample": 2515,
+            "requests": 2699,
+            "servedRequests": 2515
           },
           "fields": [
             "avatarUrl",
@@ -23977,36 +23939,13 @@
         "from": {
           "model": "flat",
           "unit": "request",
-          "maxUsd": 0.0006,
-          "maxPer1kUsd": 0.6
+          "maxUsd": 0.00061,
+          "maxPer1kUsd": 0.61
         },
         "failoverMaxUsd": 0.0032,
         "failoverMaxPer1kUsd": 3.2
       },
       "lanes": [
-        {
-          "pricing": {
-            "model": "flat",
-            "unit": "request",
-            "maxUsd": 0.0006,
-            "maxPer1kUsd": 0.6
-          },
-          "source": {
-            "id": "anonymous-giraffe-5e3cbaa1",
-            "name": "Giraffe",
-            "kind": "anonymous",
-            "artworkKey": "giraffe"
-          },
-          "health": {
-            "window": "30d",
-            "uptimePct": 97.68225874420564,
-            "latencyP50Ms": 2352,
-            "uptimeSample": 14238,
-            "latencySample": 31264,
-            "requests": 31807,
-            "servedRequests": 31264
-          }
-        },
         {
           "pricing": {
             "model": "flat",
@@ -24022,12 +23961,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.5827163817472,
-            "latencyP50Ms": 1906,
-            "uptimeSample": 7429,
-            "latencySample": 18990,
-            "requests": 19109,
-            "servedRequests": 18990
+            "uptimePct": 99.55758144523395,
+            "latencyP50Ms": 1907,
+            "uptimeSample": 7459,
+            "latencySample": 19100,
+            "requests": 19221,
+            "servedRequests": 19100
           }
         },
         {
@@ -24045,11 +23984,11 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 98.12067260138477,
+            "uptimePct": 98.0929509817771,
             "latencyP50Ms": 2628,
-            "uptimeSample": 7077,
+            "uptimeSample": 7079,
             "latencySample": 8883,
-            "requests": 9058,
+            "requests": 9060,
             "servedRequests": 8883
           }
         },
@@ -24068,12 +24007,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 98.4882550694846,
+            "uptimePct": 98.48872635372102,
             "latencyP50Ms": 2226,
-            "uptimeSample": 373608,
-            "latencySample": 398475,
-            "requests": 404380,
-            "servedRequests": 398475
+            "uptimeSample": 373526,
+            "latencySample": 398435,
+            "requests": 404339,
+            "servedRequests": 398435
           },
           "fields": [
             "avatarUrl",
@@ -24118,12 +24057,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.78371410155411,
+            "uptimePct": 99.78369241347697,
             "latencyP50Ms": 2048,
-            "uptimeSample": 69815,
-            "latencySample": 74672,
-            "requests": 74832,
-            "servedRequests": 74672
+            "uptimeSample": 69808,
+            "latencySample": 74667,
+            "requests": 74827,
+            "servedRequests": 74667
           },
           "fields": [
             "avatarUrl",
@@ -24224,12 +24163,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 98.30646474515551,
-            "latencyP50Ms": 3899,
-            "uptimeSample": 6141,
-            "latencySample": 6441,
-            "requests": 6546,
-            "servedRequests": 6441
+            "uptimePct": 98.30204081632652,
+            "latencyP50Ms": 3898,
+            "uptimeSample": 6125,
+            "latencySample": 6425,
+            "requests": 6530,
+            "servedRequests": 6425
           },
           "fields": [
             "audioId",
@@ -24466,29 +24405,6 @@
             "maxPer1kUsd": 0.6
           },
           "source": {
-            "id": "anonymous-giraffe-5e3cbaa1",
-            "name": "Giraffe",
-            "kind": "anonymous",
-            "artworkKey": "giraffe"
-          },
-          "health": {
-            "window": "30d",
-            "uptimePct": 97.98238490848898,
-            "latencyP50Ms": 3883,
-            "uptimeSample": 16009,
-            "latencySample": 37743,
-            "requests": 38137,
-            "servedRequests": 37743
-          }
-        },
-        {
-          "pricing": {
-            "model": "flat",
-            "unit": "request",
-            "maxUsd": 0.0006,
-            "maxPer1kUsd": 0.6
-          },
-          "source": {
             "id": "anonymous-tiger-6f8f398d",
             "name": "Tiger",
             "kind": "anonymous",
@@ -24496,12 +24412,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 96.50182315405652,
-            "latencyP50Ms": 1747,
-            "uptimeSample": 17552,
-            "latencySample": 27412,
-            "requests": 28231,
-            "servedRequests": 27412
+            "uptimePct": 96.52114982775174,
+            "latencyP50Ms": 1735,
+            "uptimeSample": 17707,
+            "latencySample": 27717,
+            "requests": 28552,
+            "servedRequests": 27717
           }
         },
         {
@@ -24519,11 +24435,11 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 91.15479115479116,
+            "uptimePct": 91.12844964600491,
             "latencyP50Ms": 3197,
-            "uptimeSample": 6919,
+            "uptimeSample": 6921,
             "latencySample": 9887,
-            "requests": 10859,
+            "requests": 10861,
             "servedRequests": 9887
           }
         },
@@ -24542,12 +24458,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 96.04485970707915,
+            "uptimePct": 96.04223357858925,
             "latencyP50Ms": 3283,
-            "uptimeSample": 352655,
-            "latencySample": 387197,
-            "requests": 403430,
-            "servedRequests": 387197
+            "uptimeSample": 352421,
+            "latencySample": 386963,
+            "requests": 403198,
+            "servedRequests": 386963
           },
           "fields": [
             "avatarUrl",
@@ -24593,12 +24509,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 97.96912796060073,
-            "latencyP50Ms": 2739,
-            "uptimeSample": 172389,
-            "latencySample": 183539,
-            "requests": 187254,
-            "servedRequests": 183539
+            "uptimePct": 97.96906905513272,
+            "latencyP50Ms": 2740,
+            "uptimeSample": 172384,
+            "latencySample": 183534,
+            "requests": 187249,
+            "servedRequests": 183534
           },
           "fields": [
             "avatarUrl",
@@ -24648,9 +24564,9 @@
             "uptimePct": 98.75776397515529,
             "latencyP50Ms": 2470,
             "uptimeSample": 6923,
-            "latencySample": 21664,
-            "requests": 21948,
-            "servedRequests": 21664
+            "latencySample": 21702,
+            "requests": 21986,
+            "servedRequests": 21702
           },
           "fields": [
             "avatarUrl",
@@ -24758,9 +24674,9 @@
             "uptimePct": 98.838947578234,
             "latencyP50Ms": 3373,
             "uptimeSample": 20068,
-            "latencySample": 29037,
-            "requests": 29295,
-            "servedRequests": 29037
+            "latencySample": 29075,
+            "requests": 29333,
+            "servedRequests": 29075
           },
           "fields": [
             "avatarUrl",
@@ -25209,11 +25125,11 @@
           "health": {
             "window": "30d",
             "uptimePct": 100,
-            "latencyP50Ms": 2142,
-            "uptimeSample": 185,
-            "latencySample": 227,
-            "requests": 231,
-            "servedRequests": 227
+            "latencyP50Ms": 2141,
+            "uptimeSample": 189,
+            "latencySample": 231,
+            "requests": 235,
+            "servedRequests": 231
           },
           "fields": [
             "altText",
@@ -25437,9 +25353,9 @@
             "uptimePct": 99.0955800606953,
             "latencyP50Ms": 11846,
             "uptimeSample": 133124,
-            "latencySample": 139056,
-            "requests": 140264,
-            "servedRequests": 139056
+            "latencySample": 139068,
+            "requests": 140276,
+            "servedRequests": 139068
           },
           "fields": [
             "caption",
@@ -25862,11 +25778,11 @@
           "health": {
             "window": "30d",
             "uptimePct": 97.84172661870504,
-            "latencyP50Ms": 1639,
+            "latencyP50Ms": 1623,
             "uptimeSample": 139,
-            "latencySample": 603,
-            "requests": 629,
-            "servedRequests": 603
+            "latencySample": 615,
+            "requests": 641,
+            "servedRequests": 615
           }
         },
         {
@@ -26189,11 +26105,11 @@
           "health": {
             "window": "30d",
             "uptimePct": 100,
-            "latencyP50Ms": 1864,
-            "uptimeSample": 1047,
-            "latencySample": 1997,
-            "requests": 2000,
-            "servedRequests": 1997
+            "latencyP50Ms": 1852,
+            "uptimeSample": 1057,
+            "latencySample": 2078,
+            "requests": 2081,
+            "servedRequests": 2078
           }
         },
         {
@@ -26211,12 +26127,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 95.004095004095,
-            "latencyP50Ms": 1682,
-            "uptimeSample": 2442,
-            "latencySample": 3067,
-            "requests": 3216,
-            "servedRequests": 3067
+            "uptimePct": 95.02243982048144,
+            "latencyP50Ms": 1633,
+            "uptimeSample": 2451,
+            "latencySample": 3306,
+            "requests": 3455,
+            "servedRequests": 3306
           }
         },
         {
@@ -26499,12 +26415,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 80.46875,
-            "latencyP50Ms": 14632,
-            "uptimeSample": 4608,
-            "latencySample": 3847,
-            "requests": 4812,
-            "servedRequests": 3847
+            "uptimePct": 80.48198002605298,
+            "latencyP50Ms": 14625,
+            "uptimeSample": 4606,
+            "latencySample": 3846,
+            "requests": 4810,
+            "servedRequests": 3846
           },
           "fields": [
             "city",
@@ -26574,12 +26490,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 97.51591955110018,
+            "uptimePct": 97.51623274286075,
             "latencyP50Ms": 1513,
-            "uptimeSample": 15861,
-            "latencySample": 16355,
-            "requests": 16772,
-            "servedRequests": 16355
+            "uptimeSample": 15863,
+            "latencySample": 16368,
+            "requests": 16785,
+            "servedRequests": 16368
           },
           "fields": [
             "city",
@@ -26612,9 +26528,9 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.7316005085464,
-            "latencyP50Ms": 4967,
-            "uptimeSample": 7079,
+            "uptimePct": 99.73156258830178,
+            "latencyP50Ms": 4968,
+            "uptimeSample": 7078,
             "latencySample": 7367,
             "requests": 7386,
             "servedRequests": 7367
@@ -26683,12 +26599,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.43812333192864,
+            "uptimePct": 99.43788645306351,
             "latencyP50Ms": 2878,
-            "uptimeSample": 7119,
-            "latencySample": 8788,
-            "requests": 10277,
-            "servedRequests": 8788
+            "uptimeSample": 7116,
+            "latencySample": 8785,
+            "requests": 10274,
+            "servedRequests": 8785
           },
           "fields": [
             "articleImage",
@@ -26731,9 +26647,9 @@
             "uptimePct": 98.63834422657952,
             "latencyP50Ms": 1732,
             "uptimeSample": 5508,
-            "latencySample": 5734,
-            "requests": 5812,
-            "servedRequests": 5734
+            "latencySample": 5736,
+            "requests": 5814,
+            "servedRequests": 5736
           },
           "fields": [
             "articleImage",
@@ -26848,12 +26764,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 97.8,
+            "uptimePct": 97.8131212723658,
             "latencyP50Ms": 2963,
-            "uptimeSample": 500,
-            "latencySample": 564,
-            "requests": 575,
-            "servedRequests": 564
+            "uptimeSample": 503,
+            "latencySample": 567,
+            "requests": 578,
+            "servedRequests": 567
           }
         },
         {
@@ -26871,12 +26787,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 93.71428571428571,
-            "latencyP50Ms": 1471,
-            "uptimeSample": 525,
-            "latencySample": 536,
-            "requests": 570,
-            "servedRequests": 536
+            "uptimePct": 93.72623574144487,
+            "latencyP50Ms": 1469,
+            "uptimeSample": 526,
+            "latencySample": 537,
+            "requests": 571,
+            "servedRequests": 537
           }
         },
         {
@@ -26894,12 +26810,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 92.06076964045532,
+            "uptimePct": 92.05960934397227,
             "latencyP50Ms": 1178,
-            "uptimeSample": 110779,
-            "latencySample": 102680,
-            "requests": 111551,
-            "servedRequests": 102680
+            "uptimeSample": 110788,
+            "latencySample": 102688,
+            "requests": 111561,
+            "servedRequests": 102688
           },
           "fields": [
             "createdUtc",
@@ -26924,12 +26840,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 96.16982740251439,
-            "latencyP50Ms": 1758,
-            "uptimeSample": 18772,
-            "latencySample": 18178,
-            "requests": 30135,
-            "servedRequests": 18178
+            "uptimePct": 96.205393185855,
+            "latencyP50Ms": 1762,
+            "uptimeSample": 18579,
+            "latencySample": 18001,
+            "requests": 29944,
+            "servedRequests": 18001
           },
           "fields": [
             "createdUtc",
@@ -26984,12 +26900,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 98.98550724637681,
-            "latencyP50Ms": 1328,
-            "uptimeSample": 3450,
-            "latencySample": 3420,
-            "requests": 3455,
-            "servedRequests": 3420
+            "uptimePct": 98.9813736903376,
+            "latencyP50Ms": 1330,
+            "uptimeSample": 3436,
+            "latencySample": 3406,
+            "requests": 3441,
+            "servedRequests": 3406
           },
           "fields": [
             "createdUtc",
@@ -27276,9 +27192,9 @@
             "uptimePct": 99.8259465731655,
             "latencyP50Ms": 10490,
             "uptimeSample": 39643,
-            "latencySample": 50936,
-            "requests": 51020,
-            "servedRequests": 50936
+            "latencySample": 50938,
+            "requests": 51022,
+            "servedRequests": 50938
           },
           "fields": [
             "about",
@@ -27747,12 +27663,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.41120883913644,
+            "uptimePct": 99.41325606664252,
             "latencyP50Ms": 1434,
-            "uptimeSample": 41271,
-            "latencySample": 84811,
-            "requests": 85151,
-            "servedRequests": 84811
+            "uptimeSample": 41415,
+            "latencySample": 84957,
+            "requests": 85297,
+            "servedRequests": 84957
           }
         },
         {
@@ -27816,12 +27732,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 96.1707385185624,
+            "uptimePct": 96.16915001693194,
             "latencyP50Ms": 3315,
-            "uptimeSample": 118169,
-            "latencySample": 114447,
-            "requests": 120566,
-            "servedRequests": 114447
+            "uptimeSample": 118120,
+            "latencySample": 114398,
+            "requests": 120517,
+            "servedRequests": 114398
           },
           "fields": [
             "company",
@@ -28162,11 +28078,11 @@
           "health": {
             "window": "30d",
             "uptimePct": 100,
-            "latencyP50Ms": 1987,
+            "latencyP50Ms": 1990,
             "uptimeSample": 45,
-            "latencySample": 581,
-            "requests": 594,
-            "servedRequests": 581
+            "latencySample": 584,
+            "requests": 597,
+            "servedRequests": 584
           }
         },
         {
@@ -28187,9 +28103,9 @@
             "uptimePct": 99.48088123575589,
             "latencyP50Ms": 1366,
             "uptimeSample": 7898,
-            "latencySample": 9674,
-            "requests": 9898,
-            "servedRequests": 9674
+            "latencySample": 9676,
+            "requests": 9900,
+            "servedRequests": 9676
           },
           "fields": [
             "actor",
@@ -28290,12 +28206,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.86928104575163,
-            "latencyP50Ms": 4336,
-            "uptimeSample": 765,
-            "latencySample": 777,
-            "requests": 778,
-            "servedRequests": 777
+            "uptimePct": 99.86910994764398,
+            "latencyP50Ms": 4328,
+            "uptimeSample": 764,
+            "latencySample": 778,
+            "requests": 779,
+            "servedRequests": 778
           },
           "fields": [
             "actor",
@@ -28352,12 +28268,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.81634527089072,
+            "uptimePct": 99.81627778798456,
             "latencyP50Ms": 1348,
-            "uptimeSample": 5445,
-            "latencySample": 6565,
-            "requests": 6775,
-            "servedRequests": 6565
+            "uptimeSample": 5443,
+            "latencySample": 6563,
+            "requests": 6773,
+            "servedRequests": 6563
           },
           "fields": [
             "actor",
@@ -28526,12 +28442,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 95.91251256651056,
-            "latencyP50Ms": 4398,
-            "uptimeSample": 40783,
-            "latencySample": 61901,
-            "requests": 65475,
-            "servedRequests": 61901
+            "uptimePct": 95.83606477772112,
+            "latencyP50Ms": 4407,
+            "uptimeSample": 41187,
+            "latencySample": 62295,
+            "requests": 65925,
+            "servedRequests": 62295
           }
         },
         {
@@ -28549,12 +28465,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.38846407030496,
+            "uptimePct": 99.38846294267981,
             "latencyP50Ms": 1806,
-            "uptimeSample": 1084646,
-            "latencySample": 1137803,
-            "requests": 1147192,
-            "servedRequests": 1137803
+            "uptimeSample": 1084644,
+            "latencySample": 1137809,
+            "requests": 1147198,
+            "servedRequests": 1137809
           },
           "fields": [
             "about",
@@ -28648,11 +28564,11 @@
           "health": {
             "window": "30d",
             "uptimePct": 98.65707986916615,
-            "latencyP50Ms": 4539,
+            "latencyP50Ms": 4534,
             "uptimeSample": 69401,
-            "latencySample": 92469,
-            "requests": 93559,
-            "servedRequests": 92469
+            "latencySample": 92673,
+            "requests": 93766,
+            "servedRequests": 92673
           },
           "fields": [
             "about",
@@ -28727,11 +28643,11 @@
           "health": {
             "window": "30d",
             "uptimePct": 100,
-            "latencyP50Ms": 1277,
+            "latencyP50Ms": 1276,
             "uptimeSample": 2482,
-            "latencySample": 3417,
-            "requests": 3417,
-            "servedRequests": 3417
+            "latencySample": 3418,
+            "requests": 3418,
+            "servedRequests": 3418
           },
           "fields": [
             "about",
@@ -28934,9 +28850,9 @@
             "uptimePct": 99.34012066365007,
             "latencyP50Ms": 2565,
             "uptimeSample": 5304,
-            "latencySample": 6004,
-            "requests": 6083,
-            "servedRequests": 6004
+            "latencySample": 6005,
+            "requests": 6084,
+            "servedRequests": 6005
           },
           "fields": [
             "articleDescription",
@@ -29004,9 +28920,9 @@
             "uptimePct": 98.29957489372343,
             "latencyP50Ms": 2597,
             "uptimeSample": 7998,
-            "latencySample": 11371,
-            "requests": 11534,
-            "servedRequests": 11371
+            "latencySample": 11373,
+            "requests": 11536,
+            "servedRequests": 11373
           },
           "fields": [
             "articleDescription",
@@ -29174,9 +29090,9 @@
             "uptimePct": 99.76623376623377,
             "latencyP50Ms": 2400,
             "uptimeSample": 11550,
-            "latencySample": 16285,
-            "requests": 17126,
-            "servedRequests": 16285
+            "latencySample": 16286,
+            "requests": 17127,
+            "servedRequests": 16286
           },
           "fields": [
             "articleImage",
@@ -29222,9 +29138,9 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 96.6589861751152,
+            "uptimePct": 96.65860122133887,
             "latencyP50Ms": 2220,
-            "uptimeSample": 8680,
+            "uptimeSample": 8679,
             "latencySample": 10445,
             "requests": 10758,
             "servedRequests": 10445
@@ -29497,13 +29413,58 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 98.86666666666666,
-            "latencyP50Ms": 3721,
-            "uptimeSample": 4500,
-            "latencySample": 56431,
-            "requests": 56822,
-            "servedRequests": 56431
+            "uptimePct": 98.83975481611209,
+            "latencyP50Ms": 3726,
+            "uptimeSample": 4568,
+            "latencySample": 56647,
+            "requests": 57042,
+            "servedRequests": 56647
           }
+        },
+        {
+          "pricing": {
+            "model": "flat",
+            "unit": "request",
+            "maxUsd": 0.0008,
+            "maxPer1kUsd": 0.8
+          },
+          "source": {
+            "id": "anonymous-mongoose",
+            "name": "Mongoose",
+            "kind": "anonymous",
+            "artworkKey": "mongoose"
+          },
+          "health": {
+            "window": "30d",
+            "uptimePct": 47.78059196539166,
+            "latencyP50Ms": 8504,
+            "uptimeSample": 108182,
+            "latencySample": 63596,
+            "requests": 132156,
+            "servedRequests": 63596
+          },
+          "fields": [
+            "about",
+            "avatarUrl",
+            "company",
+            "companyName",
+            "companyUrl",
+            "connections",
+            "current",
+            "currentPosition",
+            "education",
+            "endDate",
+            "experience",
+            "followers",
+            "headline",
+            "location",
+            "name",
+            "position",
+            "publicIdentifier",
+            "school",
+            "schoolUrl",
+            "startDate"
+          ]
         },
         {
           "pricing": {
@@ -29520,12 +29481,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 93.79363940698231,
-            "latencyP50Ms": 8174,
-            "uptimeSample": 83640,
-            "latencySample": 187766,
-            "requests": 201861,
-            "servedRequests": 187766
+            "uptimePct": 93.78361865513399,
+            "latencyP50Ms": 8176,
+            "uptimeSample": 83473,
+            "latencySample": 187604,
+            "requests": 201694,
+            "servedRequests": 187604
           },
           "fields": [
             "about",
@@ -29563,12 +29524,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.72593353888318,
-            "latencyP50Ms": 6128,
-            "uptimeSample": 14595,
-            "latencySample": 20560,
-            "requests": 20632,
-            "servedRequests": 20560
+            "uptimePct": 99.72583961617546,
+            "latencyP50Ms": 6129,
+            "uptimeSample": 14590,
+            "latencySample": 20555,
+            "requests": 20627,
+            "servedRequests": 20555
           },
           "fields": [
             "about",
@@ -29603,51 +29564,6 @@
             "maxPer1kUsd": 0.8
           },
           "source": {
-            "id": "anonymous-mongoose",
-            "name": "Mongoose",
-            "kind": "anonymous",
-            "artworkKey": "mongoose"
-          },
-          "health": {
-            "window": "30d",
-            "uptimePct": 47.8152113716079,
-            "latencyP50Ms": 8504,
-            "uptimeSample": 108340,
-            "latencySample": 63689,
-            "requests": 132287,
-            "servedRequests": 63689
-          },
-          "fields": [
-            "about",
-            "avatarUrl",
-            "company",
-            "companyName",
-            "companyUrl",
-            "connections",
-            "current",
-            "currentPosition",
-            "education",
-            "endDate",
-            "experience",
-            "followers",
-            "headline",
-            "location",
-            "name",
-            "position",
-            "publicIdentifier",
-            "school",
-            "schoolUrl",
-            "startDate"
-          ]
-        },
-        {
-          "pricing": {
-            "model": "flat",
-            "unit": "request",
-            "maxUsd": 0.0008,
-            "maxPer1kUsd": 0.8
-          },
-          "source": {
             "id": "anonymous-chameleon-21ed4cb2",
             "name": "Chameleon",
             "kind": "anonymous",
@@ -29655,12 +29571,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 88.52635330354984,
-            "latencyP50Ms": 6995,
-            "uptimeSample": 157134,
-            "latencySample": 155747,
-            "requests": 232261,
-            "servedRequests": 155747
+            "uptimePct": 88.52322286951262,
+            "latencyP50Ms": 6999,
+            "uptimeSample": 157065,
+            "latencySample": 155694,
+            "requests": 232042,
+            "servedRequests": 155694
           },
           "fields": [
             "about",
@@ -29814,11 +29730,11 @@
           "health": {
             "window": "30d",
             "uptimePct": 99.52406134320465,
-            "latencyP50Ms": 762,
+            "latencyP50Ms": 764,
             "uptimeSample": 13237,
-            "latencySample": 16472,
-            "requests": 16719,
-            "servedRequests": 16472
+            "latencySample": 16528,
+            "requests": 16776,
+            "servedRequests": 16528
           },
           "fields": [
             "description",
@@ -30065,12 +29981,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 93.82139775414582,
+            "uptimePct": 93.8196752221358,
             "latencyP50Ms": 6365,
-            "uptimeSample": 339559,
-            "latencySample": 378427,
-            "requests": 405421,
-            "servedRequests": 378427
+            "uptimeSample": 339432,
+            "latencySample": 378345,
+            "requests": 405342,
+            "servedRequests": 378345
           },
           "fields": [
             "authorName",
@@ -30104,9 +30020,9 @@
             "uptimePct": 99.16490090988408,
             "latencyP50Ms": 2133,
             "uptimeSample": 32092,
-            "latencySample": 45438,
-            "requests": 46546,
-            "servedRequests": 45438
+            "latencySample": 45443,
+            "requests": 46551,
+            "servedRequests": 45443
           },
           "fields": [
             "authorName",
@@ -30137,12 +30053,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 97.27720632725386,
-            "latencyP50Ms": 1813,
-            "uptimeSample": 11569,
-            "latencySample": 14546,
-            "requests": 14890,
-            "servedRequests": 14546
+            "uptimePct": 97.27650008646032,
+            "latencyP50Ms": 1814,
+            "uptimeSample": 11566,
+            "latencySample": 14556,
+            "requests": 14900,
+            "servedRequests": 14556
           },
           "fields": [
             "authorName",
@@ -30240,9 +30156,9 @@
             "uptimePct": 98.52591535901094,
             "latencyP50Ms": 2972,
             "uptimeSample": 2103,
-            "latencySample": 7962,
-            "requests": 8010,
-            "servedRequests": 7962
+            "latencySample": 7966,
+            "requests": 8014,
+            "servedRequests": 7966
           }
         },
         {
@@ -30260,12 +30176,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 88.88953522191845,
-            "latencyP50Ms": 7342,
-            "uptimeSample": 17191,
-            "latencySample": 18882,
-            "requests": 21003,
-            "servedRequests": 18882
+            "uptimePct": 88.88888888888889,
+            "latencyP50Ms": 7343,
+            "uptimeSample": 17190,
+            "latencySample": 18897,
+            "requests": 21021,
+            "servedRequests": 18897
           },
           "fields": [
             "author",
@@ -30293,11 +30209,11 @@
           "health": {
             "window": "30d",
             "uptimePct": 94.97755143067748,
-            "latencyP50Ms": 3041,
+            "latencyP50Ms": 3040,
             "uptimeSample": 29846,
-            "latencySample": 32428,
-            "requests": 34175,
-            "servedRequests": 32428
+            "latencySample": 32438,
+            "requests": 34187,
+            "servedRequests": 32438
           },
           "fields": [
             "attachmentDescription",
@@ -30475,12 +30391,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.01760130986492,
-            "latencyP50Ms": 13392,
-            "uptimeSample": 4886,
-            "latencySample": 5897,
-            "requests": 5955,
-            "servedRequests": 5897
+            "uptimePct": 99.0159901599016,
+            "latencyP50Ms": 13407,
+            "uptimeSample": 4878,
+            "latencySample": 5889,
+            "requests": 5947,
+            "servedRequests": 5889
           },
           "fields": [
             "about",
@@ -30605,12 +30521,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 98.83351007423117,
-            "latencyP50Ms": 16198,
-            "uptimeSample": 943,
-            "latencySample": 1001,
-            "requests": 1013,
-            "servedRequests": 1001
+            "uptimePct": 98.840885142255,
+            "latencyP50Ms": 16172,
+            "uptimeSample": 949,
+            "latencySample": 1007,
+            "requests": 1019,
+            "servedRequests": 1007
           },
           "fields": [
             "about",
@@ -30685,12 +30601,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 87.67147379528667,
+            "uptimePct": 87.6693051890941,
             "latencyP50Ms": 1236,
-            "uptimeSample": 5686,
-            "latencySample": 6519,
-            "requests": 7310,
-            "servedRequests": 6519
+            "uptimeSample": 5685,
+            "latencySample": 6520,
+            "requests": 7311,
+            "servedRequests": 6520
           },
           "fields": [
             "handle",
@@ -30998,12 +30914,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 98.0866194168292,
+            "uptimePct": 98.0862439117222,
             "latencyP50Ms": 10404,
-            "uptimeSample": 168184,
-            "latencySample": 167938,
-            "requests": 171195,
-            "servedRequests": 167938
+            "uptimeSample": 168151,
+            "latencySample": 167905,
+            "requests": 171162,
+            "servedRequests": 167905
           },
           "fields": [
             "address",
@@ -31136,11 +31052,11 @@
           "health": {
             "window": "30d",
             "uptimePct": 94.73684210526316,
-            "latencyP50Ms": 1330,
+            "latencyP50Ms": 1338,
             "uptimeSample": 19,
-            "latencySample": 239,
-            "requests": 240,
-            "servedRequests": 239
+            "latencySample": 248,
+            "requests": 249,
+            "servedRequests": 248
           }
         },
         {
@@ -31158,12 +31074,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 98.77026200428178,
+            "uptimePct": 98.77012878599604,
             "latencyP50Ms": 2311,
-            "uptimeSample": 156944,
-            "latencySample": 258752,
-            "requests": 261094,
-            "servedRequests": 258752
+            "uptimeSample": 156927,
+            "latencySample": 258904,
+            "requests": 261246,
+            "servedRequests": 258904
           },
           "fields": [
             "address",
@@ -31417,12 +31333,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 94.56460690255952,
+            "uptimePct": 94.56225212626946,
             "latencyP50Ms": 3458,
-            "uptimeSample": 87243,
-            "latencySample": 94751,
-            "requests": 99751,
-            "servedRequests": 94751
+            "uptimeSample": 87242,
+            "latencySample": 94760,
+            "requests": 99767,
+            "servedRequests": 94760
           },
           "fields": [
             "author",
@@ -31461,12 +31377,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 93.39752407152682,
-            "latencyP50Ms": 8563,
-            "uptimeSample": 7997,
-            "latencySample": 9422,
-            "requests": 9953,
-            "servedRequests": 9422
+            "uptimePct": 93.39834958739685,
+            "latencyP50Ms": 8553,
+            "uptimeSample": 7998,
+            "latencySample": 9427,
+            "requests": 9958,
+            "servedRequests": 9427
           },
           "fields": [
             "author",
@@ -31733,11 +31649,11 @@
           "health": {
             "window": "30d",
             "uptimePct": 100,
-            "latencyP50Ms": 1466,
-            "uptimeSample": 3,
-            "latencySample": 4,
-            "requests": 4,
-            "servedRequests": 4
+            "latencyP50Ms": 1798,
+            "uptimeSample": 4,
+            "latencySample": 5,
+            "requests": 5,
+            "servedRequests": 5
           }
         },
         {
@@ -31755,12 +31671,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.13674465157013,
+            "uptimePct": 99.13793103448276,
             "latencyP50Ms": 1133,
-            "uptimeSample": 7993,
-            "latencySample": 13470,
-            "requests": 13554,
-            "servedRequests": 13470
+            "uptimeSample": 8004,
+            "latencySample": 13481,
+            "requests": 13565,
+            "servedRequests": 13481
           }
         },
         {
@@ -31850,9 +31766,9 @@
             "uptimePct": 98.11869523599145,
             "latencyP50Ms": 2758,
             "uptimeSample": 54324,
-            "latencySample": 55064,
-            "requests": 56166,
-            "servedRequests": 55064
+            "latencySample": 55077,
+            "requests": 56179,
+            "servedRequests": 55077
           },
           "fields": [
             "address",
@@ -31891,12 +31807,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.27814882277542,
-            "latencyP50Ms": 2402,
-            "uptimeSample": 14823,
-            "latencySample": 14943,
-            "requests": 15051,
-            "servedRequests": 14943
+            "uptimePct": 99.23957074834766,
+            "latencyP50Ms": 2367,
+            "uptimeSample": 14071,
+            "latencySample": 14191,
+            "requests": 14299,
+            "servedRequests": 14191
           },
           "fields": [
             "address",
@@ -32711,12 +32627,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.47540983606558,
-            "latencyP50Ms": 1521,
-            "uptimeSample": 4575,
-            "latencySample": 5317,
-            "requests": 5354,
-            "servedRequests": 5317
+            "uptimePct": 99.47322212467077,
+            "latencyP50Ms": 1518,
+            "uptimeSample": 4556,
+            "latencySample": 5298,
+            "requests": 5335,
+            "servedRequests": 5298
           },
           "fields": [
             "linkedinUrl",
@@ -33917,12 +33833,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 98.11564552600409,
-            "latencyP50Ms": 2046,
-            "uptimeSample": 9287,
-            "latencySample": 9614,
-            "requests": 9789,
-            "servedRequests": 9614
+            "uptimePct": 98.11605124340618,
+            "latencyP50Ms": 2048,
+            "uptimeSample": 9289,
+            "latencySample": 9616,
+            "requests": 9791,
+            "servedRequests": 9616
           },
           "fields": [
             "address",
@@ -33997,11 +33913,11 @@
           "health": {
             "window": "30d",
             "uptimePct": 90.97222222222223,
-            "latencyP50Ms": 11910,
+            "latencyP50Ms": 11912,
             "uptimeSample": 3456,
-            "latencySample": 11105,
-            "requests": 17881,
-            "servedRequests": 11105
+            "latencySample": 11110,
+            "requests": 17887,
+            "servedRequests": 11110
           },
           "fields": [
             "answer",
@@ -34032,9 +33948,9 @@
             "uptimePct": 96.01882722102373,
             "latencyP50Ms": 30056,
             "uptimeSample": 5099,
-            "latencySample": 14466,
-            "requests": 18975,
-            "servedRequests": 14466
+            "latencySample": 14467,
+            "requests": 18976,
+            "servedRequests": 14467
           },
           "fields": [
             "answer",
@@ -34131,9 +34047,9 @@
             "uptimePct": 99.93162727095135,
             "latencyP50Ms": 2632,
             "uptimeSample": 10238,
-            "latencySample": 12121,
-            "requests": 12129,
-            "servedRequests": 12121
+            "latencySample": 12122,
+            "requests": 12130,
+            "servedRequests": 12122
           },
           "fields": [
             "addressLocality",
@@ -34977,12 +34893,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.92205767731879,
-            "latencyP50Ms": 1229,
-            "uptimeSample": 1283,
-            "latencySample": 1618,
-            "requests": 1646,
-            "servedRequests": 1618
+            "uptimePct": 99.9221183800623,
+            "latencyP50Ms": 1232,
+            "uptimeSample": 1284,
+            "latencySample": 1619,
+            "requests": 1647,
+            "servedRequests": 1619
           },
           "fields": [
             "company",
@@ -35135,12 +35051,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.60624575695859,
-            "latencyP50Ms": 3795,
-            "uptimeSample": 7365,
-            "latencySample": 8543,
-            "requests": 8574,
-            "servedRequests": 8543
+            "uptimePct": 99.61476326581335,
+            "latencyP50Ms": 3770,
+            "uptimeSample": 8047,
+            "latencySample": 9223,
+            "requests": 9256,
+            "servedRequests": 9223
           },
           "fields": [
             "alt",
@@ -35329,11 +35245,11 @@
           "health": {
             "window": "30d",
             "uptimePct": 100,
-            "latencyP50Ms": 2541,
-            "uptimeSample": 110,
-            "latencySample": 579,
-            "requests": 579,
-            "servedRequests": 579
+            "latencyP50Ms": 2540,
+            "uptimeSample": 112,
+            "latencySample": 586,
+            "requests": 586,
+            "servedRequests": 586
           }
         },
         {
@@ -35351,12 +35267,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 91.4009522435435,
+            "uptimePct": 91.40219272937104,
             "latencyP50Ms": 1993,
-            "uptimeSample": 6931,
-            "latencySample": 7717,
-            "requests": 8362,
-            "servedRequests": 7717
+            "uptimeSample": 6932,
+            "latencySample": 7721,
+            "requests": 8366,
+            "servedRequests": 7721
           },
           "fields": [
             "author",
@@ -35389,9 +35305,9 @@
             "uptimePct": 99.9127114020731,
             "latencyP50Ms": 4284,
             "uptimeSample": 27495,
-            "latencySample": 28128,
-            "requests": 28153,
-            "servedRequests": 28128
+            "latencySample": 28130,
+            "requests": 28155,
+            "servedRequests": 28130
           },
           "fields": [
             "author",
@@ -35447,12 +35363,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 89.65517241379311,
-            "latencyP50Ms": 2780,
-            "uptimeSample": 1015,
-            "latencySample": 1086,
-            "requests": 1217,
-            "servedRequests": 1086
+            "uptimePct": 89.85507246376811,
+            "latencyP50Ms": 2782,
+            "uptimeSample": 1035,
+            "latencySample": 1106,
+            "requests": 1237,
+            "servedRequests": 1106
           },
           "fields": [
             "appId",
@@ -35810,12 +35726,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 88.75739644970415,
-            "latencyP50Ms": 3381,
-            "uptimeSample": 1352,
-            "latencySample": 1417,
-            "requests": 1588,
-            "servedRequests": 1417
+            "uptimePct": 89.40443213296399,
+            "latencyP50Ms": 3384,
+            "uptimeSample": 1444,
+            "latencySample": 1508,
+            "requests": 1680,
+            "servedRequests": 1508
           },
           "fields": [
             "appId",
@@ -36150,11 +36066,11 @@
           "health": {
             "window": "30d",
             "uptimePct": 100,
-            "latencyP50Ms": 554,
-            "uptimeSample": 115,
-            "latencySample": 156,
-            "requests": 156,
-            "servedRequests": 156
+            "latencyP50Ms": 556,
+            "uptimeSample": 116,
+            "latencySample": 157,
+            "requests": 157,
+            "servedRequests": 157
           }
         },
         {
@@ -36172,12 +36088,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.58028411536806,
+            "uptimePct": 99.58037443511944,
             "latencyP50Ms": 546,
-            "uptimeSample": 9292,
-            "latencySample": 9691,
-            "requests": 9734,
-            "servedRequests": 9691
+            "uptimeSample": 9294,
+            "latencySample": 9693,
+            "requests": 9736,
+            "servedRequests": 9693
           },
           "fields": [
             "avatarUrl",
@@ -36266,12 +36182,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.13344887348353,
+            "uptimePct": 99.13444893248702,
             "latencyP50Ms": 499,
-            "uptimeSample": 10386,
-            "latencySample": 13637,
-            "requests": 13759,
-            "servedRequests": 13637
+            "uptimeSample": 10398,
+            "latencySample": 13657,
+            "requests": 13779,
+            "servedRequests": 13657
           }
         },
         {
@@ -36289,12 +36205,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 98.87161581021579,
+            "uptimePct": 98.87240737173313,
             "latencyP50Ms": 2452,
-            "uptimeSample": 77899,
-            "latencySample": 81039,
-            "requests": 81967,
-            "servedRequests": 81039
+            "uptimeSample": 77865,
+            "latencySample": 81006,
+            "requests": 81933,
+            "servedRequests": 81006
           },
           "fields": [
             "author",
@@ -36332,12 +36248,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 96.67584940312213,
+            "uptimePct": 96.67504290267222,
             "latencyP50Ms": 3668,
-            "uptimeSample": 32670,
-            "latencySample": 31697,
-            "requests": 32792,
-            "servedRequests": 31697
+            "uptimeSample": 32632,
+            "latencySample": 31660,
+            "requests": 32754,
+            "servedRequests": 31660
           },
           "fields": [
             "author",
@@ -36375,12 +36291,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 97.45247148288973,
+            "uptimePct": 97.45150247242297,
             "latencyP50Ms": 977,
-            "uptimeSample": 2630,
-            "latencySample": 2588,
-            "requests": 2656,
-            "servedRequests": 2588
+            "uptimeSample": 2629,
+            "latencySample": 2587,
+            "requests": 2655,
+            "servedRequests": 2587
           },
           "fields": [
             "author",
@@ -36489,12 +36405,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 98.83998539448923,
-            "latencyP50Ms": 960,
-            "uptimeSample": 35603,
-            "latencySample": 39963,
-            "requests": 40541,
-            "servedRequests": 39963
+            "uptimePct": 98.83864452423698,
+            "latencyP50Ms": 961,
+            "uptimeSample": 35648,
+            "latencySample": 40007,
+            "requests": 40586,
+            "servedRequests": 40007
           }
         },
         {
@@ -36512,12 +36428,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.63209696816254,
-            "latencyP50Ms": 688,
-            "uptimeSample": 126392,
-            "latencySample": 162219,
-            "requests": 162928,
-            "servedRequests": 162219
+            "uptimePct": 99.63209405733004,
+            "latencyP50Ms": 690,
+            "uptimeSample": 126391,
+            "latencySample": 163196,
+            "requests": 163905,
+            "servedRequests": 163196
           },
           "fields": [
             "author",
@@ -36546,12 +36462,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 97.07462686567165,
+            "uptimePct": 97.07287933094385,
             "latencyP50Ms": 841,
-            "uptimeSample": 1675,
-            "latencySample": 4755,
-            "requests": 4816,
-            "servedRequests": 4755
+            "uptimeSample": 1674,
+            "latencySample": 4754,
+            "requests": 4815,
+            "servedRequests": 4754
           },
           "fields": [
             "author",
@@ -36582,12 +36498,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.78991596638656,
-            "latencyP50Ms": 2604,
-            "uptimeSample": 476,
-            "latencySample": 1223,
-            "requests": 1359,
-            "servedRequests": 1223
+            "uptimePct": 99.78902953586498,
+            "latencyP50Ms": 2603,
+            "uptimeSample": 474,
+            "latencySample": 1221,
+            "requests": 1357,
+            "servedRequests": 1221
           },
           "fields": [
             "author",
@@ -36702,12 +36618,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 96.29242819843343,
+            "uptimePct": 96.29822732012514,
             "latencyP50Ms": 2433,
-            "uptimeSample": 5745,
-            "latencySample": 6780,
-            "requests": 7008,
-            "servedRequests": 6780
+            "uptimeSample": 5754,
+            "latencySample": 6789,
+            "requests": 7017,
+            "servedRequests": 6789
           },
           "fields": [
             "avatarUrl",
@@ -36813,12 +36729,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.68219299106704,
+            "uptimePct": 99.68223198292151,
             "latencyP50Ms": 1198,
-            "uptimeSample": 81496,
-            "latencySample": 106469,
-            "requests": 106748,
-            "servedRequests": 106469
+            "uptimeSample": 81506,
+            "latencySample": 106566,
+            "requests": 106845,
+            "servedRequests": 106566
           }
         },
         {
@@ -36836,12 +36752,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.57434667433694,
+            "uptimePct": 99.57424989095229,
             "latencyP50Ms": 1068,
-            "uptimeSample": 431102,
-            "latencySample": 493979,
-            "requests": 496139,
-            "servedRequests": 493979
+            "uptimeSample": 431004,
+            "latencySample": 493984,
+            "requests": 496144,
+            "servedRequests": 493984
           },
           "fields": [
             "author",
@@ -36876,12 +36792,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 94.31012387868432,
+            "uptimePct": 94.30817878813777,
             "latencyP50Ms": 2944,
-            "uptimeSample": 11705,
-            "latencySample": 16959,
-            "requests": 18286,
-            "servedRequests": 16959
+            "uptimeSample": 11701,
+            "latencySample": 16955,
+            "requests": 18282,
+            "servedRequests": 16955
           },
           "fields": [
             "author",
@@ -37028,10 +36944,10 @@
             "window": "30d",
             "uptimePct": 100,
             "latencyP50Ms": 479,
-            "uptimeSample": 162,
-            "latencySample": 335,
-            "requests": 335,
-            "servedRequests": 335
+            "uptimeSample": 163,
+            "latencySample": 339,
+            "requests": 339,
+            "servedRequests": 339
           }
         },
         {
@@ -37050,11 +36966,11 @@
           "health": {
             "window": "30d",
             "uptimePct": 100,
-            "latencyP50Ms": 573,
+            "latencyP50Ms": 576,
             "uptimeSample": 204,
-            "latencySample": 249,
-            "requests": 249,
-            "servedRequests": 249
+            "latencySample": 255,
+            "requests": 255,
+            "servedRequests": 255
           }
         },
         {
@@ -37072,12 +36988,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.49228666276117,
+            "uptimePct": 99.49238578680203,
             "latencyP50Ms": 546,
-            "uptimeSample": 5121,
-            "latencySample": 5161,
-            "requests": 5187,
-            "servedRequests": 5161
+            "uptimeSample": 5122,
+            "latencySample": 5170,
+            "requests": 5196,
+            "servedRequests": 5170
           },
           "fields": [
             "createdUtc",
@@ -37105,9 +37021,9 @@
             "uptimePct": 86.07549857549857,
             "latencyP50Ms": 752,
             "uptimeSample": 2808,
-            "latencySample": 3016,
-            "requests": 3563,
-            "servedRequests": 3016
+            "latencySample": 3020,
+            "requests": 3567,
+            "servedRequests": 3020
           },
           "fields": [
             "advertiserCategory",
@@ -37193,12 +37109,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.66466067285383,
+            "uptimePct": 99.66293356529303,
             "latencyP50Ms": 1777,
-            "uptimeSample": 55168,
-            "latencySample": 72030,
-            "requests": 72287,
-            "servedRequests": 72030
+            "uptimeSample": 55182,
+            "latencySample": 72140,
+            "requests": 72398,
+            "servedRequests": 72140
           }
         },
         {
@@ -37216,12 +37132,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.01466909650284,
+            "uptimePct": 99.0147237138403,
             "latencyP50Ms": 1307,
-            "uptimeSample": 144317,
-            "latencySample": 161079,
-            "requests": 163076,
-            "servedRequests": 161079
+            "uptimeSample": 144325,
+            "latencySample": 161096,
+            "requests": 163093,
+            "servedRequests": 161096
           },
           "fields": [
             "author",
@@ -37366,12 +37282,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.7221964996759,
-            "latencyP50Ms": 1534,
-            "uptimeSample": 21598,
-            "latencySample": 31964,
-            "requests": 32059,
-            "servedRequests": 31964
+            "uptimePct": 99.72223508170919,
+            "latencyP50Ms": 1533,
+            "uptimeSample": 21601,
+            "latencySample": 32043,
+            "requests": 32138,
+            "servedRequests": 32043
           }
         },
         {
@@ -37389,12 +37305,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.55864741579988,
-            "latencyP50Ms": 975,
-            "uptimeSample": 74317,
-            "latencySample": 82868,
-            "requests": 83262,
-            "servedRequests": 82868
+            "uptimePct": 99.55865335450362,
+            "latencyP50Ms": 976,
+            "uptimeSample": 74318,
+            "latencySample": 83253,
+            "requests": 83648,
+            "servedRequests": 83253
           },
           "fields": [
             "author",
@@ -37616,12 +37532,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 96.07329842931937,
+            "uptimePct": 96.07672188317349,
             "latencyP50Ms": 2216,
-            "uptimeSample": 1146,
-            "latencySample": 1198,
-            "requests": 1244,
-            "servedRequests": 1198
+            "uptimeSample": 1147,
+            "latencySample": 1199,
+            "requests": 1245,
+            "servedRequests": 1199
           },
           "fields": [
             "author",
@@ -37687,12 +37603,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.91427186999142,
+            "uptimePct": 99.9142750652255,
             "latencyP50Ms": 885,
-            "uptimeSample": 26829,
-            "latencySample": 28330,
-            "requests": 28354,
-            "servedRequests": 28330
+            "uptimeSample": 26830,
+            "latencySample": 28331,
+            "requests": 28355,
+            "servedRequests": 28331
           },
           "fields": [
             "author",
@@ -38472,12 +38388,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 90.91057441253264,
-            "latencyP50Ms": 4088,
-            "uptimeSample": 6128,
-            "latencySample": 7722,
-            "requests": 8991,
-            "servedRequests": 7722
+            "uptimePct": 90.88240091339097,
+            "latencyP50Ms": 4098,
+            "uptimeSample": 6131,
+            "latencySample": 7773,
+            "requests": 9098,
+            "servedRequests": 7773
           },
           "fields": [
             "authorImage",
@@ -38521,7 +38437,7 @@
             "latencyP50Ms": 6075,
             "uptimeSample": 448,
             "latencySample": 485,
-            "requests": 782,
+            "requests": 784,
             "servedRequests": 485
           },
           "fields": [
@@ -40135,9 +40051,9 @@
             "uptimePct": 97.98319327731092,
             "latencyP50Ms": 816,
             "uptimeSample": 595,
-            "latencySample": 1348,
-            "requests": 1403,
-            "servedRequests": 1348
+            "latencySample": 1349,
+            "requests": 1404,
+            "servedRequests": 1349
           },
           "fields": [
             "bidHigh",
@@ -40580,9 +40496,9 @@
             "uptimePct": 91.57894736842105,
             "latencyP50Ms": 6055,
             "uptimeSample": 570,
-            "latencySample": 1368,
-            "requests": 1683,
-            "servedRequests": 1368
+            "latencySample": 1376,
+            "requests": 1691,
+            "servedRequests": 1376
           },
           "fields": [
             "bookingUrl",
@@ -40975,9 +40891,9 @@
             "uptimePct": 88.07339449541284,
             "latencyP50Ms": 3624,
             "uptimeSample": 763,
-            "latencySample": 1294,
-            "requests": 1438,
-            "servedRequests": 1294
+            "latencySample": 1300,
+            "requests": 1444,
+            "servedRequests": 1300
           },
           "fields": [
             "bidHigh",
@@ -41421,9 +41337,9 @@
             "uptimePct": 97.11971197119712,
             "latencyP50Ms": 774,
             "uptimeSample": 1111,
-            "latencySample": 2823,
-            "requests": 3406,
-            "servedRequests": 2823
+            "latencySample": 2825,
+            "requests": 3408,
+            "servedRequests": 2825
           }
         },
         {
@@ -41962,11 +41878,11 @@
           "health": {
             "window": "30d",
             "uptimePct": 88.65546218487395,
-            "latencyP50Ms": 58288,
+            "latencyP50Ms": 58325,
             "uptimeSample": 238,
-            "latencySample": 307,
-            "requests": 356,
-            "servedRequests": 307
+            "latencySample": 312,
+            "requests": 361,
+            "servedRequests": 312
           },
           "fields": [
             "inputProfileName",
@@ -43104,12 +43020,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.37214099919275,
+            "uptimePct": 99.37337749530033,
             "latencyP50Ms": 519,
-            "uptimeSample": 11149,
-            "latencySample": 11269,
-            "requests": 11339,
-            "servedRequests": 11269
+            "uptimeSample": 11171,
+            "latencySample": 11292,
+            "requests": 11362,
+            "servedRequests": 11292
           },
           "fields": [
             "channel",
@@ -43389,12 +43305,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 97.44160177975529,
+            "uptimePct": 97.4472807991121,
             "latencyP50Ms": 245,
-            "uptimeSample": 1798,
-            "latencySample": 1829,
-            "requests": 1927,
-            "servedRequests": 1829
+            "uptimeSample": 1802,
+            "latencySample": 1833,
+            "requests": 1931,
+            "servedRequests": 1833
           },
           "fields": [
             "code",
@@ -43428,11 +43344,11 @@
           "health": {
             "window": "30d",
             "uptimePct": 100,
-            "latencyP50Ms": 3838,
+            "latencyP50Ms": 3862,
             "uptimeSample": 161,
-            "latencySample": 178,
-            "requests": 182,
-            "servedRequests": 178
+            "latencySample": 179,
+            "requests": 183,
+            "servedRequests": 179
           },
           "fields": [
             "code",
@@ -43691,12 +43607,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 97.04890260319765,
-            "latencyP50Ms": 4922,
-            "uptimeSample": 66111,
-            "latencySample": 87092,
-            "requests": 89434,
-            "servedRequests": 87092
+            "uptimePct": 97.0487686815514,
+            "latencyP50Ms": 4921,
+            "uptimeSample": 66108,
+            "latencySample": 87115,
+            "requests": 89457,
+            "servedRequests": 87115
           },
           "fields": [
             "code",
@@ -43799,11 +43715,11 @@
           "health": {
             "window": "30d",
             "uptimePct": 99.7753585622948,
-            "latencyP50Ms": 2262,
+            "latencyP50Ms": 2263,
             "uptimeSample": 5787,
-            "latencySample": 6090,
-            "requests": 6103,
-            "servedRequests": 6090
+            "latencySample": 6091,
+            "requests": 6104,
+            "servedRequests": 6091
           },
           "fields": [
             "fullName",
@@ -43966,12 +43882,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 98.93445669681576,
+            "uptimePct": 98.93432465923172,
             "latencyP50Ms": 5409,
-            "uptimeSample": 16142,
-            "latencySample": 16791,
-            "requests": 16969,
-            "servedRequests": 16791
+            "uptimeSample": 16140,
+            "latencySample": 16793,
+            "requests": 16971,
+            "servedRequests": 16793
           },
           "fields": [
             "code",
@@ -44182,11 +44098,11 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 93.30690452593326,
-            "latencyP50Ms": 1832,
-            "uptimeSample": 15135,
+            "uptimePct": 93.3007399577167,
+            "latencyP50Ms": 1831,
+            "uptimeSample": 15136,
             "latencySample": 18070,
-            "requests": 19149,
+            "requests": 19150,
             "servedRequests": 18070
           },
           "fields": [
@@ -44222,12 +44138,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 97.14840944615774,
-            "latencyP50Ms": 2639,
-            "uptimeSample": 23671,
-            "latencySample": 26387,
-            "requests": 27114,
-            "servedRequests": 26387
+            "uptimePct": 97.14877080341303,
+            "latencyP50Ms": 2640,
+            "uptimeSample": 23674,
+            "latencySample": 26402,
+            "requests": 27130,
+            "servedRequests": 26402
           },
           "fields": [
             "adId",
@@ -44509,12 +44425,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.03481412796089,
+            "uptimePct": 99.03489548213082,
             "latencyP50Ms": 288,
-            "uptimeSample": 23726,
-            "latencySample": 24617,
-            "requests": 24846,
-            "servedRequests": 24617
+            "uptimeSample": 23728,
+            "latencySample": 24619,
+            "requests": 24848,
+            "servedRequests": 24619
           },
           "fields": [
             "author",
@@ -44680,12 +44596,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 98.28178694158076,
+            "uptimePct": 98.28571428571429,
             "latencyP50Ms": 1451,
-            "uptimeSample": 873,
-            "latencySample": 999,
-            "requests": 1047,
-            "servedRequests": 999
+            "uptimeSample": 875,
+            "latencySample": 1001,
+            "requests": 1049,
+            "servedRequests": 1001
           },
           "fields": [
             "avatarUrl",
@@ -44827,12 +44743,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 94.11653424139236,
+            "uptimePct": 94.11875945537065,
             "latencyP50Ms": 1162,
-            "uptimeSample": 5286,
-            "latencySample": 5009,
-            "requests": 5486,
-            "servedRequests": 5009
+            "uptimeSample": 5288,
+            "latencySample": 5011,
+            "requests": 5488,
+            "servedRequests": 5011
           },
           "fields": [
             "avatarUrl",
@@ -44974,12 +44890,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 95.9953831823643,
+            "uptimePct": 95.99546427100981,
             "latencyP50Ms": 2691,
-            "uptimeSample": 148154,
-            "latencySample": 149215,
-            "requests": 156131,
-            "servedRequests": 149215
+            "uptimeSample": 148157,
+            "latencySample": 149218,
+            "requests": 156134,
+            "servedRequests": 149218
           },
           "fields": [
             "authorHandle",
@@ -45068,12 +44984,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.90389235944258,
-            "latencyP50Ms": 8664,
-            "uptimeSample": 8324,
-            "latencySample": 10153,
-            "requests": 10204,
-            "servedRequests": 10153
+            "uptimePct": 99.90369567834357,
+            "latencyP50Ms": 8663,
+            "uptimeSample": 8307,
+            "latencySample": 10139,
+            "requests": 10190,
+            "servedRequests": 10139
           },
           "fields": [
             "authorHandle",
@@ -45301,12 +45217,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 76.48817613481924,
+            "uptimePct": 76.50258362795758,
             "latencyP50Ms": 730,
-            "uptimeSample": 3679,
-            "latencySample": 3186,
-            "requests": 4110,
-            "servedRequests": 3186
+            "uptimeSample": 3677,
+            "latencySample": 3185,
+            "requests": 4108,
+            "servedRequests": 3185
           },
           "fields": [
             "authorHandle",
@@ -45349,12 +45265,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.87651271918992,
-            "latencyP50Ms": 4799,
-            "uptimeSample": 4049,
-            "latencySample": 4335,
-            "requests": 4341,
-            "servedRequests": 4335
+            "uptimePct": 99.87648221343873,
+            "latencyP50Ms": 4800,
+            "uptimeSample": 4048,
+            "latencySample": 4334,
+            "requests": 4340,
+            "servedRequests": 4334
           },
           "fields": [
             "authorFollowers",
@@ -45505,12 +45421,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 97.2957586108739,
+            "uptimePct": 97.24510082362966,
             "latencyP50Ms": 1090,
-            "uptimeSample": 3513,
-            "latencySample": 4611,
-            "requests": 4711,
-            "servedRequests": 4611
+            "uptimeSample": 3521,
+            "latencySample": 4625,
+            "requests": 4727,
+            "servedRequests": 4625
           }
         },
         {
@@ -45528,12 +45444,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 97.78125,
-            "latencyP50Ms": 1445,
-            "uptimeSample": 6400,
-            "latencySample": 9244,
-            "requests": 9431,
-            "servedRequests": 9244
+            "uptimePct": 97.78850646316774,
+            "latencyP50Ms": 1444,
+            "uptimeSample": 6421,
+            "latencySample": 9286,
+            "requests": 9473,
+            "servedRequests": 9286
           }
         },
         {
@@ -45551,12 +45467,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.34210246168652,
+            "uptimePct": 99.3453919768992,
             "latencyP50Ms": 939,
-            "uptimeSample": 234839,
-            "latencySample": 243279,
-            "requests": 244825,
-            "servedRequests": 243279
+            "uptimeSample": 234797,
+            "latencySample": 243245,
+            "requests": 244783,
+            "servedRequests": 243245
           },
           "fields": [
             "avatarUrl",
@@ -45590,12 +45506,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 94.88215488215488,
-            "latencyP50Ms": 1090,
-            "uptimeSample": 1485,
-            "latencySample": 1413,
-            "requests": 1687,
-            "servedRequests": 1413
+            "uptimePct": 94.86139283299526,
+            "latencyP50Ms": 1089,
+            "uptimeSample": 1479,
+            "latencySample": 1407,
+            "requests": 1679,
+            "servedRequests": 1407
           },
           "fields": [
             "avatarUrl",
@@ -45628,12 +45544,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 98.30616133813254,
+            "uptimePct": 98.30544376191484,
             "latencyP50Ms": 1444,
-            "uptimeSample": 4723,
-            "latencySample": 4724,
-            "requests": 4808,
-            "servedRequests": 4724
+            "uptimeSample": 4721,
+            "latencySample": 4722,
+            "requests": 4806,
+            "servedRequests": 4722
           },
           "fields": [
             "avatarUrl",
@@ -45899,9 +45815,9 @@
             "uptimePct": 90.40803400609863,
             "latencyP50Ms": 3208,
             "uptimeSample": 153149,
-            "latencySample": 161632,
-            "requests": 181559,
-            "servedRequests": 161632
+            "latencySample": 161636,
+            "requests": 181564,
+            "servedRequests": 161636
           },
           "fields": [
             "avatarUrl",
@@ -45950,9 +45866,9 @@
             "uptimePct": 98.6101967668788,
             "latencyP50Ms": 2587,
             "uptimeSample": 13671,
-            "latencySample": 38692,
-            "requests": 39030,
-            "servedRequests": 38692
+            "latencySample": 38697,
+            "requests": 39035,
+            "servedRequests": 38697
           },
           "fields": [
             "avatarUrl",
@@ -45994,12 +45910,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.73086627417999,
+            "uptimePct": 99.73069073618213,
             "latencyP50Ms": 3524,
-            "uptimeSample": 47560,
-            "latencySample": 48357,
-            "requests": 48711,
-            "servedRequests": 48357
+            "uptimeSample": 47529,
+            "latencySample": 48330,
+            "requests": 48685,
+            "servedRequests": 48330
           },
           "fields": [
             "avatarUrl",
@@ -46130,11 +46046,11 @@
           "health": {
             "window": "30d",
             "uptimePct": 100,
-            "latencyP50Ms": 3276,
+            "latencyP50Ms": 3277,
             "uptimeSample": 4887,
-            "latencySample": 10473,
-            "requests": 10479,
-            "servedRequests": 10473
+            "latencySample": 10511,
+            "requests": 10517,
+            "servedRequests": 10511
           },
           "fields": [
             "handle",
@@ -46213,9 +46129,9 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 97.26980728051392,
+            "uptimePct": 97.26834493840386,
             "latencyP50Ms": 1119,
-            "uptimeSample": 1868,
+            "uptimeSample": 1867,
             "latencySample": 2429,
             "requests": 2486,
             "servedRequests": 2429
@@ -46293,12 +46209,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.88714592032503,
-            "latencyP50Ms": 1164,
-            "uptimeSample": 17722,
-            "latencySample": 25816,
-            "requests": 25840,
-            "servedRequests": 25816
+            "uptimePct": 99.88813692040942,
+            "latencyP50Ms": 1169,
+            "uptimeSample": 17879,
+            "latencySample": 26016,
+            "requests": 26040,
+            "servedRequests": 26016
           }
         },
         {
@@ -46339,12 +46255,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.12598360878917,
+            "uptimePct": 99.12665768459519,
             "latencyP50Ms": 1050,
-            "uptimeSample": 477451,
-            "latencySample": 487349,
-            "requests": 553258,
-            "servedRequests": 487349
+            "uptimeSample": 477247,
+            "latencySample": 487165,
+            "requests": 553036,
+            "servedRequests": 487165
           },
           "fields": [
             "authorHandle",
@@ -46440,12 +46356,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 97.92672275088493,
+            "uptimePct": 97.92565790986654,
             "latencyP50Ms": 2112,
-            "uptimeSample": 130518,
-            "latencySample": 135653,
-            "requests": 166244,
-            "servedRequests": 135653
+            "uptimeSample": 130451,
+            "latencySample": 135606,
+            "requests": 166197,
+            "servedRequests": 135606
           },
           "fields": [
             "authorHandle",
@@ -46541,12 +46457,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.68787294592858,
+            "uptimePct": 99.68781562758241,
             "latencyP50Ms": 3432,
-            "uptimeSample": 10893,
-            "latencySample": 11169,
-            "requests": 11203,
-            "servedRequests": 11169
+            "uptimeSample": 10891,
+            "latencySample": 11167,
+            "requests": 11201,
+            "servedRequests": 11167
           },
           "fields": [
             "authorFollowers",
@@ -46797,12 +46713,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.7393117831074,
+            "uptimePct": 99.74133471288152,
             "latencyP50Ms": 2802,
-            "uptimeSample": 1918,
-            "latencySample": 4095,
-            "requests": 4104,
-            "servedRequests": 4095
+            "uptimeSample": 1933,
+            "latencySample": 4116,
+            "requests": 4125,
+            "servedRequests": 4116
           }
         },
         {
@@ -46820,12 +46736,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 95.85492227979275,
-            "latencyP50Ms": 5364,
-            "uptimeSample": 3088,
-            "latencySample": 6196,
-            "requests": 7344,
-            "servedRequests": 6196
+            "uptimePct": 95.86162301972195,
+            "latencyP50Ms": 5369,
+            "uptimeSample": 3093,
+            "latencySample": 6203,
+            "requests": 7351,
+            "servedRequests": 6203
           }
         },
         {
@@ -46843,12 +46759,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 96.78950745525277,
+            "uptimePct": 96.78972568623315,
             "latencyP50Ms": 2551,
-            "uptimeSample": 222863,
-            "latencySample": 254285,
-            "requests": 261868,
-            "servedRequests": 254285
+            "uptimeSample": 222847,
+            "latencySample": 254336,
+            "requests": 261919,
+            "servedRequests": 254336
           },
           "fields": [
             "author",
@@ -46892,12 +46808,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 58.99427636958299,
-            "latencyP50Ms": 2662,
+            "uptimePct": 58.98064867811393,
+            "latencyP50Ms": 2663,
             "uptimeSample": 7338,
-            "latencySample": 4610,
+            "latencySample": 4609,
             "requests": 7859,
-            "servedRequests": 4610
+            "servedRequests": 4609
           },
           "fields": [
             "author",
@@ -46941,12 +46857,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.15648966986971,
+            "uptimePct": 99.15521355741868,
             "latencyP50Ms": 4366,
             "uptimeSample": 78363,
-            "latencySample": 83962,
+            "latencySample": 83961,
             "requests": 84750,
-            "servedRequests": 83962
+            "servedRequests": 83961
           },
           "fields": [
             "author",
@@ -47046,12 +46962,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 42.75618374558304,
-            "latencyP50Ms": 4596,
-            "uptimeSample": 283,
-            "latencySample": 121,
-            "requests": 283,
-            "servedRequests": 121
+            "uptimePct": 42.142857142857146,
+            "latencyP50Ms": 4662,
+            "uptimeSample": 280,
+            "latencySample": 118,
+            "requests": 280,
+            "servedRequests": 118
           },
           "fields": [
             "author",
@@ -47097,12 +47013,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 59.195402298850574,
-            "latencyP50Ms": 1670,
-            "uptimeSample": 1044,
-            "latencySample": 618,
-            "requests": 1044,
-            "servedRequests": 618
+            "uptimePct": 59.15627996164909,
+            "latencyP50Ms": 1671,
+            "uptimeSample": 1043,
+            "latencySample": 617,
+            "requests": 1043,
+            "servedRequests": 617
           },
           "fields": [
             "author",
@@ -47391,12 +47307,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 95.52572706935123,
+            "uptimePct": 95.5703211517165,
             "latencyP50Ms": 2232,
-            "uptimeSample": 894,
-            "latencySample": 957,
-            "requests": 1004,
-            "servedRequests": 957
+            "uptimeSample": 903,
+            "latencySample": 966,
+            "requests": 1013,
+            "servedRequests": 966
           }
         },
         {
@@ -47414,12 +47330,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.34953362788414,
+            "uptimePct": 99.34967330286204,
             "latencyP50Ms": 2510,
-            "uptimeSample": 32592,
-            "latencySample": 33069,
-            "requests": 33282,
-            "servedRequests": 33069
+            "uptimeSample": 32599,
+            "latencySample": 33076,
+            "requests": 33289,
+            "servedRequests": 33076
           },
           "fields": [
             "author",
@@ -47462,11 +47378,11 @@
           "health": {
             "window": "30d",
             "uptimePct": 97.94599584583429,
-            "latencyP50Ms": 3054,
+            "latencyP50Ms": 3055,
             "uptimeSample": 4333,
-            "latencySample": 7060,
-            "requests": 7151,
-            "servedRequests": 7060
+            "latencySample": 7073,
+            "requests": 7164,
+            "servedRequests": 7073
           },
           "fields": [
             "author",
@@ -47633,12 +47549,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 98.96122336500108,
+            "uptimePct": 98.96952484164503,
             "latencyP50Ms": 1708,
-            "uptimeSample": 107049,
-            "latencySample": 118447,
-            "requests": 119570,
-            "servedRequests": 118447
+            "uptimeSample": 107038,
+            "latencySample": 118454,
+            "requests": 119568,
+            "servedRequests": 118454
           },
           "fields": [
             "avatarUrl",
@@ -47674,12 +47590,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 81.65680473372781,
-            "latencyP50Ms": 1858,
-            "uptimeSample": 676,
-            "latencySample": 562,
-            "requests": 686,
-            "servedRequests": 562
+            "uptimePct": 81.24054462934947,
+            "latencyP50Ms": 1861,
+            "uptimeSample": 661,
+            "latencySample": 547,
+            "requests": 671,
+            "servedRequests": 547
           },
           "fields": [
             "avatarUrl",
@@ -48230,12 +48146,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 64.35719784449577,
+            "uptimePct": 64.36816992458057,
             "latencyP50Ms": 1074,
-            "uptimeSample": 19485,
-            "latencySample": 13363,
-            "requests": 20739,
-            "servedRequests": 13363
+            "uptimeSample": 19491,
+            "latencySample": 13369,
+            "requests": 20745,
+            "servedRequests": 13369
           },
           "fields": [
             "adId",
@@ -48302,11 +48218,11 @@
           "health": {
             "window": "30d",
             "uptimePct": 90.81701553004727,
-            "latencyP50Ms": 4864,
+            "latencyP50Ms": 4863,
             "uptimeSample": 2962,
-            "latencySample": 3401,
-            "requests": 3715,
-            "servedRequests": 3401
+            "latencySample": 3403,
+            "requests": 3717,
+            "servedRequests": 3403
           },
           "fields": [
             "author",
@@ -48423,12 +48339,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 92.32736572890026,
-            "latencyP50Ms": 2657,
-            "uptimeSample": 391,
-            "latencySample": 504,
-            "requests": 538,
-            "servedRequests": 504
+            "uptimePct": 92.34693877551021,
+            "latencyP50Ms": 2646,
+            "uptimeSample": 392,
+            "latencySample": 507,
+            "requests": 541,
+            "servedRequests": 507
           },
           "fields": [
             "hashtag",
@@ -48455,9 +48371,9 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 96.98373676248109,
+            "uptimePct": 96.98345153664303,
             "latencyP50Ms": 663,
-            "uptimeSample": 10576,
+            "uptimeSample": 10575,
             "latencySample": 11733,
             "requests": 12054,
             "servedRequests": 11733
@@ -48753,9 +48669,9 @@
             "uptimePct": 96.03704693205094,
             "latencyP50Ms": 1053,
             "uptimeSample": 11229,
-            "latencySample": 15244,
-            "requests": 15727,
-            "servedRequests": 15244
+            "latencySample": 15247,
+            "requests": 15730,
+            "servedRequests": 15247
           },
           "fields": [
             "authorFollowers",
@@ -48863,12 +48779,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 94.31046832895589,
-            "latencyP50Ms": 1665,
-            "uptimeSample": 29317,
-            "latencySample": 27658,
-            "requests": 30075,
-            "servedRequests": 27658
+            "uptimePct": 94.29197180206694,
+            "latencyP50Ms": 1663,
+            "uptimeSample": 29222,
+            "latencySample": 27563,
+            "requests": 29979,
+            "servedRequests": 27563
           },
           "fields": [
             "authorHandle",
@@ -49031,12 +48947,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.3878800244848,
-            "latencyP50Ms": 720,
-            "uptimeSample": 4901,
-            "latencySample": 15224,
-            "requests": 15313,
-            "servedRequests": 15224
+            "uptimePct": 99.38862848991236,
+            "latencyP50Ms": 721,
+            "uptimeSample": 4907,
+            "latencySample": 15292,
+            "requests": 15381,
+            "servedRequests": 15292
           }
         },
         {
@@ -49077,12 +48993,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 98.8001309261301,
+            "uptimePct": 98.79995520292215,
             "latencyP50Ms": 327,
-            "uptimeSample": 348288,
-            "latencySample": 358535,
-            "requests": 362735,
-            "servedRequests": 358535
+            "uptimeSample": 348237,
+            "latencySample": 358489,
+            "requests": 362689,
+            "servedRequests": 358489
           },
           "fields": [
             "author",
@@ -49216,6 +49132,44 @@
           "pricing": {
             "model": "flat",
             "unit": "request",
+            "maxUsd": 0.0012,
+            "maxPer1kUsd": 1.2
+          },
+          "source": {
+            "id": "anonymous-giraffe",
+            "name": "Giraffe",
+            "kind": "anonymous",
+            "artworkKey": "giraffe"
+          },
+          "health": {
+            "window": "30d",
+            "uptimePct": 97.75007601094558,
+            "latencyP50Ms": 6333,
+            "uptimeSample": 3289,
+            "latencySample": 4638,
+            "requests": 4936,
+            "servedRequests": 4638
+          },
+          "fields": [
+            "author",
+            "authorImage",
+            "authorName",
+            "authorUserId",
+            "comments",
+            "createdUtc",
+            "id",
+            "language",
+            "likes",
+            "nextCursor",
+            "replies",
+            "text",
+            "videoId"
+          ]
+        },
+        {
+          "pricing": {
+            "model": "flat",
+            "unit": "request",
             "maxUsd": 0.0032,
             "maxPer1kUsd": 3.2
           },
@@ -49241,46 +49195,6 @@
             "comments",
             "createdUtc",
             "id",
-            "likes",
-            "nextCursor",
-            "replies",
-            "text",
-            "videoId"
-          ]
-        }
-      ],
-      "notServingSources": [
-        {
-          "pricing": {
-            "model": "flat",
-            "unit": "request",
-            "maxUsd": 0.0012,
-            "maxPer1kUsd": 1.2
-          },
-          "source": {
-            "id": "anonymous-giraffe",
-            "name": "Giraffe",
-            "kind": "anonymous",
-            "artworkKey": "giraffe"
-          },
-          "health": {
-            "window": "30d",
-            "uptimePct": 97.75007601094558,
-            "latencyP50Ms": 6333,
-            "uptimeSample": 3289,
-            "latencySample": 4638,
-            "requests": 4932,
-            "servedRequests": 4638
-          },
-          "fields": [
-            "author",
-            "authorImage",
-            "authorName",
-            "authorUserId",
-            "comments",
-            "createdUtc",
-            "id",
-            "language",
             "likes",
             "nextCursor",
             "replies",
@@ -49331,12 +49245,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.52380952380952,
+            "uptimePct": 99.36608557844691,
             "latencyP50Ms": 970,
-            "uptimeSample": 630,
-            "latencySample": 1024,
-            "requests": 1030,
-            "servedRequests": 1024
+            "uptimeSample": 631,
+            "latencySample": 1025,
+            "requests": 1032,
+            "servedRequests": 1025
           }
         },
         {
@@ -49354,12 +49268,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 98.60258310395935,
+            "uptimePct": 98.58171041490263,
             "latencyP50Ms": 1346,
-            "uptimeSample": 4723,
-            "latencySample": 5811,
-            "requests": 5895,
-            "servedRequests": 5811
+            "uptimeSample": 4724,
+            "latencySample": 5813,
+            "requests": 5898,
+            "servedRequests": 5813
           }
         },
         {
@@ -49377,12 +49291,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 98.60322348424252,
+            "uptimePct": 98.60295808874267,
             "latencyP50Ms": 1056,
-            "uptimeSample": 300048,
-            "latencySample": 298489,
-            "requests": 302722,
-            "servedRequests": 298489
+            "uptimeSample": 299991,
+            "latencySample": 298432,
+            "requests": 302665,
+            "servedRequests": 298432
           },
           "fields": [
             "authorHandle",
@@ -49588,11 +49502,11 @@
           "health": {
             "window": "30d",
             "uptimePct": 99.38208032955716,
-            "latencyP50Ms": 1556,
+            "latencyP50Ms": 1559,
             "uptimeSample": 1942,
-            "latencySample": 5540,
-            "requests": 5625,
-            "servedRequests": 5540
+            "latencySample": 5566,
+            "requests": 5651,
+            "servedRequests": 5566
           }
         },
         {
@@ -49633,12 +49547,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 97.68025575312426,
+            "uptimePct": 97.67988795814286,
             "latencyP50Ms": 1399,
-            "uptimeSample": 37849,
-            "latencySample": 39668,
-            "requests": 40700,
-            "servedRequests": 39668
+            "uptimeSample": 37843,
+            "latencySample": 39662,
+            "requests": 40694,
+            "servedRequests": 39662
           },
           "fields": [
             "id",
@@ -50299,12 +50213,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 92.7183939229517,
+            "uptimePct": 92.73370278547469,
             "latencyP50Ms": 2369,
-            "uptimeSample": 82935,
-            "latencySample": 78280,
-            "requests": 84387,
-            "servedRequests": 78280
+            "uptimeSample": 82284,
+            "latencySample": 77689,
+            "requests": 83736,
+            "servedRequests": 77689
           },
           "fields": [
             "discountPct",
@@ -50336,12 +50250,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.8416354736539,
-            "latencyP50Ms": 3585,
-            "uptimeSample": 20838,
-            "latencySample": 24268,
-            "requests": 24301,
-            "servedRequests": 24268
+            "uptimePct": 99.84117816921744,
+            "latencyP50Ms": 3586,
+            "uptimeSample": 20778,
+            "latencySample": 24208,
+            "requests": 24241,
+            "servedRequests": 24208
           },
           "fields": [
             "currency",
@@ -51017,12 +50931,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 92.26361031518624,
-            "latencyP50Ms": 2042,
-            "uptimeSample": 1047,
-            "latencySample": 1281,
-            "requests": 1362,
-            "servedRequests": 1281
+            "uptimePct": 92.25621414913958,
+            "latencyP50Ms": 2040,
+            "uptimeSample": 1046,
+            "latencySample": 1282,
+            "requests": 1363,
+            "servedRequests": 1282
           },
           "fields": [
             "author",
@@ -51136,11 +51050,11 @@
           "health": {
             "window": "30d",
             "uptimePct": 97.91666666666667,
-            "latencyP50Ms": 26330,
+            "latencyP50Ms": 25820,
             "uptimeSample": 192,
-            "latencySample": 229,
-            "requests": 233,
-            "servedRequests": 229
+            "latencySample": 230,
+            "requests": 234,
+            "servedRequests": 230
           },
           "fields": [
             "author",
@@ -51594,12 +51508,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.89828353464718,
-            "latencyP50Ms": 532,
-            "uptimeSample": 7865,
-            "latencySample": 10211,
-            "requests": 10219,
-            "servedRequests": 10211
+            "uptimePct": 99.8984513835999,
+            "latencyP50Ms": 530,
+            "uptimeSample": 7878,
+            "latencySample": 10224,
+            "requests": 10232,
+            "servedRequests": 10224
           },
           "fields": [
             "author",
@@ -52049,12 +51963,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.95443400525095,
+            "uptimePct": 99.95442807230746,
             "latencyP50Ms": 1401,
-            "uptimeSample": 46087,
-            "latencySample": 69105,
-            "requests": 69184,
-            "servedRequests": 69105
+            "uptimeSample": 46081,
+            "latencySample": 69111,
+            "requests": 69190,
+            "servedRequests": 69111
           },
           "fields": [
             "avatarUrl",
@@ -52121,12 +52035,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.99637720537623,
+            "uptimePct": 99.99637580487334,
             "latencyP50Ms": 1555,
-            "uptimeSample": 82809,
-            "latencySample": 258289,
-            "requests": 258402,
-            "servedRequests": 258289
+            "uptimeSample": 82777,
+            "latencySample": 258257,
+            "requests": 258370,
+            "servedRequests": 258257
           },
           "fields": [
             "avatarUrl",
@@ -52186,12 +52100,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.71549248183815,
-            "latencyP50Ms": 1430,
-            "uptimeSample": 147975,
-            "latencySample": 158086,
-            "requests": 158531,
-            "servedRequests": 158086
+            "uptimePct": 99.7148372675856,
+            "latencyP50Ms": 1428,
+            "uptimeSample": 147635,
+            "latencySample": 157757,
+            "requests": 158202,
+            "servedRequests": 157757
           },
           "fields": [
             "avatarUrl",
@@ -52324,12 +52238,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.42261006495637,
+            "uptimePct": 99.42295081967212,
             "latencyP50Ms": 248,
-            "uptimeSample": 15241,
-            "latencySample": 16708,
-            "requests": 16801,
-            "servedRequests": 16708
+            "uptimeSample": 15250,
+            "latencySample": 16719,
+            "requests": 16812,
+            "servedRequests": 16719
           }
         },
         {
@@ -52347,12 +52261,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.02425425146362,
+            "uptimePct": 99.02470741222366,
             "latencyP50Ms": 522,
-            "uptimeSample": 21522,
-            "latencySample": 34991,
-            "requests": 35244,
-            "servedRequests": 34991
+            "uptimeSample": 21532,
+            "latencySample": 35005,
+            "requests": 35258,
+            "servedRequests": 35005
           }
         },
         {
@@ -52393,12 +52307,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.9128390555563,
+            "uptimePct": 99.91283508543093,
             "latencyP50Ms": 698,
-            "uptimeSample": 966029,
-            "latencySample": 997821,
-            "requests": 998762,
-            "servedRequests": 997821
+            "uptimeSample": 965985,
+            "latencySample": 997777,
+            "requests": 998718,
+            "servedRequests": 997777
           },
           "fields": [
             "avatarUrl",
@@ -52708,12 +52622,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.24812030075188,
-            "latencyP50Ms": 1715,
-            "uptimeSample": 5187,
-            "latencySample": 7361,
-            "requests": 7412,
-            "servedRequests": 7361
+            "uptimePct": 99.23002887391723,
+            "latencyP50Ms": 1714,
+            "uptimeSample": 5195,
+            "latencySample": 7386,
+            "requests": 7438,
+            "servedRequests": 7386
           }
         },
         {
@@ -52731,12 +52645,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.05601006922593,
+            "uptimePct": 99.05630701478452,
             "latencyP50Ms": 1172,
-            "uptimeSample": 3178,
-            "latencySample": 7308,
-            "requests": 7352,
-            "servedRequests": 7308
+            "uptimeSample": 3179,
+            "latencySample": 7309,
+            "requests": 7353,
+            "servedRequests": 7309
           }
         },
         {
@@ -52777,12 +52691,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.74914245381838,
-            "latencyP50Ms": 1451,
-            "uptimeSample": 222437,
-            "latencySample": 243744,
-            "requests": 244445,
-            "servedRequests": 243744
+            "uptimePct": 99.74857163455472,
+            "latencyP50Ms": 1450,
+            "uptimeSample": 221932,
+            "latencySample": 243243,
+            "requests": 243944,
+            "servedRequests": 243243
           },
           "fields": [
             "authorHandle",
@@ -52899,12 +52813,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 92.34684921888713,
+            "uptimePct": 92.34550561797752,
             "latencyP50Ms": 611,
-            "uptimeSample": 5697,
-            "latencySample": 5598,
-            "requests": 6039,
-            "servedRequests": 5598
+            "uptimeSample": 5696,
+            "latencySample": 5597,
+            "requests": 6038,
+            "servedRequests": 5597
           },
           "fields": [
             "authorHandle",
@@ -53008,12 +52922,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 97.33419757002386,
-            "latencyP50Ms": 1089,
-            "uptimeSample": 145022,
-            "latencySample": 232585,
-            "requests": 236790,
-            "servedRequests": 232585
+            "uptimePct": 97.34687305143859,
+            "latencyP50Ms": 1090,
+            "uptimeSample": 145941,
+            "latencySample": 234915,
+            "requests": 239136,
+            "servedRequests": 234915
           }
         },
         {
@@ -53031,12 +52945,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 90.25280027387588,
+            "uptimePct": 90.25311309854936,
             "latencyP50Ms": 1662,
-            "uptimeSample": 186946,
-            "latencySample": 214083,
-            "requests": 232911,
-            "servedRequests": 214083
+            "uptimeSample": 186952,
+            "latencySample": 214108,
+            "requests": 232936,
+            "servedRequests": 214108
           }
         },
         {
@@ -53054,12 +52968,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 97.11326293845785,
+            "uptimePct": 97.1103608849391,
             "latencyP50Ms": 1659,
-            "uptimeSample": 3691746,
-            "latencySample": 4247086,
-            "requests": 4366259,
-            "servedRequests": 4247086
+            "uptimeSample": 3688073,
+            "latencySample": 4243618,
+            "requests": 4363123,
+            "servedRequests": 4243618
           },
           "fields": [
             "authorFollowers",
@@ -53102,12 +53016,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 92.90705800139763,
-            "latencyP50Ms": 963,
-            "uptimeSample": 2862,
-            "latencySample": 12265,
-            "requests": 12568,
-            "servedRequests": 12265
+            "uptimePct": 92.90953545232274,
+            "latencyP50Ms": 964,
+            "uptimeSample": 2863,
+            "latencySample": 12269,
+            "requests": 12572,
+            "servedRequests": 12269
           },
           "fields": [
             "authorFollowers",
@@ -53153,9 +53067,9 @@
             "uptimePct": 75.11465362832826,
             "latencyP50Ms": 834,
             "uptimeSample": 1061894,
-            "latencySample": 840538,
-            "requests": 1105218,
-            "servedRequests": 840538
+            "latencySample": 840605,
+            "requests": 1105290,
+            "servedRequests": 840605
           },
           "fields": [
             "authorFollowers",
@@ -53198,12 +53112,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 75.64444048189549,
+            "uptimePct": 75.637381135525,
             "latencyP50Ms": 1058,
-            "uptimeSample": 89729,
-            "latencySample": 79749,
-            "requests": 101980,
-            "servedRequests": 79749
+            "uptimeSample": 89703,
+            "latencySample": 79726,
+            "requests": 101957,
+            "servedRequests": 79726
           },
           "fields": [
             "authorFollowers",
@@ -53278,12 +53192,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 96.0122699386503,
-            "latencyP50Ms": 670,
-            "uptimeSample": 326,
-            "latencySample": 324,
-            "requests": 337,
-            "servedRequests": 324
+            "uptimePct": 95.73770491803279,
+            "latencyP50Ms": 691,
+            "uptimeSample": 305,
+            "latencySample": 303,
+            "requests": 316,
+            "servedRequests": 303
           },
           "fields": [
             "communities",
@@ -53332,45 +53246,6 @@
             "maxPer1kUsd": 0.49
           },
           "source": {
-            "id": "anonymous-lynx",
-            "name": "Lynx",
-            "kind": "anonymous",
-            "artworkKey": "lynx"
-          },
-          "health": {
-            "window": "30d",
-            "uptimePct": 77.92899590479416,
-            "latencyP50Ms": 965,
-            "uptimeSample": 32477,
-            "latencySample": 26216,
-            "requests": 36053,
-            "servedRequests": 26216
-          },
-          "fields": [
-            "avatarUrl",
-            "bio",
-            "coverUrl",
-            "createdUtc",
-            "followers",
-            "following",
-            "id",
-            "name",
-            "nextCursor",
-            "posts",
-            "profileUrl",
-            "username",
-            "users",
-            "verified"
-          ]
-        },
-        {
-          "pricing": {
-            "model": "flat",
-            "unit": "request",
-            "maxUsd": 0.00049,
-            "maxPer1kUsd": 0.49
-          },
-          "source": {
             "id": "anonymous-jackal",
             "name": "Jackal",
             "kind": "anonymous",
@@ -53378,12 +53253,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 97.26520086862106,
+            "uptimePct": 97.26557199077216,
             "latencyP50Ms": 588,
-            "uptimeSample": 14736,
-            "latencySample": 41520,
-            "requests": 42494,
-            "servedRequests": 41520
+            "uptimeSample": 14738,
+            "latencySample": 41555,
+            "requests": 42529,
+            "servedRequests": 41555
           },
           "fields": [
             "avatarUrl",
@@ -53407,8 +53282,8 @@
           "pricing": {
             "model": "flat",
             "unit": "request",
-            "maxUsd": 0.0007,
-            "maxPer1kUsd": 0.7
+            "maxUsd": 0.00049,
+            "maxPer1kUsd": 0.49
           },
           "source": {
             "id": "anonymous-capybara",
@@ -53418,12 +53293,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 80.03085739475425,
-            "latencyP50Ms": 840,
-            "uptimeSample": 63518,
-            "latencySample": 56001,
-            "requests": 68699,
-            "servedRequests": 56001
+            "uptimePct": 80.06624605678233,
+            "latencyP50Ms": 839,
+            "uptimeSample": 63400,
+            "latencySample": 55933,
+            "requests": 68585,
+            "servedRequests": 55933
           },
           "fields": [
             "avatarUrl",
@@ -53462,12 +53337,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 92.79071181083216,
-            "latencyP50Ms": 791,
-            "uptimeSample": 16451,
-            "latencySample": 17175,
-            "requests": 18437,
-            "servedRequests": 17175
+            "uptimePct": 92.73462386669934,
+            "latencyP50Ms": 793,
+            "uptimeSample": 16324,
+            "latencySample": 17049,
+            "requests": 18311,
+            "servedRequests": 17049
           },
           "fields": [
             "avatarUrl",
@@ -53480,6 +53355,47 @@
             "id",
             "listedCount",
             "location",
+            "name",
+            "nextCursor",
+            "posts",
+            "profileUrl",
+            "username",
+            "users",
+            "verified"
+          ]
+        }
+      ],
+      "notServingSources": [
+        {
+          "pricing": {
+            "model": "flat",
+            "unit": "request",
+            "maxUsd": 0.0007,
+            "maxPer1kUsd": 0.7
+          },
+          "source": {
+            "id": "anonymous-lynx",
+            "name": "Lynx",
+            "kind": "anonymous",
+            "artworkKey": "lynx"
+          },
+          "health": {
+            "window": "30d",
+            "uptimePct": 77.96212191429542,
+            "latencyP50Ms": 964,
+            "uptimeSample": 32367,
+            "latencySample": 26144,
+            "requests": 35963,
+            "servedRequests": 26144
+          },
+          "fields": [
+            "avatarUrl",
+            "bio",
+            "coverUrl",
+            "createdUtc",
+            "followers",
+            "following",
+            "id",
             "name",
             "nextCursor",
             "posts",
@@ -53603,12 +53519,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.96696944673823,
+            "uptimePct": 99.96695853295887,
             "latencyP50Ms": 1810,
-            "uptimeSample": 6055,
-            "latencySample": 6057,
-            "requests": 6127,
-            "servedRequests": 6057
+            "uptimeSample": 6053,
+            "latencySample": 6055,
+            "requests": 6125,
+            "servedRequests": 6055
           },
           "fields": [
             "author",
@@ -53679,12 +53595,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 98.89128426239606,
+            "uptimePct": 98.89145496535797,
             "latencyP50Ms": 920,
-            "uptimeSample": 6494,
-            "latencySample": 7048,
-            "requests": 7122,
-            "servedRequests": 7048
+            "uptimeSample": 6495,
+            "latencySample": 7050,
+            "requests": 7124,
+            "servedRequests": 7050
           },
           "fields": [
             "asOfUtc",
@@ -53745,12 +53661,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.87934362934362,
+            "uptimePct": 99.87940183309213,
             "latencyP50Ms": 648,
-            "uptimeSample": 16576,
-            "latencySample": 16994,
-            "requests": 19329,
-            "servedRequests": 16994
+            "uptimeSample": 16584,
+            "latencySample": 17003,
+            "requests": 19340,
+            "servedRequests": 17003
           },
           "fields": [
             "asOfUtc",
@@ -53808,12 +53724,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.7104247104247,
+            "uptimePct": 99.71181556195965,
             "latencyP50Ms": 958,
-            "uptimeSample": 5180,
-            "latencySample": 32758,
-            "requests": 32813,
-            "servedRequests": 32758
+            "uptimeSample": 5205,
+            "latencySample": 32853,
+            "requests": 32911,
+            "servedRequests": 32853
           }
         },
         {
@@ -53831,12 +53747,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 97.05750560119492,
-            "latencyP50Ms": 352,
-            "uptimeSample": 13390,
-            "latencySample": 13893,
-            "requests": 14289,
-            "servedRequests": 13893
+            "uptimePct": 97.06757963679667,
+            "latencyP50Ms": 353,
+            "uptimeSample": 13436,
+            "latencySample": 14026,
+            "requests": 14422,
+            "servedRequests": 14026
           }
         },
         {
@@ -53877,12 +53793,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.94424740950191,
+            "uptimePct": 99.94414447961273,
             "latencyP50Ms": 1230,
-            "uptimeSample": 575758,
-            "latencySample": 666002,
-            "requests": 666430,
-            "servedRequests": 666002
+            "uptimeSample": 574697,
+            "latencySample": 665088,
+            "requests": 665516,
+            "servedRequests": 665088
           },
           "fields": [
             "authorHandle",
@@ -54142,12 +54058,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.81737542394991,
-            "latencyP50Ms": 4641,
-            "uptimeSample": 3833,
-            "latencySample": 3973,
-            "requests": 3981,
-            "servedRequests": 3973
+            "uptimePct": 99.8174706649283,
+            "latencyP50Ms": 4642,
+            "uptimeSample": 3835,
+            "latencySample": 3976,
+            "requests": 3984,
+            "servedRequests": 3976
           },
           "fields": [
             "transcript"
@@ -54222,12 +54138,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 98.11923484046575,
-            "latencyP50Ms": 1515,
-            "uptimeSample": 52904,
-            "latencySample": 81840,
-            "requests": 82868,
-            "servedRequests": 81840
+            "uptimePct": 98.11973241619108,
+            "latencyP50Ms": 1516,
+            "uptimeSample": 52918,
+            "latencySample": 82315,
+            "requests": 83343,
+            "servedRequests": 82315
           }
         },
         {
@@ -54248,9 +54164,9 @@
             "uptimePct": 99.33789210897645,
             "latencyP50Ms": 1374,
             "uptimeSample": 9213,
-            "latencySample": 15899,
-            "requests": 15971,
-            "servedRequests": 15899
+            "latencySample": 15903,
+            "requests": 15975,
+            "servedRequests": 15903
           }
         },
         {
@@ -54291,12 +54207,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.82339446897299,
+            "uptimePct": 99.82336066707867,
             "latencyP50Ms": 1710,
-            "uptimeSample": 433735,
-            "latencySample": 545890,
-            "requests": 546825,
-            "servedRequests": 545890
+            "uptimeSample": 433652,
+            "latencySample": 545816,
+            "requests": 546751,
+            "servedRequests": 545816
           },
           "fields": [
             "authorHandle",
@@ -54433,12 +54349,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 92.86898839137645,
-            "latencyP50Ms": 982,
-            "uptimeSample": 3015,
-            "latencySample": 2814,
-            "requests": 3034,
-            "servedRequests": 2814
+            "uptimePct": 92.85239361702128,
+            "latencyP50Ms": 984,
+            "uptimeSample": 3008,
+            "latencySample": 2807,
+            "requests": 3027,
+            "servedRequests": 2807
           },
           "fields": [
             "authorHandle",
@@ -54530,12 +54446,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 91.41842098312158,
+            "uptimePct": 91.41074133104964,
             "latencyP50Ms": 2067,
-            "uptimeSample": 378590,
-            "latencySample": 538462,
-            "requests": 598102,
-            "servedRequests": 538462
+            "uptimeSample": 378333,
+            "latencySample": 538240,
+            "requests": 597937,
+            "servedRequests": 538240
           },
           "fields": [
             "authorHandle",
@@ -54576,12 +54492,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 95.28021622104582,
+            "uptimePct": 95.28137561411344,
             "latencyP50Ms": 1653,
-            "uptimeSample": 44769,
-            "latencySample": 60790,
-            "requests": 69825,
-            "servedRequests": 60790
+            "uptimeSample": 44780,
+            "latencySample": 60826,
+            "requests": 69862,
+            "servedRequests": 60826
           },
           "fields": [
             "authorHandle",
@@ -54626,9 +54542,9 @@
             "uptimePct": 99.74090405041072,
             "latencyP50Ms": 629,
             "uptimeSample": 190277,
-            "latencySample": 223952,
-            "requests": 224575,
-            "servedRequests": 223952
+            "latencySample": 224088,
+            "requests": 224712,
+            "servedRequests": 224088
           },
           "fields": [
             "authorHandle",
@@ -54670,12 +54586,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 91.40216954600241,
+            "uptimePct": 91.39871382636656,
             "latencyP50Ms": 1108,
-            "uptimeSample": 7467,
-            "latencySample": 6872,
-            "requests": 7515,
-            "servedRequests": 6872
+            "uptimeSample": 7464,
+            "latencySample": 6869,
+            "requests": 7512,
+            "servedRequests": 6869
           },
           "fields": [
             "authorHandle",
@@ -54748,12 +54664,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.80562669270593,
+            "uptimePct": 99.80565712759392,
             "latencyP50Ms": 8342,
-            "uptimeSample": 108554,
-            "latencySample": 108801,
-            "requests": 109012,
-            "servedRequests": 108801
+            "uptimeSample": 108571,
+            "latencySample": 108818,
+            "requests": 109029,
+            "servedRequests": 108818
           },
           "fields": [
             "alt",
@@ -55797,9 +55713,9 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 97.2188210599965,
-            "latencyP50Ms": 7711,
-            "uptimeSample": 5717,
+            "uptimePct": 97.21833449965011,
+            "latencyP50Ms": 7708,
+            "uptimeSample": 5716,
             "latencySample": 6547,
             "requests": 6708,
             "servedRequests": 6547
@@ -55854,13 +55770,13 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 90.47767917677369,
-            "latencyP50Ms": 2280,
-            "uptimeSample": 265492,
-            "latencySample": 291259,
-            "requests": 318995,
-            "servedRequests": 291259,
-            "blockedPct": 27.10629168565155
+            "uptimePct": 90.568321505871,
+            "latencyP50Ms": 2279,
+            "uptimeSample": 265202,
+            "latencySample": 291289,
+            "requests": 318759,
+            "servedRequests": 291289,
+            "blockedPct": 27.0553787454944
           },
           "fields": [
             "description",
@@ -55888,13 +55804,13 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 81.63420716017062,
-            "latencyP50Ms": 1234,
-            "uptimeSample": 200917,
-            "latencySample": 191391,
-            "requests": 235914,
-            "servedRequests": 191391,
-            "blockedPct": 11.791056746012044
+            "uptimePct": 81.78018158391514,
+            "latencyP50Ms": 1237,
+            "uptimeSample": 200238,
+            "latencySample": 191296,
+            "requests": 235447,
+            "servedRequests": 191296,
+            "blockedPct": 11.772745021475986
           },
           "fields": [
             "description",
@@ -55955,12 +55871,12 @@
           "health": {
             "window": "30d",
             "uptimePct": 40.69450347074657,
-            "latencyP50Ms": 3625,
+            "latencyP50Ms": 3627,
             "uptimeSample": 56472,
-            "latencySample": 39622,
-            "requests": 76935,
-            "servedRequests": 39622,
-            "blockedPct": 19.525054922062978
+            "latencySample": 39652,
+            "requests": 76968,
+            "servedRequests": 39652,
+            "blockedPct": 19.534305012442232
           },
           "fields": [
             "description",
@@ -55987,13 +55903,13 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 41.75970938618516,
-            "latencyP50Ms": 9916,
-            "uptimeSample": 37438,
-            "latencySample": 17596,
-            "requests": 43941,
-            "servedRequests": 17596,
-            "blockedPct": 42.500444651188246
+            "uptimePct": 42.02621591796086,
+            "latencyP50Ms": 9817,
+            "uptimeSample": 37153,
+            "latencySample": 17613,
+            "requests": 43701,
+            "servedRequests": 17613,
+            "blockedPct": 42.45562333888759
           },
           "fields": [
             "description",
@@ -56086,12 +56002,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 98.27693909422176,
-            "latencyP50Ms": 4309,
-            "uptimeSample": 19210,
-            "latencySample": 23539,
-            "requests": 24049,
-            "servedRequests": 23539
+            "uptimePct": 98.27684939351346,
+            "latencyP50Ms": 4310,
+            "uptimeSample": 19209,
+            "latencySample": 23544,
+            "requests": 24054,
+            "servedRequests": 23544
           },
           "fields": [
             "image",
@@ -56999,11 +56915,11 @@
           "health": {
             "window": "30d",
             "uptimePct": 100,
-            "latencyP50Ms": 379,
-            "uptimeSample": 1528,
-            "latencySample": 4028,
-            "requests": 4046,
-            "servedRequests": 4028
+            "latencyP50Ms": 380,
+            "uptimeSample": 1548,
+            "latencySample": 4057,
+            "requests": 4075,
+            "servedRequests": 4057
           }
         },
         {
@@ -57021,11 +56937,11 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 97.24934242788997,
+            "uptimePct": 97.25801417807303,
             "latencyP50Ms": 2577,
-            "uptimeSample": 22431,
+            "uptimeSample": 22429,
             "latencySample": 22075,
-            "requests": 22710,
+            "requests": 22708,
             "servedRequests": 22075
           },
           "fields": [
@@ -57055,12 +56971,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.73809890617778,
-            "latencyP50Ms": 1739,
-            "uptimeSample": 6491,
-            "latencySample": 6578,
-            "requests": 6597,
-            "servedRequests": 6578
+            "uptimePct": 99.73454091193004,
+            "latencyP50Ms": 1734,
+            "uptimeSample": 6404,
+            "latencySample": 6491,
+            "requests": 6510,
+            "servedRequests": 6491
           },
           "fields": [
             "avatarUrl",
@@ -57090,12 +57006,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 92.3076923076923,
+            "uptimePct": 92.2879177377892,
             "latencyP50Ms": 1473,
-            "uptimeSample": 390,
-            "latencySample": 382,
-            "requests": 412,
-            "servedRequests": 382
+            "uptimeSample": 389,
+            "latencySample": 381,
+            "requests": 411,
+            "servedRequests": 381
           },
           "fields": [
             "avatarUrl",
@@ -57126,9 +57042,9 @@
             "uptimePct": 99.87063389391979,
             "latencyP50Ms": 1132,
             "uptimeSample": 2319,
-            "latencySample": 2838,
-            "requests": 2842,
-            "servedRequests": 2838
+            "latencySample": 2839,
+            "requests": 2843,
+            "servedRequests": 2839
           },
           "fields": [
             "avatarUrl",
@@ -57650,12 +57566,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 96.875,
-            "latencyP50Ms": 1319,
-            "uptimeSample": 32,
-            "latencySample": 311,
-            "requests": 314,
-            "servedRequests": 311
+            "uptimePct": 96.96969696969697,
+            "latencyP50Ms": 1320,
+            "uptimeSample": 33,
+            "latencySample": 312,
+            "requests": 315,
+            "servedRequests": 312
           }
         },
         {
@@ -57733,12 +57649,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 97.46201013063182,
-            "latencyP50Ms": 9643,
-            "uptimeSample": 18755,
-            "latencySample": 20023,
-            "requests": 20510,
-            "servedRequests": 20023
+            "uptimePct": 97.46103165675719,
+            "latencyP50Ms": 9659,
+            "uptimeSample": 18669,
+            "latencySample": 19939,
+            "requests": 20424,
+            "servedRequests": 19939
           },
           "fields": [
             "contentType",
@@ -57770,12 +57686,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 95.60185185185185,
-            "latencyP50Ms": 8323,
-            "uptimeSample": 432,
-            "latencySample": 428,
-            "requests": 450,
-            "servedRequests": 428
+            "uptimePct": 95.5813953488372,
+            "latencyP50Ms": 8226,
+            "uptimeSample": 430,
+            "latencySample": 426,
+            "requests": 448,
+            "servedRequests": 426
           },
           "fields": [
             "contentType",
@@ -57835,12 +57751,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 100,
+            "uptimePct": 99.58333333333333,
             "latencyP50Ms": 908,
-            "uptimeSample": 233,
-            "latencySample": 1526,
-            "requests": 1537,
-            "servedRequests": 1526
+            "uptimeSample": 240,
+            "latencySample": 1555,
+            "requests": 1567,
+            "servedRequests": 1555
           }
         },
         {
@@ -57858,12 +57774,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.89883662114315,
-            "latencyP50Ms": 1322,
-            "uptimeSample": 1977,
-            "latencySample": 12281,
-            "requests": 12348,
-            "servedRequests": 12281
+            "uptimePct": 99.89984977466199,
+            "latencyP50Ms": 1310,
+            "uptimeSample": 1997,
+            "latencySample": 12576,
+            "requests": 12643,
+            "servedRequests": 12576
           }
         },
         {
@@ -57904,12 +57820,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 98.10292140325144,
+            "uptimePct": 98.09869162542265,
             "latencyP50Ms": 1066,
-            "uptimeSample": 40905,
-            "latencySample": 41901,
-            "requests": 42679,
-            "servedRequests": 41901
+            "uptimeSample": 40814,
+            "latencySample": 41810,
+            "requests": 42588,
+            "servedRequests": 41810
           },
           "fields": [
             "id",
@@ -58005,11 +57921,11 @@
           "health": {
             "window": "30d",
             "uptimePct": 98.59894921190893,
-            "latencyP50Ms": 7807,
+            "latencyP50Ms": 7838,
             "uptimeSample": 571,
-            "latencySample": 731,
-            "requests": 770,
-            "servedRequests": 731
+            "latencySample": 740,
+            "requests": 779,
+            "servedRequests": 740
           },
           "fields": [
             "createdUtc",
@@ -58293,12 +58209,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.16682446506344,
+            "uptimePct": 99.17215428033866,
             "latencyP50Ms": 1193,
-            "uptimeSample": 5281,
-            "latencySample": 13740,
-            "requests": 13790,
-            "servedRequests": 13740
+            "uptimeSample": 5315,
+            "latencySample": 13971,
+            "requests": 14021,
+            "servedRequests": 13971
           }
         },
         {
@@ -58362,12 +58278,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.9516758008144,
+            "uptimePct": 99.95166040875058,
             "latencyP50Ms": 1938,
-            "uptimeSample": 266947,
-            "latencySample": 279636,
-            "requests": 279806,
-            "servedRequests": 279636
+            "uptimeSample": 266862,
+            "latencySample": 279551,
+            "requests": 279721,
+            "servedRequests": 279551
           },
           "fields": [
             "authorAvatarUrl",
@@ -58433,12 +58349,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 98.0795847750865,
+            "uptimePct": 98.07892004153686,
             "latencyP50Ms": 1295,
-            "uptimeSample": 5780,
-            "latencySample": 8630,
-            "requests": 8742,
-            "servedRequests": 8630
+            "uptimeSample": 5778,
+            "latencySample": 8628,
+            "requests": 8740,
+            "servedRequests": 8628
           },
           "fields": [
             "authorAvatarUrl",
@@ -58469,12 +58385,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.89904088844018,
+            "uptimePct": 99.89759344598055,
             "latencyP50Ms": 1554,
-            "uptimeSample": 1981,
-            "latencySample": 2202,
-            "requests": 2204,
-            "servedRequests": 2202
+            "uptimeSample": 1953,
+            "latencySample": 2174,
+            "requests": 2176,
+            "servedRequests": 2174
           },
           "fields": [
             "authorAvatarUrl",
@@ -58775,12 +58691,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 93.64461738002593,
-            "latencyP50Ms": 844,
-            "uptimeSample": 771,
-            "latencySample": 3386,
-            "requests": 3439,
-            "servedRequests": 3386
+            "uptimePct": 93.82871536523929,
+            "latencyP50Ms": 853,
+            "uptimeSample": 794,
+            "latencySample": 3858,
+            "requests": 3911,
+            "servedRequests": 3858
           }
         },
         {
@@ -58798,12 +58714,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 89.03165151989971,
-            "latencyP50Ms": 2425,
-            "uptimeSample": 3191,
-            "latencySample": 3542,
-            "requests": 3905,
-            "servedRequests": 3542
+            "uptimePct": 89.03852176636393,
+            "latencyP50Ms": 2421,
+            "uptimeSample": 3193,
+            "latencySample": 3579,
+            "requests": 3943,
+            "servedRequests": 3579
           }
         },
         {
@@ -58844,11 +58760,11 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 98.85794818053698,
+            "uptimePct": 98.86137776614952,
             "latencyP50Ms": 3668,
-            "uptimeSample": 691825,
+            "uptimeSample": 691801,
             "latencySample": 694643,
-            "requests": 702590,
+            "requests": 702566,
             "servedRequests": 694643
           },
           "fields": [
@@ -58883,12 +58799,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 73.53579175704989,
-            "latencyP50Ms": 7133,
-            "uptimeSample": 2766,
-            "latencySample": 2141,
-            "requests": 2879,
-            "servedRequests": 2141
+            "uptimePct": 94.57221711131555,
+            "latencyP50Ms": 5799,
+            "uptimeSample": 1087,
+            "latencySample": 1135,
+            "requests": 1200,
+            "servedRequests": 1135
           },
           "fields": [
             "authorAvatarUrl",
@@ -58921,12 +58837,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.52225072989472,
-            "latencyP50Ms": 1800,
-            "uptimeSample": 11303,
-            "latencySample": 11263,
-            "requests": 11327,
-            "servedRequests": 11263
+            "uptimePct": 99.49962235649546,
+            "latencyP50Ms": 1796,
+            "uptimeSample": 10592,
+            "latencySample": 10553,
+            "requests": 10616,
+            "servedRequests": 10553
           },
           "fields": [
             "authorAvatarUrl",
@@ -59027,11 +58943,11 @@
           "health": {
             "window": "30d",
             "uptimePct": 99.75235264982665,
-            "latencyP50Ms": 1948,
+            "latencyP50Ms": 1947,
             "uptimeSample": 2019,
-            "latencySample": 4504,
-            "requests": 4528,
-            "servedRequests": 4504
+            "latencySample": 4509,
+            "requests": 4533,
+            "servedRequests": 4509
           }
         },
         {
@@ -59072,12 +58988,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 88.29311885612154,
-            "latencyP50Ms": 2757,
-            "uptimeSample": 6714,
-            "latencySample": 11448,
-            "requests": 12598,
-            "servedRequests": 11448
+            "uptimePct": 95.59497707793503,
+            "latencyP50Ms": 2641,
+            "uptimeSample": 5017,
+            "latencySample": 10316,
+            "requests": 10901,
+            "servedRequests": 10316
           },
           "fields": [
             "author",
@@ -59107,12 +59023,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 90.34195933456562,
-            "latencyP50Ms": 1221,
-            "uptimeSample": 2164,
-            "latencySample": 5687,
-            "requests": 5915,
-            "servedRequests": 5687
+            "uptimePct": 99.03912148249829,
+            "latencyP50Ms": 1161,
+            "uptimeSample": 1457,
+            "latencySample": 5175,
+            "requests": 5208,
+            "servedRequests": 5175
           },
           "fields": [
             "author",
@@ -59143,12 +59059,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.40239043824701,
-            "latencyP50Ms": 2155,
-            "uptimeSample": 3514,
-            "latencySample": 6820,
-            "requests": 6841,
-            "servedRequests": 6820
+            "uptimePct": 99.77931904161413,
+            "latencyP50Ms": 2134,
+            "uptimeSample": 3172,
+            "latencySample": 6492,
+            "requests": 6499,
+            "servedRequests": 6492
           },
           "fields": [
             "author",
@@ -59181,11 +59097,11 @@
           "health": {
             "window": "30d",
             "uptimePct": 100,
-            "latencyP50Ms": 608,
-            "uptimeSample": 583,
-            "latencySample": 628,
-            "requests": 630,
-            "servedRequests": 628
+            "latencyP50Ms": 461,
+            "uptimeSample": 431,
+            "latencySample": 476,
+            "requests": 478,
+            "servedRequests": 476
           },
           "fields": [
             "author",
@@ -59311,12 +59227,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 97.07165109034268,
+            "uptimePct": 97.11302211302211,
             "latencyP50Ms": 433,
-            "uptimeSample": 1605,
-            "latencySample": 5179,
-            "requests": 5228,
-            "servedRequests": 5179
+            "uptimeSample": 1628,
+            "latencySample": 5224,
+            "requests": 5273,
+            "servedRequests": 5224
           }
         },
         {
@@ -59380,12 +59296,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 88.65406248865987,
-            "latencyP50Ms": 6437,
-            "uptimeSample": 137785,
-            "latencySample": 135374,
-            "requests": 152285,
-            "servedRequests": 135374
+            "uptimePct": 88.6984677989834,
+            "latencyP50Ms": 6418,
+            "uptimeSample": 137123,
+            "latencySample": 134848,
+            "requests": 151623,
+            "servedRequests": 134848
           },
           "fields": [
             "durationSeconds",
@@ -59411,12 +59327,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 96.89603294005859,
+            "uptimePct": 96.90900049726504,
             "latencyP50Ms": 7691,
-            "uptimeSample": 50516,
-            "latencySample": 51826,
-            "requests": 53507,
-            "servedRequests": 51826
+            "uptimeSample": 50275,
+            "latencySample": 51600,
+            "requests": 53267,
+            "servedRequests": 51600
           },
           "fields": [
             "durationSeconds",
@@ -59564,12 +59480,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.08256880733946,
-            "latencyP50Ms": 382,
-            "uptimeSample": 109,
-            "latencySample": 1748,
-            "requests": 1798,
-            "servedRequests": 1748
+            "uptimePct": 99.21259842519684,
+            "latencyP50Ms": 385,
+            "uptimeSample": 127,
+            "latencySample": 1770,
+            "requests": 1820,
+            "servedRequests": 1770
           }
         },
         {
@@ -59630,12 +59546,12 @@
           },
           "health": {
             "window": "30d",
-            "uptimePct": 99.86946873776269,
+            "uptimePct": 99.86943465204335,
             "latencyP50Ms": 3982,
-            "uptimeSample": 7661,
-            "latencySample": 11356,
-            "requests": 11375,
-            "servedRequests": 11356
+            "uptimeSample": 7659,
+            "latencySample": 11354,
+            "requests": 11373,
+            "servedRequests": 11354
           },
           "fields": [
             "authorId",
@@ -60157,9 +60073,9 @@
             "uptimePct": 99.49511948838774,
             "latencyP50Ms": 1598,
             "uptimeSample": 2971,
-            "latencySample": 3227,
-            "requests": 3242,
-            "servedRequests": 3227
+            "latencySample": 3228,
+            "requests": 3243,
+            "servedRequests": 3228
           },
           "fields": [
             "addressLine",
