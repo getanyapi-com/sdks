@@ -49789,7 +49789,7 @@
       "category": "search",
       "description": "List the ads a company is running from the Google Ads Transparency Center by domain or advertiser ID (creative ID, format, ad URL, and first/last shown dates) with cursor pagination.",
       "pricing": {
-        "priceUsd": 0.00054,
+        "priceUsd": 0.00052,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -54364,7 +54364,7 @@
       "category": "social",
       "description": "Fetch an Instagram account's core public profile fields (followers, posts, bio, verification) by user id.",
       "pricing": {
-        "priceUsd": 0.00074,
+        "priceUsd": 0.00075,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -57744,7 +57744,7 @@
       "category": "social",
       "description": "Fetch a single Instagram post or reel by URL (media URLs, like count, owner, type) as normalized JSON. Turn on hostVideo to also get the post's video on a hosted MP4 link that plays without an Instagram session, charged as an extra on top of the price. If you want the spoken words as well, instagram.reel_transcript transcribes the same reel.",
       "pricing": {
-        "priceUsd": 0.00044,
+        "priceUsd": 0.00045,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -58130,7 +58130,7 @@
       "category": "social",
       "description": "List the comments on an Instagram post or reel by URL with cursor pagination (text, author, likes).",
       "pricing": {
-        "priceUsd": 0.00068,
+        "priceUsd": 0.00069,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -58517,7 +58517,7 @@
       "category": "social",
       "description": "Fetch an Instagram account's public profile (followers, posts, bio, verification) by handle.",
       "pricing": {
-        "priceUsd": 0.00046,
+        "priceUsd": 0.00047,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -63679,7 +63679,7 @@
       "category": "social",
       "description": "List an Instagram account's recent posts (likes, comments, captions) by handle with cursor pagination.",
       "pricing": {
-        "priceUsd": 0.0006,
+        "priceUsd": 0.00061,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -80234,10 +80234,10 @@
       "category": "social",
       "description": "Search LinkedIn profiles by keyword with optional location and job-title filters. Each match returns a full profile record: name, headline, location, current position, work experience, education, and skills, plus the profile URL, handle, and id. For a cheaper name/headline/URL-only search use linkedin.search_profiles_thin; add emails with linkedin.search_profiles_email.",
       "pricing": {
-        "priceUsd": 0.095,
-        "baseUsd": null,
-        "perItemUsd": null,
-        "perItemUnit": null
+        "priceUsd": 0.216,
+        "baseUsd": 0.096,
+        "perItemUsd": 0.0048,
+        "perItemUnit": "result"
       },
       "tsNamespace": "linkedin",
       "tsMethod": "searchProfiles",
@@ -83601,7 +83601,7 @@
       "category": "data",
       "description": "Search Google Maps for places matching a query and location: up to 20 normalized place records with ratings, addresses, and contact basics per request.",
       "pricing": {
-        "priceUsd": 0.00108,
+        "priceUsd": 0.00107,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -134803,7 +134803,7 @@
       "category": "social",
       "description": "Search TikTok by keyword and get matching videos (caption, views, likes, comments, shares) as normalized JSON.",
       "pricing": {
-        "priceUsd": 0.00033,
+        "priceUsd": 0.00034,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -153716,7 +153716,7 @@
       "category": "video",
       "description": "List the regular videos on a YouTube channel's Videos tab by handle or channel ID, with cursor pagination (title, views, length, publish time). Shorts are not included; use youtube.channel_shorts for them and youtube.channel_lives for live streams.",
       "pricing": {
-        "priceUsd": 0.00052,
+        "priceUsd": 0.0005,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -155460,7 +155460,7 @@
       "category": "video",
       "description": "Fetch a YouTube video or Short's metadata (title, channel, views, likes, duration, publish date) by URL or ID.",
       "pricing": {
-        "priceUsd": 0.00034,
+        "priceUsd": 0.00032,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -155696,7 +155696,7 @@
       "category": "video",
       "description": "List the comments on a YouTube video or Short by URL with cursor pagination (text, author, likes, reply count).",
       "pricing": {
-        "priceUsd": 0.00051,
+        "priceUsd": 0.00049,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
