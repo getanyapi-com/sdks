@@ -379,6 +379,8 @@ import type {
   GoogleSearchInput,
   GoogleTrendsData,
   GoogleTrendsInput,
+  GoogleTrendsRegionsData,
+  GoogleTrendsRegionsInput,
   GoogleVideosData,
   GoogleVideosInput,
 } from "./platforms/google.js";
@@ -1954,6 +1956,11 @@ export interface SkuMap {
     input: GoogleTrendsInput;
     data: GoogleTrendsData;
     result: RunResult<GoogleTrendsData>;
+  };
+  "google.trends_regions": {
+    input: GoogleTrendsRegionsInput;
+    data: GoogleTrendsRegionsData;
+    result: RunResult<GoogleTrendsRegionsData>;
   };
   "google.videos": {
     input: GoogleVideosInput;
