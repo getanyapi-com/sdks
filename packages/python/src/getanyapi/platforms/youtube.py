@@ -1362,7 +1362,7 @@ class YoutubeNamespace:
         Fetch a YouTube channel's stats (subscribers, video count, total views,
         description) and the links on its About page, by handle or channel ID.
 
-        Price: $0.0002 per request.
+        Price: $0.00032 per request.
 
         Example:
             res = client.youtube.channel(handle="@mkbhd")
@@ -1617,7 +1617,7 @@ class YoutubeNamespace:
         Shorts are not included; use youtube.channel_shorts for them and
         youtube.channel_lives for live streams.
 
-        Price: $0.0005 per request.
+        Price: $0.00048 per request.
 
         Example:
             res = client.youtube.channel_videos(handle="@mkbhd")
@@ -1985,7 +1985,7 @@ class YoutubeNamespace:
 
         Fetch the transcript/captions of a YouTube video or Short by URL or ID.
 
-        Price: $0.0006 per request.
+        Price: $0.00058 per request.
 
         Example:
             res = client.youtube.video_transcript(url="https://www.youtube.com/watch?v=dQw4w9WgXcQ")
@@ -2035,7 +2035,7 @@ class AsyncYoutubeNamespace:
         Fetch a YouTube channel's stats (subscribers, video count, total views,
         description) and the links on its About page, by handle or channel ID.
 
-        Price: $0.0002 per request.
+        Price: $0.00032 per request.
 
         Example:
             res = client.youtube.channel(handle="@mkbhd")
@@ -2292,7 +2292,7 @@ class AsyncYoutubeNamespace:
         Shorts are not included; use youtube.channel_shorts for them and
         youtube.channel_lives for live streams.
 
-        Price: $0.0005 per request.
+        Price: $0.00048 per request.
 
         Example:
             res = client.youtube.channel_videos(handle="@mkbhd")
@@ -2660,7 +2660,7 @@ class AsyncYoutubeNamespace:
 
         Fetch the transcript/captions of a YouTube video or Short by URL or ID.
 
-        Price: $0.0006 per request.
+        Price: $0.00058 per request.
 
         Example:
             res = client.youtube.video_transcript(url="https://www.youtube.com/watch?v=dQw4w9WgXcQ")

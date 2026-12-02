@@ -4754,7 +4754,7 @@ class InstagramNamespace:
         Fetch an Instagram account's core public profile fields (followers, posts,
         bio, verification) by user id.
 
-        Price: $0.00075 per request.
+        Price: $0.00074 per request.
 
         Example:
             res = client.instagram.basic_profile(userId="314216")
@@ -5245,7 +5245,7 @@ class InstagramNamespace:
         List the comments on an Instagram post or reel by URL with cursor pagination
         (text, author, likes).
 
-        Price: $0.00069 per request.
+        Price: $0.00068 per request.
 
         Example:
             res = client.instagram.post_comments(url="https://www.instagram.com/reel/DWzrfE2kaY8/")
@@ -5310,7 +5310,7 @@ class InstagramNamespace:
         Fetch an Instagram account's public profile (followers, posts, bio,
         verification) by handle.
 
-        Price: $0.00047 per request.
+        Price: $0.00045 per request.
 
         Example:
             res = client.instagram.profile(handle="nasa")
@@ -5332,7 +5332,7 @@ class InstagramNamespace:
         publishes on its profile, including the address behind the profile's Email
         button that public profile lookups do not return.
 
-        Price: $0.00161 per request.
+        Price: $0.0016 per request.
 
         Example:
             res = client.instagram.profile_contact(handle="eminenceorganics")
@@ -5431,7 +5431,7 @@ class InstagramNamespace:
         Search Instagram for users, hashtags, or places by keyword and get matching
         results with names, counts, and links.
 
-        Price: $0.00126 per request.
+        Price: $0.0032 per request.
 
         Example:
             res = client.instagram.search(query="nasa")
@@ -6159,7 +6159,7 @@ class AsyncInstagramNamespace:
         Fetch an Instagram account's core public profile fields (followers, posts,
         bio, verification) by user id.
 
-        Price: $0.00075 per request.
+        Price: $0.00074 per request.
 
         Example:
             res = client.instagram.basic_profile(userId="314216")
@@ -6652,7 +6652,7 @@ class AsyncInstagramNamespace:
         List the comments on an Instagram post or reel by URL with cursor pagination
         (text, author, likes).
 
-        Price: $0.00069 per request.
+        Price: $0.00068 per request.
 
         Example:
             res = client.instagram.post_comments(url="https://www.instagram.com/reel/DWzrfE2kaY8/")
@@ -6717,7 +6717,7 @@ class AsyncInstagramNamespace:
         Fetch an Instagram account's public profile (followers, posts, bio,
         verification) by handle.
 
-        Price: $0.00047 per request.
+        Price: $0.00045 per request.
 
         Example:
             res = client.instagram.profile(handle="nasa")
@@ -6739,7 +6739,7 @@ class AsyncInstagramNamespace:
         publishes on its profile, including the address behind the profile's Email
         button that public profile lookups do not return.
 
-        Price: $0.00161 per request.
+        Price: $0.0016 per request.
 
         Example:
             res = client.instagram.profile_contact(handle="eminenceorganics")
@@ -6838,7 +6838,7 @@ class AsyncInstagramNamespace:
         Search Instagram for users, hashtags, or places by keyword and get matching
         results with names, counts, and links.
 
-        Price: $0.00126 per request.
+        Price: $0.0032 per request.
 
         Example:
             res = client.instagram.search(query="nasa")
