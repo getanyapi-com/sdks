@@ -28171,8 +28171,8 @@
             "application/json": {
               "example": {
                 "adults": 2,
-                "checkIn": "2027-01-01",
-                "checkOut": "2027-01-03",
+                "checkIn": "2027-01-02",
+                "checkOut": "2027-01-04",
                 "limit": 3,
                 "query": "New York"
               },
@@ -28180,8 +28180,8 @@
                 "additionalProperties": false,
                 "example": {
                   "adults": 2,
-                  "checkIn": "2027-01-01",
-                  "checkOut": "2027-01-03",
+                  "checkIn": "2027-01-02",
+                  "checkOut": "2027-01-04",
                   "limit": 3,
                   "query": "New York"
                 },
@@ -112043,16 +112043,16 @@
           "content": {
             "application/json": {
               "example": {
-                "departureDateFrom": "2027-01-01",
-                "departureDateTo": "2027-01-30",
+                "departureDateFrom": "2027-01-02",
+                "departureDateTo": "2027-01-31",
                 "destination": "LHR",
                 "origin": "JFK"
               },
               "schema": {
                 "additionalProperties": false,
                 "example": {
-                  "departureDateFrom": "2027-01-01",
-                  "departureDateTo": "2027-01-30",
+                  "departureDateFrom": "2027-01-02",
+                  "departureDateTo": "2027-01-31",
                   "destination": "LHR",
                   "origin": "JFK"
                 },
@@ -112669,14 +112669,14 @@
           "content": {
             "application/json": {
               "example": {
-                "departureDate": "2027-01-01",
+                "departureDate": "2027-01-02",
                 "destination": "LHR",
                 "origin": "JFK"
               },
               "schema": {
                 "additionalProperties": false,
                 "example": {
-                  "departureDate": "2027-01-01",
+                  "departureDate": "2027-01-02",
                   "destination": "LHR",
                   "origin": "JFK"
                 },
@@ -113397,16 +113397,16 @@
           "content": {
             "application/json": {
               "example": {
-                "checkIn": "2027-01-01",
-                "checkOut": "2027-01-03",
+                "checkIn": "2027-01-02",
+                "checkOut": "2027-01-04",
                 "country": "us",
                 "propertyToken": "ChcImaG28Zbom8uuARoKL20vMDNncTd2NBAB"
               },
               "schema": {
                 "additionalProperties": false,
                 "example": {
-                  "checkIn": "2027-01-01",
-                  "checkOut": "2027-01-03",
+                  "checkIn": "2027-01-02",
+                  "checkOut": "2027-01-04",
                   "country": "us",
                   "propertyToken": "ChcImaG28Zbom8uuARoKL20vMDNncTd2NBAB"
                 },
@@ -114319,16 +114319,16 @@
           "content": {
             "application/json": {
               "example": {
-                "checkIn": "2027-01-01",
-                "checkOut": "2027-01-03",
+                "checkIn": "2027-01-02",
+                "checkOut": "2027-01-04",
                 "country": "us",
                 "query": "hotels near times square new york"
               },
               "schema": {
                 "additionalProperties": false,
                 "example": {
-                  "checkIn": "2027-01-01",
-                  "checkOut": "2027-01-03",
+                  "checkIn": "2027-01-02",
+                  "checkOut": "2027-01-04",
                   "country": "us",
                   "query": "hotels near times square new york"
                 },
@@ -129776,7 +129776,7 @@
     },
     "/v1/run/instagram.profile": {
       "post": {
-        "description": "Fetch an Instagram account's public profile (followers, posts, bio, verification) by handle.\n\n**Price:** \\$0.44 per 1,000 requests (flat per request - same cost regardless of results returned).\n\n**Routing:** 10 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Profile pricing and uptime](https://getanyapi.com/api/instagram/profile) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
+        "description": "Fetch an Instagram account's public profile (followers, posts, bio, verification) by handle.\n\n**Price:** \\$0.44 per 1,000 requests (flat per request - same cost regardless of results returned).\n\n**Routing:** 9 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Profile pricing and uptime](https://getanyapi.com/api/instagram/profile) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
         "operationId": "instagram_profile",
         "parameters": [
           {
@@ -295085,7 +295085,7 @@
     },
     "/v1/run/twitter.user_tweets": {
       "post": {
-        "description": "Get the tweets and replies authored by an X (Twitter) account, with engagement, views, language, and cursor pagination. Every call returns one full native page of about 20 tweets; follow nextCursor for more.\n\n**Price:** \\$0.28 per 1,000 requests (flat per request - same cost regardless of results returned).\n\n**Routing:** 5 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [X / Twitter User Tweets and Replies pricing and uptime](https://getanyapi.com/api/x-twitter/user-tweets) - live USD price, lane routing, and measured 30-day uptime. [Every X (Twitter) endpoint](https://getanyapi.com/api/x-twitter).",
+        "description": "Get the tweets and replies authored by an X (Twitter) account, with engagement, views, language, and cursor pagination. Every call returns one full native page of about 20 tweets; follow nextCursor for more.\n\n**Price:** \\$0.27 per 1,000 requests (flat per request - same cost regardless of results returned).\n\n**Routing:** 6 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [X / Twitter User Tweets and Replies pricing and uptime](https://getanyapi.com/api/x-twitter/user-tweets) - live USD price, lane routing, and measured 30-day uptime. [Every X (Twitter) endpoint](https://getanyapi.com/api/x-twitter).",
         "operationId": "twitter_user_tweets",
         "parameters": [
           {
@@ -295663,7 +295663,7 @@
         },
         "x-payment-info": {
           "price": {
-            "amount": "0.000280",
+            "amount": "0.000270",
             "currency": "USD",
             "mode": "fixed"
           },
@@ -295693,7 +295693,7 @@
                 ]
               },
               "pricing": {
-                "amount": "0.001280",
+                "amount": "0.001270",
                 "currency": "USD",
                 "minimumUsd": "0.001000",
                 "mode": "fixed",
@@ -297104,16 +297104,16 @@
             "application/json": {
               "example": {
                 "adults": 2,
-                "checkIn": "2027-01-01",
-                "checkOut": "2027-01-04",
+                "checkIn": "2027-01-02",
+                "checkOut": "2027-01-05",
                 "propertyId": "69764328"
               },
               "schema": {
                 "additionalProperties": false,
                 "example": {
                   "adults": 2,
-                  "checkIn": "2027-01-01",
-                  "checkOut": "2027-01-04",
+                  "checkIn": "2027-01-02",
+                  "checkOut": "2027-01-05",
                   "propertyId": "69764328"
                 },
                 "properties": {
@@ -298129,16 +298129,16 @@
             "application/json": {
               "example": {
                 "adults": 2,
-                "checkIn": "2027-01-01",
-                "checkOut": "2027-01-04",
+                "checkIn": "2027-01-02",
+                "checkOut": "2027-01-05",
                 "location": "Lake Tahoe"
               },
               "schema": {
                 "additionalProperties": false,
                 "example": {
                   "adults": 2,
-                  "checkIn": "2027-01-01",
-                  "checkOut": "2027-01-04",
+                  "checkIn": "2027-01-02",
+                  "checkOut": "2027-01-05",
                   "location": "Lake Tahoe"
                 },
                 "properties": {
@@ -301794,7 +301794,7 @@
     },
     "/v1/run/web.scrape": {
       "post": {
-        "description": "Scrape any web page and get its content back as clean Markdown (or HTML, or raw HTML) plus title and metadata.\n\n**Price:** \\$0.63 per 1,000 requests (flat per request - same cost regardless of results returned).\n\n**Routing:** 5 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Web Scrape pricing and uptime](https://getanyapi.com/api/web/scrape) - live USD price, lane routing, and measured 30-day uptime. [Every Web endpoint](https://getanyapi.com/api/web).",
+        "description": "Scrape any web page and get its content back as clean Markdown (or HTML, or raw HTML) plus title and metadata.\n\n**Price:** \\$0.63 per 1,000 requests (flat per request - same cost regardless of results returned).\n\n**Routing:** 6 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Web Scrape pricing and uptime](https://getanyapi.com/api/web/scrape) - live USD price, lane routing, and measured 30-day uptime. [Every Web endpoint](https://getanyapi.com/api/web).",
         "operationId": "web_scrape",
         "parameters": [
           {

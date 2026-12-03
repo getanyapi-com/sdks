@@ -591,7 +591,7 @@ export class VrboNamespace {
    * Price: $0.00085 per request.
    *
    * @example
-   * const res = await client.vrbo.listing({ propertyId: "69764328", adults: 2, checkIn: "2027-01-01", checkOut: "2027-01-04" });
+   * const res = await client.vrbo.listing({ propertyId: "69764328", adults: 2, checkIn: "2027-01-02", checkOut: "2027-01-05" });
    */
   listing(
     input: VrboListingInput,
@@ -608,7 +608,7 @@ export class VrboNamespace {
    * Price: $0.00085 per request.
    *
    * @example
-   * const res = await client.vrbo.search({ checkIn: "2027-01-01", checkOut: "2027-01-04", location: "Lake Tahoe", adults: 2 });
+   * const res = await client.vrbo.search({ checkIn: "2027-01-02", checkOut: "2027-01-05", location: "Lake Tahoe", adults: 2 });
    */
   search(
     input: VrboSearchInput,
