@@ -3635,7 +3635,7 @@ class TiktokNamespace:
         Fetch a TikTok creator's public profile (followers, likes, bio,
         verification) by handle.
 
-        Price: $0.0003 per request.
+        Price: $0.00028 per request.
 
         Example:
             res = client.tiktok.profile(handle="zachking")
@@ -3787,7 +3787,7 @@ class TiktokNamespace:
         List a TikTok creator's recent videos (views, likes, comments) by handle
         with cursor pagination.
 
-        Price: $0.00051 per request.
+        Price: $0.00049 per request.
 
         Example:
             res = client.tiktok.profile_videos(handle="zachking")
@@ -3875,7 +3875,7 @@ class TiktokNamespace:
         Search TikTok by keyword and get matching videos (caption, views, likes,
         comments, shares) as normalized JSON.
 
-        Price: $0.00034 per request.
+        Price: $0.00033 per request.
 
         Example:
             res = client.tiktok.search_keyword(datePosted=0, query="cooking", sortBy="relevance")
@@ -4770,7 +4770,7 @@ class AsyncTiktokNamespace:
         Fetch a TikTok creator's public profile (followers, likes, bio,
         verification) by handle.
 
-        Price: $0.0003 per request.
+        Price: $0.00028 per request.
 
         Example:
             res = client.tiktok.profile(handle="zachking")
@@ -4922,7 +4922,7 @@ class AsyncTiktokNamespace:
         List a TikTok creator's recent videos (views, likes, comments) by handle
         with cursor pagination.
 
-        Price: $0.00051 per request.
+        Price: $0.00049 per request.
 
         Example:
             res = client.tiktok.profile_videos(handle="zachking")
@@ -5010,7 +5010,7 @@ class AsyncTiktokNamespace:
         Search TikTok by keyword and get matching videos (caption, views, likes,
         comments, shares) as normalized JSON.
 
-        Price: $0.00034 per request.
+        Price: $0.00033 per request.
 
         Example:
             res = client.tiktok.search_keyword(datePosted=0, query="cooking", sortBy="relevance")

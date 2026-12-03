@@ -6860,7 +6860,7 @@ class LinkedinNamespace:
         Fetch recent public LinkedIn profile posts with enriched author, engagement,
         article, newsletter, media, annotation, repost, and social activity details.
 
-        Price: $0.004 per request.
+        Price: $0.005 per request.
 
         Example:
             res = client.linkedin.profile_posts_full(limit=10, url="https://www.linkedin.com/in/williamhgates/")
@@ -6904,7 +6904,7 @@ class LinkedinNamespace:
         Fetch recent public LinkedIn profile posts with portable identity, author,
         engagement, article, image, video, and repost fields.
 
-        Price: $0.004 per request.
+        Price: $0.005 per request.
 
         Example:
             res = client.linkedin.profile_posts_thin(limit=10, url="https://www.linkedin.com/in/williamhgates/")
@@ -6948,7 +6948,7 @@ class LinkedinNamespace:
         List the posts a LinkedIn member has reacted to - the reaction, its
         timestamp, and the full post it was made on with author and engagement.
 
-        Price: $0.0025 per request.
+        Price: $0.00386 per request.
 
         Example:
             res = client.linkedin.profile_reactions(limit=10, url="https://www.linkedin.com/in/williamhgates")
@@ -6976,7 +6976,7 @@ class LinkedinNamespace:
         full work history, skills, certifications, and verified flags use
         linkedin.profile.
 
-        Price: $0.00061 per request.
+        Price: $0.0006 per request.
 
         Example:
             res = client.linkedin.profile_thin(url="https://www.linkedin.com/in/williamhgates")
@@ -7859,7 +7859,7 @@ class AsyncLinkedinNamespace:
         Fetch recent public LinkedIn profile posts with enriched author, engagement,
         article, newsletter, media, annotation, repost, and social activity details.
 
-        Price: $0.004 per request.
+        Price: $0.005 per request.
 
         Example:
             res = client.linkedin.profile_posts_full(limit=10, url="https://www.linkedin.com/in/williamhgates/")
@@ -7903,7 +7903,7 @@ class AsyncLinkedinNamespace:
         Fetch recent public LinkedIn profile posts with portable identity, author,
         engagement, article, image, video, and repost fields.
 
-        Price: $0.004 per request.
+        Price: $0.005 per request.
 
         Example:
             res = client.linkedin.profile_posts_thin(limit=10, url="https://www.linkedin.com/in/williamhgates/")
@@ -7947,7 +7947,7 @@ class AsyncLinkedinNamespace:
         List the posts a LinkedIn member has reacted to - the reaction, its
         timestamp, and the full post it was made on with author and engagement.
 
-        Price: $0.0025 per request.
+        Price: $0.00386 per request.
 
         Example:
             res = client.linkedin.profile_reactions(limit=10, url="https://www.linkedin.com/in/williamhgates")
@@ -7975,7 +7975,7 @@ class AsyncLinkedinNamespace:
         full work history, skills, certifications, and verified flags use
         linkedin.profile.
 
-        Price: $0.00061 per request.
+        Price: $0.0006 per request.
 
         Example:
             res = client.linkedin.profile_thin(url="https://www.linkedin.com/in/williamhgates")

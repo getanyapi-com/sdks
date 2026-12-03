@@ -8041,7 +8041,7 @@ export class LinkedinNamespace {
    *
    * Fetch recent public LinkedIn profile posts with enriched author, engagement, article, newsletter, media, annotation, repost, and social activity details.
    *
-   * Price: $0.004 per request.
+   * Price: $0.005 per request.
    *
    * @example
    * const res = await client.linkedin.profilePostsFull({ url: "https://www.linkedin.com/in/williamhgates/", limit: 10 });
@@ -8084,7 +8084,7 @@ export class LinkedinNamespace {
    *
    * Fetch recent public LinkedIn profile posts with portable identity, author, engagement, article, image, video, and repost fields.
    *
-   * Price: $0.004 per request.
+   * Price: $0.005 per request.
    *
    * @example
    * const res = await client.linkedin.profilePostsThin({ url: "https://www.linkedin.com/in/williamhgates/", limit: 10 });
@@ -8127,7 +8127,7 @@ export class LinkedinNamespace {
    *
    * List the posts a LinkedIn member has reacted to - the reaction, its timestamp, and the full post it was made on with author and engagement.
    *
-   * Price: $0.0025 per request.
+   * Price: $0.00386 per request.
    *
    * @example
    * const res = await client.linkedin.profileReactions({ url: "https://www.linkedin.com/in/williamhgates", limit: 10 });
@@ -8144,7 +8144,7 @@ export class LinkedinNamespace {
    *
    * Lightweight profile: name, avatar, location, about text, followers, public id, current company, and a basic experience/education list (company + dates; headline, job titles, the current-role flag and the connections label only where the source and the profile show them, so name headline or currentPosition in requireFields when you need them; no per-role descriptions or skills; past companies may be redacted). How much work history comes back varies by source and may be only the latest role. For the full work history, skills, certifications, and verified flags use linkedin.profile.
    *
-   * Price: $0.00061 per request.
+   * Price: $0.0006 per request.
    *
    * @example
    * const res = await client.linkedin.profileThin({ url: "https://www.linkedin.com/in/williamhgates" });
