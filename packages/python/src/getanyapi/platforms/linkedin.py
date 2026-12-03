@@ -6620,7 +6620,7 @@ class LinkedinNamespace:
         hiring team, the applicant tracking system behind it, and the hiring company
         with its size, follower count, website and description.
 
-        Price: $0.0015 per request.
+        Price: $0.00149 per request.
 
         Example:
             res = client.linkedin.job(url="https://www.linkedin.com/jobs/view/4431721875/")
@@ -6817,7 +6817,7 @@ class LinkedinNamespace:
         awards, languages, projects, publications, and verified/premium/open-to-work
         flags.
 
-        Price: $0.00173 per request.
+        Price: $0.00172 per request.
 
         Example:
             res = client.linkedin.profile(url="https://www.linkedin.com/in/patrickcollison")
@@ -6948,7 +6948,7 @@ class LinkedinNamespace:
         List the posts a LinkedIn member has reacted to - the reaction, its
         timestamp, and the full post it was made on with author and engagement.
 
-        Price: $0.00386 per request.
+        Price: $0.0025 per request.
 
         Example:
             res = client.linkedin.profile_reactions(limit=10, url="https://www.linkedin.com/in/williamhgates")
@@ -7619,7 +7619,7 @@ class AsyncLinkedinNamespace:
         hiring team, the applicant tracking system behind it, and the hiring company
         with its size, follower count, website and description.
 
-        Price: $0.0015 per request.
+        Price: $0.00149 per request.
 
         Example:
             res = client.linkedin.job(url="https://www.linkedin.com/jobs/view/4431721875/")
@@ -7816,7 +7816,7 @@ class AsyncLinkedinNamespace:
         awards, languages, projects, publications, and verified/premium/open-to-work
         flags.
 
-        Price: $0.00173 per request.
+        Price: $0.00172 per request.
 
         Example:
             res = client.linkedin.profile(url="https://www.linkedin.com/in/patrickcollison")
@@ -7947,7 +7947,7 @@ class AsyncLinkedinNamespace:
         List the posts a LinkedIn member has reacted to - the reaction, its
         timestamp, and the full post it was made on with author and engagement.
 
-        Price: $0.00386 per request.
+        Price: $0.0025 per request.
 
         Example:
             res = client.linkedin.profile_reactions(limit=10, url="https://www.linkedin.com/in/williamhgates")

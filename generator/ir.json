@@ -35348,7 +35348,7 @@
       "category": "social",
       "description": "Fetch full details for a single Facebook event by ID or URL (name, schedule, venue, hosts, and attendance) as normalized JSON.",
       "pricing": {
-        "priceUsd": 0.00038,
+        "priceUsd": 0.00039,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -36382,7 +36382,7 @@
       "category": "social",
       "description": "Fetch recent posts from any public Facebook group by URL: text, author, reactions, and comment counts.",
       "pricing": {
-        "priceUsd": 0.00119,
+        "priceUsd": 0.0012,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -39364,7 +39364,7 @@
       "category": "social",
       "description": "List a Facebook page's recent posts by URL or page id with cursor pagination (text, author, publication time, permalink).",
       "pricing": {
-        "priceUsd": 0.00118,
+        "priceUsd": 0.0012,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -59144,7 +59144,7 @@
       "category": "social",
       "description": "Look up the contact email and phone number an Instagram creator or business publishes on its profile, including the address behind the profile's Email button that public profile lookups do not return.",
       "pricing": {
-        "priceUsd": 0.00158,
+        "priceUsd": 0.00157,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -63679,7 +63679,7 @@
       "category": "social",
       "description": "List an Instagram account's recent posts (likes, comments, captions) by handle with cursor pagination.",
       "pricing": {
-        "priceUsd": 0.00061,
+        "priceUsd": 0.0006,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -72239,7 +72239,7 @@
       "category": "data",
       "description": "Fetch one LinkedIn job posting by URL: title, full description, location, salary when disclosed, applicant count, employment and workplace type, seniority, benefits, industries, apply links, posting and expiry dates, the hiring team, the applicant tracking system behind it, and the hiring company with its size, follower count, website and description.",
       "pricing": {
-        "priceUsd": 0.0015,
+        "priceUsd": 0.00149,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -74207,7 +74207,7 @@
       "category": "social",
       "description": "Fetch a rich LinkedIn member profile by URL: name, headline, avatar, location, connections and followers, current position, and full work experience with job titles, descriptions, dates, employment/workplace type, and per-role skills, plus education, skills, certifications, honors and awards, languages, projects, publications, and verified/premium/open-to-work flags.",
       "pricing": {
-        "priceUsd": 0.00173,
+        "priceUsd": 0.00172,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -76537,7 +76537,7 @@
       "category": "social",
       "description": "List the posts a LinkedIn member has reacted to - the reaction, its timestamp, and the full post it was made on with author and engagement.",
       "pricing": {
-        "priceUsd": 0.00386,
+        "priceUsd": 0.0025,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -134168,7 +134168,7 @@
       "category": "social",
       "description": "List a TikTok creator's recent videos (views, likes, comments) by handle with cursor pagination.",
       "pricing": {
-        "priceUsd": 0.00053,
+        "priceUsd": 0.00052,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null

@@ -7848,7 +7848,7 @@ export class LinkedinNamespace {
    *
    * Fetch one LinkedIn job posting by URL: title, full description, location, salary when disclosed, applicant count, employment and workplace type, seniority, benefits, industries, apply links, posting and expiry dates, the hiring team, the applicant tracking system behind it, and the hiring company with its size, follower count, website and description.
    *
-   * Price: $0.0015 per request.
+   * Price: $0.00149 per request.
    *
    * @example
    * const res = await client.linkedin.job({ url: "https://www.linkedin.com/jobs/view/4431721875/" });
@@ -8007,7 +8007,7 @@ export class LinkedinNamespace {
    *
    * Fetch a rich LinkedIn member profile by URL: name, headline, avatar, location, connections and followers, current position, and full work experience with job titles, descriptions, dates, employment/workplace type, and per-role skills, plus education, skills, certifications, honors and awards, languages, projects, publications, and verified/premium/open-to-work flags.
    *
-   * Price: $0.00173 per request.
+   * Price: $0.00172 per request.
    *
    * @example
    * const res = await client.linkedin.profile({ url: "https://www.linkedin.com/in/patrickcollison" });
@@ -8127,7 +8127,7 @@ export class LinkedinNamespace {
    *
    * List the posts a LinkedIn member has reacted to - the reaction, its timestamp, and the full post it was made on with author and engagement.
    *
-   * Price: $0.00386 per request.
+   * Price: $0.0025 per request.
    *
    * @example
    * const res = await client.linkedin.profileReactions({ url: "https://www.linkedin.com/in/williamhgates", limit: 10 });
