@@ -1172,6 +1172,218 @@
         "summary": "Browse the API catalog"
       }
     },
+    "/catalog/changes": {
+      "get": {
+        "description": "Every change to the catalog that can affect a call you make, oldest first: an API added or removed, a source added to or removed from an API, a source's price changing, and an API's input or output schema changing. Most are reported when they go live. A price increase can be announced ahead instead, as `source_price_increase_scheduled` with the price it becomes and `effectiveAt`, when it applies; it then arrives as `source_price_changed` with the same `changeId`, or as `source_price_increase_cancelled` if it will not happen. What a failed call costs when the upstream bills it is the upstream's own charge, and is not announced here. Poll it: send back the `cursor` from your last response and you get only what changed since, with `hasMore` telling you to ask again at once. Omit `cursor` to read from the first change. If you name a source in `source`, a removed source means those calls are now refused and a price change means they now cost the new price; calls that name no source keep automatic failover and need no action. Reading the feed is free and needs no key.",
+        "operationId": "listCatalogChanges",
+        "parameters": [
+          {
+            "description": "The `cursor` from your previous response. Only changes after it are returned. Omit it to start from the first change.",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Maximum changes in this response. Omit it for the server's maximum; a larger value is reduced to it rather than rejected.",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "changes": {
+                      "items": {
+                        "properties": {
+                          "after": {
+                            "description": "The source as it is now. Present on `source_added` and `source_price_changed`; on `source_price_increase_scheduled`, the source at the price it will charge.",
+                            "properties": {
+                              "addonsChargedWhenDelivered": {
+                                "description": "The add-ons charged only when the answer carries them: an add-on listed here is billed only when the answer's `data` holds a non-empty value at `deliveredAt`. An add-on not listed is billed whenever its input field switches it on.",
+                                "items": {
+                                  "properties": {
+                                    "deliveredAt": {
+                                      "type": "string"
+                                    },
+                                    "id": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "deliveredAt"
+                                  ],
+                                  "type": "object"
+                                },
+                                "type": "array"
+                              },
+                              "offers": {
+                                "items": {
+                                  "$ref": "#/components/schemas/DiscoveryOffer"
+                                },
+                                "type": "array"
+                              },
+                              "source": {
+                                "$ref": "#/components/schemas/DiscoverySource"
+                              }
+                            },
+                            "required": [
+                              "source",
+                              "offers"
+                            ],
+                            "type": "object"
+                          },
+                          "api": {
+                            "description": "The API's slug, as the catalog publishes it.",
+                            "type": "string"
+                          },
+                          "at": {
+                            "description": "When the change went live.",
+                            "format": "date-time",
+                            "type": "string"
+                          },
+                          "before": {
+                            "description": "The source as it was. Present on `source_removed`, `source_price_changed` and `source_price_increase_scheduled` (its price until the rise applies).",
+                            "properties": {
+                              "addonsChargedWhenDelivered": {
+                                "description": "The add-ons charged only when the answer carries them: an add-on listed here is billed only when the answer's `data` holds a non-empty value at `deliveredAt`. An add-on not listed is billed whenever its input field switches it on.",
+                                "items": {
+                                  "properties": {
+                                    "deliveredAt": {
+                                      "type": "string"
+                                    },
+                                    "id": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "deliveredAt"
+                                  ],
+                                  "type": "object"
+                                },
+                                "type": "array"
+                              },
+                              "offers": {
+                                "items": {
+                                  "$ref": "#/components/schemas/DiscoveryOffer"
+                                },
+                                "type": "array"
+                              },
+                              "source": {
+                                "$ref": "#/components/schemas/DiscoverySource"
+                              }
+                            },
+                            "required": [
+                              "source",
+                              "offers"
+                            ],
+                            "type": "object"
+                          },
+                          "changeId": {
+                            "description": "Names one scheduled price increase across its `source_price_increase_scheduled`, `source_price_increase_cancelled` and `source_price_changed` events. Present on those events only when they belong to a scheduled increase.",
+                            "type": "string"
+                          },
+                          "effectiveAt": {
+                            "description": "When the scheduled price applies. Present on `source_price_increase_scheduled` and on the `source_price_changed` that applies it.",
+                            "format": "date-time",
+                            "type": "string"
+                          },
+                          "id": {
+                            "description": "Increases with every change; the order changes went live in.",
+                            "type": "integer"
+                          },
+                          "kind": {
+                            "description": "What changed. `source_removed` means a call naming this source in `source` is now refused; schema changes say only that the schema changed, so read the new one from GET /v1/apis/{sku}. `source_price_increase_scheduled` announces a rise that applies at `effectiveAt`; until then the source keeps its current price.",
+                            "enum": [
+                              "api_added",
+                              "api_removed",
+                              "source_added",
+                              "source_removed",
+                              "source_price_changed",
+                              "source_price_increase_scheduled",
+                              "source_price_increase_cancelled",
+                              "input_schema_changed",
+                              "output_schema_changed"
+                            ],
+                            "type": "string"
+                          },
+                          "reason": {
+                            "description": "A short code saying why a scheduled increase was cancelled. Present on `source_price_increase_cancelled` only.",
+                            "type": "string"
+                          },
+                          "source": {
+                            "description": "The source's id, the value you pass in `source`. Present on source changes only.",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "at",
+                          "kind",
+                          "api"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "cursor": {
+                      "description": "Send this back as `cursor` on your next poll. It is the last change's `id`, or the cursor you sent when nothing is newer.",
+                      "type": "integer"
+                    },
+                    "hasMore": {
+                      "description": "More changes are waiting; poll again now with the new `cursor`.",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "changes",
+                    "cursor",
+                    "hasMore"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The changes after `cursor`, oldest first."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`cursor` is not a whole number from a previous response."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The feed could not be read; retry shortly."
+          }
+        },
+        "security": [],
+        "summary": "List catalog changes"
+      }
+    },
     "/catalog/search": {
       "get": {
         "description": "Find an API by what you need rather than by its slug. Results are ranked, and `ranking` names the ranker that served them. A request must name `q`, `category`, or `platform`: a scope on its own is a complete question (\"everything this platform can do\"), while a request naming none of the three has nothing to answer and is rejected. Searching is free and needs no key. Feed a result's `slug` to GET /v1/apis/{sku} for its input schema before your first run.",
@@ -84780,7 +84992,7 @@
     },
     "/v1/run/facebook.profile_posts": {
       "post": {
-        "description": "List a Facebook page's recent posts by URL or page id with cursor pagination (text, author, publication time, permalink).\n\n**Price:** \\$1.18 per 1,000 requests (flat per request - same cost regardless of results returned).\n\n**Routing:** 5 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Profile Posts pricing and uptime](https://getanyapi.com/api/facebook/profile-posts) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
+        "description": "List a Facebook page's recent posts by URL or page id with cursor pagination (text, author, publication time, permalink).\n\n**Price:** \\$1.18 per 1,000 requests (flat per request - same cost regardless of results returned).\n\n**Routing:** 4 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Profile Posts pricing and uptime](https://getanyapi.com/api/facebook/profile-posts) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
         "operationId": "facebook_profile_posts",
         "parameters": [
           {
@@ -128702,7 +128914,7 @@
     },
     "/v1/run/instagram.post_comments": {
       "post": {
-        "description": "List the comments on an Instagram post or reel by URL with cursor pagination (text, author, likes).\n\n**Price:** \\$0.69 per 1,000 requests (flat per request - same cost regardless of results returned).\n\n**Routing:** 8 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Post Comments pricing and uptime](https://getanyapi.com/api/instagram/post-comments) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
+        "description": "List the comments on an Instagram post or reel by URL with cursor pagination (text, author, likes).\n\n**Price:** \\$0.68 per 1,000 requests (flat per request - same cost regardless of results returned).\n\n**Routing:** 9 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Post Comments pricing and uptime](https://getanyapi.com/api/instagram/post-comments) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
         "operationId": "instagram_post_comments",
         "parameters": [
           {
@@ -129204,7 +129416,7 @@
         },
         "x-payment-info": {
           "price": {
-            "amount": "0.000690",
+            "amount": "0.000680",
             "currency": "USD",
             "mode": "fixed"
           },
@@ -129234,7 +129446,7 @@
                 ]
               },
               "pricing": {
-                "amount": "0.001690",
+                "amount": "0.001680",
                 "currency": "USD",
                 "minimumUsd": "0.001000",
                 "mode": "fixed",
@@ -160009,7 +160221,7 @@
     },
     "/v1/run/linkedin.profile": {
       "post": {
-        "description": "Fetch a rich LinkedIn member profile by URL: name, headline, avatar, location, connections and followers, current position, and full work experience with job titles, descriptions, dates, employment/workplace type, and per-role skills, plus education, skills, certifications, honors and awards, languages, projects, publications, and verified/premium/open-to-work flags.\n\n**Price:** \\$1.73 per 1,000 requests (flat per request - same cost regardless of results returned).\n\n**Routing:** 5 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Profile pricing and uptime](https://getanyapi.com/api/linkedin/profile) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
+        "description": "Fetch a rich LinkedIn member profile by URL: name, headline, avatar, location, connections and followers, current position, and full work experience with job titles, descriptions, dates, employment/workplace type, and per-role skills, plus education, skills, certifications, honors and awards, languages, projects, publications, and verified/premium/open-to-work flags.\n\n**Price:** \\$1.72 per 1,000 requests (flat per request - same cost regardless of results returned).\n\n**Routing:** 5 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Profile pricing and uptime](https://getanyapi.com/api/linkedin/profile) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
         "operationId": "linkedin_profile",
         "parameters": [
           {
@@ -160796,7 +161008,7 @@
         },
         "x-payment-info": {
           "price": {
-            "amount": "0.001730",
+            "amount": "0.001720",
             "currency": "USD",
             "mode": "fixed"
           },
@@ -160826,7 +161038,7 @@
                 ]
               },
               "pricing": {
-                "amount": "0.002730",
+                "amount": "0.002720",
                 "currency": "USD",
                 "minimumUsd": "0.001000",
                 "mode": "fixed",
@@ -163225,7 +163437,7 @@
     },
     "/v1/run/linkedin.profile_reactions": {
       "post": {
-        "description": "List the posts a LinkedIn member has reacted to - the reaction, its timestamp, and the full post it was made on with author and engagement.\n\n**Price:** \\$2.50 per 1,000 requests (flat per request - same cost regardless of results returned).\n\n**Routing:** 2 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Profile Reactions pricing and uptime](https://getanyapi.com/api/linkedin/profile-reactions) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
+        "description": "List the posts a LinkedIn member has reacted to - the reaction, its timestamp, and the full post it was made on with author and engagement.\n\n**Price:** \\$3.86 per 1,000 requests (flat per request - same cost regardless of results returned).\n\n**Routing:** one lane serves this API today, so a failed attempt has nowhere to fail over to. Payment outcome follows the selected rail's settlement policy.\n\n**Catalog:** [LinkedIn Profile Reactions pricing and uptime](https://getanyapi.com/api/linkedin/profile-reactions) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
         "operationId": "linkedin_profile_reactions",
         "parameters": [
           {
@@ -163819,7 +164031,7 @@
         },
         "x-payment-info": {
           "price": {
-            "amount": "0.002500",
+            "amount": "0.003860",
             "currency": "USD",
             "mode": "fixed"
           },
@@ -163849,7 +164061,7 @@
                 ]
               },
               "pricing": {
-                "amount": "0.003500",
+                "amount": "0.004860",
                 "currency": "USD",
                 "minimumUsd": "0.001000",
                 "mode": "fixed",
@@ -175034,7 +175246,7 @@
     },
     "/v1/run/maps.search": {
       "post": {
-        "description": "Search Google Maps for places matching a query and location: up to 20 normalized place records with ratings, addresses, and contact basics per request.\n\n**Price:** \\$0.99 per 1,000 requests (flat per request - same cost regardless of results returned).\n\n**Routing:** 12 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Google Maps Search pricing and uptime](https://getanyapi.com/api/maps/search) - live USD price, lane routing, and measured 30-day uptime. [Every Maps endpoint](https://getanyapi.com/api/maps).",
+        "description": "Search Google Maps for places matching a query and location: up to 20 normalized place records with ratings, addresses, and contact basics per request.\n\n**Price:** \\$0.98 per 1,000 requests (flat per request - same cost regardless of results returned).\n\n**Routing:** 12 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Google Maps Search pricing and uptime](https://getanyapi.com/api/maps/search) - live USD price, lane routing, and measured 30-day uptime. [Every Maps endpoint](https://getanyapi.com/api/maps).",
         "operationId": "maps_search",
         "parameters": [
           {
@@ -175632,7 +175844,7 @@
         },
         "x-payment-info": {
           "price": {
-            "amount": "0.000990",
+            "amount": "0.000980",
             "currency": "USD",
             "mode": "fixed"
           },
@@ -175662,7 +175874,7 @@
                 ]
               },
               "pricing": {
-                "amount": "0.001990",
+                "amount": "0.001980",
                 "currency": "USD",
                 "minimumUsd": "0.001000",
                 "mode": "fixed",
@@ -265219,7 +265431,7 @@
     },
     "/v1/run/tiktok.profile_contact": {
       "post": {
-        "description": "Find the public contact email behind a TikTok creator's profile: the address written into the bio plus any published on the site the profile links to, each labelled with where it came from. Returns the creator's profile stats and linked social accounts alongside.\n\n**Price:** billed per result - \\$0.96 per 1,000 requests base + \\$0.00 per 1,000 results, capped at \\$0.96 per 1,000 requests.\n\n**Routing:** 3 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [TikTok Profile Contact Info pricing and uptime](https://getanyapi.com/api/tiktok/profile-contact) - live USD price, lane routing, and measured 30-day uptime. [Every TikTok endpoint](https://getanyapi.com/api/tiktok).",
+        "description": "Find the public contact email behind a TikTok creator's profile: the address written into the bio plus any published on the site the profile links to, each labelled with where it came from. Returns the creator's profile stats and linked social accounts alongside.\n\n**Price:** billed per result - \\$1.19 per 1,000 requests base + \\$0.00 per 1,000 results, capped at \\$1.19 per 1,000 requests.\n\n**Routing:** 2 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [TikTok Profile Contact Info pricing and uptime](https://getanyapi.com/api/tiktok/profile-contact) - live USD price, lane routing, and measured 30-day uptime. [Every TikTok endpoint](https://getanyapi.com/api/tiktok).",
         "operationId": "tiktok_profile_contact",
         "parameters": [
           {
@@ -265766,8 +265978,8 @@
         "x-payment-info": {
           "price": {
             "currency": "USD",
-            "max": "0.000960",
-            "min": "0.000960",
+            "max": "0.001190",
+            "min": "0.001190",
             "mode": "dynamic"
           },
           "protocols": [
@@ -265797,8 +266009,8 @@
               },
               "pricing": {
                 "currency": "USD",
-                "max": "0.001960",
-                "min": "0.001960",
+                "max": "0.002190",
+                "min": "0.002190",
                 "minimumUsd": "0.001000",
                 "mode": "dynamic",
                 "quoteBasis": "floor"
@@ -267432,7 +267644,7 @@
     },
     "/v1/run/tiktok.profile_videos": {
       "post": {
-        "description": "List a TikTok creator's recent videos (views, likes, comments) by handle with cursor pagination.\n\n**Price:** \\$0.54 per 1,000 requests (flat per request - same cost regardless of results returned).\n\n**Routing:** 8 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [TikTok Profile Videos pricing and uptime](https://getanyapi.com/api/tiktok/profile-videos) - live USD price, lane routing, and measured 30-day uptime. [Every TikTok endpoint](https://getanyapi.com/api/tiktok).",
+        "description": "List a TikTok creator's recent videos (views, likes, comments) by handle with cursor pagination.\n\n**Price:** \\$0.53 per 1,000 requests (flat per request - same cost regardless of results returned).\n\n**Routing:** 9 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [TikTok Profile Videos pricing and uptime](https://getanyapi.com/api/tiktok/profile-videos) - live USD price, lane routing, and measured 30-day uptime. [Every TikTok endpoint](https://getanyapi.com/api/tiktok).",
         "operationId": "tiktok_profile_videos",
         "parameters": [
           {
@@ -268035,7 +268247,7 @@
         },
         "x-payment-info": {
           "price": {
-            "amount": "0.000540",
+            "amount": "0.000530",
             "currency": "USD",
             "mode": "fixed"
           },
@@ -268065,7 +268277,7 @@
                 ]
               },
               "pricing": {
-                "amount": "0.001540",
+                "amount": "0.001530",
                 "currency": "USD",
                 "minimumUsd": "0.001000",
                 "mode": "fixed",
@@ -307383,7 +307595,7 @@
     },
     "/v1/run/youtube.channel": {
       "post": {
-        "description": "Fetch a YouTube channel's stats (subscribers, video count, total views, description) and the links on its About page, by handle or channel ID.\n\n**Price:** \\$0.32 per 1,000 requests (flat per request - same cost regardless of results returned).\n\n**Routing:** 6 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [YouTube Channel pricing and uptime](https://getanyapi.com/api/youtube/channel) - live USD price, lane routing, and measured 30-day uptime. [Every YouTube endpoint](https://getanyapi.com/api/youtube).",
+        "description": "Fetch a YouTube channel's stats (subscribers, video count, total views, description) and the links on its About page, by handle or channel ID.\n\n**Price:** \\$0.20 per 1,000 requests (flat per request - same cost regardless of results returned).\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [YouTube Channel pricing and uptime](https://getanyapi.com/api/youtube/channel) - live USD price, lane routing, and measured 30-day uptime. [Every YouTube endpoint](https://getanyapi.com/api/youtube).",
         "operationId": "youtube_channel",
         "parameters": [
           {
@@ -307890,7 +308102,7 @@
         },
         "x-payment-info": {
           "price": {
-            "amount": "0.000320",
+            "amount": "0.000200",
             "currency": "USD",
             "mode": "fixed"
           },
@@ -307920,7 +308132,7 @@
                 ]
               },
               "pricing": {
-                "amount": "0.001320",
+                "amount": "0.001200",
                 "currency": "USD",
                 "minimumUsd": "0.001000",
                 "mode": "fixed",
@@ -315525,7 +315737,7 @@
     },
     "/v1/run/youtube.video": {
       "post": {
-        "description": "Fetch a YouTube video or Short's metadata (title, channel, views, likes, duration, publish date) by URL or ID.\n\n**Price:** \\$0.32 per 1,000 requests (flat per request - same cost regardless of results returned).\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [YouTube Video pricing and uptime](https://getanyapi.com/api/youtube/video) - live USD price, lane routing, and measured 30-day uptime. [Every YouTube endpoint](https://getanyapi.com/api/youtube).",
+        "description": "Fetch a YouTube video or Short's metadata (title, channel, views, likes, duration, publish date) by URL or ID.\n\n**Price:** \\$0.30 per 1,000 requests (flat per request - same cost regardless of results returned).\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [YouTube Video pricing and uptime](https://getanyapi.com/api/youtube/video) - live USD price, lane routing, and measured 30-day uptime. [Every YouTube endpoint](https://getanyapi.com/api/youtube).",
         "operationId": "youtube_video",
         "parameters": [
           {
@@ -316044,7 +316256,7 @@
         },
         "x-payment-info": {
           "price": {
-            "amount": "0.000320",
+            "amount": "0.000300",
             "currency": "USD",
             "mode": "fixed"
           },
@@ -316074,7 +316286,7 @@
                 ]
               },
               "pricing": {
-                "amount": "0.001320",
+                "amount": "0.001300",
                 "currency": "USD",
                 "minimumUsd": "0.001000",
                 "mode": "fixed",

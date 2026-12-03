@@ -58130,7 +58130,7 @@
       "category": "social",
       "description": "List the comments on an Instagram post or reel by URL with cursor pagination (text, author, likes).",
       "pricing": {
-        "priceUsd": 0.00069,
+        "priceUsd": 0.00068,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -74207,7 +74207,7 @@
       "category": "social",
       "description": "Fetch a rich LinkedIn member profile by URL: name, headline, avatar, location, connections and followers, current position, and full work experience with job titles, descriptions, dates, employment/workplace type, and per-role skills, plus education, skills, certifications, honors and awards, languages, projects, publications, and verified/premium/open-to-work flags.",
       "pricing": {
-        "priceUsd": 0.00173,
+        "priceUsd": 0.00172,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -76537,7 +76537,7 @@
       "category": "social",
       "description": "List the posts a LinkedIn member has reacted to - the reaction, its timestamp, and the full post it was made on with author and engagement.",
       "pricing": {
-        "priceUsd": 0.0025,
+        "priceUsd": 0.00386,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -83601,7 +83601,7 @@
       "category": "data",
       "description": "Search Google Maps for places matching a query and location: up to 20 normalized place records with ratings, addresses, and contact basics per request.",
       "pricing": {
-        "priceUsd": 0.00099,
+        "priceUsd": 0.00098,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -133258,8 +133258,8 @@
       "category": "social",
       "description": "Find the public contact email behind a TikTok creator's profile: the address written into the bio plus any published on the site the profile links to, each labelled with where it came from. Returns the creator's profile stats and linked social accounts alongside.",
       "pricing": {
-        "priceUsd": 0.00096,
-        "baseUsd": 0.00096,
+        "priceUsd": 0.00119,
+        "baseUsd": 0.00119,
         "perItemUsd": 0,
         "perItemUnit": "result"
       },
@@ -134168,7 +134168,7 @@
       "category": "social",
       "description": "List a TikTok creator's recent videos (views, likes, comments) by handle with cursor pagination.",
       "pricing": {
-        "priceUsd": 0.00054,
+        "priceUsd": 0.00053,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -152428,7 +152428,7 @@
       "category": "video",
       "description": "Fetch a YouTube channel's stats (subscribers, video count, total views, description) and the links on its About page, by handle or channel ID.",
       "pricing": {
-        "priceUsd": 0.00032,
+        "priceUsd": 0.0002,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -155460,7 +155460,7 @@
       "category": "video",
       "description": "Fetch a YouTube video or Short's metadata (title, channel, views, likes, duration, publish date) by URL or ID.",
       "pricing": {
-        "priceUsd": 0.00032,
+        "priceUsd": 0.0003,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
