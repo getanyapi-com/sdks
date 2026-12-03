@@ -74207,7 +74207,7 @@
       "category": "social",
       "description": "Fetch a rich LinkedIn member profile by URL: name, headline, avatar, location, connections and followers, current position, and full work experience with job titles, descriptions, dates, employment/workplace type, and per-role skills, plus education, skills, certifications, honors and awards, languages, projects, publications, and verified/premium/open-to-work flags.",
       "pricing": {
-        "priceUsd": 0.00171,
+        "priceUsd": 0.00169,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -124704,7 +124704,7 @@
           },
           "url": {
             "kind": "string",
-            "description": "Spotify album URL (e.g. https://open.spotify.com/album/0pgrg7phBbnwGJ2HBEl9EG).",
+            "description": "Spotify album URL (e.g. https://open.spotify.com/album/0pgrg7phBbnwGJ2HBEl9EG). A /album/ link with no album id after it names no album and is refused as invalid input, with no charge, as is the bare Spotify home link.",
             "enum": null,
             "default": null,
             "format": null
@@ -124943,7 +124943,7 @@
           },
           "url": {
             "kind": "string",
-            "description": "Spotify artist URL (e.g. https://open.spotify.com/artist/3DiDSECUqqY1AuBP8qtaIa).",
+            "description": "Spotify artist URL (e.g. https://open.spotify.com/artist/3DiDSECUqqY1AuBP8qtaIa). A /artist/ link with no artist id after it names no artist and is refused as invalid input, with no charge, as is the bare Spotify home link.",
             "enum": null,
             "default": null,
             "format": null
@@ -125462,7 +125462,7 @@
           },
           "url": {
             "kind": "string",
-            "description": "Spotify podcast show URL (e.g. https://open.spotify.com/show/3mliji9352UAk3XnWElnDV).",
+            "description": "Spotify podcast show URL (e.g. https://open.spotify.com/show/3mliji9352UAk3XnWElnDV). A /show/ link with no show id after it names no show and is refused as invalid input, with no charge, as is the bare Spotify home link.",
             "enum": null,
             "default": null,
             "format": null
@@ -125642,7 +125642,7 @@
           },
           "url": {
             "kind": "string",
-            "description": "Spotify podcast show URL (e.g. https://open.spotify.com/show/4rOoJ6Egrf8K2IrywzwOMk).",
+            "description": "Spotify podcast show URL (e.g. https://open.spotify.com/show/4rOoJ6Egrf8K2IrywzwOMk). A /show/ link with no show id after it names no show and is refused as invalid input, with no charge, as is the bare Spotify home link.",
             "enum": null,
             "default": null,
             "format": null
@@ -126135,7 +126135,7 @@
           },
           "url": {
             "kind": "string",
-            "description": "Spotify track URL (e.g. https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT).",
+            "description": "Spotify track URL (e.g. https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT). A /track/ link with no track id after it names no track and is refused as invalid input, with no charge, as is the bare Spotify home link.",
             "enum": null,
             "default": null,
             "format": null

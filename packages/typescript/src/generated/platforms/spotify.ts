@@ -35,7 +35,7 @@ export interface SpotifyAlbumInput {
    */
   source?: string[];
   /**
-   * Spotify album URL (e.g. https://open.spotify.com/album/0pgrg7phBbnwGJ2HBEl9EG).
+   * Spotify album URL (e.g. https://open.spotify.com/album/0pgrg7phBbnwGJ2HBEl9EG). A /album/ link with no album id after it names no album and is refused as invalid input, with no charge, as is the bare Spotify home link.
    */
   url?: string;
 }
@@ -130,7 +130,7 @@ export interface SpotifyArtistInput {
    */
   source?: string[];
   /**
-   * Spotify artist URL (e.g. https://open.spotify.com/artist/3DiDSECUqqY1AuBP8qtaIa).
+   * Spotify artist URL (e.g. https://open.spotify.com/artist/3DiDSECUqqY1AuBP8qtaIa). A /artist/ link with no artist id after it names no artist and is refused as invalid input, with no charge, as is the bare Spotify home link.
    */
   url?: string;
 }
@@ -359,7 +359,7 @@ export interface SpotifyPodcastInput {
    */
   source?: string[];
   /**
-   * Spotify podcast show URL (e.g. https://open.spotify.com/show/3mliji9352UAk3XnWElnDV).
+   * Spotify podcast show URL (e.g. https://open.spotify.com/show/3mliji9352UAk3XnWElnDV). A /show/ link with no show id after it names no show and is refused as invalid input, with no charge, as is the bare Spotify home link.
    */
   url?: string;
 }
@@ -432,7 +432,7 @@ export interface SpotifyPodcastEpisodesInput {
    */
   source?: string[];
   /**
-   * Spotify podcast show URL (e.g. https://open.spotify.com/show/4rOoJ6Egrf8K2IrywzwOMk).
+   * Spotify podcast show URL (e.g. https://open.spotify.com/show/4rOoJ6Egrf8K2IrywzwOMk). A /show/ link with no show id after it names no show and is refused as invalid input, with no charge, as is the bare Spotify home link.
    */
   url?: string;
 }
@@ -621,7 +621,7 @@ export interface SpotifyTrackInput {
    */
   source?: string[];
   /**
-   * Spotify track URL (e.g. https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT).
+   * Spotify track URL (e.g. https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT). A /track/ link with no track id after it names no track and is refused as invalid input, with no charge, as is the bare Spotify home link.
    */
   url?: string;
 }
