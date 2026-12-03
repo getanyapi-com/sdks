@@ -726,7 +726,7 @@ export class RednoteNamespace {
    *
    * Look up a RedNote (Xiaohongshu) profile by user ID and return normalized profile details.
    *
-   * Price: $0.01 per request.
+   * Price: $0.012 per request.
    *
    * @example
    * const res = await client.rednote.profile({ userId: "56b0a4491c07df6365277af7" });
