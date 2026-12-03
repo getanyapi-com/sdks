@@ -6504,7 +6504,7 @@
                   },
                   "price": {
                     "kind": "number",
-                    "description": "Price to download in the storefront's currency; 0 for a free app.",
+                    "description": "Price to download in the storefront's currency; 0 for a free app; absent for an app with no listed price, such as an Apple Arcade title.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -6582,8 +6582,7 @@
                 },
                 "required": [
                   "appId",
-                  "title",
-                  "price"
+                  "title"
                 ],
                 "open": true,
                 "mustPopulate": [
@@ -45945,7 +45944,7 @@
       "category": "search",
       "description": "Ask Google Search a prompt and receive the AI Overview it generated for that scrape, with every source Google listed. Google regenerates the overview per search, so the same prompt can return different wording and a different source list.",
       "pricing": {
-        "priceUsd": 0.0015,
+        "priceUsd": 0.0018,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -54364,7 +54363,7 @@
       "category": "social",
       "description": "Fetch an Instagram account's core public profile fields (followers, posts, bio, verification) by user id.",
       "pricing": {
-        "priceUsd": 0.00074,
+        "priceUsd": 0.00075,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -58517,7 +58516,7 @@
       "category": "social",
       "description": "Fetch an Instagram account's public profile (followers, posts, bio, verification) by handle.",
       "pricing": {
-        "priceUsd": 0.00044,
+        "priceUsd": 0.00056,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -105649,7 +105648,7 @@
                   },
                   "price": {
                     "kind": "number",
-                    "description": "Price to install in the country's currency; 0 for a free app.",
+                    "description": "Price to install in the country's currency; 0 for a free app; absent for an app with no listed price, such as a pre-registration game.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -105690,8 +105689,7 @@
                 },
                 "required": [
                   "appId",
-                  "title",
-                  "price"
+                  "title"
                 ],
                 "open": true,
                 "mustPopulate": [

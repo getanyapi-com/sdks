@@ -635,9 +635,9 @@ export interface PlaystoreSearchItem {
    */
   installs?: string;
   /**
-   * Price to install in the country's currency; 0 for a free app.
+   * Price to install in the country's currency; 0 for a free app; absent for an app with no listed price, such as a pre-registration game.
    */
-  price: number;
+  price?: number;
   /**
    * Average star rating, 0 to 5; absent for an app with too few ratings. Populated whenever the provider has data for the entity.
    * Present whenever the upstream returns this record.

@@ -538,9 +538,9 @@ export interface AppstoreSearchItem {
    */
   minimumOsVersion?: string;
   /**
-   * Price to download in the storefront's currency; 0 for a free app.
+   * Price to download in the storefront's currency; 0 for a free app; absent for an app with no listed price, such as an Apple Arcade title.
    */
-  price: number;
+  price?: number;
   /**
    * Average star rating, 0 to 5. Populated whenever the provider has data for the entity.
    * Present whenever the upstream returns this record.

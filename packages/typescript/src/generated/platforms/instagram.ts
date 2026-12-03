@@ -5714,7 +5714,7 @@ export class InstagramNamespace {
    *
    * Fetch an Instagram account's core public profile fields (followers, posts, bio, verification) by user id.
    *
-   * Price: $0.00074 per request.
+   * Price: $0.00075 per request.
    *
    * @example
    * const res = await client.instagram.basicProfile({ userId: "314216" });
@@ -6199,7 +6199,7 @@ export class InstagramNamespace {
    *
    * Fetch an Instagram account's public profile (followers, posts, bio, verification) by handle.
    *
-   * Price: $0.00044 per request.
+   * Price: $0.00056 per request.
    *
    * @example
    * const res = await client.instagram.profile({ handle: "nasa" });
