@@ -6976,7 +6976,7 @@ class LinkedinNamespace:
         full work history, skills, certifications, and verified flags use
         linkedin.profile.
 
-        Price: $0.00062 per request.
+        Price: $0.00061 per request.
 
         Example:
             res = client.linkedin.profile_thin(url="https://www.linkedin.com/in/williamhgates")
@@ -7975,7 +7975,7 @@ class AsyncLinkedinNamespace:
         full work history, skills, certifications, and verified flags use
         linkedin.profile.
 
-        Price: $0.00062 per request.
+        Price: $0.00061 per request.
 
         Example:
             res = client.linkedin.profile_thin(url="https://www.linkedin.com/in/williamhgates")
