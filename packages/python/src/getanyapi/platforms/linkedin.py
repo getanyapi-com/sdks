@@ -6817,7 +6817,7 @@ class LinkedinNamespace:
         awards, languages, projects, publications, and verified/premium/open-to-work
         flags.
 
-        Price: $0.00172 per request.
+        Price: $0.00171 per request.
 
         Example:
             res = client.linkedin.profile(url="https://www.linkedin.com/in/patrickcollison")
@@ -6976,7 +6976,7 @@ class LinkedinNamespace:
         full work history, skills, certifications, and verified flags use
         linkedin.profile.
 
-        Price: $0.00063 per request.
+        Price: $0.00062 per request.
 
         Example:
             res = client.linkedin.profile_thin(url="https://www.linkedin.com/in/williamhgates")
@@ -7816,7 +7816,7 @@ class AsyncLinkedinNamespace:
         awards, languages, projects, publications, and verified/premium/open-to-work
         flags.
 
-        Price: $0.00172 per request.
+        Price: $0.00171 per request.
 
         Example:
             res = client.linkedin.profile(url="https://www.linkedin.com/in/patrickcollison")
@@ -7975,7 +7975,7 @@ class AsyncLinkedinNamespace:
         full work history, skills, certifications, and verified flags use
         linkedin.profile.
 
-        Price: $0.00063 per request.
+        Price: $0.00062 per request.
 
         Example:
             res = client.linkedin.profile_thin(url="https://www.linkedin.com/in/williamhgates")
