@@ -692,8 +692,6 @@ class GoogleHotelsNamespace:
         website, rating, nightly price, prices from each booking site, amenities and
         check-in times as normalized JSON.
 
-        Price: $0.0015 per request.
-
         Example:
             res = client.google_hotels.details(checkIn="2027-01-03", checkOut="2027-01-05", country="us", propertyToken="ChcImaG28Zbom8uuARoKL20vMDNncTd2NBAB")
         """
@@ -713,8 +711,6 @@ class GoogleHotelsNamespace:
         Search Google Hotels by destination and dates and get hotels with their
         Google property ID, nightly price, rating, review count, coordinates, star
         class and photos as normalized JSON.
-
-        Price: $0.0015 per request.
 
         Example:
             res = client.google_hotels.search(checkIn="2027-01-03", checkOut="2027-01-05", country="us", query="hotels near times square new york")
@@ -743,8 +739,6 @@ class AsyncGoogleHotelsNamespace:
         website, rating, nightly price, prices from each booking site, amenities and
         check-in times as normalized JSON.
 
-        Price: $0.0015 per request.
-
         Example:
             res = client.google_hotels.details(checkIn="2027-01-03", checkOut="2027-01-05", country="us", propertyToken="ChcImaG28Zbom8uuARoKL20vMDNncTd2NBAB")
         """
@@ -764,8 +758,6 @@ class AsyncGoogleHotelsNamespace:
         Search Google Hotels by destination and dates and get hotels with their
         Google property ID, nightly price, rating, review count, coordinates, star
         class and photos as normalized JSON.
-
-        Price: $0.0015 per request.
 
         Example:
             res = client.google_hotels.search(checkIn="2027-01-03", checkOut="2027-01-05", country="us", query="hotels near times square new york")

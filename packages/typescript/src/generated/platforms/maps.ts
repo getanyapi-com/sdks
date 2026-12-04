@@ -914,8 +914,6 @@ export class MapsNamespace {
    *
    * Search Google Maps for businesses and enrich each result with contact details (emails, phones, and social profiles from their websites), up to 20 records per request.
    *
-   * Price: $0.00325 per request.
-   *
    * @example
    * const res = await client.maps.contacts({ location: "Austin, TX", query: "coffee shop", limit: 3, placeMinimumStars: "four", website: "withWebsite" });
    */
@@ -930,8 +928,6 @@ export class MapsNamespace {
    * Google Maps Place Lookup
    *
    * Look up a place on Google Maps by name or search query (optionally scoped to a location) and get the best-matching place with available address, contact, rating, and coordinate details as normalized JSON.
-   *
-   * Price: $0.00099 per request.
    *
    * @example
    * const res = await client.maps.place({ query: "Blue Bottle Coffee", location: "San Francisco, CA" });
@@ -948,8 +944,6 @@ export class MapsNamespace {
    *
    * Fetch up to 100 Google Maps reviews for a place by place ID, sorted the way you need, in one normalized response.
    *
-   * Price: $0.00015 per request plus $0.00002 per result (maximum $0.00215).
-   *
    * @example
    * const res = await client.maps.reviews({ placeId: "ChIJN1t_tDeuEmsRUsoyG83frY4", limit: 3 });
    */
@@ -965,8 +959,6 @@ export class MapsNamespace {
    *
    * Search Google Maps for places matching a query and location: up to 20 normalized place records with ratings, addresses, and contact basics per request.
    *
-   * Price: $0.00094 per request.
-   *
    * @example
    * const res = await client.maps.search({ location: "Austin, TX", query: "coffee", limit: 3 });
    */
@@ -981,8 +973,6 @@ export class MapsNamespace {
    * Google Maps Nearby Search
    *
    * Search Google Maps around an exact latitude and longitude and get up to 20 normalized places per call, each with the address broken into street, city, state, postal code and country (name those fields in requireFields when they must be present). Use this when you have coordinates and want the map viewport centred on them; use maps.search when you only have a place name. Pass the returned nextCursor back as cursor for the next 20 places.
-   *
-   * Price: $0.0013 per request.
    *
    * @example
    * const res = await client.maps.searchNearby({ coordinates: { latitude: 30.2672, longitude: -97.7431 }, query: "coffee shop", limit: 20 });

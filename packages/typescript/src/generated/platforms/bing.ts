@@ -324,8 +324,6 @@ export class BingNamespace {
    *
    * Ask Microsoft Copilot (the AI answer in Bing) a question and get its web-grounded answer with the sources it cites as clean JSON - for tracking how Copilot answers and which sites it cites.
    *
-   * Price: $0.00085 per request.
-   *
    * @example
    * const res = await client.bing.copilot({ prompt: "what is the capital of australia and why" });
    */
@@ -340,8 +338,6 @@ export class BingNamespace {
    * Bing Search
    *
    * Run a Bing web search and get the ranked organic results (title, URL, snippet, position, display URL, domain) plus Bing's related searches as clean JSON. Returns up to 10 results per call; pick the country Bing searches from.
-   *
-   * Price: $0.00085 per request.
    *
    * @example
    * const res = await client.bing.search({ query: "best espresso machines", country: "US", limit: 10 });

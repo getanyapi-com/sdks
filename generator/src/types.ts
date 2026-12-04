@@ -74,13 +74,6 @@ export interface UnknownNode {
   nullable?: true;
 }
 
-export interface Pricing {
-  priceUsd: number;
-  baseUsd: number | null;
-  perItemUsd: number | null;
-  perItemUnit: string | null;
-}
-
 export interface Pagination {
   paginated: boolean;
   itemsField: string | null;
@@ -96,7 +89,6 @@ export interface SkuEntry {
   name: string;
   category: string;
   description: string;
-  pricing: Pricing;
   tsNamespace: string;
   tsMethod: string;
   tsIterMethod: string | null;

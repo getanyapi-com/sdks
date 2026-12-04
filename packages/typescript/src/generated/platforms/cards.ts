@@ -553,8 +553,6 @@ export class CardsNamespace {
    *
    * Look up one graded trading card slab by its PSA, BGS, SGC or CGC certificate number and get the card (year, set, number, player or character, variety), its grade with BGS subgrades, the approximate population in that grade, the estimated market value with its low and high range, the last sale of any copy in that grade, and the sales of this exact slab that carry its certificate number (eBay and Fanatics Collect sales only from about the last 90 days, when the seller put the number in the title), in one normalized response. Sports cards, Pokemon and other trading card games.
    *
-   * Price: $0.00338 per request.
-   *
    * @example
    * const res = await client.cards.gradedCert({ certNumber: "0011562845", gradingCompany: "BGS" });
    */
@@ -570,8 +568,6 @@ export class CardsNamespace {
    *
    * Get one graded trading card's population report across PSA, BGS, SGC and CGC by card ID (from Graded Card Population Search): total graded, gem count and gem rate, the count at every grade on a common scale with the share graded higher, and per grader the count at every grade including half grades and qualified grades (OC, MK and the like), with the date the population last changed. Sports cards, Pokemon and other trading card games.
    *
-   * Price: $0.00338 per request.
-   *
    * @example
    * const res = await client.cards.population({ cardId: "ffb8699bb7f435eff4e9761f8e29358e351d777e" });
    */
@@ -586,8 +582,6 @@ export class CardsNamespace {
    * Graded Card Population Search
    *
    * Search graded trading cards across PSA, BGS, SGC and CGC by free text (year, set, player or character, card number, parallel) and get each matching card variant with its card ID, year, set, number, parallel, total graded population, gem count and gem rate. Pass the card ID to Graded Card Population for the count at every grade.
-   *
-   * Price: $0.00225 per request.
    *
    * @example
    * const res = await client.cards.populationSearch({ query: "1999 Pokemon Base Charizard" });

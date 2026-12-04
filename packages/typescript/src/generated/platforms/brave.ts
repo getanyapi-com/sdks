@@ -204,8 +204,6 @@ export class BraveNamespace {
    *
    * Run a Brave web search and get the ranked organic results (title, URL, snippet, position, display URL, domain) as clean JSON. Brave answers from its own independent index. Returns up to 20 results per call, with related searches and video results where the source has them; page deeper with page and pick the country Brave searches from.
    *
-   * Price: $0.00085 per request.
-   *
    * @example
    * const res = await client.brave.search({ query: "best running shoes", country: "US", limit: 20 });
    */

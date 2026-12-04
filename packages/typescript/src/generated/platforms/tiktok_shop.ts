@@ -913,8 +913,6 @@ export class TiktokShopNamespace {
    *
    * List the TikTok Shop category tree for a market: top-level categories with ids, slugs, and images, each with its child categories.
    *
-   * Price: $0.0012 per request.
-   *
    * @example
    * const res = await client.tiktokShop.categories({ region: "US" });
    */
@@ -929,8 +927,6 @@ export class TiktokShopNamespace {
    * TikTok Shop Creator
    *
    * TikTok Shop creator performance by handle: GMV range, promoted product count, brand collaborations, follower age/gender/location demographics, category GMV split, and video versus live engagement.
-   *
-   * Price: $0.006 per request plus $0 per result (maximum $0.006).
    *
    * @example
    * const res = await client.tiktokShop.creator({ handle: "golinutrition" });
@@ -947,8 +943,6 @@ export class TiktokShopNamespace {
    *
    * Fetch TikTok Shop product details (title, price, sales, seller, and ratings) from a product URL.
    *
-   * Price: $0.00095 per request.
-   *
    * @example
    * const res = await client.tiktokShop.product({ url: "https://www.tiktok.com/shop/pdp/goli-ashwagandha-gummies-with-vitamin-d-ksm-66-vegan-non-gmo/1729587769570529799" });
    */
@@ -963,8 +957,6 @@ export class TiktokShopNamespace {
    * TikTok Shop Product Reviews
    *
    * Fetch customer reviews for a TikTok Shop product by URL (rating, text, reviewer, country, and verified-purchase flag).
-   *
-   * Price: $0.00095 per request.
    *
    * @example
    * const res = await client.tiktokShop.productReviews({ url: "https://www.tiktok.com/shop/pdp/cat-nail-clipper-by-potaroma-adjustable-sizes-built-in-file-safe-for-kittens-cats/1731578642912612516" });
@@ -981,8 +973,6 @@ export class TiktokShopNamespace {
    *
    * Search TikTok Shop products by keyword across 15 countries: price, sales, rating, and seller info per product, in one normalized response.
    *
-   * Price: $0.00095 per request.
-   *
    * @example
    * const res = await client.tiktokShop.search({ query: "phone case", limit: 3 });
    */
@@ -998,8 +988,6 @@ export class TiktokShopNamespace {
    *
    * Get TikTok Shop search autocomplete terms for a keyword: the long-tail queries shoppers actually type, for keyword and demand research.
    *
-   * Price: $0.00094 per request.
-   *
    * @example
    * const res = await client.tiktokShop.searchSuggestions({ query: "ashwagandha gummies", country: "US" });
    */
@@ -1014,8 +1002,6 @@ export class TiktokShopNamespace {
    * TikTok Shop Store Products
    *
    * List every product of a TikTok Shop store by URL (title, price, sales, and rating per product plus shop-level stats) with cursor pagination.
-   *
-   * Price: $0.0012 per request.
    *
    * @example
    * const res = await client.tiktokShop.shopProducts({ url: "https://www.tiktok.com/shop/store/goli-nutrition/7495794203056835079" });
@@ -1057,8 +1043,6 @@ export class TiktokShopNamespace {
    * TikTok Shop User Showcase
    *
    * List the TikTok Shop products a creator showcases (title, price, rating, and sales per product).
-   *
-   * Price: $0.0012 per request.
    *
    * @example
    * const res = await client.tiktokShop.userShowcase({ handle: "mrtiktokreviews" });

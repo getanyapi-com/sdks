@@ -3321,8 +3321,6 @@ export class CompanySearchNamespace {
    *
    * Search companies by name, lookalike domains, account filters, and saved-list filters.
    *
-   * Price: $0 per request plus $0.0024 per result (maximum $0.24).
-   *
    * @example
    * const res = await client.companySearch.aiArk({ name: "OpenAI", page: 0, size: 1 });
    */
@@ -3338,8 +3336,6 @@ export class CompanySearchNamespace {
    *
    * Search Aviato's company database by name, headquarters location, industry and headcount, up to 250 companies per page for one flat price. Aviato allows 10 searches a minute and 300 an hour across all callers.
    *
-   * Price: $0.003 per request.
-   *
    * @example
    * const res = await client.companySearch.aviato({ country: "United States", industries: ["Software & SaaS"], limit: 5, minHeadcount: 1000 });
    */
@@ -3354,8 +3350,6 @@ export class CompanySearchNamespace {
    * Company Search - Crustdata
    *
    * Search companies by structured filters with cursor pagination.
-   *
-   * Price: $0.0012 per request plus $0.00144 per result (maximum $0.3612).
    *
    * @example
    * const res = await client.companySearch.crustdata({ filters: { field: "basic_info.primary_domain", type: "=", value: "posthog.com" }, limit: 1 });
@@ -3398,8 +3392,6 @@ export class CompanySearchNamespace {
    *
    * Search companies by structured filters with cursor pagination.
    *
-   * Price: $0 per request plus $0.048 per result (maximum $12).
-   *
    * @example
    * const res = await client.companySearch.crustdataV3({ filters: [{ filter_type: "company_website_domain", type: "(.)", value: "posthog.com" }], limit: 1 });
    */
@@ -3440,8 +3432,6 @@ export class CompanySearchNamespace {
    * Company Search - FullEnrich
    *
    * Build an account list from FullEnrich by name, domain, industry, specialty, ownership type, headcount, founding year and headquarters, with full firmographics and every office on each row. Billed per company returned.
-   *
-   * Price: $0 per request plus $0.0252 per result (maximum $2.52).
    *
    * @example
    * const res = await client.companySearch.fullenrich({ domains: [{ exact_match: true, value: "stripe.com" }], limit: 1 });
@@ -3484,8 +3474,6 @@ export class CompanySearchNamespace {
    *
    * Search People Data Labs' company dataset with SQL or an Elasticsearch query and get the full firmographic record back, including funding history and the headcount growth, tenure and churn series. Billed per company returned.
    *
-   * Price: $0 per request plus $0.12 per result (maximum $9.96).
-   *
    * @example
    * const res = await client.companySearch.peopledatalabs({ limit: 1, sql: "SELECT * FROM company WHERE website = 'posthog.com'" });
    */
@@ -3500,8 +3488,6 @@ export class CompanySearchNamespace {
    * Company Search - Prospeo
    *
    * Build an account list from Prospeo by industry, headcount, revenue, location, technology, funding and hiring activity. One flat price per page of 25.
-   *
-   * Price: $0.066 per request.
    *
    * @example
    * const res = await client.companySearch.prospeo({ company: { websites: { include: ["stripe.com"] } }, page: 1 });
@@ -3518,8 +3504,6 @@ export class CompanySearchNamespace {
    *
    * Find companies by name, domain, industry, headcount, revenue, services, or location, and get back their site, LinkedIn, and contact details. Billed per company returned.
    *
-   * Price: $0 per request plus $0.0072 per result (maximum $0.72).
-   *
    * @example
    * const res = await client.companySearch.quickenrich({ country: { include: ["US"] }, employeeCount: { include: ["20 - 99"] }, limit: 2 });
    */
@@ -3534,8 +3518,6 @@ export class CompanySearchNamespace {
    * Company Search - TheirStack
    *
    * Build an account list from TheirStack by the technologies, keywords and buying-intent topics a company mentions in its job posts, plus headcount, revenue, funding, industry and location. Billed per company returned.
-   *
-   * Price: $0 per request plus $0.1992 per result (maximum $9.96).
    *
    * @example
    * const res = await client.companySearch.theirstack({ companyDomainOr: ["posthog.com"], limit: 1 });

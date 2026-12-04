@@ -169,8 +169,6 @@ export class LinktreeNamespace {
    *
    * Get a public Linktree page by URL: title, bio, picture, contact email, linked social accounts, and every link card with its destination.
    *
-   * Price: $0.0011 per request.
-   *
    * @example
    * const res = await client.linktree.profile({ url: "https://linktr.ee/mkbhd" });
    */

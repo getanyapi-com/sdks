@@ -1,7 +1,7 @@
 // IR extractor: reads openapi.json + catalog.json snapshots and produces the deterministic
 // ir.json per SPEC.md sections 1.1-1.5. Emitters read ONLY the IR, so all normalization
-// (envelope crack, defaults, open records, pagination, dash normalization, naming, pricing
-// in USD) happens here.
+// (envelope crack, defaults, open records, pagination, dash normalization, naming) happens
+// here.
 
 import { readFileSync, writeFileSync } from "node:fs";
 import { openapiPath, catalogPath, irOutPath } from "./paths.js";
@@ -21,7 +21,6 @@ import type {
   SkuEntry,
   SchemaNode,
   ObjectNode,
-  Pricing,
   Pagination,
   Envelope,
 } from "./types.js";
@@ -38,7 +37,6 @@ interface CatalogEntry {
   slug: string;
   category?: string;
   provider?: unknown;
-  pricing?: unknown;
 }
 
 /** Load, extract, validate-shape, and return the full IR object (in-memory). */
@@ -162,7 +160,7 @@ function extractSku(
     op.operationId ?? slug.replace(/[^A-Za-z0-9]/g, "_"),
   );
   const name = normalizeDashes(String(op.summary ?? ""));
-  const description = stripGeneratedPrice(
+  const description = stripGatewayNotes(
     normalizeDashes(String(op.description ?? "")),
   );
 
@@ -180,7 +178,7 @@ function extractSku(
   const data = toSchemaNode(cracked.data);
   const envelope: Envelope = cracked.bare ? "bare" : "found-data";
 
-  const pricing = extractCatalogPricing(catalog.get(slug), slug);
+  requireAnyApiDiscovery(catalog.get(slug), slug);
   const category = normalizeDashes(catalog.get(slug)?.category ?? "");
 
   const pagination = detectPagination(input, data);
@@ -222,7 +220,6 @@ function extractSku(
     name,
     category,
     description,
-    pricing,
     tsNamespace: camelCase(platform),
     tsMethod: camelCase(action),
     tsIterMethod,
@@ -239,11 +236,15 @@ function extractSku(
 }
 
 /**
- * OpenAPI operation prose may append rendered payment metadata. Generated SDK docs own
- * their price line and derive it from discovery, so discard that copy before it reaches IR.
+ * The gateway appends rendered notes to each run operation's prose: **Price:** (dropped
+ * from the committed snapshot, since live discovery owns prices), then **Routing:** and
+ * **Catalog:**. They describe live state, so generated SDK docs keep only the prose before
+ * the first of them.
  */
-export function stripGeneratedPrice(description: string): string {
-  return description.replace(/\s*\*\*Price:\*\*[\s\S]*$/, "").trim();
+export function stripGatewayNotes(description: string): string {
+  return description
+    .replace(/\s*\*\*(?:Price|Routing):\*\*[\s\S]*$/, "")
+    .trim();
 }
 
 function getInputSchema(op: RawSchema): RawSchema {
@@ -321,133 +322,16 @@ function collapseNullableOutput(output: RawSchema): RawSchema {
 }
 
 /**
- * Parse the complete pricing.from first runtime-lane offer from discovery. This is exported
- * so malformed and flat/linear cases can be tested with synthetic fixtures instead of
- * pinning generator tests to mutable live catalog rows.
+ * Every generated operation needs its discovery row, and that row must name AnyAPI as the
+ * provider. Prices are not read: AnyAPI's production database owns them and changes them
+ * without a deploy, so callers read them from live discovery.
  */
-export function extractCatalogPricing(value: unknown, slug: string): Pricing {
+export function requireAnyApiDiscovery(value: unknown, slug: string): void {
   if (typeof value !== "object" || value === null || Array.isArray(value)) {
     throw new Error(`SKU ${slug}: missing catalog discovery entry`);
   }
-  const cat = value as CatalogEntry;
-  if (cat.provider !== "AnyAPI") {
+  if ((value as CatalogEntry).provider !== "AnyAPI") {
     throw new Error(`SKU ${slug}: discovery provider must be AnyAPI`);
-  }
-  if (
-    typeof cat.pricing !== "object" ||
-    cat.pricing === null ||
-    Array.isArray(cat.pricing)
-  ) {
-    throw new Error(`SKU ${slug}: missing discovery pricing`);
-  }
-  const pricing = cat.pricing as Record<string, unknown>;
-  requireExactFields(
-    pricing,
-    ["from", "failoverMaxUsd"],
-    "discovery pricing",
-    slug,
-    ["failoverMaxPer1kUsd"],
-  );
-  strictUsd(
-    pricing["failoverMaxUsd"],
-    `SKU ${slug}: pricing.failoverMaxUsd`,
-  );
-  const from = pricing["from"];
-  if (typeof from !== "object" || from === null || Array.isArray(from)) {
-    throw new Error(`SKU ${slug}: missing discovery pricing.from offer`);
-  }
-  const offer = from as Record<string, unknown>;
-  const model = offer["model"];
-  const unit = offer["unit"];
-  if (model === "flat") {
-    requireExactFields(
-      offer,
-      ["model", "unit", "maxUsd"],
-      "discovery pricing.from",
-      slug,
-      ["maxPer1kUsd", "addons"],
-    );
-    if (unit !== "request") {
-      throw new Error(`SKU ${slug}: malformed flat discovery offer`);
-    }
-    const maxUsd = strictUsd(
-      offer["maxUsd"],
-      `SKU ${slug}: pricing.from.maxUsd`,
-    );
-    return {
-      priceUsd: maxUsd,
-      baseUsd: null,
-      perItemUsd: null,
-      perItemUnit: null,
-    };
-  }
-  if (model === "linear") {
-    requireExactFields(
-      offer,
-      ["model", "unit", "baseUsd", "perUnitUsd", "maxUsd"],
-      "discovery pricing.from",
-      slug,
-      ["maxPer1kUsd", "addons"],
-    );
-    if (typeof unit !== "string" || unit.length === 0) {
-      throw new Error(
-        `SKU ${slug}: linear discovery offer requires a billable unit`,
-      );
-    }
-    const baseUsd = strictUsd(
-      offer["baseUsd"],
-      `SKU ${slug}: pricing.from.baseUsd`,
-    );
-    const perItemUsd = strictUsd(
-      offer["perUnitUsd"],
-      `SKU ${slug}: pricing.from.perUnitUsd`,
-    );
-    const maxUsd = strictUsd(
-      offer["maxUsd"],
-      `SKU ${slug}: pricing.from.maxUsd`,
-    );
-    return { priceUsd: maxUsd, baseUsd, perItemUsd, perItemUnit: unit };
-  }
-  throw new Error(
-    `SKU ${slug}: unknown discovery pricing model ${String(model)}`,
-  );
-}
-
-function strictUsd(value: unknown, path: string): number {
-  if (typeof value !== "number" || !Number.isFinite(value) || value < 0) {
-    throw new Error(`${path} must be a non-negative number`);
-  }
-  return value;
-}
-
-/**
- * Reject unknown fields, require the named ones, and tolerate the optional ones.
- *
- * The strictness is deliberate: an unrecognized discovery field means the wire
- * grew something the generator may need to carry, and failing loudly is how we
- * find out. `optional` is for a field the gateway has started publishing that
- * this generator does not consume. It must be listed to pass the unknown-field
- * check, but cannot be required, because `catalog.json` is a committed snapshot
- * that is refreshed by regen and is therefore routinely older than the live wire
- * this same code parses.
- */
-function requireExactFields(
-  value: Record<string, unknown>,
-  fields: readonly string[],
-  path: string,
-  slug: string,
-  optional: readonly string[] = [],
-): void {
-  const expected = new Set([...fields, ...optional]);
-  for (const key of Object.keys(value)) {
-    if (!expected.has(key)) {
-      throw new Error(`SKU ${slug}: unexpected ${path} field ${key}`);
-    }
-  }
-  for (const field of fields) {
-    if (!Object.prototype.hasOwnProperty.call(value, field)) {
-      throw new Error(`SKU ${slug}: missing ${path}.${field}`);
-    }
   }
 }
 

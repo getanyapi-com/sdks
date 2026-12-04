@@ -319,8 +319,6 @@ export class AsosNamespace {
    *
    * Fetch an ASOS product by URL from any of its 11 country stores and get title, price, brand, colour, description, images, and per-size stock in one normalized response.
    *
-   * Price: $0.0009 per request.
-   *
    * @example
    * const res = await client.asos.product({ url: "https://www.asos.com/pullbear/pullbear-casual-trainers-in-white/prd/211299341" });
    */
@@ -335,8 +333,6 @@ export class AsosNamespace {
    * ASOS Search
    *
    * Search ASOS by keyword in any of its 11 country stores with optional sort, price-range, and page filters and get title, price, brand, and colour for each product in one normalized response.
-   *
-   * Price: $0.00085 per request.
    *
    * @example
    * const res = await client.asos.search({ query: "white sneakers", country: "us" });

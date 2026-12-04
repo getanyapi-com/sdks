@@ -4198,8 +4198,6 @@ export class SeoNamespace {
    *
    * Get AnyAPI SEO anchor texts of the backlinks pointing at a domain or URL, each with backlink and referring domain counts, authority rank, and spam score as normalized JSON.
    *
-   * Price: $0.0288 per request plus $0.00005 per result (maximum $0.0768).
-   *
    * @example
    * const res = await client.seo.backlinkAnchors({ target: "ahrefs.com", limit: 10 });
    */
@@ -4214,8 +4212,6 @@ export class SeoNamespace {
    * SEO Backlink Competitors
    *
    * Find the domains that share the most backlinks with a domain or URL, each with its authority rank and shared backlink count as normalized JSON.
-   *
-   * Price: $0.0288 per request plus $0.00005 per result (maximum $0.0768).
    *
    * @example
    * const res = await client.seo.backlinkCompetitors({ target: "ahrefs.com", limit: 10 });
@@ -4232,8 +4228,6 @@ export class SeoNamespace {
    *
    * Get AnyAPI SEO backlinks for a domain or URL, each with the linking page, anchor text, dofollow flag, authority rank, spam score, and first and last seen dates as normalized JSON.
    *
-   * Price: $0.0288 per request plus $0.00005 per result (maximum $0.0768).
-   *
    * @example
    * const res = await client.seo.backlinks({ target: "ahrefs.com", limit: 10 });
    */
@@ -4248,8 +4242,6 @@ export class SeoNamespace {
    * SEO Backlinks Summary
    *
    * Get AnyAPI SEO backlink profile totals for a domain or URL: backlinks, referring domains, authority rank, spam score, and broken links as normalized JSON.
-   *
-   * Price: $0.02885 per request plus $0 per result (maximum $0.02885).
    *
    * @example
    * const res = await client.seo.backlinksSummary({ target: "ahrefs.com" });
@@ -4266,8 +4258,6 @@ export class SeoNamespace {
    *
    * Get AnyAPI SEO competitor domains for a target domain with shared keyword counts and organic metrics as normalized JSON.
    *
-   * Price: $0.02864 per request plus $0.00016 per result (maximum $0.18864).
-   *
    * @example
    * const res = await client.seo.competitorsDomain({ target: "github.com", language: "en", limit: 10, location: 2840 });
    */
@@ -4282,8 +4272,6 @@ export class SeoNamespace {
    * SEO Domain Intersection
    *
    * Get AnyAPI SEO keyword overlap for two domains with each domain's rankings, URLs, volume, CPC, and difficulty as normalized JSON.
-   *
-   * Price: $0.02864 per request plus $0.00016 per result (maximum $0.18864).
    *
    * @example
    * const res = await client.seo.domainIntersection({ target1: "github.com", target2: "gitlab.com", language: "en", limit: 10, location: 2840 });
@@ -4300,8 +4288,6 @@ export class SeoNamespace {
    *
    * Get AnyAPI SEO pages of a domain with their backlink profile (rank, backlinks, referring domains) and on-page data (title, headings, word count, status, technologies) as normalized JSON.
    *
-   * Price: $0.0288 per request plus $0.00005 per result (maximum $0.0768).
-   *
    * @example
    * const res = await client.seo.domainPages({ target: "ahrefs.com", limit: 10 });
    */
@@ -4316,8 +4302,6 @@ export class SeoNamespace {
    * SEO Domain Rank Overview
    *
    * Get AnyAPI SEO domain ranking, organic traffic, and paid traffic metrics as normalized JSON.
-   *
-   * Price: $0.01455 per request plus $0 per result (maximum $0.01455).
    *
    * @example
    * const res = await client.seo.domainRankOverview({ target: "ahrefs.com", language: "en", location: 2840 });
@@ -4334,8 +4318,6 @@ export class SeoNamespace {
    *
    * Detect the technology stack a website runs: CMS, analytics, marketing, hosting, and security, plus contacts and social profiles as normalized JSON.
    *
-   * Price: $0.0144 per request.
-   *
    * @example
    * const res = await client.seo.domainTechnologies({ domain: "hubspot.com" });
    */
@@ -4350,8 +4332,6 @@ export class SeoNamespace {
    * SEO Domains By Technology
    *
    * Find websites running a given technology, category, or on-page term: domain, rank, detected stack, contacts, and social profiles as normalized JSON.
-   *
-   * Price: $0.01464 per request plus $0.0012 per result (maximum $0.13464).
    *
    * @example
    * const res = await client.seo.domainsByTechnology({ keyword: "highlevel", limit: 10, orderBy: "rank_desc" });
@@ -4394,8 +4374,6 @@ export class SeoNamespace {
    *
    * Get AnyAPI SEO keyword difficulty scores for one or more keywords as normalized JSON.
    *
-   * Price: $0.01438 per request plus $0.00016 per keyword (maximum $0.17438).
-   *
    * @example
    * const res = await client.seo.keywordDifficulty({ keywords: ["seo tools"], language: "en", location: 2840 });
    */
@@ -4410,8 +4388,6 @@ export class SeoNamespace {
    * SEO Keyword Ideas
    *
    * Find AnyAPI SEO keyword ideas from seed terms with volume, CPC, competition, difficulty, and intent as normalized JSON. Ideas are broad: they come from the product and service categories of the seeds, so many will not contain the seed words. For ideas that contain the seed phrase use seo.keyword_suggestions with exactMatch set to true; for Google's related searches use seo.related_keywords.
-   *
-   * Price: $0.01496 per request plus $0.00016 per result (maximum $0.17496).
    *
    * @example
    * const res = await client.seo.keywordIdeas({ keywords: ["project management software"], language: "en", limit: 5, location: 2840 });
@@ -4428,8 +4404,6 @@ export class SeoNamespace {
    *
    * Get AnyAPI SEO keyword metrics including search volume, CPC, competition, difficulty, and search intent as normalized JSON.
    *
-   * Price: $0.01438 per request plus $0.00016 per keyword (maximum $0.12638).
-   *
    * @example
    * const res = await client.seo.keywordOverview({ keywords: ["project management software"], language: "en", location: 2840 });
    */
@@ -4444,8 +4418,6 @@ export class SeoNamespace {
    * SEO Keyword Suggestions
    *
    * Find AnyAPI SEO keyword suggestions from a seed term with volume, CPC, competition, difficulty, and intent as normalized JSON.
-   *
-   * Price: $0.01496 per request plus $0.00016 per result (maximum $0.17496).
    *
    * @example
    * const res = await client.seo.keywordSuggestions({ keyword: "project management software", language: "en", limit: 5, location: 2840 });
@@ -4462,8 +4434,6 @@ export class SeoNamespace {
    *
    * Find AI answers that mention a domain or keyword, from Google AI Overviews or ChatGPT, each with the question asked, the answer, its cited sources, and AI search volume as normalized JSON.
    *
-   * Price: $0.12 per request plus $0.0012 per result (maximum $1.32).
-   *
    * @example
    * const res = await client.seo.llmMentions({ domain: "ahrefs.com", limit: 5, platform: "google" });
    */
@@ -4478,8 +4448,6 @@ export class SeoNamespace {
    * SEO LLM Top Brands
    *
    * Rank the brands ChatGPT names most often in answers about a keyword or domain, each with mention count, AI search volume, and the sources and categories behind them as normalized JSON.
-   *
-   * Price: $0.12 per request plus $0.0012 per result (maximum $1.32).
    *
    * @example
    * const res = await client.seo.llmTopBrands({ keyword: "seo tools", limit: 5 });
@@ -4496,8 +4464,6 @@ export class SeoNamespace {
    *
    * Rank the domains Google AI Overviews and ChatGPT cite most often in answers about a keyword or domain, each with mention count, AI search volume, and breakdowns by platform, location, and co-cited sources as normalized JSON.
    *
-   * Price: $0.12 per request plus $0.0012 per result (maximum $1.32).
-   *
    * @example
    * const res = await client.seo.llmTopDomains({ keyword: "seo tools", limit: 5 });
    */
@@ -4512,8 +4478,6 @@ export class SeoNamespace {
    * SEO LLM Top Pages
    *
    * Rank the pages Google AI Overviews and ChatGPT cite most often in answers about a keyword or domain, each with mention count, AI search volume, and breakdowns by platform, location, and co-cited sources as normalized JSON.
-   *
-   * Price: $0.12 per request plus $0.0012 per result (maximum $1.32).
    *
    * @example
    * const res = await client.seo.llmTopPages({ keyword: "seo tools", limit: 5 });
@@ -4530,8 +4494,6 @@ export class SeoNamespace {
    *
    * Get the Google local pack for a keyword in a city: the short list of businesses Google shows in the map box on its normal search results page, in pack order, with rating, review count, address, category, opening hours, phone, website, booking link, and Google listing ids. Sponsored listings are left out. For the full Google Maps results list, use maps.search.
    *
-   * Price: $0.0024 per request plus $0 per result (maximum $0.0024).
-   *
    * @example
    * const res = await client.seo.localPack({ keyword: "coffee shop", location: "New York,New York,United States", language: "en" });
    */
@@ -4546,8 +4508,6 @@ export class SeoNamespace {
    * SEO Ranked Keywords
    *
    * Get AnyAPI SEO ranked keywords for a domain with rankings, traffic estimates, volume, CPC, difficulty, and intent as normalized JSON. One call returns up to 1,000 keywords; use offset to page further.
-   *
-   * Price: $0.01496 per request plus $0.00016 per result (maximum $0.17496).
    *
    * @example
    * const res = await client.seo.rankedKeywords({ target: "github.com", language: "en", limit: 10, location: 2840 });
@@ -4564,8 +4524,6 @@ export class SeoNamespace {
    *
    * Get AnyAPI SEO referring domains for a domain or URL, each with its backlink count, authority rank, spam score, and first seen date as normalized JSON.
    *
-   * Price: $0.0288 per request plus $0.00005 per result (maximum $0.0768).
-   *
    * @example
    * const res = await client.seo.referringDomains({ target: "ahrefs.com", limit: 10 });
    */
@@ -4580,8 +4538,6 @@ export class SeoNamespace {
    * SEO Related Keywords
    *
    * Find AnyAPI SEO related keywords from a seed term with volume, CPC, competition, difficulty, and intent as normalized JSON.
-   *
-   * Price: $0.01496 per request plus $0.00016 per result (maximum $0.17496).
    *
    * @example
    * const res = await client.seo.relatedKeywords({ keyword: "project management software", language: "en", limit: 5, location: 2840 });
@@ -4598,8 +4554,6 @@ export class SeoNamespace {
    *
    * Classify AnyAPI SEO keyword search intent as normalized JSON.
    *
-   * Price: $0.01438 per request plus $0.00016 per keyword (maximum $0.17438).
-   *
    * @example
    * const res = await client.seo.searchIntent({ keywords: ["seo tools"], language: "en" });
    */
@@ -4615,8 +4569,6 @@ export class SeoNamespace {
    *
    * Get AnyAPI SEO keyword search volume, CPC, competition, bid estimates, and monthly history as normalized JSON.
    *
-   * Price: $0.108 per request plus $0 per result (maximum $0.108).
-   *
    * @example
    * const res = await client.seo.searchVolume({ keywords: ["seo tools"], language: "en", location: 2840 });
    */
@@ -4631,8 +4583,6 @@ export class SeoNamespace {
    * SEO Top Pages
    *
    * Get AnyAPI SEO top pages of a domain by organic search, each with ranking keyword counts, estimated traffic and its ad value, and position distribution as normalized JSON.
-   *
-   * Price: $0.0144 per request plus $0.00015 per result (maximum $0.1584).
    *
    * @example
    * const res = await client.seo.topPages({ target: "ahrefs.com", limit: 10 });

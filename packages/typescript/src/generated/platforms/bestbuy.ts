@@ -505,8 +505,6 @@ export class BestbuyNamespace {
    *
    * Fetch a BestBuy.com product by URL and get title, price, brand, model, UPC, rating, description, and images in one normalized response.
    *
-   * Price: $0.00085 per request.
-   *
    * @example
    * const res = await client.bestbuy.product({ url: "https://www.bestbuy.com/product/apple-airpods-5-true-wireless-active-noise-cancelling-earbuds-with-wireless-charging-case-white/JJGCQP634G/sku/6376564" });
    */
@@ -522,8 +520,6 @@ export class BestbuyNamespace {
    *
    * Pull a page of 10 customer reviews for any BestBuy.com product by URL, newest first or by relevance, helpfulness, or rating: rating, title, text, date, reviewer, and verified-purchase badge.
    *
-   * Price: $0.00085 per request.
-   *
    * @example
    * const res = await client.bestbuy.reviews({ url: "https://www.bestbuy.com/product/apple-airpods-5-true-wireless-active-noise-cancelling-earbuds-with-wireless-charging-case-white/JJGCQP634G/sku/6376564" });
    */
@@ -538,8 +534,6 @@ export class BestbuyNamespace {
    * Best Buy Search
    *
    * Search BestBuy.com by keyword with optional sort, price-range, and page filters and get title, price, rating, and brand for each product in one normalized response.
-   *
-   * Price: $0.0009 per request.
    *
    * @example
    * const res = await client.bestbuy.search({ query: "airpods" });

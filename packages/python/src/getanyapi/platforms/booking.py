@@ -152,8 +152,6 @@ class BookingNamespace:
         room occupancy and get hotel results (name, price, review score, location)
         as normalized JSON.
 
-        Price: $0.0008 per request.
-
         Example:
             res = client.booking.search(adults=2, checkIn="2027-01-03", checkOut="2027-01-05", limit=3, query="New York")
         """
@@ -180,8 +178,6 @@ class AsyncBookingNamespace:
         Search Booking.com stays by destination and dates with optional guest and
         room occupancy and get hotel results (name, price, review score, location)
         as normalized JSON.
-
-        Price: $0.0008 per request.
 
         Example:
             res = client.booking.search(adults=2, checkIn="2027-01-03", checkOut="2027-01-05", limit=3, query="New York")

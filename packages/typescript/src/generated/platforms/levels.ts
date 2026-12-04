@@ -166,8 +166,6 @@ export class LevelsNamespace {
    *
    * Search Levels.fyi job listings by title or keyword and get each job with its salary range and estimated total compensation where Levels.fyi has them, plus company, location, posting date and apply link. Returns up to 20 jobs per call, grouped by company; filter by location and sort by relevance, date or pay.
    *
-   * Price: $0.00085 per request.
-   *
    * @example
    * const res = await client.levels.jobs({ query: "software engineer", limit: 10, location: "united-states" });
    */

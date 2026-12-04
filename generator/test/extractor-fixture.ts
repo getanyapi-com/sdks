@@ -170,34 +170,16 @@ export function syntheticExtractorDocuments(): ExtractorDocuments {
           slug: "fixture.flat",
           category: "fixture",
           provider: "AnyAPI",
-          pricing: {
-            from: { model: "flat", unit: "request", maxUsd: 0.00325 },
-            failoverMaxUsd: 0.00325,
-          },
         },
         {
           slug: "fixture.linear",
           category: "fixture",
           provider: "AnyAPI",
-          pricing: {
-            from: {
-              model: "linear",
-              unit: "result",
-              baseUsd: 0.00005,
-              perUnitUsd: 0.0008,
-              maxUsd: 0.04002,
-            },
-            failoverMaxUsd: 0.04002,
-          },
         },
         {
           slug: "fixture.bare",
           category: "fixture",
           provider: "AnyAPI",
-          pricing: {
-            from: { model: "flat", unit: "request", maxUsd: 0.002 },
-            failoverMaxUsd: 0.002,
-          },
         },
       ],
     },

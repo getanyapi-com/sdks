@@ -303,8 +303,6 @@ export class SlickdealsNamespace {
    *
    * Fetch one Slickdeals deal by URL and get title, price, list price, store, coupon code, score, views, comments, and description in one normalized response.
    *
-   * Price: $0.00213 per request.
-   *
    * @example
    * const res = await client.slickdeals.deal({ url: "https://slickdeals.net/f/20177112-lg-55-c6-series-oled-evo-ai-4k-smart-webos-tv-2026-best-buy-amazon-999-99" });
    */
@@ -319,8 +317,6 @@ export class SlickdealsNamespace {
    * Slickdeals Search
    *
    * Search Slickdeals deals by keyword with optional sort, price, discount, and page filters and get title, price, list price, store, score, and comment count for each deal in one normalized response.
-   *
-   * Price: $0.00213 per request.
    *
    * @example
    * const res = await client.slickdeals.search({ query: "airpods" });

@@ -168,8 +168,6 @@ export class PersonNamespace {
    *
    * Skip-trace a person in the US by name, address, phone, or email and get back identity, address, and contact records in normalized JSON.
    *
-   * Price: $0 per request plus $0.0084 per result (maximum $0.0084).
-   *
    * @example
    * const res = await client.person.skipTrace({ address: "123 Main St, Austin, TX 78701", name: "John Smith" });
    */

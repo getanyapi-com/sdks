@@ -3722,8 +3722,6 @@ class SeoNamespace:
         each with backlink and referring domain counts, authority rank, and spam
         score as normalized JSON.
 
-        Price: $0.0288 per request plus $0.00005 per result (maximum $0.0768).
-
         Example:
             res = client.seo.backlink_anchors(limit=10, target="ahrefs.com")
         """
@@ -3742,8 +3740,6 @@ class SeoNamespace:
 
         Find the domains that share the most backlinks with a domain or URL, each
         with its authority rank and shared backlink count as normalized JSON.
-
-        Price: $0.0288 per request plus $0.00005 per result (maximum $0.0768).
 
         Example:
             res = client.seo.backlink_competitors(limit=10, target="ahrefs.com")
@@ -3765,8 +3761,6 @@ class SeoNamespace:
         anchor text, dofollow flag, authority rank, spam score, and first and last
         seen dates as normalized JSON.
 
-        Price: $0.0288 per request plus $0.00005 per result (maximum $0.0768).
-
         Example:
             res = client.seo.backlinks(limit=10, target="ahrefs.com")
         """
@@ -3787,8 +3781,6 @@ class SeoNamespace:
         referring domains, authority rank, spam score, and broken links as
         normalized JSON.
 
-        Price: $0.02885 per request plus $0 per result (maximum $0.02885).
-
         Example:
             res = client.seo.backlinks_summary(target="ahrefs.com")
         """
@@ -3808,8 +3800,6 @@ class SeoNamespace:
         Get AnyAPI SEO competitor domains for a target domain with shared keyword
         counts and organic metrics as normalized JSON.
 
-        Price: $0.02864 per request plus $0.00016 per result (maximum $0.18864).
-
         Example:
             res = client.seo.competitors_domain(language="en", limit=10, location=2840, target="github.com")
         """
@@ -3828,8 +3818,6 @@ class SeoNamespace:
 
         Get AnyAPI SEO keyword overlap for two domains with each domain's rankings,
         URLs, volume, CPC, and difficulty as normalized JSON.
-
-        Price: $0.02864 per request plus $0.00016 per result (maximum $0.18864).
 
         Example:
             res = client.seo.domain_intersection(language="en", limit=10, location=2840, target1="github.com", target2="gitlab.com")
@@ -3851,8 +3839,6 @@ class SeoNamespace:
         backlinks, referring domains) and on-page data (title, headings, word count,
         status, technologies) as normalized JSON.
 
-        Price: $0.0288 per request plus $0.00005 per result (maximum $0.0768).
-
         Example:
             res = client.seo.domain_pages(limit=10, target="ahrefs.com")
         """
@@ -3871,8 +3857,6 @@ class SeoNamespace:
 
         Get AnyAPI SEO domain ranking, organic traffic, and paid traffic metrics as
         normalized JSON.
-
-        Price: $0.01455 per request plus $0 per result (maximum $0.01455).
 
         Example:
             res = client.seo.domain_rank_overview(language="en", location=2840, target="ahrefs.com")
@@ -3893,8 +3877,6 @@ class SeoNamespace:
         Detect the technology stack a website runs: CMS, analytics, marketing,
         hosting, and security, plus contacts and social profiles as normalized JSON.
 
-        Price: $0.0144 per request.
-
         Example:
             res = client.seo.domain_technologies(domain="hubspot.com")
         """
@@ -3913,8 +3895,6 @@ class SeoNamespace:
 
         Find websites running a given technology, category, or on-page term: domain,
         rank, detected stack, contacts, and social profiles as normalized JSON.
-
-        Price: $0.01464 per request plus $0.0012 per result (maximum $0.13464).
 
         Example:
             res = client.seo.domains_by_technology(keyword="highlevel", limit=10, orderBy="rank_desc")
@@ -3958,8 +3938,6 @@ class SeoNamespace:
         Get AnyAPI SEO keyword difficulty scores for one or more keywords as
         normalized JSON.
 
-        Price: $0.01438 per request plus $0.00016 per keyword (maximum $0.17438).
-
         Example:
             res = client.seo.keyword_difficulty(keywords=["seo tools"], language="en", location=2840)
         """
@@ -3983,8 +3961,6 @@ class SeoNamespace:
         seo.keyword_suggestions with exactMatch set to true; for Google's related
         searches use seo.related_keywords.
 
-        Price: $0.01496 per request plus $0.00016 per result (maximum $0.17496).
-
         Example:
             res = client.seo.keyword_ideas(keywords=["project management software"], language="en", limit=5, location=2840)
         """
@@ -4004,8 +3980,6 @@ class SeoNamespace:
         Get AnyAPI SEO keyword metrics including search volume, CPC, competition,
         difficulty, and search intent as normalized JSON.
 
-        Price: $0.01438 per request plus $0.00016 per keyword (maximum $0.12638).
-
         Example:
             res = client.seo.keyword_overview(keywords=["project management software"], language="en", location=2840)
         """
@@ -4024,8 +3998,6 @@ class SeoNamespace:
 
         Find AnyAPI SEO keyword suggestions from a seed term with volume, CPC,
         competition, difficulty, and intent as normalized JSON.
-
-        Price: $0.01496 per request plus $0.00016 per result (maximum $0.17496).
 
         Example:
             res = client.seo.keyword_suggestions(keyword="project management software", language="en", limit=5, location=2840)
@@ -4047,8 +4019,6 @@ class SeoNamespace:
         or ChatGPT, each with the question asked, the answer, its cited sources, and
         AI search volume as normalized JSON.
 
-        Price: $0.12 per request plus $0.0012 per result (maximum $1.32).
-
         Example:
             res = client.seo.llm_mentions(domain="ahrefs.com", limit=5, platform="google")
         """
@@ -4068,8 +4038,6 @@ class SeoNamespace:
         Rank the brands ChatGPT names most often in answers about a keyword or
         domain, each with mention count, AI search volume, and the sources and
         categories behind them as normalized JSON.
-
-        Price: $0.12 per request plus $0.0012 per result (maximum $1.32).
 
         Example:
             res = client.seo.llm_top_brands(keyword="seo tools", limit=5)
@@ -4091,8 +4059,6 @@ class SeoNamespace:
         about a keyword or domain, each with mention count, AI search volume, and
         breakdowns by platform, location, and co-cited sources as normalized JSON.
 
-        Price: $0.12 per request plus $0.0012 per result (maximum $1.32).
-
         Example:
             res = client.seo.llm_top_domains(keyword="seo tools", limit=5)
         """
@@ -4112,8 +4078,6 @@ class SeoNamespace:
         Rank the pages Google AI Overviews and ChatGPT cite most often in answers
         about a keyword or domain, each with mention count, AI search volume, and
         breakdowns by platform, location, and co-cited sources as normalized JSON.
-
-        Price: $0.12 per request plus $0.0012 per result (maximum $1.32).
 
         Example:
             res = client.seo.llm_top_pages(keyword="seo tools", limit=5)
@@ -4137,8 +4101,6 @@ class SeoNamespace:
         phone, website, booking link, and Google listing ids. Sponsored listings are
         left out. For the full Google Maps results list, use maps.search.
 
-        Price: $0.0024 per request plus $0 per result (maximum $0.0024).
-
         Example:
             res = client.seo.local_pack(keyword="coffee shop", language="en", location="New York,New York,United States")
         """
@@ -4159,8 +4121,6 @@ class SeoNamespace:
         estimates, volume, CPC, difficulty, and intent as normalized JSON. One call
         returns up to 1,000 keywords; use offset to page further.
 
-        Price: $0.01496 per request plus $0.00016 per result (maximum $0.17496).
-
         Example:
             res = client.seo.ranked_keywords(language="en", limit=10, location=2840, target="github.com")
         """
@@ -4179,8 +4139,6 @@ class SeoNamespace:
 
         Get AnyAPI SEO referring domains for a domain or URL, each with its backlink
         count, authority rank, spam score, and first seen date as normalized JSON.
-
-        Price: $0.0288 per request plus $0.00005 per result (maximum $0.0768).
 
         Example:
             res = client.seo.referring_domains(limit=10, target="ahrefs.com")
@@ -4201,8 +4159,6 @@ class SeoNamespace:
         Find AnyAPI SEO related keywords from a seed term with volume, CPC,
         competition, difficulty, and intent as normalized JSON.
 
-        Price: $0.01496 per request plus $0.00016 per result (maximum $0.17496).
-
         Example:
             res = client.seo.related_keywords(keyword="project management software", language="en", limit=5, location=2840)
         """
@@ -4220,8 +4176,6 @@ class SeoNamespace:
         """SEO Search Intent
 
         Classify AnyAPI SEO keyword search intent as normalized JSON.
-
-        Price: $0.01438 per request plus $0.00016 per keyword (maximum $0.17438).
 
         Example:
             res = client.seo.search_intent(keywords=["seo tools"], language="en")
@@ -4242,8 +4196,6 @@ class SeoNamespace:
         Get AnyAPI SEO keyword search volume, CPC, competition, bid estimates, and
         monthly history as normalized JSON.
 
-        Price: $0.108 per request plus $0 per result (maximum $0.108).
-
         Example:
             res = client.seo.search_volume(keywords=["seo tools"], language="en", location=2840)
         """
@@ -4263,8 +4215,6 @@ class SeoNamespace:
         Get AnyAPI SEO top pages of a domain by organic search, each with ranking
         keyword counts, estimated traffic and its ad value, and position
         distribution as normalized JSON.
-
-        Price: $0.0144 per request plus $0.00015 per result (maximum $0.1584).
 
         Example:
             res = client.seo.top_pages(limit=10, target="ahrefs.com")
@@ -4293,8 +4243,6 @@ class AsyncSeoNamespace:
         each with backlink and referring domain counts, authority rank, and spam
         score as normalized JSON.
 
-        Price: $0.0288 per request plus $0.00005 per result (maximum $0.0768).
-
         Example:
             res = client.seo.backlink_anchors(limit=10, target="ahrefs.com")
         """
@@ -4313,8 +4261,6 @@ class AsyncSeoNamespace:
 
         Find the domains that share the most backlinks with a domain or URL, each
         with its authority rank and shared backlink count as normalized JSON.
-
-        Price: $0.0288 per request plus $0.00005 per result (maximum $0.0768).
 
         Example:
             res = client.seo.backlink_competitors(limit=10, target="ahrefs.com")
@@ -4336,8 +4282,6 @@ class AsyncSeoNamespace:
         anchor text, dofollow flag, authority rank, spam score, and first and last
         seen dates as normalized JSON.
 
-        Price: $0.0288 per request plus $0.00005 per result (maximum $0.0768).
-
         Example:
             res = client.seo.backlinks(limit=10, target="ahrefs.com")
         """
@@ -4358,8 +4302,6 @@ class AsyncSeoNamespace:
         referring domains, authority rank, spam score, and broken links as
         normalized JSON.
 
-        Price: $0.02885 per request plus $0 per result (maximum $0.02885).
-
         Example:
             res = client.seo.backlinks_summary(target="ahrefs.com")
         """
@@ -4379,8 +4321,6 @@ class AsyncSeoNamespace:
         Get AnyAPI SEO competitor domains for a target domain with shared keyword
         counts and organic metrics as normalized JSON.
 
-        Price: $0.02864 per request plus $0.00016 per result (maximum $0.18864).
-
         Example:
             res = client.seo.competitors_domain(language="en", limit=10, location=2840, target="github.com")
         """
@@ -4399,8 +4339,6 @@ class AsyncSeoNamespace:
 
         Get AnyAPI SEO keyword overlap for two domains with each domain's rankings,
         URLs, volume, CPC, and difficulty as normalized JSON.
-
-        Price: $0.02864 per request plus $0.00016 per result (maximum $0.18864).
 
         Example:
             res = client.seo.domain_intersection(language="en", limit=10, location=2840, target1="github.com", target2="gitlab.com")
@@ -4422,8 +4360,6 @@ class AsyncSeoNamespace:
         backlinks, referring domains) and on-page data (title, headings, word count,
         status, technologies) as normalized JSON.
 
-        Price: $0.0288 per request plus $0.00005 per result (maximum $0.0768).
-
         Example:
             res = client.seo.domain_pages(limit=10, target="ahrefs.com")
         """
@@ -4442,8 +4378,6 @@ class AsyncSeoNamespace:
 
         Get AnyAPI SEO domain ranking, organic traffic, and paid traffic metrics as
         normalized JSON.
-
-        Price: $0.01455 per request plus $0 per result (maximum $0.01455).
 
         Example:
             res = client.seo.domain_rank_overview(language="en", location=2840, target="ahrefs.com")
@@ -4464,8 +4398,6 @@ class AsyncSeoNamespace:
         Detect the technology stack a website runs: CMS, analytics, marketing,
         hosting, and security, plus contacts and social profiles as normalized JSON.
 
-        Price: $0.0144 per request.
-
         Example:
             res = client.seo.domain_technologies(domain="hubspot.com")
         """
@@ -4484,8 +4416,6 @@ class AsyncSeoNamespace:
 
         Find websites running a given technology, category, or on-page term: domain,
         rank, detected stack, contacts, and social profiles as normalized JSON.
-
-        Price: $0.01464 per request plus $0.0012 per result (maximum $0.13464).
 
         Example:
             res = client.seo.domains_by_technology(keyword="highlevel", limit=10, orderBy="rank_desc")
@@ -4529,8 +4459,6 @@ class AsyncSeoNamespace:
         Get AnyAPI SEO keyword difficulty scores for one or more keywords as
         normalized JSON.
 
-        Price: $0.01438 per request plus $0.00016 per keyword (maximum $0.17438).
-
         Example:
             res = client.seo.keyword_difficulty(keywords=["seo tools"], language="en", location=2840)
         """
@@ -4554,8 +4482,6 @@ class AsyncSeoNamespace:
         seo.keyword_suggestions with exactMatch set to true; for Google's related
         searches use seo.related_keywords.
 
-        Price: $0.01496 per request plus $0.00016 per result (maximum $0.17496).
-
         Example:
             res = client.seo.keyword_ideas(keywords=["project management software"], language="en", limit=5, location=2840)
         """
@@ -4575,8 +4501,6 @@ class AsyncSeoNamespace:
         Get AnyAPI SEO keyword metrics including search volume, CPC, competition,
         difficulty, and search intent as normalized JSON.
 
-        Price: $0.01438 per request plus $0.00016 per keyword (maximum $0.12638).
-
         Example:
             res = client.seo.keyword_overview(keywords=["project management software"], language="en", location=2840)
         """
@@ -4595,8 +4519,6 @@ class AsyncSeoNamespace:
 
         Find AnyAPI SEO keyword suggestions from a seed term with volume, CPC,
         competition, difficulty, and intent as normalized JSON.
-
-        Price: $0.01496 per request plus $0.00016 per result (maximum $0.17496).
 
         Example:
             res = client.seo.keyword_suggestions(keyword="project management software", language="en", limit=5, location=2840)
@@ -4618,8 +4540,6 @@ class AsyncSeoNamespace:
         or ChatGPT, each with the question asked, the answer, its cited sources, and
         AI search volume as normalized JSON.
 
-        Price: $0.12 per request plus $0.0012 per result (maximum $1.32).
-
         Example:
             res = client.seo.llm_mentions(domain="ahrefs.com", limit=5, platform="google")
         """
@@ -4639,8 +4559,6 @@ class AsyncSeoNamespace:
         Rank the brands ChatGPT names most often in answers about a keyword or
         domain, each with mention count, AI search volume, and the sources and
         categories behind them as normalized JSON.
-
-        Price: $0.12 per request plus $0.0012 per result (maximum $1.32).
 
         Example:
             res = client.seo.llm_top_brands(keyword="seo tools", limit=5)
@@ -4662,8 +4580,6 @@ class AsyncSeoNamespace:
         about a keyword or domain, each with mention count, AI search volume, and
         breakdowns by platform, location, and co-cited sources as normalized JSON.
 
-        Price: $0.12 per request plus $0.0012 per result (maximum $1.32).
-
         Example:
             res = client.seo.llm_top_domains(keyword="seo tools", limit=5)
         """
@@ -4683,8 +4599,6 @@ class AsyncSeoNamespace:
         Rank the pages Google AI Overviews and ChatGPT cite most often in answers
         about a keyword or domain, each with mention count, AI search volume, and
         breakdowns by platform, location, and co-cited sources as normalized JSON.
-
-        Price: $0.12 per request plus $0.0012 per result (maximum $1.32).
 
         Example:
             res = client.seo.llm_top_pages(keyword="seo tools", limit=5)
@@ -4708,8 +4622,6 @@ class AsyncSeoNamespace:
         phone, website, booking link, and Google listing ids. Sponsored listings are
         left out. For the full Google Maps results list, use maps.search.
 
-        Price: $0.0024 per request plus $0 per result (maximum $0.0024).
-
         Example:
             res = client.seo.local_pack(keyword="coffee shop", language="en", location="New York,New York,United States")
         """
@@ -4730,8 +4642,6 @@ class AsyncSeoNamespace:
         estimates, volume, CPC, difficulty, and intent as normalized JSON. One call
         returns up to 1,000 keywords; use offset to page further.
 
-        Price: $0.01496 per request plus $0.00016 per result (maximum $0.17496).
-
         Example:
             res = client.seo.ranked_keywords(language="en", limit=10, location=2840, target="github.com")
         """
@@ -4750,8 +4660,6 @@ class AsyncSeoNamespace:
 
         Get AnyAPI SEO referring domains for a domain or URL, each with its backlink
         count, authority rank, spam score, and first seen date as normalized JSON.
-
-        Price: $0.0288 per request plus $0.00005 per result (maximum $0.0768).
 
         Example:
             res = client.seo.referring_domains(limit=10, target="ahrefs.com")
@@ -4772,8 +4680,6 @@ class AsyncSeoNamespace:
         Find AnyAPI SEO related keywords from a seed term with volume, CPC,
         competition, difficulty, and intent as normalized JSON.
 
-        Price: $0.01496 per request plus $0.00016 per result (maximum $0.17496).
-
         Example:
             res = client.seo.related_keywords(keyword="project management software", language="en", limit=5, location=2840)
         """
@@ -4791,8 +4697,6 @@ class AsyncSeoNamespace:
         """SEO Search Intent
 
         Classify AnyAPI SEO keyword search intent as normalized JSON.
-
-        Price: $0.01438 per request plus $0.00016 per keyword (maximum $0.17438).
 
         Example:
             res = client.seo.search_intent(keywords=["seo tools"], language="en")
@@ -4813,8 +4717,6 @@ class AsyncSeoNamespace:
         Get AnyAPI SEO keyword search volume, CPC, competition, bid estimates, and
         monthly history as normalized JSON.
 
-        Price: $0.108 per request plus $0 per result (maximum $0.108).
-
         Example:
             res = client.seo.search_volume(keywords=["seo tools"], language="en", location=2840)
         """
@@ -4834,8 +4736,6 @@ class AsyncSeoNamespace:
         Get AnyAPI SEO top pages of a domain by organic search, each with ranking
         keyword counts, estimated traffic and its ad value, and position
         distribution as normalized JSON.
-
-        Price: $0.0144 per request plus $0.00015 per result (maximum $0.1584).
 
         Example:
             res = client.seo.top_pages(limit=10, target="ahrefs.com")

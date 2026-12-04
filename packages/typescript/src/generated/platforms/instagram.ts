@@ -5657,8 +5657,6 @@ export class InstagramNamespace {
    *
    * Get what Instagram's About this account page shows for a handle: when the account joined, the country it is based in, how many times it changed its username, and whether it is verified.
    *
-   * Price: $0.0022 per request.
-   *
    * @example
    * const res = await client.instagram.accountAbout({ handle: "meta" });
    */
@@ -5673,8 +5671,6 @@ export class InstagramNamespace {
    * Instagram Reels by Audio
    *
    * List Instagram reels that use a given audio track by audio id.
-   *
-   * Price: $0.0011 per request.
    *
    * @example
    * const res = await client.instagram.audioReels({ audioId: "1392969992841787" });
@@ -5714,8 +5710,6 @@ export class InstagramNamespace {
    *
    * Fetch an Instagram account's core public profile fields (followers, posts, bio, verification) by user id.
    *
-   * Price: $0.00074 per request.
-   *
    * @example
    * const res = await client.instagram.basicProfile({ userId: "314216" });
    */
@@ -5730,8 +5724,6 @@ export class InstagramNamespace {
    * Instagram Comment Likers
    *
    * List the accounts that liked an Instagram comment, one page of up to 50 likers per call with cursor pagination, with each liker's handle, display name, verified and private flags and avatar.
-   *
-   * Price: $0.0011 per request.
    *
    * @example
    * const res = await client.instagram.commentLikers({ commentId: "18094024946698045" });
@@ -5774,8 +5766,6 @@ export class InstagramNamespace {
    *
    * List the replies to an Instagram comment with cursor pagination (text, author, likes).
    *
-   * Price: $0.0011 per request.
-   *
    * @example
    * const res = await client.instagram.commentReplies({ commentId: "18126632131325044", url: "https://www.instagram.com/p/C8rKmYvsrck/" });
    */
@@ -5817,8 +5807,6 @@ export class InstagramNamespace {
    *
    * Fetch the public embed HTML for an Instagram profile by handle.
    *
-   * Price: $0.0012 per request.
-   *
    * @example
    * const res = await client.instagram.embed({ handle: "nasa" });
    */
@@ -5834,8 +5822,6 @@ export class InstagramNamespace {
    *
    * Find Instagram hashtags by keyword: get the matching tags, usually around 55 per search, each with its name, link, post count, and tag id. To list the posts under a hashtag you already know, use instagram.search_hashtag.
    *
-   * Price: $0.0011 per request.
-   *
    * @example
    * const res = await client.instagram.findHashtags({ query: "coffee" });
    */
@@ -5850,8 +5836,6 @@ export class InstagramNamespace {
    * Instagram Followers
    *
    * List about the first 50 followers of any public Instagram account by username: follower usernames, names, and profile details. Set fullCoverage for more per page (about 80 to 100 in tests), billed per page at a higher price. Instagram caps follower lists, so this never returns the whole list.
-   *
-   * Price: $0.00173 per request.
    *
    * @example
    * const res = await client.instagram.followers({ username: "nasa" });
@@ -5888,8 +5872,6 @@ export class InstagramNamespace {
    *
    * List about the first 50 accounts a public Instagram user follows: usernames, names, and profile details. Instagram caps these lists, so this returns one page, not the whole list.
    *
-   * Price: $0.00173 per request.
-   *
    * @example
    * const res = await client.instagram.following({ username: "nasa" });
    */
@@ -5925,8 +5907,6 @@ export class InstagramNamespace {
    *
    * Get the total post count for any Instagram hashtag.
    *
-   * Price: $0.0011 per request.
-   *
    * @example
    * const res = await client.instagram.hashtagAnalytics({ hashtag: "travel", limit: 5 });
    */
@@ -5941,8 +5921,6 @@ export class InstagramNamespace {
    * Instagram Hashtag Recent Posts
    *
    * Instagram posts published under a hashtag, newest first, read from its live chronological feed rather than a web search index. Built for monitoring: results arrive within a couple of minutes of posting, so engagement counts are usually still zero and reels do not appear (Instagram keeps those on a separate tab). For engagement-ranked results use instagram.hashtag_top_posts; for older relevance-ranked results use instagram.search_hashtag.
-   *
-   * Price: $0.00188 per request.
    *
    * @example
    * const res = await client.instagram.hashtagRecentPosts({ hashtag: "skincare" });
@@ -5985,8 +5963,6 @@ export class InstagramNamespace {
    *
    * Instagram's own top-ranked posts for a hashtag, read from its live hashtag feed rather than a web search index, with view, like, and comment counts. Reels-heavy and engagement-ranked, so it answers what is performing on a tag right now. For older relevance-ranked results with date and media-type filters use instagram.search_hashtag; for the chronological feed use instagram.hashtag_recent_posts.
    *
-   * Price: $0.00188 per request.
-   *
    * @example
    * const res = await client.instagram.hashtagTopPosts({ hashtag: "skincare" });
    */
@@ -6028,8 +6004,6 @@ export class InstagramNamespace {
    *
    * Fetch the details and media items of a single Instagram story highlight by id or highlight URL.
    *
-   * Price: $0.0011 per request.
-   *
    * @example
    * const res = await client.instagram.highlightDetail({ id: "18201653992314974" });
    */
@@ -6045,8 +6019,6 @@ export class InstagramNamespace {
    *
    * Look up one Instagram location by id: its name, category, coordinates, number of tagged posts and page slug, plus the street address, postal code, phone and linked business account when Instagram lists them.
    *
-   * Price: $0.0011 per request.
-   *
    * @example
    * const res = await client.instagram.locationDetails({ locationId: "407473226252797" });
    */
@@ -6061,8 +6033,6 @@ export class InstagramNamespace {
    * Instagram Location Posts
    *
    * List public Instagram posts tagged at a location, ranked or most recent, with cursor pagination.
-   *
-   * Price: $0.0011 per request.
    *
    * @example
    * const res = await client.instagram.locationPosts({ locationId: "103912118089363", sort: "recent" });
@@ -6105,8 +6075,6 @@ export class InstagramNamespace {
    *
    * Get the spoken-audio transcript text for an Instagram post or reel by URL.
    *
-   * Price: $0.0012 per request.
-   *
    * @example
    * const res = await client.instagram.mediaTranscript({ url: "https://www.instagram.com/reel/DHsD6HGqJhp/" });
    */
@@ -6122,8 +6090,6 @@ export class InstagramNamespace {
    *
    * Fetch a single Instagram post or reel by URL (media URLs, like count, owner, type) as normalized JSON. Turn on hostVideo to also get the post's video on a hosted MP4 link that plays without an Instagram session, charged as an extra on top of the price. If you want the spoken words as well, instagram.reel_transcript transcribes the same reel.
    *
-   * Price: $0.00043 per request.
-   *
    * @example
    * const res = await client.instagram.post({ url: "https://www.instagram.com/reel/DWzrfE2kaY8/" });
    */
@@ -6138,8 +6104,6 @@ export class InstagramNamespace {
    * Instagram Post Comments
    *
    * List the comments on an Instagram post or reel by URL with cursor pagination (text, author, likes).
-   *
-   * Price: $0.00064 per request.
    *
    * @example
    * const res = await client.instagram.postComments({ url: "https://www.instagram.com/reel/DWzrfE2kaY8/" });
@@ -6182,8 +6146,6 @@ export class InstagramNamespace {
    *
    * List the accounts that liked a public Instagram post, one page of likers per call, with each liker's handle, display name, verified flag and avatar.
    *
-   * Price: $0.0011 per request.
-   *
    * @example
    * const res = await client.instagram.postLikers({ url: "https://www.instagram.com/reel/DWzrfE2kaY8/" });
    */
@@ -6198,8 +6160,6 @@ export class InstagramNamespace {
    * Instagram Profile
    *
    * Fetch an Instagram account's public profile (followers, posts, bio, verification) by handle.
-   *
-   * Price: $0.00044 per request.
    *
    * @example
    * const res = await client.instagram.profile({ handle: "nasa" });
@@ -6216,8 +6176,6 @@ export class InstagramNamespace {
    *
    * Look up the contact email and phone number an Instagram creator or business publishes on its profile, including the address behind the profile's Email button that public profile lookups do not return.
    *
-   * Price: $0.0015 per request.
-   *
    * @example
    * const res = await client.instagram.profileContact({ handle: "eminenceorganics" });
    */
@@ -6233,8 +6191,6 @@ export class InstagramNamespace {
    *
    * Transcribe any public Instagram reel or video post: the full speech transcript, speaker labels, and word-level timestamps, from a reel, /p/, or /tv/ URL or an Instagram CDN media URL you already hold. A video post is transcribed exactly like a reel. A photo post comes back found with its record and an empty transcript, charged the request price only. Transcription runs on MAI-Transcribe-2, chosen for its accuracy and its speaker labels. Turn on hostVideo to also get the MP4 on a hosted link that plays without an Instagram session. If you only want the text, instagram.media_transcript is the cheaper transcript-only option; if you only want the file, instagram.post is where you go.
    *
-   * Price: $0.0015 per request plus $0.006 per audio minute (maximum $0.095).
-   *
    * @example
    * const res = await client.instagram.reelTranscript({ url: "https://www.instagram.com/reel/CfY6jCIgH-P/", hostVideo: true, wordTimestamps: false });
    */
@@ -6249,8 +6205,6 @@ export class InstagramNamespace {
    * Instagram Reels Search
    *
    * Search Instagram Reels by keyword against Instagram's own reels search and get matching reels with view, like and comment counts, caption, creator and duration. Results are relevance-ranked, not chronological. We remove overlap with recent pages, but older reels may reappear during a long search. nextCursor is null when a page contains only reels seen in recent pages. For a web-search-index view of the same keyword, with a recency filter and numbered pages, use instagram.web_reels_search.
-   *
-   * Price: $0.00188 per request.
    *
    * @example
    * const res = await client.instagram.reelsSearch({ query: "travel" });
@@ -6290,8 +6244,6 @@ export class InstagramNamespace {
    *
    * Search Instagram for users, hashtags, or places by keyword and get matching results with names, counts, and links.
    *
-   * Price: $0.00126 per request.
-   *
    * @example
    * const res = await client.instagram.search({ query: "nasa" });
    */
@@ -6306,8 +6258,6 @@ export class InstagramNamespace {
    * Instagram Audio Search
    *
    * Search Instagram's audio library by keyword and get licensed tracks and creators' original sounds, each with an audio id you can pass to instagram.audio_reels, its title, artist, and length.
-   *
-   * Price: $0.0011 per request.
    *
    * @example
    * const res = await client.instagram.searchAudio({ query: "despacito" });
@@ -6324,8 +6274,6 @@ export class InstagramNamespace {
    *
    * Search the followers of a public Instagram account by name or username, using Instagram's own follower search. On smaller accounts it searches the whole follower list and returns close matches ranked by Instagram. On large accounts Instagram does not support searching followers, so the result is the account's most recent followers instead, whatever the query. Returns usernames, names, and profile details.
    *
-   * Price: $0.0022 per request.
-   *
    * @example
    * const res = await client.instagram.searchFollowers({ query: "john", username: "milada2788" });
    */
@@ -6341,8 +6289,6 @@ export class InstagramNamespace {
    *
    * Search the accounts a public Instagram user follows by name or username. Matching is Instagram's own loose search, so results are close matches ranked by Instagram and some may not contain your exact word. Returns usernames, names, and profile details.
    *
-   * Price: $0.0022 per request.
-   *
    * @example
    * const res = await client.instagram.searchFollowing({ query: "skin", username: "moogooskincare" });
    */
@@ -6357,8 +6303,6 @@ export class InstagramNamespace {
    * Instagram Hashtag Search
    *
    * Search posts under an Instagram hashtag through a web search index rather than Instagram's own hashtag feed. That is what lets it filter by date and media type and return reels whose like counts have settled, and it is also why results skew older (median around three months) and stop at roughly 110 per hashtag. For Instagram's own live ranking of a tag use instagram.hashtag_top_posts, and for the chronological feed use instagram.hashtag_recent_posts.
-   *
-   * Price: $0.0012 per request.
    *
    * @example
    * const res = await client.instagram.searchHashtag({ hashtag: "skincare", datePosted: "last-month", mediaType: "reel" });
@@ -6401,8 +6345,6 @@ export class InstagramNamespace {
    *
    * Search Instagram locations by keyword and return each place's id, name, address and coordinates.
    *
-   * Price: $0.0011 per request.
-   *
    * @example
    * const res = await client.instagram.searchLocations({ query: "Eiffel Tower" });
    */
@@ -6417,8 +6359,6 @@ export class InstagramNamespace {
    * Instagram Profile Search
    *
    * Search public Instagram profiles by a bio or caption keyword.
-   *
-   * Price: $0.0012 per request.
    *
    * @example
    * const res = await client.instagram.searchProfiles({ query: "coffee roaster" });
@@ -6461,8 +6401,6 @@ export class InstagramNamespace {
    *
    * Search public Instagram profiles by a bio or caption keyword and get each account's country, the month it joined, and the public email and phone number it lists. Charged per profile that comes back with those details.
    *
-   * Price: $0.0032 per request plus $0.0064 per profile (maximum $0.08).
-   *
    * @example
    * const res = await client.instagram.searchProfilesContact({ query: "skincare" });
    */
@@ -6504,8 +6442,6 @@ export class InstagramNamespace {
    *
    * List the related profiles Instagram's website shows for a public profile, with each account's handle, display name, verified flag and avatar. This is Instagram's shorter web list: it often holds only a few accounts and can be empty even for a large profile. When it comes back empty or cannot be read, the accounts Instagram's app suggests for the profile may be returned instead. For the full list of accounts Instagram suggests as similar, use instagram.suggested_profiles.
    *
-   * Price: $0.00174 per request.
-   *
    * @example
    * const res = await client.instagram.similarProfiles({ handle: "nasa" });
    */
@@ -6520,8 +6456,6 @@ export class InstagramNamespace {
    * Instagram Stories (full)
    *
    * Fetch a public Instagram account's currently live stories with media, type, dimensions, posting time, and 24-hour expiry by username.
-   *
-   * Price: $0.0022 per request.
    *
    * @example
    * const res = await client.instagram.storiesFull({ username: "nba" });
@@ -6538,8 +6472,6 @@ export class InstagramNamespace {
    *
    * Fetch a public Instagram account's currently live stories - media URL, owner, and posting time - by username. Lightweight projection; for media type, dimensions, and the 24h expiry time use instagram.stories_full.
    *
-   * Price: $0.00188 per request.
-   *
    * @example
    * const res = await client.instagram.storiesThin({ username: "nba" });
    */
@@ -6554,8 +6486,6 @@ export class InstagramNamespace {
    * Instagram Story
    *
    * Fetch one live Instagram story by its link or id, with its image or video, posting time, author, and the accounts, links and stickers placed on it.
-   *
-   * Price: $0.0022 per request.
    *
    * @example
    * const res = await client.instagram.story({ url: "https://www.instagram.com/stories/nasa/4029751009399397766/" });
@@ -6572,8 +6502,6 @@ export class InstagramNamespace {
    *
    * List the full set of accounts Instagram suggests as similar to a public profile, the list its app shows, with each account's handle, display name, verified flag, private flag and avatar. For the shorter related-profiles list Instagram's website shows, at a lower price, use instagram.similar_profiles.
    *
-   * Price: $0.0022 per request.
-   *
    * @example
    * const res = await client.instagram.suggestedProfiles({ handle: "nasa" });
    */
@@ -6588,8 +6516,6 @@ export class InstagramNamespace {
    * Instagram Tagged Posts
    *
    * List the posts an Instagram user is tagged in, with cursor pagination (author, caption, likes, comments).
-   *
-   * Price: $0.00135 per request.
    *
    * @example
    * const res = await client.instagram.taggedPosts({ handle: "nasa" });
@@ -6629,8 +6555,6 @@ export class InstagramNamespace {
    *
    * List currently trending Instagram reels. Instagram does not return play counts on this feed.
    *
-   * Price: $0.0012 per request.
-   *
    * @example
    * const res = await client.instagram.trendingReels({});
    */
@@ -6646,8 +6570,6 @@ export class InstagramNamespace {
    *
    * List an Instagram account's story highlight reels by handle.
    *
-   * Price: $0.001 per request.
-   *
    * @example
    * const res = await client.instagram.userHighlights({ handle: "nasa" });
    */
@@ -6662,8 +6584,6 @@ export class InstagramNamespace {
    * Instagram User Posts
    *
    * List an Instagram account's recent posts (likes, comments, captions) by handle with cursor pagination.
-   *
-   * Price: $0.00058 per request.
    *
    * @example
    * const res = await client.instagram.userPosts({ handle: "nasa" });
@@ -6700,8 +6620,6 @@ export class InstagramNamespace {
    *
    * List an Instagram account's reels by handle with cursor pagination (caption, plays, likes, comments).
    *
-   * Price: $0.00059 per request.
-   *
    * @example
    * const res = await client.instagram.userReels({ handle: "nasa" });
    */
@@ -6736,8 +6654,6 @@ export class InstagramNamespace {
    * Instagram User Reels (Logged In)
    *
    * List an Instagram account's reels by handle as a logged-in Instagram viewer sees them, with cursor pagination: everything instagram.user_reels returns plus saves, reposts, the caption-track URL and, for reels cross-posted to Facebook, the Facebook views, likes and comments. Views, likes and comments are Instagram-only; the Facebook figures are reported separately.
-   *
-   * Price: $0.00173 per request.
    *
    * @example
    * const res = await client.instagram.userReelsLoggedIn({ handle: "nasa" });
@@ -6780,8 +6696,6 @@ export class InstagramNamespace {
    *
    * List the posts a public Instagram account has reposted to its feed, with cursor pagination.
    *
-   * Price: $0.0011 per request.
-   *
    * @example
    * const res = await client.instagram.userReposts({ userId: "787132" });
    */
@@ -6819,8 +6733,6 @@ export class InstagramNamespace {
    * Instagram Reels Web Search
    *
    * Search Instagram Reels through a web search index rather than Instagram's own search, and get matching reels (caption, likes, comments, creator, and duration). That is what lets it filter by a recency window and page by number, and it is also why the results are whatever the index has crawled rather than what Instagram ranks right now, and why paging tops out around 110 reels per query (11 pages of 10). Instagram does not return view or play counts here. For Instagram's own live reels search, with view counts, use instagram.reels_search.
-   *
-   * Price: $0.0012 per request.
    *
    * @example
    * const res = await client.instagram.webReelsSearch({ query: "travel" });

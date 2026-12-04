@@ -104,79 +104,10 @@ describe("registry (platforms/__init__.py)", () => {
   });
 });
 
-describe("pricing doc lines", () => {
-  it("fixed price -> 'Price: $X per request.'", () => {
-    const files = emitDeterministic(
-      ir([
-        sku({
-          slug: "amazon.reviews",
-          pricing: {
-            priceUsd: 0.01625,
-            baseUsd: null,
-            perItemUsd: null,
-            perItemUnit: null,
-          },
-        }),
-      ]),
-    );
-    expect(files["platforms/amazon.py"]).toContain(
-      "Price: $0.01625 per request.",
-    );
-  });
-
-  it("per-item price with a base fee -> base-plus-per-unit form", () => {
-    const files = emitDeterministic(
-      ir([
-        sku({
-          slug: "google.search",
-          pricing: {
-            priceUsd: 0.05,
-            baseUsd: 0.01,
-            perItemUsd: 0.0025,
-            perItemUnit: "result",
-          },
-        }),
-      ]),
-    );
-    expect(files["platforms/google.py"]).toContain(
-      "Price: $0.01 per request plus $0.0025 per result (maximum $0.05).",
-    );
-  });
-
-  it("does not infer an incomplete linear offer", () => {
-    const files = emitDeterministic(
-      ir([
-        sku({
-          slug: "google.search",
-          pricing: {
-            priceUsd: 0.05,
-            baseUsd: null,
-            perItemUsd: 0.003,
-            perItemUnit: null,
-          },
-        }),
-      ]),
-    );
-    expect(files["platforms/google.py"]).toContain("Price: $0.05 per request.");
-  });
-
-  it("per-item null -> falls back to per-request fixed", () => {
-    const files = emitDeterministic(
-      ir([
-        sku({
-          slug: "google.search",
-          pricing: {
-            priceUsd: 0.002,
-            baseUsd: null,
-            perItemUsd: null,
-            perItemUnit: null,
-          },
-        }),
-      ]),
-    );
-    expect(files["platforms/google.py"]).toContain(
-      "Price: $0.002 per request.",
-    );
+describe("docstring prices", () => {
+  it("states no price in a method docstring (live discovery owns prices)", () => {
+    const files = emitDeterministic(ir([sku({ slug: "amazon.reviews" })]));
+    expect(files["platforms/amazon.py"]).not.toContain("Price:");
   });
 });
 

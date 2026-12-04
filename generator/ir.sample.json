@@ -12,12 +12,6 @@
       "name": "Amazon Reviews",
       "category": "",
       "description": "Pull up to 50 customer reviews for any Amazon product by ASIN or URL - rating, title, text, date, and verified-purchase badge - at a flat per-request USD price.",
-      "pricing": {
-        "priceUsd": 0.01625,
-        "baseUsd": null,
-        "perItemUsd": null,
-        "perItemUnit": null
-      },
       "tsNamespace": "amazon",
       "tsMethod": "reviews",
       "tsIterMethod": null,
@@ -108,12 +102,6 @@
       "name": "Facebook Ads Search",
       "category": "",
       "description": "Search the Meta Ad Library by keyword and country, paging through active or inactive ads with an opaque cursor.",
-      "pricing": {
-        "priceUsd": 0.002,
-        "baseUsd": null,
-        "perItemUsd": null,
-        "perItemUnit": null
-      },
       "tsNamespace": "facebook",
       "tsMethod": "adsSearch",
       "tsIterMethod": "iterAdsSearch",
@@ -225,12 +213,6 @@
       "name": "Threads Profile",
       "category": "",
       "description": "Look up a Threads profile by username: id, name, bio, follower count, and verification and privacy flags.",
-      "pricing": {
-        "priceUsd": 0.002,
-        "baseUsd": null,
-        "perItemUsd": null,
-        "perItemUnit": null
-      },
       "tsNamespace": "threads",
       "tsMethod": "profile",
       "tsIterMethod": null,

@@ -440,8 +440,6 @@ export class ThreadsNamespace {
    *
    * Fetch a single Threads post by URL: text, author, engagement counts, and timestamp.
    *
-   * Price: $0.0011 per request.
-   *
    * @example
    * const res = await client.threads.post({ url: "https://www.threads.com/@aaronparnas/post/DZxPYVFkYSq" });
    */
@@ -457,8 +455,6 @@ export class ThreadsNamespace {
    *
    * Fetch a Threads user's public profile (bio, follower count, verification, profile picture) by username.
    *
-   * Price: $0.0011 per request.
-   *
    * @example
    * const res = await client.threads.profile({ username: "zuck" });
    */
@@ -473,8 +469,6 @@ export class ThreadsNamespace {
    * Threads Search
    *
    * Search public Threads posts by keyword or hashtag and get normalized post records: text, author, and engagement.
-   *
-   * Price: $0.0012 per request.
    *
    * @example
    * const res = await client.threads.search({ query: "trump" });
@@ -511,8 +505,6 @@ export class ThreadsNamespace {
    *
    * Search Threads users by name or username and get normalized profile records: username, full name, verification, and picture.
    *
-   * Price: $0.0012 per request.
-   *
    * @example
    * const res = await client.threads.searchUsers({ query: "shams" });
    */
@@ -527,8 +519,6 @@ export class ThreadsNamespace {
    * Threads User Posts
    *
    * List a Threads user's recent public posts by username, one page per call (typically 10 to 15): text, engagement counts, and post URLs. Pass nextCursor back as cursor for older posts when it is not null. There is no date filter, and an older pinned post may appear first.
-   *
-   * Price: $0.0012 per request.
    *
    * @example
    * const res = await client.threads.userPosts({ handle: "trendspider" });

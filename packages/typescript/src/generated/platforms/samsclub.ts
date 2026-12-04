@@ -314,8 +314,6 @@ export class SamsclubNamespace {
    *
    * Fetch a SamsClub.com product by URL and get title, member price, stock, brand, model, UPC, rating, description, and images in one normalized response.
    *
-   * Price: $0.00319 per request.
-   *
    * @example
    * const res = await client.samsclub.product({ url: "https://www.samsclub.com/ip/Bounty-Select-A-Size-2-Ply-Paper-Towels-12-Rolls-110-sheets-roll/18040450426" });
    */
@@ -330,8 +328,6 @@ export class SamsclubNamespace {
    * Sam's Club Search
    *
    * Search SamsClub.com by keyword with optional sort, price-range, and page filters and get title, member price, stock, and rating for each product in one normalized response.
-   *
-   * Price: $0.00319 per request.
    *
    * @example
    * const res = await client.samsclub.search({ query: "paper towels" });

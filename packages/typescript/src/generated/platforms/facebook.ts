@@ -3549,8 +3549,6 @@ export class FacebookNamespace {
    *
    * Look up a single Meta Ad Library ad by ID or URL and get the advertiser, creative text, call-to-action, platforms, and run dates as clean JSON.
    *
-   * Price: $0.0012 per request.
-   *
    * @example
    * const res = await client.facebook.adDetails({ id: "962050096457659" });
    */
@@ -3565,8 +3563,6 @@ export class FacebookNamespace {
    * Facebook Ad Creative Details
    *
    * Pull one Meta Ad Library ad with its creative: every carousel variant, image and video URL, headline, body, and call to action.
-   *
-   * Price: $0.00408 per request plus $0 per result (maximum $0.00408).
    *
    * @example
    * const res = await client.facebook.adDetailsFull({ id: "962050096457659" });
@@ -3583,8 +3579,6 @@ export class FacebookNamespace {
    *
    * Get the spoken-word transcript of a Meta Ad Library video ad by ad ID or URL.
    *
-   * Price: $0.0012 per request.
-   *
    * @example
    * const res = await client.facebook.adTranscript({ id: "3152243841584775" });
    */
@@ -3599,8 +3593,6 @@ export class FacebookNamespace {
    * Facebook Ad Search
    *
    * Search the Meta Ad Library by keyword and get matching ads (advertiser, creative text, CTA, platforms, and run dates) with cursor pagination.
-   *
-   * Price: $0.00109 per request.
    *
    * @example
    * const res = await client.facebook.adsSearch({ query: "nike", country: "US", searchType: "keyword_exact_phrase" });
@@ -3636,8 +3628,6 @@ export class FacebookNamespace {
    * Facebook Comment Replies
    *
    * List the replies to a Facebook post comment (text, author, reactions, and timestamps) as normalized JSON.
-   *
-   * Price: $0.0012 per request.
    *
    * @example
    * const res = await client.facebook.commentReplies({ expansionToken: "MjoxNzk0OTY1NTI2OgF_48PgxDtZTfrjUQhIugX44eOMAdmECIWMKjB90eqNjepQ96yP8oclCv0Y3oD-2SwDK29iQXC1QBTY6d2VcsRTPW46EqgITJUFn5Ce5By9kj3HY4AFHPLUm-Fl70UnVSWN3x_ouAL-CEDDHkwftb0msi_dYu3r_oc0CKA6m_tp2yr-JWgmIBriQbBfJIBCP8GIY4OlY2RwFB3tC4WJnZiIvp3oluGCjsPbkZ8THb6MU5LqeQZ1C8QvIMXwhzrJWhSArtXaSFNxXeOgQdCIVRuTN0eUZP4cJzV-BzKkK2u8M1k7uKFjSW3dU9HzELDfAsqpkT9r5AnkYybhYzzgiISYWONjOAK7MWl8fMEgduZdZ_HZIRUrJeVm8P-amftCho2kJ5QnTDB-xIudAIX_v-LymiVy1WL4EazzQHa6oGd4y4haBcnmmRcCv8Sk8Zi98Z7fq4QKpcCybAtPCZXcdSwofUXmFEQCOj-CY2QkReyYIwjNPATpFZvzZEb9cXJmhOovn_toQBL7qzFVWN_7hOqaBDrHT4HnWUnfzU0_ZPrm5ytlY_eaRv1uSt75fuIJIM3BR7lqtoHGyVD93Au8d8DlrfXp1YrNVLYxrCwzhXEaX61qjeRox9rt2R-KXHApANRAoKS9TPlrQMC0T80B9DUEJo_22itbVSC7cis8VqmujfE9O7qDbnSYPZVW6muEp4y8gdd9fhJcix9cTcUQSA0FkGBm4imAIya6c93FrTSp728", feedbackId: "ZmVlZGJhY2s6cGZiaWQwM2RCSlB4elQ4OXYydmRQNFVVM0VnQWVBQXJWUjJ4dlMzS1VrVHd3NjdDeFV3V1lXMjFTYXBzOXBYVTUyQzdOc0pjUEZ6VDlkajh1VzY5TGpaWG80cWpoM2tnQ0cxZlV5RmRjbA==" });
@@ -3680,8 +3670,6 @@ export class FacebookNamespace {
    *
    * List the Meta Ad Library ads a company is running by page ID or company name (creative text, format, platforms, and run dates) with cursor pagination.
    *
-   * Price: $0.00109 per request.
-   *
    * @example
    * const res = await client.facebook.companyAds({ pageId: "15087023444", sortBy: "recent" });
    */
@@ -3717,8 +3705,6 @@ export class FacebookNamespace {
    *
    * Fetch full details for a single Facebook event by ID or URL (name, schedule, venue, hosts, and attendance) as normalized JSON.
    *
-   * Price: $0.00038 per request.
-   *
    * @example
    * const res = await client.facebook.eventDetails({ id: "4045709448982422" });
    */
@@ -3733,8 +3719,6 @@ export class FacebookNamespace {
    * Facebook Events
    *
    * List public Facebook events for a city or place by its events-page URL (event name, date, venue, and attendance) as normalized JSON.
-   *
-   * Price: $0.0012 per request.
    *
    * @example
    * const res = await client.facebook.events({ url: "https://www.facebook.com/events/explore/saint-petersburg-florida/111326725552547" });
@@ -3770,8 +3754,6 @@ export class FacebookNamespace {
    * Facebook Events Search
    *
    * Search public Facebook events by keyword and get structured event records (name, schedule, venue, pricing, and attendance) as normalized JSON.
-   *
-   * Price: $0.0012 per request.
    *
    * @example
    * const res = await client.facebook.eventsSearch({ query: "music festival" });
@@ -3811,8 +3793,6 @@ export class FacebookNamespace {
    *
    * List the public followers (or accounts followed) of any Facebook page or profile URL as normalized JSON records.
    *
-   * Price: $0.003 per request plus $0.003 per result (maximum $0.063).
-   *
    * @example
    * const res = await client.facebook.followers({ url: "https://www.facebook.com/nike", limit: 3 });
    */
@@ -3827,8 +3807,6 @@ export class FacebookNamespace {
    * Facebook Group Posts
    *
    * Fetch recent posts from any public Facebook group by URL: text, author, reactions, and comment counts.
-   *
-   * Price: $0.00119 per request.
    *
    * @example
    * const res = await client.facebook.groupPosts({ url: "https://www.facebook.com/groups/instantpotcommunity/" });
@@ -3864,8 +3842,6 @@ export class FacebookNamespace {
    * Facebook Marketplace
    *
    * Search Facebook Marketplace listings by keyword near a location, filter by price, condition, delivery, recency, and availability, and get title, price, location, and image as normalized JSON.
-   *
-   * Price: $0.0012 per request.
    *
    * @example
    * const res = await client.facebook.marketplace({ lat: "30.2677", lng: "-97.7475", query: "bike", priceMax: 500, priceMin: 100 });
@@ -3905,8 +3881,6 @@ export class FacebookNamespace {
    *
    * Fetch full details for a single Facebook Marketplace listing by ID or URL (title, price, location, photos, and attributes) as normalized JSON.
    *
-   * Price: $0.0012 per request.
-   *
    * @example
    * const res = await client.facebook.marketplaceItem({ url: "https://www.facebook.com/marketplace/item/1656586118821988/" });
    */
@@ -3921,8 +3895,6 @@ export class FacebookNamespace {
    * Facebook Marketplace Location Search
    *
    * Resolve a place name to Facebook Marketplace locations with coordinates and metadata as normalized JSON.
-   *
-   * Price: $0.0012 per request.
    *
    * @example
    * const res = await client.facebook.marketplaceLocationSearch({ query: "Austin" });
@@ -3943,8 +3915,6 @@ export class FacebookNamespace {
    *
    * Look up a Facebook Page's public contact details (email, phone, website, and address) by page URL or ID.
    *
-   * Price: $0.0012 per request.
-   *
    * @example
    * const res = await client.facebook.pageContact({ page: "https://www.facebook.com/joesstonecrab" });
    */
@@ -3960,8 +3930,6 @@ export class FacebookNamespace {
    *
    * Look up Facebook Pages and profiles by name with Facebook's own quick search. A name lookup that returns basic identity fields only: name, URL, profile image, Facebook id, and verified status. Matches can include personal profiles as well as Pages. For full Page details (category, followers, phone, website), use facebook.search_pages.
    *
-   * Price: $0.00975 per request.
-   *
    * @example
    * const res = await client.facebook.pageLookup({ query: "NASA", limit: 5 });
    */
@@ -3976,8 +3944,6 @@ export class FacebookNamespace {
    * Facebook Page Photos
    *
    * Fetch recent photos posted by any public Facebook page or profile (image URLs, captions, and dimensions) as normalized JSON.
-   *
-   * Price: $0.0012 per request.
    *
    * @example
    * const res = await client.facebook.photos({ url: "https://www.facebook.com/Spurs" });
@@ -4014,8 +3980,6 @@ export class FacebookNamespace {
    *
    * Fetch a single Facebook post by URL with its text and engagement counts (likes, comments, shares, views).
    *
-   * Price: $0.00067 per request.
-   *
    * @example
    * const res = await client.facebook.post({ url: "https://www.facebook.com/reel/2166091230582141/" });
    */
@@ -4030,8 +3994,6 @@ export class FacebookNamespace {
    * Facebook Post Comments
    *
    * List the comments on a Facebook post by URL with cursor pagination (text, author, reactions, reply count).
-   *
-   * Price: $0.0012 per request.
    *
    * @example
    * const res = await client.facebook.postComments({ url: "https://www.facebook.com/reel/2166091230582141/" });
@@ -4074,8 +4036,6 @@ export class FacebookNamespace {
    *
    * Get the spoken-word transcript of any public Facebook video post by URL as normalized JSON.
    *
-   * Price: $0.0012 per request.
-   *
    * @example
    * const res = await client.facebook.postTranscript({ url: "https://www.facebook.com/reel/2166091230582141/" });
    */
@@ -4091,8 +4051,6 @@ export class FacebookNamespace {
    *
    * Fetch a Facebook page's public profile (likes, followers, category, about) by URL or handle.
    *
-   * Price: $0.0012 per request.
-   *
    * @example
    * const res = await client.facebook.profile({ url: "https://www.facebook.com/nike" });
    */
@@ -4107,8 +4065,6 @@ export class FacebookNamespace {
    * Facebook Page Events
    *
    * List upcoming and past events hosted by any public Facebook page by URL (name, schedule, venue, and host) as normalized JSON.
-   *
-   * Price: $0.0012 per request.
    *
    * @example
    * const res = await client.facebook.profileEvents({ url: "https://www.facebook.com/brickyardoldtown" });
@@ -4151,8 +4107,6 @@ export class FacebookNamespace {
    *
    * List a Facebook page's recent posts by URL or page id with cursor pagination (text, author, publication time, permalink).
    *
-   * Price: $0.00118 per request.
-   *
    * @example
    * const res = await client.facebook.profilePosts({ url: "https://www.facebook.com/nike" });
    */
@@ -4190,8 +4144,6 @@ export class FacebookNamespace {
    * Facebook Profile Reels
    *
    * List a Facebook page's reels by URL with cursor pagination (caption, view count, permalink, thumbnail).
-   *
-   * Price: $0.0012 per request.
    *
    * @example
    * const res = await client.facebook.profileReels({ url: "https://www.facebook.com/nike" });
@@ -4231,8 +4183,6 @@ export class FacebookNamespace {
    *
    * Search the Meta Ad Library for advertisers by keyword and get matching pages: page ID, category, verification, follower counts, and linked Instagram.
    *
-   * Price: $0.0011 per request.
-   *
    * @example
    * const res = await client.facebook.searchCompanies({ query: "nike" });
    */
@@ -4248,8 +4198,6 @@ export class FacebookNamespace {
    *
    * Search Facebook Pages by keyword, optionally narrowed to a location, and get structured page profiles (name, category, followers, contact details).
    *
-   * Price: $0.0012 per request plus $0.0108 per result (maximum $0.11).
-   *
    * @example
    * const res = await client.facebook.searchPages({ query: "nike", limit: 3 });
    */
@@ -4264,8 +4212,6 @@ export class FacebookNamespace {
    * Facebook Post Search
    *
    * Search public Facebook posts by keyword, optionally filtered by location, and get structured post records (text, author, engagement).
-   *
-   * Price: $0.016 per request.
    *
    * @example
    * const res = await client.facebook.searchPosts({ query: "nike", limit: 3 });

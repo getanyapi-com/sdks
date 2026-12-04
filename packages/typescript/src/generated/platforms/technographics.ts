@@ -261,8 +261,6 @@ export class TechnographicsNamespace {
    *
    * Read the technology stack TheirStack detects for a company from its job posts, with how many posts mention each technology, when it was first and last seen, and how dominant it is within its category. Billed per technology returned.
    *
-   * Price: $0 per request plus $0.1992 per result (maximum $9.96).
-   *
    * @example
    * const res = await client.technographics.theirstack({ companyDomain: "posthog.com", limit: 1 });
    */

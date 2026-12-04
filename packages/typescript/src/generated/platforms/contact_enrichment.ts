@@ -158,8 +158,6 @@ export class ContactEnrichmentNamespace {
    *
    * Find one person's work and personal email addresses from a LinkedIn profile URL or an Aviato person id. Billed only when an email is found.
    *
-   * Price: $0.096 per request.
-   *
    * @example
    * const res = await client.contactEnrichment.aviato({ linkedinUrl: "https://www.linkedin.com/in/dharmesh" });
    */
@@ -174,8 +172,6 @@ export class ContactEnrichmentNamespace {
    * Contact Enrichment - Crustdata v3
    *
    * Find one person's business emails, personal emails, and phone numbers from a LinkedIn profile URL or a business email, with a deliverability status on every email. Billed only when the person is found.
-   *
-   * Price: $0.24 per request.
    *
    * @example
    * const res = await client.contactEnrichment.crustdataV3({ linkedinUrl: "https://www.linkedin.com/in/satyanadella" });

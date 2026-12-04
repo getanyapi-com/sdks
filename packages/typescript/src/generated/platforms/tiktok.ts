@@ -3982,8 +3982,6 @@ export class TiktokNamespace {
    *
    * Fetch full details for a single TikTok ad (brand, title, spend, CTR, objectives, landing page, and video info).
    *
-   * Price: $0.0012 per request.
-   *
    * @example
    * const res = await client.tiktok.adLibraryAd({ adId: "7648493525660270600" });
    */
@@ -3998,8 +3996,6 @@ export class TiktokNamespace {
    * TikTok Ad Library Search
    *
    * Search TikTok's public Ads Library by keyword or advertiser (advertiser, title, audience band, run dates, library link, and video).
-   *
-   * Price: $0.0008 per request.
    *
    * @example
    * const res = await client.tiktok.adLibrarySearch({ query: "spotify" });
@@ -4038,8 +4034,6 @@ export class TiktokNamespace {
    * TikTok Ad Transparency Search
    *
    * Search TikTok's EU Commercial Content Library by keyword or advertiser ID.
-   *
-   * Price: $0.0008 per request.
    *
    * @example
    * const res = await client.tiktok.adTransparencySearch({ days: 30, query: "nike", region: "DE" });
@@ -4082,8 +4076,6 @@ export class TiktokNamespace {
    *
    * Get the audience country breakdown (follower count and share per country) for a TikTok creator by handle.
    *
-   * Price: $0.016 per request.
-   *
    * @example
    * const res = await client.tiktok.audienceDemographics({ handle: "shakira" });
    */
@@ -4098,8 +4090,6 @@ export class TiktokNamespace {
    * TikTok Comment Replies
    *
    * List the replies to a TikTok comment with cursor pagination (text, author, likes).
-   *
-   * Price: $0.00059 per request.
    *
    * @example
    * const res = await client.tiktok.commentReplies({ commentId: "7623828115408274207", url: "https://www.tiktok.com/@stoolpresidente/video/7623818255903329566" });
@@ -4142,8 +4132,6 @@ export class TiktokNamespace {
    *
    * List the followers of a TikTok account by username, returning each follower's profile basics.
    *
-   * Price: $0.0008 per request.
-   *
    * @example
    * const res = await client.tiktok.followers({ handle: "stoolpresidente" });
    */
@@ -4179,8 +4167,6 @@ export class TiktokNamespace {
    *
    * List the accounts a TikTok user follows (handle, display name, follower count, bio) by username.
    *
-   * Price: $0.0008 per request.
-   *
    * @example
    * const res = await client.tiktok.following({ handle: "stoolpresidente" });
    */
@@ -4215,8 +4201,6 @@ export class TiktokNamespace {
    * TikTok Hashtag Videos
    *
    * List recent TikTok videos for a hashtag (creator, caption, views, likes, shares).
-   *
-   * Price: $0.00118 per request.
    *
    * @example
    * const res = await client.tiktok.hashtagVideos({ hashtag: "cooking", limit: 3 });
@@ -4256,8 +4240,6 @@ export class TiktokNamespace {
    *
    * Check whether a TikTok creator is live and get the current live room (title, viewers, start time) by handle.
    *
-   * Price: $0.0012 per request.
-   *
    * @example
    * const res = await client.tiktok.live({ handle: "thejustalex" });
    */
@@ -4273,8 +4255,6 @@ export class TiktokNamespace {
    *
    * Get every image in a TikTok photo-mode (slideshow) post by URL, in order, with pixel dimensions. Every image comes without TikTok's watermark, and the watermarked version of each is included too when the serving source has it. Videos carry no images - use tiktok.video_download for those.
    *
-   * Price: $0.00116 per request.
-   *
    * @example
    * const res = await client.tiktok.photos({ url: "https://www.tiktok.com/@foodbyfranchi/video/7479916555602513174" });
    */
@@ -4289,8 +4269,6 @@ export class TiktokNamespace {
    * TikTok Playlist Videos
    *
    * List the videos inside one TikTok playlist by playlist URL or id, in playlist order, with view, like and comment counts.
-   *
-   * Price: $0.0012 per request.
    *
    * @example
    * const res = await client.tiktok.playlistVideos({ url: "https://www.tiktok.com/@mrbeast/playlist/Beast%20Games-7596415294902389534" });
@@ -4330,8 +4308,6 @@ export class TiktokNamespace {
    *
    * Fetch a TikTok creator's public profile (followers, likes, bio, verification) by handle.
    *
-   * Price: $0.00028 per request.
-   *
    * @example
    * const res = await client.tiktok.profile({ handle: "zachking" });
    */
@@ -4347,8 +4323,6 @@ export class TiktokNamespace {
    *
    * Find the public contact email behind a TikTok creator's profile: the address written into the bio plus any published on the site the profile links to, each labelled with where it came from. Returns the creator's profile stats and linked social accounts alongside.
    *
-   * Price: $0.00096 per request plus $0 per result (maximum $0.00096).
-   *
    * @example
    * const res = await client.tiktok.profileContact({ handle: "gordonramsayofficial" });
    */
@@ -4363,8 +4337,6 @@ export class TiktokNamespace {
    * TikTok Profile Playlists
    *
    * List the playlists a TikTok creator has published on their profile, with each playlist's name, video count and cover image.
-   *
-   * Price: $0.0012 per request.
    *
    * @example
    * const res = await client.tiktok.profilePlaylists({ secUid: "MS4wLjABAAAABKjQkOz_IIzXXzEAl_9LGsWhvK-gBnlczwRPXK8EmxAp6K3X0qiaP5_OEqmm0XwG" });
@@ -4407,8 +4379,6 @@ export class TiktokNamespace {
    *
    * Resolve the home region (country) of a TikTok creator by handle.
    *
-   * Price: $0.0012 per request.
-   *
    * @example
    * const res = await client.tiktok.profileRegion({ handle: "stoolpresidente" });
    */
@@ -4423,8 +4393,6 @@ export class TiktokNamespace {
    * TikTok Profile Reposts
    *
    * List the videos a TikTok creator has reposted to their profile, with view, like and comment counts and cursor pagination.
-   *
-   * Price: $0.0012 per request.
    *
    * @example
    * const res = await client.tiktok.profileReposts({ secUid: "MS4wLjABAAAABKjQkOz_IIzXXzEAl_9LGsWhvK-gBnlczwRPXK8EmxAp6K3X0qiaP5_OEqmm0XwG" });
@@ -4464,8 +4432,6 @@ export class TiktokNamespace {
    *
    * List a TikTok creator's recent videos (views, likes, comments) by handle with cursor pagination.
    *
-   * Price: $0.00049 per request.
-   *
    * @example
    * const res = await client.tiktok.profileVideos({ handle: "zachking" });
    */
@@ -4503,8 +4469,6 @@ export class TiktokNamespace {
    * TikTok Hashtag Search
    *
    * Search TikTok by hashtag and get matching videos (caption, views, likes, comments, shares) as normalized JSON.
-   *
-   * Price: $0.0012 per request.
    *
    * @example
    * const res = await client.tiktok.searchHashtag({ query: "recipe" });
@@ -4544,8 +4508,6 @@ export class TiktokNamespace {
    *
    * Search TikTok by keyword and get matching videos (caption, views, likes, comments, shares) as normalized JSON.
    *
-   * Price: $0.00031 per request.
-   *
    * @example
    * const res = await client.tiktok.searchKeyword({ query: "cooking", datePosted: 0, sortBy: "relevance" });
    */
@@ -4584,8 +4546,6 @@ export class TiktokNamespace {
    *
    * Search TikTok for photo-mode (slideshow) posts by keyword, with every image in each post plus view, like and comment counts. tiktok.search_keyword returns videos and drops these.
    *
-   * Price: $0.0012 per request.
-   *
    * @example
    * const res = await client.tiktok.searchPhotos({ query: "latte art" });
    */
@@ -4621,8 +4581,6 @@ export class TiktokNamespace {
    *
    * Get the search terms TikTok suggests for a keyword, each with its language and relative weight - the queries real TikTok users type around your topic.
    *
-   * Price: $0.0008 per request.
-   *
    * @example
    * const res = await client.tiktok.searchSuggestions({ query: "protein powder" });
    */
@@ -4637,8 +4595,6 @@ export class TiktokNamespace {
    * TikTok Top Search
    *
    * Search TikTok's top results for a keyword (caption, views, likes, comments, shares) with cursor pagination.
-   *
-   * Price: $0.00059 per request.
    *
    * @example
    * const res = await client.tiktok.searchTop({ query: "funny" });
@@ -4675,8 +4631,6 @@ export class TiktokNamespace {
    *
    * Search TikTok accounts by keyword (handle, nickname, follower count) with cursor pagination.
    *
-   * Price: $0.0006 per request.
-   *
    * @example
    * const res = await client.tiktok.searchUsers({ query: "chef" });
    */
@@ -4712,8 +4666,6 @@ export class TiktokNamespace {
    *
    * Fetch details for a TikTok song or sound (title, author, duration, cover art, and how many videos use it).
    *
-   * Price: $0.0006 per request.
-   *
    * @example
    * const res = await client.tiktok.song({ clipId: "7439295283975702544" });
    */
@@ -4728,8 +4680,6 @@ export class TiktokNamespace {
    * TikTok Song Videos
    *
    * List TikTok videos that use a given song or sound (with descriptions, authors, and engagement stats).
-   *
-   * Price: $0.0006 per request.
    *
    * @example
    * const res = await client.tiktok.songVideos({ clipId: "7439295283975702544" });
@@ -4766,8 +4716,6 @@ export class TiktokNamespace {
    *
    * Search TikTok Creative Center top video ads by keyword, with campaign objective, performance percentile, and time-window filters.
    *
-   * Price: $0.0012 per request.
-   *
    * @example
    * const res = await client.tiktok.topAdsSearch({ query: "glasses" });
    */
@@ -4782,8 +4730,6 @@ export class TiktokNamespace {
    * TikTok Trending Feed
    *
    * Sample TikTok's For You feed as served to a viewer in one country (caption, views, likes, comments, author). Returns a rotating sample, not a ranked chart.
-   *
-   * Price: $0.0008 per request.
    *
    * @example
    * const res = await client.tiktok.trendingFeed({ region: "US" });
@@ -4800,8 +4746,6 @@ export class TiktokNamespace {
    *
    * Rank TikTok's trending hashtags for one country and industry, with each hashtag's daily popularity curve, post count, video views, and leading creators. Ranks 15 industry categories, or omit industry for the all-industries board. Returns up to the top 100 hashtags of a board in one call. Covers 27 markets: AE, AR, AU, BR, CA, CO, DE, EG, ES, FR, GB, ID, IL, IT, JP, KR, MX, MY, PH, SA, SG, TH, TR, TW, US, VN, ZA.
    *
-   * Price: $0.0012 per request.
-   *
    * @example
    * const res = await client.tiktok.trendingHashtags({ limit: 3, period: 7, region: "US" });
    */
@@ -4816,8 +4760,6 @@ export class TiktokNamespace {
    * TikTok User Stories
    *
    * Get a TikTok creator's active public stories by username: video or photo links, cover, posting and expiry times, and view, like, share and save counts.
-   *
-   * Price: $0.0011 per request.
    *
    * @example
    * const res = await client.tiktok.userStories({ handle: "jasonderulo" });
@@ -4834,8 +4776,6 @@ export class TiktokNamespace {
    *
    * Fetch a single TikTok video by URL with its caption and engagement counts (views, likes, comments, shares, saves).
    *
-   * Price: $0.00029 per request.
-   *
    * @example
    * const res = await client.tiktok.video({ url: "https://www.tiktok.com/@mrbeast/video/7654638524729216287?_r=1&u_code=elgjf3ff8cajhk&preview_pb=0&sharer_language=en&_d=elh6737j6kjl71&share_item_id=7654638524729216287&source=h5_m" });
    */
@@ -4850,8 +4790,6 @@ export class TiktokNamespace {
    * TikTok Video Comments
    *
    * List the comments on a TikTok video by URL with cursor pagination (text, author, likes, reply count).
-   *
-   * Price: $0.00052 per request.
    *
    * @example
    * const res = await client.tiktok.videoComments({ url: "https://www.tiktok.com/@zachking/video/7650468599424945422?_r=1&u_code=f0hj7d780760m9&preview_pb=0&sharer_language=en&_d=f0hj7blh067h71&share_item_id=7650468599424945422&source=h5_m" });
@@ -4891,8 +4829,6 @@ export class TiktokNamespace {
    *
    * Get the playable media files behind a TikTok video URL: the clean no-watermark MP4 and the cover image, with duration and pixel dimensions, plus the watermarked MP4 TikTok's own save button produces when the serving source has it. A photo-mode post has no video: for one, videoUrl and sdVideoUrl carry the post's music (an audio file) and watermarkedUrl is usually absent, or the call may answer not found; use tiktok.photos for its images.
    *
-   * Price: $0.00074 per request.
-   *
    * @example
    * const res = await client.tiktok.videoDownload({ url: "https://www.tiktok.com/@mrbeast/video/7654638524729216287" });
    */
@@ -4908,8 +4844,6 @@ export class TiktokNamespace {
    *
    * Fetch the caption track TikTok itself published for a video, as TikTok wrote it. It is the cheapest way to get the words, and it is only as good as TikTok's own transcription: it mishears names and uncommon words, and many videos - especially non-English ones - have no caption track at all, which comes back as not found. When you need the words to be right, or there is no track to read, tiktok.video_transcript_full transcribes the audio with AnyAPI's own speech-to-text instead.
    *
-   * Price: $0.00107 per request.
-   *
    * @example
    * const res = await client.tiktok.videoTranscript({ url: "https://www.tiktok.com/@washingtonpost/video/7609177768793787679" });
    */
@@ -4924,8 +4858,6 @@ export class TiktokNamespace {
    * TikTok Video Transcript (AnyAPI speech to text)
    *
    * Transcribe the spoken audio of a TikTok video with AnyAPI's own speech-to-text: timed sentence-level segments, speaker labels, detected language, and optional per-word timings, for videos TikTok publishes no caption track for and for videos whose caption track gets the words wrong. AnyAPI downloads the video and runs the audio through MAI-Transcribe-2 rather than reading anything TikTok wrote, which is why it handles non-English speech and hears words the native captions mishear. The answer also carries the video's id, URL, creator handle, and cover image. Turn on hostVideo to also get the MP4 on a hosted link that plays without TikTok's signed, short-lived CDN URL expiring on you. If you only want whatever TikTok itself published and you want it for a tenth of the price, tiktok.video_transcript is that.
-   *
-   * Price: $0.0015 per request plus $0.006 per audio minute (maximum $0.095).
    *
    * @example
    * const res = await client.tiktok.videoTranscriptFull({ url: "https://www.tiktok.com/@thatdudecancook/video/7649086431641521421" });

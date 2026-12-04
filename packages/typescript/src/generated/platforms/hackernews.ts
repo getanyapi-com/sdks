@@ -274,8 +274,6 @@ export class HackernewsNamespace {
    *
    * Get a Hacker News user's public profile by username - karma, bio, and account details as clean JSON.
    *
-   * Price: $0.0015 per request.
-   *
    * @example
    * const res = await client.hackernews.profile({ handle: "pg" });
    */
@@ -290,8 +288,6 @@ export class HackernewsNamespace {
    * Hacker News Search
    *
    * Search Hacker News by keyword - matching stories with title, link, author, points, and comment count as clean JSON.
-   *
-   * Price: $0.0015 per request.
    *
    * @example
    * const res = await client.hackernews.search({ query: "ai" });
@@ -308,8 +304,6 @@ export class HackernewsNamespace {
    *
    * Get a Hacker News story by id - title, link, author, points, and comment count as clean JSON.
    *
-   * Price: $0.0015 per request.
-   *
    * @example
    * const res = await client.hackernews.story({ id: "47340079" });
    */
@@ -324,8 +318,6 @@ export class HackernewsNamespace {
    * Hacker News Story Comments
    *
    * List the comments on a Hacker News story by id - text, author, and timestamp as clean JSON.
-   *
-   * Price: $0.0015 per request.
    *
    * @example
    * const res = await client.hackernews.storyComments({ id: "47340079" });

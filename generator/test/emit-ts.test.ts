@@ -11,7 +11,6 @@ import {
   docComment,
   itemTypeName,
   literalUnion,
-  priceLine,
 } from "../src/emit-shared.js";
 import { emitTypescript, namespaceClassName } from "../src/emit-ts.js";
 import type { IR, SkuEntry } from "../src/ir-types.js";
@@ -205,56 +204,10 @@ describe("open record index signatures", () => {
   });
 });
 
-describe("doc-comment pricing lines", () => {
-  it("fixed pricing renders a flat per-request line", () => {
-    expect(
-      priceLine({
-        priceUsd: 0.01625,
-        baseUsd: null,
-        perItemUsd: null,
-        perItemUnit: null,
-      }),
-    ).toBe("Price: $0.01625 per request.");
-  });
-
-  it("per-item pricing renders the base plus per-item form", () => {
-    expect(
-      priceLine({
-        priceUsd: 0.05,
-        baseUsd: 0.01,
-        perItemUsd: 0.002,
-        perItemUnit: "post",
-      }),
-    ).toBe("Price: $0.01 per request plus $0.002 per post (maximum $0.05).");
-  });
-
-  it("incomplete linear pricing is not inferred", () => {
-    expect(
-      priceLine({
-        priceUsd: 0.05,
-        baseUsd: 0.01,
-        perItemUsd: 0.002,
-        perItemUnit: null,
-      }),
-    ).toBe("Price: $0.05 per request.");
-  });
-
-  it("formats a sub-1e-6 price as a fixed decimal, never exponential (S1)", () => {
-    expect(
-      priceLine({
-        priceUsd: 0.0000005,
-        baseUsd: null,
-        perItemUsd: null,
-        perItemUnit: null,
-      }),
-    ).toBe("Price: $0.0000005 per request.");
-  });
-
-  it("emits the price line in the method doc comment", async () => {
+describe("doc-comment prices", () => {
+  it("states no price in a method doc comment (live discovery owns prices)", async () => {
     const files = await emitRelative(loadSampleIr());
-    expect(files["platforms/amazon.ts"]).toContain(
-      "Price: $0.01625 per request.",
-    );
+    expect(files["platforms/amazon.ts"]).not.toContain("Price:");
   });
 });
 

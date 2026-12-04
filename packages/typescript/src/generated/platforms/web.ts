@@ -425,8 +425,6 @@ export class WebNamespace {
    *
    * Crawl a website and get up to 10 of its pages as separate items, each with its URL, title, description, language, HTTP status, clean Markdown text and page metadata such as headings and structured data, ideal for feeding sites into LLMs and search indexes. Pages that failed or were skipped are listed separately and never billed.
    *
-   * Price: $0 per request plus $0.00125 per result (maximum $0.0125).
-   *
    * @example
    * const res = await client.web.crawl({ url: "https://example.com", limit: 3 });
    */
@@ -441,8 +439,6 @@ export class WebNamespace {
    * Web Map
    *
    * Map an entire website into a clean list of its URLs (with titles and descriptions) in a single call.
-   *
-   * Price: $0.001 per request.
    *
    * @example
    * const res = await client.web.map({ url: "https://www.iana.org", search: "domain" });
@@ -459,8 +455,6 @@ export class WebNamespace {
    *
    * Scrape any web page and get its content back as clean Markdown (or HTML, or raw HTML) plus title and metadata.
    *
-   * Price: $0.00063 per request.
-   *
    * @example
    * const res = await client.web.scrape({ url: "https://example.com", formats: ["markdown", "html"], onlyMainContent: false });
    */
@@ -475,8 +469,6 @@ export class WebNamespace {
    * Website Screenshot
    *
    * Capture a real-browser screenshot of any web page URL.
-   *
-   * Price: $0.0013 per request.
    *
    * @example
    * const res = await client.web.screenshot({ url: "https://example.com" });

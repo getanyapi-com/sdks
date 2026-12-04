@@ -4104,8 +4104,6 @@ export class PersonEnrichmentNamespace {
    *
    * Enrich one person into work history with every position held, education, degrees, location, skills, social profiles, LinkedIn following and investor profile from a LinkedIn profile URL or an Aviato person id. Emails are not included; get them with Contact Enrichment - Aviato.
    *
-   * Price: $0.06 per request.
-   *
    * @example
    * const res = await client.personEnrichment.aviato({ linkedinUrl: "https://www.linkedin.com/in/satyanadella" });
    */
@@ -4120,8 +4118,6 @@ export class PersonEnrichmentNamespace {
    * Person Enrichment - BetterContact
    *
    * Run one contact through BetterContact's email waterfall from a name plus company domain or a LinkedIn URL, and get the winning address with its deliverability verdict, the provider that found it, and the employer record. Only a matched contact is billable.
-   *
-   * Price: $0.0828 per request.
    *
    * @example
    * const res = await client.personEnrichment.bettercontact({ firstName: "Patrick", lastName: "Collison", companyDomain: "stripe.com", linkedinUrl: "https://www.linkedin.com/in/patrickcollison" });
@@ -4138,8 +4134,6 @@ export class PersonEnrichmentNamespace {
    *
    * Enrich one person from a LinkedIn profile URL or a business email: profile, headline, location, skills, current and past roles with the employer's domain, education, social handles, and GitHub profiles. Contact details are sold separately by Contact Enrichment - Crustdata v3.
    *
-   * Price: $0.096 per request.
-   *
    * @example
    * const res = await client.personEnrichment.crustdataV3({ linkedinUrl: "https://www.linkedin.com/in/satyanadella" });
    */
@@ -4154,8 +4148,6 @@ export class PersonEnrichmentNamespace {
    * Person Enrichment - Data Legion
    *
    * Enrich one person from an email, a phone number or a social profile URL into Data Legion's premium profile with contact data: emails, phone numbers, location, age and sex, plus current job and employer, seniority, job function, decision-maker flag, years of experience, work history, education, certifications, skills and social profiles.
-   *
-   * Price: $0.00006 per request plus $0.096 per result (maximum $0.09606).
    *
    * @example
    * const res = await client.personEnrichment.datalegion({ socialUrl: "https://www.linkedin.com/in/dharmesh" });
@@ -4172,8 +4164,6 @@ export class PersonEnrichmentNamespace {
    *
    * Run FullEnrich's waterfall on up to 99 people in one call and get back work emails, personal emails and mobile numbers, each with a deliverability status, alongside the full LinkedIn-grade profile and employer record for everyone matched. Only the contacts it matches are returned, and only those are billed.
    *
-   * Price: $0 per request plus $0.1008 per result (maximum $9.9792).
-   *
    * @example
    * const res = await client.personEnrichment.fullenrichBulk({ contacts: [{ custom: { row: "1" }, domain: "stripe.com", enrich_fields: ["contact.emails", "contact.personal_emails"], first_name: "Patrick", last_name: "Collison" }, { company_name: "Figma", custom: { row: "2" }, enrich_fields: ["contact.emails"], first_name: "Dylan", last_name: "Field", linkedin_url: "https://www.linkedin.com/in/dylanfield" }] });
    */
@@ -4188,8 +4178,6 @@ export class PersonEnrichmentNamespace {
    * Reverse Email Lookup - FullEnrich
    *
    * Turn up to 99 email addresses into the people behind them: name, headline, location, LinkedIn profile, current title and seniority, full employment history, education, languages and skills, plus the employer record. Only the addresses it resolves are returned, and only those are billed.
-   *
-   * Price: $0 per request plus $0.1008 per result (maximum $9.9792).
    *
    * @example
    * const res = await client.personEnrichment.fullenrichReverseEmail({ contacts: [{ custom: { row: "1" }, email: "dfield@figma.com" }, { custom: { row: "2" }, email: "patrick@stripe.com" }] });
@@ -4210,8 +4198,6 @@ export class PersonEnrichmentNamespace {
    *
    * Enrich one person into work email, direct dial, job title and employer firmographics from a LinkedIn URL, an email, or a name plus company.
    *
-   * Price: $0.084 per request.
-   *
    * @example
    * const res = await client.personEnrichment.lusha({ linkedinUrl: "https://www.linkedin.com/in/tim-zheng" });
    */
@@ -4226,8 +4212,6 @@ export class PersonEnrichmentNamespace {
    * Person Enrichment - People Data Labs
    *
    * Enrich one person into work email, personal emails, mobile phone, full work history, education and employer firmographics from any identifier People Data Labs can match on.
-   *
-   * Price: $0.24 per request.
    *
    * @example
    * const res = await client.personEnrichment.peopledatalabs({ profile: "https://www.linkedin.com/in/dharmesh" });
@@ -4244,8 +4228,6 @@ export class PersonEnrichmentNamespace {
    *
    * Enrich one person into work email, mobile phone, full job history and employer firmographics from a LinkedIn URL, an email, or a name plus company domain. Revealing the mobile number with enrichMobile costs extra, charged to your balance only when a mobile number is found. A call paid on its own with x402 pays the quoted price, mobile charge included, whether or not a number is found.
    *
-   * Price: $0.066 per request.
-   *
    * @example
    * const res = await client.personEnrichment.prospeo({ linkedinUrl: "https://www.linkedin.com/in/dharmesh" });
    */
@@ -4260,8 +4242,6 @@ export class PersonEnrichmentNamespace {
    * Person Enrichment - QuickEnrich
    *
    * Turn a work email into the person behind it: name, title, LinkedIn, and their employer's firmographics. Coverage is strongest for small and local businesses.
-   *
-   * Price: $0.0072 per request.
    *
    * @example
    * const res = await client.personEnrichment.quickenrich({ email: "wprice@southmemphisfence.com" });

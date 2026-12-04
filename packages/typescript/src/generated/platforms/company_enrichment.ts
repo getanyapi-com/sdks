@@ -2618,8 +2618,6 @@ export class CompanyEnrichmentNamespace {
    *
    * Enrich one company into firmographics, funding, revenue estimate, headcount history, web traffic, social following, offices, technologies and open jobs from a domain, a LinkedIn company URL, or an Aviato company id.
    *
-   * Price: $0.18 per request.
-   *
    * @example
    * const res = await client.companyEnrichment.aviato({ domain: "posthog.com" });
    */
@@ -2634,8 +2632,6 @@ export class CompanyEnrichmentNamespace {
    * Company Financials - Aviato
    *
    * Get one company's financing and ownership status, latest deal, total funding, investor and acquisition counts, revenue estimate and every funding round from a domain, a LinkedIn company URL, or an Aviato company id.
-   *
-   * Price: $0.12 per request.
    *
    * @example
    * const res = await client.companyEnrichment.aviatoFinancials({ domain: "posthog.com" });
@@ -2656,8 +2652,6 @@ export class CompanyEnrichmentNamespace {
    *
    * List the founders of one company with their LinkedIn, X (Twitter) and Crunchbase profiles and an Aviato person id for Person Enrichment - Aviato, from a domain, a LinkedIn company URL, or an Aviato company id.
    *
-   * Price: $0.012 per request.
-   *
    * @example
    * const res = await client.companyEnrichment.aviatoFounders({ domain: "posthog.com" });
    */
@@ -2672,8 +2666,6 @@ export class CompanyEnrichmentNamespace {
    * Company Funding Rounds - Aviato
    *
    * List one company's funding rounds with stage, date, amount raised, valuation where known, and the firms and individuals that led or joined each round, from a domain, a LinkedIn company URL, or an Aviato company id.
-   *
-   * Price: $0.012 per request.
    *
    * @example
    * const res = await client.companyEnrichment.aviatoFundingRounds({ domain: "posthog.com" });
@@ -2694,8 +2686,6 @@ export class CompanyEnrichmentNamespace {
    *
    * Get one company's LinkedIn, X (Twitter) and Facebook following, its weekly to yearly follower growth and the follower history behind it from a domain, a LinkedIn company URL, or an Aviato company id.
    *
-   * Price: $0.06 per request.
-   *
    * @example
    * const res = await client.companyEnrichment.aviatoSocialMetrics({ domain: "posthog.com" });
    */
@@ -2714,8 +2704,6 @@ export class CompanyEnrichmentNamespace {
    * Company Web Traffic - Aviato
    *
    * Get one company's estimated monthly website visits, visit growth, traffic sources, top visitor countries and monthly visit history from a domain, a LinkedIn company URL, or an Aviato company id.
-   *
-   * Price: $0.036 per request.
    *
    * @example
    * const res = await client.companyEnrichment.aviatoWebTraffic({ domain: "posthog.com" });
@@ -2736,8 +2724,6 @@ export class CompanyEnrichmentNamespace {
    *
    * Enrich a company by domain, name, LinkedIn URL, or Crustdata identifier.
    *
-   * Price: $0.096 per request.
-   *
    * @example
    * const res = await client.companyEnrichment.crustdata({ companyDomain: "posthog.com" });
    */
@@ -2752,8 +2738,6 @@ export class CompanyEnrichmentNamespace {
    * Company Enrichment - Data Legion
    *
    * Enrich one company from a domain or a company name into Data Legion's premium firmographics: industry, size, founding year, office locations, stock tickers and social profiles, plus headcount, hiring, attrition, growth and turnover, workforce breakdowns by seniority, function and tenure, and monthly headcount history.
-   *
-   * Price: $0.00006 per request plus $0.048 per result (maximum $0.04806).
    *
    * @example
    * const res = await client.companyEnrichment.datalegion({ domain: "hubspot.com" });
@@ -2770,8 +2754,6 @@ export class CompanyEnrichmentNamespace {
    *
    * Enrich one company into firmographics, industry classification, headcount, revenue band and social profiles from a domain, a company name, or a Lusha company id.
    *
-   * Price: $0.084 per request.
-   *
    * @example
    * const res = await client.companyEnrichment.lusha({ domain: "posthog.com" });
    */
@@ -2787,8 +2769,6 @@ export class CompanyEnrichmentNamespace {
    *
    * Enrich one company into firmographics, funding history, NAICS and SIC classification, and People Data Labs' headcount growth, tenure and churn series from a domain or a company name.
    *
-   * Price: $0.12 per request.
-   *
    * @example
    * const res = await client.companyEnrichment.peopledatalabs({ domain: "posthog.com" });
    */
@@ -2803,8 +2783,6 @@ export class CompanyEnrichmentNamespace {
    * Company Enrichment - Prospeo
    *
    * Enrich one company into firmographics, funding history, technology stack, open roles and headquarters contact details from a website, a company name, or a LinkedIn page.
-   *
-   * Price: $0.066 per request.
    *
    * @example
    * const res = await client.companyEnrichment.prospeo({ companyWebsite: "stripe.com" });

@@ -143,8 +143,6 @@ export class MobilePhoneNamespace {
    *
    * Find a person's mobile phone from a LinkedIn URL or from a domain and full name.
    *
-   * Price: $0.084 per request.
-   *
    * @example
    * const res = await client.mobilePhone.aiArk({ linkedinUrl: "https://www.linkedin.com/in/tim-zheng" });
    */
@@ -159,8 +157,6 @@ export class MobilePhoneNamespace {
    * Mobile Phone - LeadMagic
    *
    * Find a person's mobile phone from a profile URL or email. A no-match answer is a successful, billable result.
-   *
-   * Price: $0.2016 per request.
    *
    * @example
    * const res = await client.mobilePhone.leadmagic({ profileUrl: "https://www.linkedin.com/in/tim-zheng" });

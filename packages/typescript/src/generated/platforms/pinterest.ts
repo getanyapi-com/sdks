@@ -245,8 +245,6 @@ export class PinterestNamespace {
    *
    * Fetch one public Pinterest pin by URL or numeric pin id: title, description, image, video, outbound link and site, save count, hashtags, the pinner with their follower count, and the board it was saved to, as normalized JSON. A pin that does not exist is not charged.
    *
-   * Price: $0.00085 per request.
-   *
    * @example
    * const res = await client.pinterest.pin({ url: "https://www.pinterest.com/pin/101049585382283341/" });
    */
@@ -261,8 +259,6 @@ export class PinterestNamespace {
    * Pinterest Search
    *
    * Search Pinterest by keyword and get pin results with titles, images, and links.
-   *
-   * Price: $0.00079 per request.
    *
    * @example
    * const res = await client.pinterest.search({ query: "home decor", limit: 3 });

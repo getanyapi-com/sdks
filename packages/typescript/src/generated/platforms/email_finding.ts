@@ -923,8 +923,6 @@ export class EmailFindingNamespace {
    *
    * Find a professional email from a person's name and company domain or company name.
    *
-   * Price: $0.0312 per request.
-   *
    * @example
    * const res = await client.emailFinding.dropleads({ firstName: "Tim", lastName: "Zheng", companyDomain: "apollo.io" });
    */
@@ -939,8 +937,6 @@ export class EmailFindingNamespace {
    * Email Finding - Hunter Email Count
    *
    * Count how many contacts a company domain has, split by personal and generic mailboxes and broken down by department and seniority. Scope a domain cheaply before paying per contact.
-   *
-   * Price: $0.001 per request.
    *
    * @example
    * const res = await client.emailFinding.hunterCount({ domain: "stripe.com" });
@@ -957,8 +953,6 @@ export class EmailFindingNamespace {
    *
    * Find named contacts and their work email addresses at a company domain, filtered by job title, seniority or department. Priced per returned contact, so limit is the cost control.
    *
-   * Price: $0.025 per request.
-   *
    * @example
    * const res = await client.emailFinding.hunterDomain({ domain: "stripe.com", limit: 2, type: "personal" });
    */
@@ -973,8 +967,6 @@ export class EmailFindingNamespace {
    * Email Finding - Icypeas
    *
    * Find a professional email from a person and company through the durable Request lifecycle.
-   *
-   * Price: $0.0168 per request.
    *
    * @example
    * const res = await client.emailFinding.icypeas({ domainOrCompany: "apollo.io", firstname: "Tim", lastname: "Zheng" });
@@ -991,8 +983,6 @@ export class EmailFindingNamespace {
    *
    * Find a work email from a LinkedIn profile, or from a company domain plus a name. Coverage is strongest for small and local businesses and thin for large technology employers.
    *
-   * Price: $0.0072 per request.
-   *
    * @example
    * const res = await client.emailFinding.quickenrich({ companyDomain: "southmemphisfence.com", firstName: "Warren", lastName: "Price" });
    */
@@ -1008,8 +998,6 @@ export class EmailFindingNamespace {
    *
    * Find a person's work email at a company domain from their name, with ZeroBounce's confidence in the guess.
    *
-   * Price: $0.6552 per request.
-   *
    * @example
    * const res = await client.emailFinding.zerobounce({ domain: "hubspot.com", firstName: "Dharmesh", lastName: "Shah" });
    */
@@ -1024,8 +1012,6 @@ export class EmailFindingNamespace {
    * Email Pattern - ZeroBounce
    *
    * Read the email address format a company domain uses, with every alternative format ZeroBounce has seen and how confident it is in each. Use it to build addresses for a whole account at once.
-   *
-   * Price: $0.6552 per request.
    *
    * @example
    * const res = await client.emailFinding.zerobounceDomain({ domain: "hubspot.com" });

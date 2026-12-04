@@ -487,8 +487,6 @@ class VrboNamespace:
         and the latest guest reviews, as normalized JSON. Takes the id vrbo.search
         returns.
 
-        Price: $0.00085 per request.
-
         Example:
             res = client.vrbo.listing(adults=2, checkIn="2027-01-03", checkOut="2027-01-06", propertyId="69764328")
         """
@@ -508,8 +506,6 @@ class VrboNamespace:
         guest rating and review count, nightly and total stay price with the
         original nightly price before any discount, and photos as normalized JSON.
         Page with offset; the price is the same whatever the limit.
-
-        Price: $0.00085 per request.
 
         Example:
             res = client.vrbo.search(adults=2, checkIn="2027-01-03", checkOut="2027-01-06", location="Lake Tahoe")
@@ -542,8 +538,6 @@ class AsyncVrboNamespace:
         and the latest guest reviews, as normalized JSON. Takes the id vrbo.search
         returns.
 
-        Price: $0.00085 per request.
-
         Example:
             res = client.vrbo.listing(adults=2, checkIn="2027-01-03", checkOut="2027-01-06", propertyId="69764328")
         """
@@ -563,8 +557,6 @@ class AsyncVrboNamespace:
         guest rating and review count, nightly and total stay price with the
         original nightly price before any discount, and photos as normalized JSON.
         Page with offset; the price is the same whatever the limit.
-
-        Price: $0.00085 per request.
 
         Example:
             res = client.vrbo.search(adults=2, checkIn="2027-01-03", checkOut="2027-01-06", location="Lake Tahoe")

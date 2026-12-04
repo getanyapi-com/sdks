@@ -35,7 +35,7 @@
       "additionalProperties": false,
       "required": [
         "slug", "platform", "action", "operationId", "name", "category",
-        "description", "pricing", "tsNamespace", "tsMethod", "tsIterMethod",
+        "description", "tsNamespace", "tsMethod", "tsIterMethod",
         "pyNamespace", "pyMethod", "pyIterMethod", "inputTypeName",
         "outputTypeName", "example", "input", "output", "pagination"
       ],
@@ -47,7 +47,6 @@
         "name": { "type": "string" },
         "category": { "type": "string" },
         "description": { "type": "string" },
-        "pricing": { "$ref": "#/$defs/pricing" },
         "tsNamespace": { "type": "string" },
         "tsMethod": { "type": "string" },
         "tsIterMethod": { "type": ["string", "null"] },
@@ -78,17 +77,6 @@
             "nextCursorField": { "type": ["string", "null"] }
           }
         }
-      }
-    },
-    "pricing": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["priceUsd", "baseUsd", "perItemUsd", "perItemUnit"],
-      "properties": {
-        "priceUsd": { "type": "number" },
-        "baseUsd": { "type": ["number", "null"] },
-        "perItemUsd": { "type": ["number", "null"] },
-        "perItemUnit": { "type": ["string", "null"] }
       }
     },
     "schemaNode": {

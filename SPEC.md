@@ -39,8 +39,9 @@ These are non-negotiable and enforced in CI where noted.
 
 The generator's IR extractor reads the committed `openapi.json` (schemas, operationId,
 name, description) and the committed `catalog.json` (a snapshot of the public
-`GET /catalog` endpoint: category and complete `pricing.from` first runtime-lane offer). The fetch
-step refreshes both snapshots together. It emits a single `ir.json` file: a deterministic, sorted array of SKU
+`GET /catalog` endpoint: category and provider). The fetch step refreshes both snapshots together
+and drops every customer price from them, because AnyAPI's production database owns prices and
+changes them without a deploy. It emits a single `ir.json` file: a deterministic, sorted array of SKU
 entries plus a version/meta header. The emitters (TS and Python) read ONLY `ir.json` -
 never `openapi.json` directly.
 
@@ -76,12 +77,6 @@ byte-identical). Enum arrays preserve the schema's declared order (NOT re-sorted
   "name": "Amazon Reviews", // openapi.json operation.summary
   "category": "", // catalog category; "" when unknown (snapshot-only)
   "description": "Pull up to 50 ...", // openapi.json operation.description, dash-normalized
-  "pricing": {
-    "priceUsd": 0.04002, // pricing.from.maxUsd
-    "baseUsd": 0.00005, // linear baseUsd; null for flat
-    "perItemUsd": 0.0008, // linear perUnitUsd; null for flat
-    "perItemUnit": "result", // linear explicit billable unit; null for flat
-  },
   "tsNamespace": "amazon", // TS client getter name (camelCase platform)
   "tsMethod": "reviews", // TS method name (camelCase action)
   "tsIterMethod": null, // TS async-iterator method name, or null if not paginated
@@ -109,15 +104,11 @@ byte-identical). Enum arrays preserve the schema's declared order (NOT re-sorted
 
 Notes:
 
-- Generated pricing comes only from the committed discovery snapshot's complete `pricing.from`
-  offer. The extractor nevertheless validates the complete wrapper: it contains exactly `from`
-  and a finite, non-negative `failoverMaxUsd`. A flat offer contains exactly `model: "flat"`,
-  `unit: "request"`, and a finite, non-negative `maxUsd`. A linear offer additionally contains
-  finite, non-negative `baseUsd` and `perUnitUsd` plus an explicit billable unit. Unknown or
-  legacy internal-unit fields fail generation at either level.
-- Missing catalog rows, missing pricing, unknown models, and malformed offers fail generation.
-  They never silently become zero. Generated method documentation includes the complete
-  `pricing.from` offer; linear documentation includes base, per-unit amount, unit, and maximum.
+- The IR carries no price. Generated methods and their documentation state none; callers read
+  prices from live discovery (`catalog`, `search`, `describe`). A missing catalog row, or one
+  whose provider is not `AnyAPI`, fails generation.
+- `description` keeps only the prose before the notes the gateway appends (`**Price:**`,
+  `**Routing:**`, `**Catalog:**`), which describe live state.
 - `category` comes from the same captured discovery row. OpenAPI continues to own schemas.
 - `outputTypeName` names the type of the `data` payload (the non-null branch). The full
   envelope type is `Output<AmazonReviewsData>` in TS.
@@ -135,7 +126,7 @@ SKU's schema in OpenAPI with `x-anyapi-availability: "staged"` while the SKU is 
 customer-callable, and discovery omits its row. The extractor skips exactly the operations
 carrying that marker, so neither language gets a method, type, or fixture for them. Every other
 `/v1/run/` operation, including `durable` and `beta` ones, still requires its complete discovery
-row and price: a missing or malformed row on an active operation fails generation as above.
+row: a missing row on an active operation fails generation as above.
 
 **(v1 erratum) IR `warnings`.** The top-level IR may carry a `warnings[]` array (each
 `{kind, slug, message}`, sorted). The extractor emits a `dead-cursor` warning (and logs a
@@ -539,8 +530,6 @@ export interface AmazonNamespace {
    * Amazon Reviews
    *
    * Pull up to 50 customer reviews for any Amazon product ...
-   *
-   * Price: $0.01625 per request.
    *
    * @example
    * const res = await client.amazon.reviews({ product: "B07FZ8S74R", limit: 3 });
@@ -1065,8 +1054,6 @@ class AmazonNamespace:
         """Amazon Reviews
 
         Pull up to 50 customer reviews ...
-
-        Price: $0.01625 per request.
 
         Example:
             res = client.amazon.reviews(product="B07FZ8S74R", limit=3)

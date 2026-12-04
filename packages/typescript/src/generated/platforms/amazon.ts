@@ -1198,8 +1198,6 @@ export class AmazonNamespace {
    *
    * Look up to 10 Amazon products in one call by ASIN (title, brand, price, ratings, images, and attributes) as normalized JSON.
    *
-   * Price: $0 per request plus $0.0036 per asin (maximum $0.036).
-   *
    * @example
    * const res = await client.amazon.asins({ asins: ["B09G9FPHY6"], limit: 3 });
    */
@@ -1214,8 +1212,6 @@ export class AmazonNamespace {
    * Amazon Bestsellers
    *
    * List the top-ranked products of any Amazon Best Sellers category (rank, title, price, and rating) in one normalized request.
-   *
-   * Price: $0.00105 per request.
    *
    * @example
    * const res = await client.amazon.bestsellers({ url: "https://www.amazon.com/gp/bestsellers/electronics", limit: 3 });
@@ -1232,8 +1228,6 @@ export class AmazonNamespace {
    *
    * List today's Amazon deals for one marketplace and get ASIN, title, deal price, list price, discount, deal type, badge and image for each deal in one normalized response.
    *
-   * Price: $0.00085 per request.
-   *
    * @example
    * const res = await client.amazon.deals({ region: "amazon.com" });
    */
@@ -1248,8 +1242,6 @@ export class AmazonNamespace {
    * Amazon Offers
    *
    * List every offer for one Amazon product by ASIN or product URL, the Buy Box first and then the other sellers, and get price, condition, seller name and ID, seller rating, Prime, delivery estimate and fulfillment for each in one normalized response.
-   *
-   * Price: $0.00085 per request.
    *
    * @example
    * const res = await client.amazon.offers({ product: "B00000IZJB" });
@@ -1266,8 +1258,6 @@ export class AmazonNamespace {
    *
    * Fetch full Amazon product details (title, brand, price when in stock, images, ratings, review count, variants, and attributes) from a product URL.
    *
-   * Price: $0.0008 per request.
-   *
    * @example
    * const res = await client.amazon.product({ url: "https://www.amazon.com/dp/B00NTCH52W" });
    */
@@ -1282,8 +1272,6 @@ export class AmazonNamespace {
    * Amazon Reviews
    *
    * Pull customer reviews for any Amazon product by ASIN or URL: rating, title, text, date, and verified-purchase badge.
-   *
-   * Price: $0.0013 per request.
    *
    * @example
    * const res = await client.amazon.reviews({ product: "B07PXGQC1Q", limit: 3 });
@@ -1300,8 +1288,6 @@ export class AmazonNamespace {
    *
    * Search Amazon from any search or category URL and get up to 20 matching products (title, price, rating, and thumbnail) in one normalized response.
    *
-   * Price: $0.00075 per request.
-   *
    * @example
    * const res = await client.amazon.search({ url: "https://www.amazon.com/s?k=laptop", limit: 3 });
    */
@@ -1317,8 +1303,6 @@ export class AmazonNamespace {
    *
    * Look up one Amazon seller by seller ID and get its name, star rating, positive feedback percentage, feedback counts for the last 30 days, 90 days, 12 months and lifetime, and its registered business name and address in one normalized response.
    *
-   * Price: $0.00085 per request.
-   *
    * @example
    * const res = await client.amazon.seller({ sellerId: "A11V4PRB7HXYNG" });
    */
@@ -1333,8 +1317,6 @@ export class AmazonNamespace {
    * Amazon Seller Products
    *
    * List one Amazon seller's storefront by seller ID, a page at a time, and get ASIN, title, price, list price, rating, reviews count, image, coupon and sponsored, Prime, best seller and Amazon's Choice flags for each product in one normalized response.
-   *
-   * Price: $0.00085 per request.
    *
    * @example
    * const res = await client.amazon.sellerProducts({ sellerId: "A1AU32JJ4K70WE" });

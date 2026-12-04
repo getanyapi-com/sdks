@@ -671,8 +671,6 @@ export class DouyinNamespace {
    *
    * Look up a public Douyin profile by sec_user_id and return normalized profile statistics.
    *
-   * Price: $0.001 per request.
-   *
    * @example
    * const res = await client.douyin.profile({ secUserId: "MS4wLjABAAAANXSltcLCzDGmdNFI2Q_QixVTr67NiYzjKOIP5s03CAE" });
    */
@@ -687,8 +685,6 @@ export class DouyinNamespace {
    * Douyin Video Search
    *
    * Search public Douyin videos by keyword with sorting, time, duration, and content filters.
-   *
-   * Price: $0.012 per request.
    *
    * @example
    * const res = await client.douyin.searchVideos({ query: "机器人", duration: "0", publishedWithin: 0, sort: "relevance" });
@@ -705,8 +701,6 @@ export class DouyinNamespace {
    *
    * List public posts from a Douyin user with normalized engagement data and pagination.
    *
-   * Price: $0.0012 per request.
-   *
    * @example
    * const res = await client.douyin.userPosts({ secUserId: "MS4wLjABAAAANXSltcLCzDGmdNFI2Q_QixVTr67NiYzjKOIP5s03CAE", limit: 20, sort: "newest" });
    */
@@ -722,8 +716,6 @@ export class DouyinNamespace {
    *
    * Fetch a public Douyin video by share URL with normalized author and engagement data.
    *
-   * Price: $0.001 per request.
-   *
    * @example
    * const res = await client.douyin.video({ url: "https://www.douyin.com/video/6894784055775071503" });
    */
@@ -738,8 +730,6 @@ export class DouyinNamespace {
    * Douyin Video Comments
    *
    * List public comments on a Douyin video with author and engagement data.
-   *
-   * Price: $0.0012 per request.
    *
    * @example
    * const res = await client.douyin.videoComments({ videoId: "7448118827402972455" });

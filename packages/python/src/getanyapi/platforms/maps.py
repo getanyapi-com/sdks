@@ -687,8 +687,6 @@ class MapsNamespace:
         details (emails, phones, and social profiles from their websites), up to 20
         records per request.
 
-        Price: $0.00325 per request.
-
         Example:
             res = client.maps.contacts(limit=3, location="Austin, TX", placeMinimumStars="four", query="coffee shop", website="withWebsite")
         """
@@ -705,8 +703,6 @@ class MapsNamespace:
         Look up a place on Google Maps by name or search query (optionally scoped to
         a location) and get the best-matching place with available address, contact,
         rating, and coordinate details as normalized JSON.
-
-        Price: $0.00099 per request.
 
         Example:
             res = client.maps.place(location="San Francisco, CA", query="Blue Bottle Coffee")
@@ -727,8 +723,6 @@ class MapsNamespace:
         Fetch up to 100 Google Maps reviews for a place by place ID, sorted the way
         you need, in one normalized response.
 
-        Price: $0.00015 per request plus $0.00002 per result (maximum $0.00215).
-
         Example:
             res = client.maps.reviews(limit=3, placeId="ChIJN1t_tDeuEmsRUsoyG83frY4")
         """
@@ -745,8 +739,6 @@ class MapsNamespace:
         Search Google Maps for places matching a query and location: up to 20
         normalized place records with ratings, addresses, and contact basics per
         request.
-
-        Price: $0.00094 per request.
 
         Example:
             res = client.maps.search(limit=3, location="Austin, TX", query="coffee")
@@ -770,8 +762,6 @@ class MapsNamespace:
         must be present). Use this when you have coordinates and want the map
         viewport centred on them; use maps.search when you only have a place name.
         Pass the returned nextCursor back as cursor for the next 20 places.
-
-        Price: $0.0013 per request.
 
         Example:
             res = client.maps.search_nearby(coordinates={"latitude": 30.2672, "longitude": -97.7431}, limit=20, query="coffee shop")
@@ -823,8 +813,6 @@ class AsyncMapsNamespace:
         details (emails, phones, and social profiles from their websites), up to 20
         records per request.
 
-        Price: $0.00325 per request.
-
         Example:
             res = client.maps.contacts(limit=3, location="Austin, TX", placeMinimumStars="four", query="coffee shop", website="withWebsite")
         """
@@ -841,8 +829,6 @@ class AsyncMapsNamespace:
         Look up a place on Google Maps by name or search query (optionally scoped to
         a location) and get the best-matching place with available address, contact,
         rating, and coordinate details as normalized JSON.
-
-        Price: $0.00099 per request.
 
         Example:
             res = client.maps.place(location="San Francisco, CA", query="Blue Bottle Coffee")
@@ -863,8 +849,6 @@ class AsyncMapsNamespace:
         Fetch up to 100 Google Maps reviews for a place by place ID, sorted the way
         you need, in one normalized response.
 
-        Price: $0.00015 per request plus $0.00002 per result (maximum $0.00215).
-
         Example:
             res = client.maps.reviews(limit=3, placeId="ChIJN1t_tDeuEmsRUsoyG83frY4")
         """
@@ -881,8 +865,6 @@ class AsyncMapsNamespace:
         Search Google Maps for places matching a query and location: up to 20
         normalized place records with ratings, addresses, and contact basics per
         request.
-
-        Price: $0.00094 per request.
 
         Example:
             res = client.maps.search(limit=3, location="Austin, TX", query="coffee")
@@ -906,8 +888,6 @@ class AsyncMapsNamespace:
         must be present). Use this when you have coordinates and want the map
         viewport centred on them; use maps.search when you only have a place name.
         Pass the returned nextCursor back as cursor for the next 20 places.
-
-        Price: $0.0013 per request.
 
         Example:
             res = client.maps.search_nearby(coordinates={"latitude": 30.2672, "longitude": -97.7431}, limit=20, query="coffee shop")
