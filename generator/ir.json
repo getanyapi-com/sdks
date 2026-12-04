@@ -4668,7 +4668,7 @@
       "category": "shop",
       "description": "Search Amazon from any search or category URL and get up to 20 matching products (title, price, rating, and thumbnail) in one normalized response.",
       "pricing": {
-        "priceUsd": 0.00075,
+        "priceUsd": 0.0013,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -58129,7 +58129,7 @@
       "category": "social",
       "description": "List the comments on an Instagram post or reel by URL with cursor pagination (text, author, likes).",
       "pricing": {
-        "priceUsd": 0.00068,
+        "priceUsd": 0.00065,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -59143,7 +59143,7 @@
       "category": "social",
       "description": "Look up the contact email and phone number an Instagram creator or business publishes on its profile, including the address behind the profile's Email button that public profile lookups do not return.",
       "pricing": {
-        "priceUsd": 0.00154,
+        "priceUsd": 0.0015,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -73887,7 +73887,7 @@
       "category": "social",
       "description": "List who reacted to a LinkedIn post - reactor name, profile URL, job title, and reaction type. Lead-gen grade.",
       "pricing": {
-        "priceUsd": 0.00386,
+        "priceUsd": 0.0025,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -74206,7 +74206,7 @@
       "category": "social",
       "description": "Fetch a rich LinkedIn member profile by URL: name, headline, avatar, location, connections and followers, current position, and full work experience with job titles, descriptions, dates, employment/workplace type, and per-role skills, plus education, skills, certifications, honors and awards, languages, projects, publications, and verified/premium/open-to-work flags.",
       "pricing": {
-        "priceUsd": 0.0017,
+        "priceUsd": 0.0015,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -107478,7 +107478,7 @@
       "category": "social",
       "description": "List the comments on a Reddit post by URL (author, body, score, timestamp, parent comment). Replies carry the parentId of the comment they answer.",
       "pricing": {
-        "priceUsd": 0.00059,
+        "priceUsd": 0.00058,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -134829,7 +134829,7 @@
       "category": "social",
       "description": "Search TikTok by keyword and get matching videos (caption, views, likes, comments, shares) as normalized JSON.",
       "pricing": {
-        "priceUsd": 0.00033,
+        "priceUsd": 0.00032,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -144191,7 +144191,7 @@
       "category": "social",
       "description": "Fetch the replies to any X (Twitter) post URL as structured records: author, text, and engagement. An empty result is valid and does not assert whether the target post exists.",
       "pricing": {
-        "priceUsd": 0.00025,
+        "priceUsd": 0.00024,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -144479,7 +144479,7 @@
       "category": "social",
       "description": "Search X (Twitter) with full advanced-search syntax (operators like from:, since:, until:, min_faves: work inline in the query) and get structured tweets with text, author, engagement, and cursor pagination. Every call returns one full native page of about 20 tweets; follow nextCursor for more.",
       "pricing": {
-        "priceUsd": 0.00048,
+        "priceUsd": 0.00055,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -145876,7 +145876,7 @@
       "category": "social",
       "description": "Fetch a single Twitter/X tweet by URL with its full text and engagement counts (likes, retweets, replies, quotes, bookmarks, views).",
       "pricing": {
-        "priceUsd": 0.00014,
+        "priceUsd": 0.00012,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null

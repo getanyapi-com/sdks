@@ -6139,7 +6139,7 @@ export class InstagramNamespace {
    *
    * List the comments on an Instagram post or reel by URL with cursor pagination (text, author, likes).
    *
-   * Price: $0.00068 per request.
+   * Price: $0.00065 per request.
    *
    * @example
    * const res = await client.instagram.postComments({ url: "https://www.instagram.com/reel/DWzrfE2kaY8/" });
@@ -6216,7 +6216,7 @@ export class InstagramNamespace {
    *
    * Look up the contact email and phone number an Instagram creator or business publishes on its profile, including the address behind the profile's Email button that public profile lookups do not return.
    *
-   * Price: $0.00154 per request.
+   * Price: $0.0015 per request.
    *
    * @example
    * const res = await client.instagram.profileContact({ handle: "eminenceorganics" });

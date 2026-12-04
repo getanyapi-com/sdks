@@ -1649,7 +1649,7 @@ class TwitterNamespace:
         text, and engagement. An empty result is valid and does not assert whether
         the target post exists.
 
-        Price: $0.00025 per request.
+        Price: $0.00024 per request.
 
         Example:
             res = client.twitter.replies(url="https://x.com/jack/status/20")
@@ -1695,7 +1695,7 @@ class TwitterNamespace:
         tweets with text, author, engagement, and cursor pagination. Every call
         returns one full native page of about 20 tweets; follow nextCursor for more.
 
-        Price: $0.00048 per request.
+        Price: $0.00055 per request.
 
         Example:
             res = client.twitter.search(query="openai")
@@ -1873,7 +1873,7 @@ class TwitterNamespace:
         Fetch a single Twitter/X tweet by URL with its full text and engagement
         counts (likes, retweets, replies, quotes, bookmarks, views).
 
-        Price: $0.00014 per request.
+        Price: $0.00012 per request.
 
         Example:
             res = client.twitter.tweet(url="https://x.com/SpaceX/status/1732824684683784516")
@@ -2187,7 +2187,7 @@ class AsyncTwitterNamespace:
         text, and engagement. An empty result is valid and does not assert whether
         the target post exists.
 
-        Price: $0.00025 per request.
+        Price: $0.00024 per request.
 
         Example:
             res = client.twitter.replies(url="https://x.com/jack/status/20")
@@ -2233,7 +2233,7 @@ class AsyncTwitterNamespace:
         tweets with text, author, engagement, and cursor pagination. Every call
         returns one full native page of about 20 tweets; follow nextCursor for more.
 
-        Price: $0.00048 per request.
+        Price: $0.00055 per request.
 
         Example:
             res = client.twitter.search(query="openai")
@@ -2413,7 +2413,7 @@ class AsyncTwitterNamespace:
         Fetch a single Twitter/X tweet by URL with its full text and engagement
         counts (likes, retweets, replies, quotes, bookmarks, views).
 
-        Price: $0.00014 per request.
+        Price: $0.00012 per request.
 
         Example:
             res = client.twitter.tweet(url="https://x.com/SpaceX/status/1732824684683784516")

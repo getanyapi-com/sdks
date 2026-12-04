@@ -1054,7 +1054,7 @@ class RedditNamespace:
         List the comments on a Reddit post by URL (author, body, score, timestamp,
         parent comment). Replies carry the parentId of the comment they answer.
 
-        Price: $0.00059 per request.
+        Price: $0.00058 per request.
 
         Example:
             res = client.reddit.post_comments(url="https://www.reddit.com/r/IAmA/comments/z1c9z/i_am_barack_obama_president_of_the_united_states/")
@@ -1449,7 +1449,7 @@ class AsyncRedditNamespace:
         List the comments on a Reddit post by URL (author, body, score, timestamp,
         parent comment). Replies carry the parentId of the comment they answer.
 
-        Price: $0.00059 per request.
+        Price: $0.00058 per request.
 
         Example:
             res = client.reddit.post_comments(url="https://www.reddit.com/r/IAmA/comments/z1c9z/i_am_barack_obama_president_of_the_united_states/")
