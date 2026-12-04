@@ -760,12 +760,8 @@ import type {
   RednoteNoteInput,
   RednoteProfileData,
   RednoteProfileInput,
-  RednoteSearchData,
-  RednoteSearchInput,
   RednoteSearchUsersData,
   RednoteSearchUsersInput,
-  RednoteUserNotesData,
-  RednoteUserNotesInput,
 } from "./platforms/rednote.js";
 import type {
   SamsclubProductData,
@@ -2777,20 +2773,10 @@ export interface SkuMap {
     data: RednoteProfileData;
     result: RunResult<RednoteProfileData>;
   };
-  "rednote.search": {
-    input: RednoteSearchInput;
-    data: RednoteSearchData;
-    result: RunResult<RednoteSearchData>;
-  };
   "rednote.search_users": {
     input: RednoteSearchUsersInput;
     data: RednoteSearchUsersData;
     result: RunResult<RednoteSearchUsersData>;
-  };
-  "rednote.user_notes": {
-    input: RednoteUserNotesInput;
-    data: RednoteUserNotesData;
-    result: RunResult<RednoteUserNotesData>;
   };
   "samsclub.product": {
     input: SamsclubProductInput;

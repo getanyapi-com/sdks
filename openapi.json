@@ -98409,7 +98409,7 @@
     },
     "/v1/run/google.ai_overview": {
       "post": {
-        "description": "Ask Google Search a prompt and receive the AI Overview it generated for that scrape, with every source Google listed. Google regenerates the overview per search, so the same prompt can return different wording and a different source list.\n\n**Routing:** 5 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Google AI Overview pricing and uptime](https://getanyapi.com/api/google/ai-overview) - live USD price, lane routing, and measured 30-day uptime. [Every Google endpoint](https://getanyapi.com/api/google).",
+        "description": "Ask Google Search a prompt and receive the AI Overview it generated for that scrape, with every source Google listed. Google regenerates the overview per search, so the same prompt can return different wording and a different source list.\n\n**Routing:** 4 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Google AI Overview pricing and uptime](https://getanyapi.com/api/google/ai-overview) - live USD price, lane routing, and measured 30-day uptime. [Every Google endpoint](https://getanyapi.com/api/google).",
         "operationId": "google_ai_overview",
         "parameters": [
           {
@@ -127631,7 +127631,7 @@
     },
     "/v1/run/instagram.profile": {
       "post": {
-        "description": "Fetch an Instagram account's public profile (followers, posts, bio, verification) by handle.\n\n**Routing:** 9 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Profile pricing and uptime](https://getanyapi.com/api/instagram/profile) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
+        "description": "Fetch an Instagram account's public profile (followers, posts, bio, verification) by handle.\n\n**Routing:** 10 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Profile pricing and uptime](https://getanyapi.com/api/instagram/profile) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
         "operationId": "instagram_profile",
         "parameters": [
           {
@@ -150663,7 +150663,7 @@
     },
     "/v1/run/linkedin.company_thin": {
       "post": {
-        "description": "Basic company: name, description, employee count, industry, logo, website, tagline, plus follower count and founded year when available. No office locations or funding data - for those use linkedin.company.\n\n**Routing:** 4 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Company (basic) pricing and uptime](https://getanyapi.com/api/linkedin/company-thin) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
+        "description": "Basic company: name, description, employee count, industry, logo, website, tagline, plus follower count and founded year when available. No office locations or funding data - for those use linkedin.company.\n\n**Routing:** 5 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Company (basic) pricing and uptime](https://getanyapi.com/api/linkedin/company-thin) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
         "operationId": "linkedin_company_thin",
         "parameters": [
           {
@@ -215915,7 +215915,7 @@
     },
     "/v1/run/rednote.search": {
       "post": {
-        "description": "Search RedNote (Xiaohongshu) notes by keyword and return normalized note records with pagination.\n\n**Routing:** one lane serves this API today, so a failed attempt has nowhere to fail over to. Payment outcome follows the selected rail's settlement policy.\n\n**Catalog:** [RedNote (Xiaohongshu) Search pricing and uptime](https://getanyapi.com/api/rednote/search) - live USD price, lane routing, and measured 30-day uptime. [Every Rednote endpoint](https://getanyapi.com/api/rednote).",
+        "description": "Search RedNote (Xiaohongshu) notes by keyword and return normalized note records with pagination.\n\n**Availability:** staged and not customer-callable; no provider request or charge is made.",
         "operationId": "rednote_search",
         "parameters": [
           {
@@ -216287,18 +216287,6 @@
                   ],
                   "type": "string"
                 }
-              },
-              "PAYMENT-RESPONSE": {
-                "description": "Inline x402 payment receipt.",
-                "schema": {
-                  "type": "string"
-                }
-              },
-              "X-PAYMENT-RESPONSE": {
-                "description": "Inline x402 payment receipt.",
-                "schema": {
-                  "type": "string"
-                }
               }
             }
           },
@@ -216337,15 +216325,7 @@
                 }
               }
             },
-            "description": "Insufficient wallet balance or spend cap, or an inline-payment challenge. Agent trials receive a trial_cap_reached continuation with a live RFC 8628 device authorization.",
-            "headers": {
-              "PAYMENT-REQUIRED": {
-                "description": "Inline x402 payment challenge.",
-                "schema": {
-                  "type": "string"
-                }
-              }
-            }
+            "description": "Insufficient wallet balance or spend cap. Agent trials receive a trial_cap_reached continuation with a live RFC 8628 device authorization."
           },
           "403": {
             "content": {
@@ -216413,7 +216393,7 @@
                 }
               }
             },
-            "description": "An internal error prevented completion. Inspect payment when present before retrying."
+            "description": "An internal error prevented completion."
           },
           "502": {
             "content": {
@@ -216426,62 +216406,13 @@
             "description": "Every provider failed with a server/transport error, or inline payment settlement could not be confirmed; inspect `payment` when present before retrying."
           }
         },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "apiKeyAuth": []
-          },
-          {}
-        ],
         "summary": "RedNote (Xiaohongshu) Search",
         "tags": [
           "rednote"
         ],
+        "x-anyapi-availability": "staged",
         "x-mint": {
           "href": "/api-reference/rednote/search"
-        },
-        "x-payment-info": {
-          "protocols": [
-            {
-              "x402": {
-                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-                "network": "eip155:8453",
-                "payTo": "0x754BD2A6799e766B1E2b9f1Ae7fBdC0CeD96ef13",
-                "scheme": "exact"
-              }
-            }
-          ],
-          "rails": [
-            {
-              "headers": {
-                "challenge": [
-                  "PAYMENT-REQUIRED"
-                ],
-                "credential": [
-                  "PAYMENT-SIGNATURE",
-                  "X-PAYMENT"
-                ],
-                "receipt": [
-                  "PAYMENT-RESPONSE",
-                  "X-PAYMENT-RESPONSE"
-                ]
-              },
-              "protocol": {
-                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-                "network": "eip155:8453",
-                "payTo": "0x754BD2A6799e766B1E2b9f1Ae7fBdC0CeD96ef13",
-                "scheme": "exact"
-              },
-              "rail": "x402",
-              "settlement": {
-                "onExecutionFailure": "released",
-                "onUnknownFinalization": "indeterminate",
-                "timing": "after_execution"
-              }
-            }
-          ]
         }
       }
     },
@@ -217022,7 +216953,7 @@
     },
     "/v1/run/rednote.user_notes": {
       "post": {
-        "description": "List notes posted by a RedNote (Xiaohongshu) user and return normalized note records with pagination.\n\n**Routing:** one lane serves this API today, so a failed attempt has nowhere to fail over to. Payment outcome follows the selected rail's settlement policy.\n\n**Catalog:** [RedNote (Xiaohongshu) User Notes pricing and uptime](https://getanyapi.com/api/rednote/user-notes) - live USD price, lane routing, and measured 30-day uptime. [Every Rednote endpoint](https://getanyapi.com/api/rednote).",
+        "description": "List notes posted by a RedNote (Xiaohongshu) user and return normalized note records with pagination.\n\n**Availability:** staged and not customer-callable; no provider request or charge is made.",
         "operationId": "rednote_user_notes",
         "parameters": [
           {
@@ -217390,18 +217321,6 @@
                   ],
                   "type": "string"
                 }
-              },
-              "PAYMENT-RESPONSE": {
-                "description": "Inline x402 payment receipt.",
-                "schema": {
-                  "type": "string"
-                }
-              },
-              "X-PAYMENT-RESPONSE": {
-                "description": "Inline x402 payment receipt.",
-                "schema": {
-                  "type": "string"
-                }
               }
             }
           },
@@ -217440,15 +217359,7 @@
                 }
               }
             },
-            "description": "Insufficient wallet balance or spend cap, or an inline-payment challenge. Agent trials receive a trial_cap_reached continuation with a live RFC 8628 device authorization.",
-            "headers": {
-              "PAYMENT-REQUIRED": {
-                "description": "Inline x402 payment challenge.",
-                "schema": {
-                  "type": "string"
-                }
-              }
-            }
+            "description": "Insufficient wallet balance or spend cap. Agent trials receive a trial_cap_reached continuation with a live RFC 8628 device authorization."
           },
           "403": {
             "content": {
@@ -217516,7 +217427,7 @@
                 }
               }
             },
-            "description": "An internal error prevented completion. Inspect payment when present before retrying."
+            "description": "An internal error prevented completion."
           },
           "502": {
             "content": {
@@ -217529,62 +217440,13 @@
             "description": "Every provider failed with a server/transport error, or inline payment settlement could not be confirmed; inspect `payment` when present before retrying."
           }
         },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "apiKeyAuth": []
-          },
-          {}
-        ],
         "summary": "RedNote (Xiaohongshu) User Notes",
         "tags": [
           "rednote"
         ],
+        "x-anyapi-availability": "staged",
         "x-mint": {
           "href": "/api-reference/rednote/user-notes"
-        },
-        "x-payment-info": {
-          "protocols": [
-            {
-              "x402": {
-                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-                "network": "eip155:8453",
-                "payTo": "0x754BD2A6799e766B1E2b9f1Ae7fBdC0CeD96ef13",
-                "scheme": "exact"
-              }
-            }
-          ],
-          "rails": [
-            {
-              "headers": {
-                "challenge": [
-                  "PAYMENT-REQUIRED"
-                ],
-                "credential": [
-                  "PAYMENT-SIGNATURE",
-                  "X-PAYMENT"
-                ],
-                "receipt": [
-                  "PAYMENT-RESPONSE",
-                  "X-PAYMENT-RESPONSE"
-                ]
-              },
-              "protocol": {
-                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-                "network": "eip155:8453",
-                "payTo": "0x754BD2A6799e766B1E2b9f1Ae7fBdC0CeD96ef13",
-                "scheme": "exact"
-              },
-              "rail": "x402",
-              "settlement": {
-                "onExecutionFailure": "released",
-                "onUnknownFinalization": "indeterminate",
-                "timing": "after_execution"
-              }
-            }
-          ]
         }
       }
     },
@@ -285232,7 +285094,7 @@
     },
     "/v1/run/twitter.search": {
       "post": {
-        "description": "Search X (Twitter) with full advanced-search syntax (operators like from:, since:, until:, min_faves: work inline in the query) and get structured tweets with text, author, engagement, and cursor pagination. Every call returns one full native page of about 20 tweets; follow nextCursor for more.\n\n**Routing:** 4 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [X / Twitter Search pricing and uptime](https://getanyapi.com/api/x-twitter/search) - live USD price, lane routing, and measured 30-day uptime. [Every X (Twitter) endpoint](https://getanyapi.com/api/x-twitter).",
+        "description": "Search X (Twitter) with full advanced-search syntax (operators like from:, since:, until:, min_faves: work inline in the query) and get structured tweets with text, author, engagement, and cursor pagination. Every call returns one full native page of about 20 tweets; follow nextCursor for more.\n\n**Routing:** 3 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [X / Twitter Search pricing and uptime](https://getanyapi.com/api/x-twitter/search) - live USD price, lane routing, and measured 30-day uptime. [Every X (Twitter) endpoint](https://getanyapi.com/api/x-twitter).",
         "operationId": "twitter_search",
         "parameters": [
           {
@@ -289207,7 +289069,7 @@
     },
     "/v1/run/twitter.user_posts": {
       "post": {
-        "description": "Get an X (Twitter) account's profile Posts-tab timeline by handle. Results follow profile order: a pinned post may appear first, followed by otherwise reverse-chronological authored posts, reposts, quotes, and self-thread continuations.\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [X / Twitter User Posts pricing and uptime](https://getanyapi.com/api/x-twitter/user-posts) - live USD price, lane routing, and measured 30-day uptime. [Every X (Twitter) endpoint](https://getanyapi.com/api/x-twitter).",
+        "description": "Get an X (Twitter) account's profile Posts-tab timeline by handle. Results follow profile order: a pinned post may appear first, followed by otherwise reverse-chronological authored posts, reposts, quotes, and self-thread continuations.\n\n**Routing:** 6 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [X / Twitter User Posts pricing and uptime](https://getanyapi.com/api/x-twitter/user-posts) - live USD price, lane routing, and measured 30-day uptime. [Every X (Twitter) endpoint](https://getanyapi.com/api/x-twitter).",
         "operationId": "twitter_user_posts",
         "parameters": [
           {
@@ -296983,7 +296845,7 @@
     },
     "/v1/run/web.screenshot": {
       "post": {
-        "description": "Capture a real-browser screenshot of any web page URL.\n\n**Routing:** 2 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Website Screenshot pricing and uptime](https://getanyapi.com/api/web/screenshot) - live USD price, lane routing, and measured 30-day uptime. [Every Web endpoint](https://getanyapi.com/api/web).",
+        "description": "Capture a real-browser screenshot of any web page URL.\n\n**Routing:** 3 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Website Screenshot pricing and uptime](https://getanyapi.com/api/web/screenshot) - live USD price, lane routing, and measured 30-day uptime. [Every Web endpoint](https://getanyapi.com/api/web).",
         "operationId": "web_screenshot",
         "parameters": [
           {
@@ -311492,7 +311354,7 @@
     },
     "/v1/run/youtube.video_transcript": {
       "post": {
-        "description": "Fetch the transcript/captions of a YouTube video or Short by URL or ID.\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [YouTube Video Transcript pricing and uptime](https://getanyapi.com/api/youtube/video-transcript) - live USD price, lane routing, and measured 30-day uptime. [Every YouTube endpoint](https://getanyapi.com/api/youtube).",
+        "description": "Fetch the transcript/captions of a YouTube video or Short by URL or ID.\n\n**Routing:** 8 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [YouTube Video Transcript pricing and uptime](https://getanyapi.com/api/youtube/video-transcript) - live USD price, lane routing, and measured 30-day uptime. [Every YouTube endpoint](https://getanyapi.com/api/youtube).",
         "operationId": "youtube_video_transcript",
         "parameters": [
           {
