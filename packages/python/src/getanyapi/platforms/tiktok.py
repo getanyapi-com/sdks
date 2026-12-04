@@ -3570,7 +3570,7 @@ class TiktokNamespace:
         watermarked version of each is included too when the serving source has it.
         Videos carry no images - use tiktok.video_download for those.
 
-        Price: $0.00118 per request.
+        Price: $0.00116 per request.
 
         Example:
             res = client.tiktok.photos(url="https://www.tiktok.com/@foodbyfranchi/video/7479916555602513174")
@@ -4705,7 +4705,7 @@ class AsyncTiktokNamespace:
         watermarked version of each is included too when the serving source has it.
         Videos carry no images - use tiktok.video_download for those.
 
-        Price: $0.00118 per request.
+        Price: $0.00116 per request.
 
         Example:
             res = client.tiktok.photos(url="https://www.tiktok.com/@foodbyfranchi/video/7479916555602513174")

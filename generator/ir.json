@@ -74206,7 +74206,7 @@
       "category": "social",
       "description": "Fetch a rich LinkedIn member profile by URL: name, headline, avatar, location, connections and followers, current position, and full work experience with job titles, descriptions, dates, employment/workplace type, and per-role skills, plus education, skills, certifications, honors and awards, languages, projects, publications, and verified/premium/open-to-work flags.",
       "pricing": {
-        "priceUsd": 0.0015,
+        "priceUsd": 0.0017,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -132451,7 +132451,7 @@
       "category": "social",
       "description": "Get every image in a TikTok photo-mode (slideshow) post by URL, in order, with pixel dimensions. Every image comes without TikTok's watermark, and the watermarked version of each is included too when the serving source has it. Videos carry no images - use tiktok.video_download for those.",
       "pricing": {
-        "priceUsd": 0.00118,
+        "priceUsd": 0.00116,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -143976,7 +143976,7 @@
       "category": "social",
       "description": "Fetch a Twitter/X account's public profile (followers, tweets, bio, verification) by handle.",
       "pricing": {
-        "priceUsd": 0.00008,
+        "priceUsd": 0.00012,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -144191,7 +144191,7 @@
       "category": "social",
       "description": "Fetch the replies to any X (Twitter) post URL as structured records: author, text, and engagement. An empty result is valid and does not assert whether the target post exists.",
       "pricing": {
-        "priceUsd": 0.00023,
+        "priceUsd": 0.00024,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -144479,7 +144479,7 @@
       "category": "social",
       "description": "Search X (Twitter) with full advanced-search syntax (operators like from:, since:, until:, min_faves: work inline in the query) and get structured tweets with text, author, engagement, and cursor pagination. Every call returns one full native page of about 20 tweets; follow nextCursor for more.",
       "pricing": {
-        "priceUsd": 0.00055,
+        "priceUsd": 0.00046,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -145876,7 +145876,7 @@
       "category": "social",
       "description": "Fetch a single Twitter/X tweet by URL with its full text and engagement counts (likes, retweets, replies, quotes, bookmarks, views).",
       "pricing": {
-        "priceUsd": 0.00011,
+        "priceUsd": 0.00012,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -146597,7 +146597,7 @@
       "category": "social",
       "description": "Get the tweets and replies authored by an X (Twitter) account, with engagement, views, language, and cursor pagination. Every call returns one full native page of about 20 tweets; follow nextCursor for more.",
       "pricing": {
-        "priceUsd": 0.00025,
+        "priceUsd": 0.0003,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -154578,7 +154578,7 @@
       "category": "video",
       "description": "Search YouTube and get matching videos (title, channel, views, length, publish time) as normalized JSON.",
       "pricing": {
-        "priceUsd": 0.00015,
+        "priceUsd": 0.00022,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null

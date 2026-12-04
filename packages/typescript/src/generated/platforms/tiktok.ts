@@ -4273,7 +4273,7 @@ export class TiktokNamespace {
    *
    * Get every image in a TikTok photo-mode (slideshow) post by URL, in order, with pixel dimensions. Every image comes without TikTok's watermark, and the watermarked version of each is included too when the serving source has it. Videos carry no images - use tiktok.video_download for those.
    *
-   * Price: $0.00118 per request.
+   * Price: $0.00116 per request.
    *
    * @example
    * const res = await client.tiktok.photos({ url: "https://www.tiktok.com/@foodbyfranchi/video/7479916555602513174" });
