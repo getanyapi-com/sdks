@@ -350,11 +350,13 @@ class SeoLlmMentionsInput(TypedDict, total=False):
     allowFallbacks: NotRequired[bool]
     """Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price. Default: true."""
     domain: NotRequired[str]
-    """Domain whose mentions to find, without a protocol or leading www. Send domain or keyword, not both."""
+    """Domain whose mentions to find, without a protocol or leading www. Send one of domain, keyword or url."""
     ignoreSources: NotRequired[list[str]]
     """Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way."""
+    includeSubpaths: NotRequired[bool]
+    """With url, also match every page under that address's path, for example every post under /marketing/. The url must then have no query string. Ignored without url. Default: false."""
     keyword: NotRequired[str]
-    """Brand name or phrase whose mentions to find. Send domain or keyword, not both."""
+    """Brand name or phrase whose mentions to find. Send one of domain, keyword or url."""
     language: NotRequired[str]
     """Language code to restrict answers to, for example en. Omit for every language."""
     limit: NotRequired[int]
@@ -367,6 +369,8 @@ class SeoLlmMentionsInput(TypedDict, total=False):
     """Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted. Minimum: 1."""
     source: NotRequired[list[str]]
     """Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`."""
+    url: NotRequired[str]
+    """Page whose citations in AI answers to find, as an absolute address such as https://blog.hubspot.com/marketing/. Matches that exact page unless includeSubpaths is true. Send one of domain, keyword or url."""
 
 
 class SeoLlmTopBrandsInput(TypedDict, total=False):
@@ -377,11 +381,13 @@ class SeoLlmTopBrandsInput(TypedDict, total=False):
     breakdownLimit: NotRequired[int]
     """How many entries each breakdown list (cited domains, brands, locations, and so on) carries. Range: 1 to 10. Default: 5."""
     domain: NotRequired[str]
-    """Only count AI answers that mention or cite this domain, without a protocol or leading www. Send domain or keyword, not both."""
+    """Only count AI answers that mention or cite this domain, without a protocol or leading www. Send one of domain, keyword or url."""
     ignoreSources: NotRequired[list[str]]
     """Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way."""
+    includeSubpaths: NotRequired[bool]
+    """With url, also match every page under that address's path, for example every post under /marketing/. The url must then have no query string. Ignored without url. Default: false."""
     keyword: NotRequired[str]
-    """Only count AI answers that contain this word or phrase. Send domain or keyword, not both."""
+    """Only count AI answers that contain this word or phrase. Send one of domain, keyword or url."""
     language: NotRequired[str]
     """Language code to restrict answers to, for example en. Omit for every language."""
     limit: NotRequired[int]
@@ -392,6 +398,8 @@ class SeoLlmTopBrandsInput(TypedDict, total=False):
     """Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted. Minimum: 1."""
     source: NotRequired[list[str]]
     """Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`."""
+    url: NotRequired[str]
+    """Only count AI answers that cite this page, given as an absolute address such as https://blog.hubspot.com/marketing/. Matches that exact page unless includeSubpaths is true. Send one of domain, keyword or url."""
 
 
 class SeoLlmTopDomainsInput(TypedDict, total=False):
@@ -402,11 +410,13 @@ class SeoLlmTopDomainsInput(TypedDict, total=False):
     breakdownLimit: NotRequired[int]
     """How many entries each breakdown list (cited domains, brands, locations, and so on) carries. Range: 1 to 10. Default: 5."""
     domain: NotRequired[str]
-    """Only count AI answers that mention or cite this domain, without a protocol or leading www. Send domain or keyword, not both."""
+    """Only count AI answers that mention or cite this domain, without a protocol or leading www. Send one of domain, keyword or url."""
     ignoreSources: NotRequired[list[str]]
     """Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way."""
+    includeSubpaths: NotRequired[bool]
+    """With url, also match every page under that address's path, for example every post under /marketing/. The url must then have no query string. Ignored without url. Default: false."""
     keyword: NotRequired[str]
-    """Only count AI answers that contain this word or phrase. Send domain or keyword, not both."""
+    """Only count AI answers that contain this word or phrase. Send one of domain, keyword or url."""
     language: NotRequired[str]
     """Language code to restrict answers to, for example en. Omit for every language."""
     limit: NotRequired[int]
@@ -419,6 +429,8 @@ class SeoLlmTopDomainsInput(TypedDict, total=False):
     """Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted. Minimum: 1."""
     source: NotRequired[list[str]]
     """Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`."""
+    url: NotRequired[str]
+    """Only count AI answers that cite this page, given as an absolute address such as https://blog.hubspot.com/marketing/. Matches that exact page unless includeSubpaths is true. Send one of domain, keyword or url."""
 
 
 class SeoLlmTopPagesInput(TypedDict, total=False):
@@ -429,11 +441,13 @@ class SeoLlmTopPagesInput(TypedDict, total=False):
     breakdownLimit: NotRequired[int]
     """How many entries each breakdown list (cited domains, brands, locations, and so on) carries. Range: 1 to 10. Default: 5."""
     domain: NotRequired[str]
-    """Only count AI answers that mention or cite this domain, without a protocol or leading www. Send domain or keyword, not both."""
+    """Only count AI answers that mention or cite this domain, without a protocol or leading www. Send one of domain, keyword or url."""
     ignoreSources: NotRequired[list[str]]
     """Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way."""
+    includeSubpaths: NotRequired[bool]
+    """With url, also match every page under that address's path, for example every post under /marketing/. The url must then have no query string. Ignored without url. Default: false."""
     keyword: NotRequired[str]
-    """Only count AI answers that contain this word or phrase. Send domain or keyword, not both."""
+    """Only count AI answers that contain this word or phrase. Send one of domain, keyword or url."""
     language: NotRequired[str]
     """Language code to restrict answers to, for example en. Omit for every language."""
     limit: NotRequired[int]
@@ -446,6 +460,8 @@ class SeoLlmTopPagesInput(TypedDict, total=False):
     """Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted. Minimum: 1."""
     source: NotRequired[list[str]]
     """Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`."""
+    url: NotRequired[str]
+    """Only count AI answers that cite this page, given as an absolute address such as https://blog.hubspot.com/marketing/. Matches that exact page unless includeSubpaths is true. Send one of domain, keyword or url."""
 
 
 class SeoLocalPackInput(TypedDict, total=False):
@@ -572,7 +588,7 @@ class SeoSearchIntentInput(TypedDict, total=False):
     keywords: Required[list[str]]
     """SEO keywords to classify by search intent."""
     language: NotRequired[str]
-    """Language code for search intent classification. Default: en."""
+    """Language code of the keywords, for example en. Search intent is classified by one multilingual model, so this no longer changes the result: keywords in different languages can be classified together in one call. Default: en."""
     preferLatencyUnderMs: NotRequired[int]
     """Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted. Minimum: 1."""
     source: NotRequired[list[str]]
@@ -3057,7 +3073,7 @@ class SeoLocalPackPlace(BaseModel):
     )
     domain: str | None = Field(
         default=None,
-        description="Host name of the business website, such as www.example.com.",
+        description="Host name of the business website, such as www.example.com. Absent when url is a Google redirect link.",
     )
     hours: str | None = Field(
         default=None,
@@ -3107,7 +3123,7 @@ class SeoLocalPackPlace(BaseModel):
     )
     url: str | None = Field(
         default=None,
-        description="Business website URL, when listed, with tracking query parameters removed.",
+        description="Business website URL, when listed, with tracking query parameters removed. When Google gives the website only as its own redirect link and the link cannot be followed at request time, this is that working https://www.google.com/goto link instead.",
     )
 
 
@@ -4015,9 +4031,10 @@ class SeoNamespace:
     ) -> RunResult[SeoLlmMentionsData]:
         """SEO LLM Mentions
 
-        Find AI answers that mention a domain or keyword, from Google AI Overviews
-        or ChatGPT, each with the question asked, the answer, its cited sources, and
-        AI search volume as normalized JSON.
+        Find AI answers that mention a domain or keyword, or cite a page or a whole
+        site section, from Google AI Overviews or ChatGPT, each with the question
+        asked, the answer, its cited sources, and AI search volume as normalized
+        JSON.
 
         Example:
             res = client.seo.llm_mentions(domain="ahrefs.com", limit=5, platform="google")
@@ -4035,9 +4052,9 @@ class SeoNamespace:
     ) -> RunResult[SeoLlmTopBrandsData]:
         """SEO LLM Top Brands
 
-        Rank the brands ChatGPT names most often in answers about a keyword or
-        domain, each with mention count, AI search volume, and the sources and
-        categories behind them as normalized JSON.
+        Rank the brands ChatGPT names most often in answers about a keyword, a
+        domain, a page, or a whole site section, each with mention count, AI search
+        volume, and the sources and categories behind them as normalized JSON.
 
         Example:
             res = client.seo.llm_top_brands(keyword="seo tools", limit=5)
@@ -4056,8 +4073,9 @@ class SeoNamespace:
         """SEO LLM Top Domains
 
         Rank the domains Google AI Overviews and ChatGPT cite most often in answers
-        about a keyword or domain, each with mention count, AI search volume, and
-        breakdowns by platform, location, and co-cited sources as normalized JSON.
+        about a keyword, a domain, a page, or a whole site section, each with
+        mention count, AI search volume, and breakdowns by platform, location, and
+        co-cited sources as normalized JSON.
 
         Example:
             res = client.seo.llm_top_domains(keyword="seo tools", limit=5)
@@ -4076,8 +4094,9 @@ class SeoNamespace:
         """SEO LLM Top Pages
 
         Rank the pages Google AI Overviews and ChatGPT cite most often in answers
-        about a keyword or domain, each with mention count, AI search volume, and
-        breakdowns by platform, location, and co-cited sources as normalized JSON.
+        about a keyword, a domain, a page, or a whole site section, each with
+        mention count, AI search volume, and breakdowns by platform, location, and
+        co-cited sources as normalized JSON.
 
         Example:
             res = client.seo.llm_top_pages(keyword="seo tools", limit=5)
@@ -4536,9 +4555,10 @@ class AsyncSeoNamespace:
     ) -> RunResult[SeoLlmMentionsData]:
         """SEO LLM Mentions
 
-        Find AI answers that mention a domain or keyword, from Google AI Overviews
-        or ChatGPT, each with the question asked, the answer, its cited sources, and
-        AI search volume as normalized JSON.
+        Find AI answers that mention a domain or keyword, or cite a page or a whole
+        site section, from Google AI Overviews or ChatGPT, each with the question
+        asked, the answer, its cited sources, and AI search volume as normalized
+        JSON.
 
         Example:
             res = client.seo.llm_mentions(domain="ahrefs.com", limit=5, platform="google")
@@ -4556,9 +4576,9 @@ class AsyncSeoNamespace:
     ) -> RunResult[SeoLlmTopBrandsData]:
         """SEO LLM Top Brands
 
-        Rank the brands ChatGPT names most often in answers about a keyword or
-        domain, each with mention count, AI search volume, and the sources and
-        categories behind them as normalized JSON.
+        Rank the brands ChatGPT names most often in answers about a keyword, a
+        domain, a page, or a whole site section, each with mention count, AI search
+        volume, and the sources and categories behind them as normalized JSON.
 
         Example:
             res = client.seo.llm_top_brands(keyword="seo tools", limit=5)
@@ -4577,8 +4597,9 @@ class AsyncSeoNamespace:
         """SEO LLM Top Domains
 
         Rank the domains Google AI Overviews and ChatGPT cite most often in answers
-        about a keyword or domain, each with mention count, AI search volume, and
-        breakdowns by platform, location, and co-cited sources as normalized JSON.
+        about a keyword, a domain, a page, or a whole site section, each with
+        mention count, AI search volume, and breakdowns by platform, location, and
+        co-cited sources as normalized JSON.
 
         Example:
             res = client.seo.llm_top_domains(keyword="seo tools", limit=5)
@@ -4597,8 +4618,9 @@ class AsyncSeoNamespace:
         """SEO LLM Top Pages
 
         Rank the pages Google AI Overviews and ChatGPT cite most often in answers
-        about a keyword or domain, each with mention count, AI search volume, and
-        breakdowns by platform, location, and co-cited sources as normalized JSON.
+        about a keyword, a domain, a page, or a whole site section, each with
+        mention count, AI search volume, and breakdowns by platform, location, and
+        co-cited sources as normalized JSON.
 
         Example:
             res = client.seo.llm_top_pages(keyword="seo tools", limit=5)

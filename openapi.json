@@ -28543,7 +28543,7 @@
     },
     "/v1/run/brave.search": {
       "post": {
-        "description": "Run a Brave web search and get the ranked organic results (title, URL, snippet, position, display URL, domain) as clean JSON. Brave answers from its own independent index. Returns up to 20 results per call, with related searches and video results where the source has them; page deeper with page and pick the country Brave searches from.\n\n**Routing:** 2 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Brave Search pricing and uptime](https://getanyapi.com/api/brave/search) - live USD price, lane routing, and measured 30-day uptime. [Every Brave endpoint](https://getanyapi.com/api/brave).",
+        "description": "Run a Brave web search and get the ranked organic results (title, URL, snippet, position, display URL, domain) as clean JSON. Brave answers from its own independent index. Returns up to 20 results per call, with related searches and video results where the source has them; page deeper with page and pick the country Brave searches from.\n\n**Routing:** one lane serves this API today, so a failed attempt has nowhere to fail over to. Payment outcome follows the selected rail's settlement policy.\n\n**Catalog:** [Brave Search pricing and uptime](https://getanyapi.com/api/brave/search) - live USD price, lane routing, and measured 30-day uptime. [Every Brave endpoint](https://getanyapi.com/api/brave).",
         "operationId": "brave_search",
         "parameters": [
           {
@@ -73845,7 +73845,7 @@
     },
     "/v1/run/facebook.company_ads": {
       "post": {
-        "description": "List the Meta Ad Library ads a company is running by page ID or company name (creative text, format, platforms, and run dates) with cursor pagination.\n\n**Routing:** 4 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Company Ads pricing and uptime](https://getanyapi.com/api/facebook/company-ads) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
+        "description": "List the Meta Ad Library ads a company is running by page ID or company name (creative text, format, platforms, and run dates) with cursor pagination.\n\n**Routing:** 5 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Company Ads pricing and uptime](https://getanyapi.com/api/facebook/company-ads) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
         "operationId": "facebook_company_ads",
         "parameters": [
           {
@@ -107496,7 +107496,7 @@
     },
     "/v1/run/google_ads.ad_details": {
       "post": {
-        "description": "Look up a single Google Ads Transparency Center creative by URL and get its format, run dates, impression range, regions, and creative variations as clean JSON.\n\n**Routing:** 3 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Google Ads Ad Details pricing and uptime](https://getanyapi.com/api/google-ads/ad-details) - live USD price, lane routing, and measured 30-day uptime. [Every Google Ads endpoint](https://getanyapi.com/api/google-ads).",
+        "description": "Look up a single Google Ads Transparency Center creative by URL and get its format, run dates, impression range, regions, and creative variations as clean JSON.\n\n**Routing:** 4 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Google Ads Ad Details pricing and uptime](https://getanyapi.com/api/google-ads/ad-details) - live USD price, lane routing, and measured 30-day uptime. [Every Google Ads endpoint](https://getanyapi.com/api/google-ads).",
         "operationId": "google_ads_ad_details",
         "parameters": [
           {
@@ -146105,7 +146105,7 @@
     },
     "/v1/run/linkedin.ads_search": {
       "post": {
-        "description": "Search the LinkedIn Ad Library by company or keyword and list matching ads (advertiser, headline, creative text, format, CTA, and run dates) with pagination.\n\n**Routing:** 3 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Ad Search pricing and uptime](https://getanyapi.com/api/linkedin/ads-search) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
+        "description": "Search the LinkedIn Ad Library by company or keyword and list matching ads (advertiser, headline, creative text, format, CTA, and run dates) with pagination.\n\n**Routing:** 4 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Ad Search pricing and uptime](https://getanyapi.com/api/linkedin/ads-search) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
         "operationId": "linkedin_ads_search",
         "parameters": [
           {
@@ -148327,7 +148327,7 @@
     },
     "/v1/run/linkedin.company": {
       "post": {
-        "description": "Fetch a full LinkedIn company page by URL: name, description, industry, employee count and range, follower count, founded year, headquarters and office locations, funding data, tagline, logo, website, and specialities.\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Company pricing and uptime](https://getanyapi.com/api/linkedin/company) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
+        "description": "Fetch a full LinkedIn company page by URL: name, description, industry, employee count and range, follower count, founded year, headquarters and office locations, funding data, tagline, logo, website, and specialities.\n\n**Routing:** 6 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Company pricing and uptime](https://getanyapi.com/api/linkedin/company) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
         "operationId": "linkedin_company",
         "parameters": [
           {
@@ -150689,7 +150689,7 @@
     },
     "/v1/run/linkedin.company_thin": {
       "post": {
-        "description": "Basic company: name, description, employee count, industry, logo, website, tagline, plus follower count and founded year when available. No office locations or funding data - for those use linkedin.company.\n\n**Routing:** 5 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Company (basic) pricing and uptime](https://getanyapi.com/api/linkedin/company-thin) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
+        "description": "Basic company: name, description, employee count, industry, logo, website, tagline, plus follower count and founded year when available. No office locations or funding data - for those use linkedin.company.\n\n**Routing:** 4 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Company (basic) pricing and uptime](https://getanyapi.com/api/linkedin/company-thin) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
         "operationId": "linkedin_company_thin",
         "parameters": [
           {
@@ -155738,7 +155738,7 @@
     },
     "/v1/run/linkedin.post_comments": {
       "post": {
-        "description": "List comments on a LinkedIn post - full text, commenter name/URL/job title, timestamps, and engagement.\n\n**Routing:** 5 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Post Comments pricing and uptime](https://getanyapi.com/api/linkedin/post-comments) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
+        "description": "List comments on a LinkedIn post - full text, commenter name/URL/job title, timestamps, and engagement.\n\n**Routing:** 4 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Post Comments pricing and uptime](https://getanyapi.com/api/linkedin/post-comments) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
         "operationId": "linkedin_post_comments",
         "parameters": [
           {
@@ -158133,7 +158133,7 @@
     },
     "/v1/run/linkedin.profile_comments": {
       "post": {
-        "description": "List the comments a LinkedIn member has left on other people's posts - the comment text, its permalink and timestamp, plus the post it was left on and that post's author and engagement.\n\n**Routing:** one lane serves this API today, so a failed attempt has nowhere to fail over to. Payment outcome follows the selected rail's settlement policy.\n\n**Catalog:** [LinkedIn Profile Comments pricing and uptime](https://getanyapi.com/api/linkedin/profile-comments) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
+        "description": "List the comments a LinkedIn member has left on other people's posts - the comment text, its permalink and timestamp, plus the post it was left on and that post's author and engagement.\n\n**Routing:** 2 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Profile Comments pricing and uptime](https://getanyapi.com/api/linkedin/profile-comments) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
         "operationId": "linkedin_profile_comments",
         "parameters": [
           {
@@ -160471,7 +160471,7 @@
     },
     "/v1/run/linkedin.profile_reactions": {
       "post": {
-        "description": "List the posts a LinkedIn member has reacted to - the reaction, its timestamp, and the full post it was made on with author and engagement.\n\n**Routing:** one lane serves this API today, so a failed attempt has nowhere to fail over to. Payment outcome follows the selected rail's settlement policy.\n\n**Catalog:** [LinkedIn Profile Reactions pricing and uptime](https://getanyapi.com/api/linkedin/profile-reactions) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
+        "description": "List the posts a LinkedIn member has reacted to - the reaction, its timestamp, and the full post it was made on with author and engagement.\n\n**Routing:** 2 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Profile Reactions pricing and uptime](https://getanyapi.com/api/linkedin/profile-reactions) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
         "operationId": "linkedin_profile_reactions",
         "parameters": [
           {
@@ -170858,7 +170858,7 @@
     },
     "/v1/run/maps.place": {
       "post": {
-        "description": "Look up a place on Google Maps by name or search query (optionally scoped to a location) and get the best-matching place with available address, contact, rating, and coordinate details as normalized JSON.\n\n**Routing:** 5 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Google Maps Place Lookup pricing and uptime](https://getanyapi.com/api/maps/place) - live USD price, lane routing, and measured 30-day uptime. [Every Maps endpoint](https://getanyapi.com/api/maps).",
+        "description": "Look up a place on Google Maps by name or search query (optionally scoped to a location) and get the best-matching place with available address, contact, rating, and coordinate details as normalized JSON.\n\n**Routing:** 6 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Google Maps Place Lookup pricing and uptime](https://getanyapi.com/api/maps/place) - live USD price, lane routing, and measured 30-day uptime. [Every Maps endpoint](https://getanyapi.com/api/maps).",
         "operationId": "maps_place",
         "parameters": [
           {
@@ -200252,7 +200252,7 @@
     },
     "/v1/run/pexels.search_photos": {
       "post": {
-        "description": "Search Pexels for free stock photos by keyword. Returns image URLs in several sizes, dimensions, alt text, the photographer's name and profile, and the photo's Pexels page.\n\n**Routing:** 2 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Pexels Photo Search pricing and uptime](https://getanyapi.com/api/pexels/search-photos) - live USD price, lane routing, and measured 30-day uptime. [Every Pexels endpoint](https://getanyapi.com/api/pexels).",
+        "description": "Search Pexels for free stock photos by keyword. Returns image URLs in several sizes, dimensions, alt text, the photographer's name and profile, and the photo's Pexels page.\n\n**Routing:** 3 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Pexels Photo Search pricing and uptime](https://getanyapi.com/api/pexels/search-photos) - live USD price, lane routing, and measured 30-day uptime. [Every Pexels endpoint](https://getanyapi.com/api/pexels).",
         "operationId": "pexels_search_photos",
         "parameters": [
           {
@@ -228719,7 +228719,7 @@
     },
     "/v1/run/seo.llm_mentions": {
       "post": {
-        "description": "Find AI answers that mention a domain or keyword, from Google AI Overviews or ChatGPT, each with the question asked, the answer, its cited sources, and AI search volume as normalized JSON.\n\n**Routing:** one lane serves this API today, so a failed attempt has nowhere to fail over to. Payment outcome follows the selected rail's settlement policy.\n\n**Catalog:** [SEO LLM Mentions pricing and uptime](https://getanyapi.com/api/seo/llm-mentions) - live USD price, lane routing, and measured 30-day uptime. [Every Seo endpoint](https://getanyapi.com/api/seo).",
+        "description": "Find AI answers that mention a domain or keyword, or cite a page or a whole site section, from Google AI Overviews or ChatGPT, each with the question asked, the answer, its cited sources, and AI search volume as normalized JSON.\n\n**Routing:** one lane serves this API today, so a failed attempt has nowhere to fail over to. Payment outcome follows the selected rail's settlement policy.\n\n**Catalog:** [SEO LLM Mentions pricing and uptime](https://getanyapi.com/api/seo/llm-mentions) - live USD price, lane routing, and measured 30-day uptime. [Every Seo endpoint](https://getanyapi.com/api/seo).",
         "operationId": "seo_llm_mentions",
         "parameters": [
           {
@@ -228795,6 +228795,17 @@
                   "limit": 5,
                   "platform": "google"
                 },
+                "if": {
+                  "properties": {
+                    "includeSubpaths": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "url",
+                    "includeSubpaths"
+                  ]
+                },
                 "oneOf": [
                   {
                     "required": [
@@ -228805,6 +228816,11 @@
                     "required": [
                       "keyword"
                     ]
+                  },
+                  {
+                    "required": [
+                      "url"
+                    ]
                   }
                 ],
                 "properties": {
@@ -228814,7 +228830,7 @@
                     "type": "boolean"
                   },
                   "domain": {
-                    "description": "Domain whose mentions to find, without a protocol or leading www. Send domain or keyword, not both.",
+                    "description": "Domain whose mentions to find, without a protocol or leading www. Send one of domain, keyword or url.",
                     "maxLength": 253,
                     "minLength": 3,
                     "type": "string"
@@ -228828,8 +228844,13 @@
                     "type": "array",
                     "uniqueItems": true
                   },
+                  "includeSubpaths": {
+                    "default": false,
+                    "description": "With url, also match every page under that address's path, for example every post under /marketing/. The url must then have no query string. Ignored without url.",
+                    "type": "boolean"
+                  },
                   "keyword": {
-                    "description": "Brand name or phrase whose mentions to find. Send domain or keyword, not both.",
+                    "description": "Brand name or phrase whose mentions to find. Send one of domain, keyword or url.",
                     "maxLength": 250,
                     "minLength": 1,
                     "type": "string"
@@ -228871,6 +228892,20 @@
                     },
                     "type": "array",
                     "uniqueItems": true
+                  },
+                  "url": {
+                    "description": "Page whose citations in AI answers to find, as an absolute address such as https://blog.hubspot.com/marketing/. Matches that exact page unless includeSubpaths is true. Send one of domain, keyword or url.",
+                    "maxLength": 2048,
+                    "minLength": 10,
+                    "pattern": "^https?://[^\\s/?#]+\\.[^\\s/?#]+(?:[/?#]\\S*)?$",
+                    "type": "string"
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "url": {
+                      "pattern": "^[^?]*$"
+                    }
                   }
                 },
                 "title": "SEO LLM Mentions input",
@@ -229328,7 +229363,7 @@
     },
     "/v1/run/seo.llm_top_brands": {
       "post": {
-        "description": "Rank the brands ChatGPT names most often in answers about a keyword or domain, each with mention count, AI search volume, and the sources and categories behind them as normalized JSON.\n\n**Routing:** one lane serves this API today, so a failed attempt has nowhere to fail over to. Payment outcome follows the selected rail's settlement policy.\n\n**Catalog:** [SEO LLM Top Brands pricing and uptime](https://getanyapi.com/api/seo/llm-top-brands) - live USD price, lane routing, and measured 30-day uptime. [Every Seo endpoint](https://getanyapi.com/api/seo).",
+        "description": "Rank the brands ChatGPT names most often in answers about a keyword, a domain, a page, or a whole site section, each with mention count, AI search volume, and the sources and categories behind them as normalized JSON.\n\n**Routing:** one lane serves this API today, so a failed attempt has nowhere to fail over to. Payment outcome follows the selected rail's settlement policy.\n\n**Catalog:** [SEO LLM Top Brands pricing and uptime](https://getanyapi.com/api/seo/llm-top-brands) - live USD price, lane routing, and measured 30-day uptime. [Every Seo endpoint](https://getanyapi.com/api/seo).",
         "operationId": "seo_llm_top_brands",
         "parameters": [
           {
@@ -229402,6 +229437,17 @@
                   "keyword": "seo tools",
                   "limit": 5
                 },
+                "if": {
+                  "properties": {
+                    "includeSubpaths": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "url",
+                    "includeSubpaths"
+                  ]
+                },
                 "oneOf": [
                   {
                     "required": [
@@ -229411,6 +229457,11 @@
                   {
                     "required": [
                       "keyword"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "url"
                     ]
                   }
                 ],
@@ -229428,7 +229479,7 @@
                     "type": "integer"
                   },
                   "domain": {
-                    "description": "Only count AI answers that mention or cite this domain, without a protocol or leading www. Send domain or keyword, not both.",
+                    "description": "Only count AI answers that mention or cite this domain, without a protocol or leading www. Send one of domain, keyword or url.",
                     "maxLength": 63,
                     "minLength": 3,
                     "type": "string"
@@ -229442,8 +229493,13 @@
                     "type": "array",
                     "uniqueItems": true
                   },
+                  "includeSubpaths": {
+                    "default": false,
+                    "description": "With url, also match every page under that address's path, for example every post under /marketing/. The url must then have no query string. Ignored without url.",
+                    "type": "boolean"
+                  },
                   "keyword": {
-                    "description": "Only count AI answers that contain this word or phrase. Send domain or keyword, not both.",
+                    "description": "Only count AI answers that contain this word or phrase. Send one of domain, keyword or url.",
                     "maxLength": 250,
                     "minLength": 1,
                     "type": "string"
@@ -229476,6 +229532,20 @@
                     },
                     "type": "array",
                     "uniqueItems": true
+                  },
+                  "url": {
+                    "description": "Only count AI answers that cite this page, given as an absolute address such as https://blog.hubspot.com/marketing/. Matches that exact page unless includeSubpaths is true. Send one of domain, keyword or url.",
+                    "maxLength": 2048,
+                    "minLength": 10,
+                    "pattern": "^https?://[^\\s/?#]+\\.[^\\s/?#]+(?:[/?#]\\S*)?$",
+                    "type": "string"
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "url": {
+                      "pattern": "^[^?]*$"
+                    }
                   }
                 },
                 "title": "SEO LLM Top Brands input",
@@ -230197,7 +230267,7 @@
     },
     "/v1/run/seo.llm_top_domains": {
       "post": {
-        "description": "Rank the domains Google AI Overviews and ChatGPT cite most often in answers about a keyword or domain, each with mention count, AI search volume, and breakdowns by platform, location, and co-cited sources as normalized JSON.\n\n**Routing:** one lane serves this API today, so a failed attempt has nowhere to fail over to. Payment outcome follows the selected rail's settlement policy.\n\n**Catalog:** [SEO LLM Top Domains pricing and uptime](https://getanyapi.com/api/seo/llm-top-domains) - live USD price, lane routing, and measured 30-day uptime. [Every Seo endpoint](https://getanyapi.com/api/seo).",
+        "description": "Rank the domains Google AI Overviews and ChatGPT cite most often in answers about a keyword, a domain, a page, or a whole site section, each with mention count, AI search volume, and breakdowns by platform, location, and co-cited sources as normalized JSON.\n\n**Routing:** one lane serves this API today, so a failed attempt has nowhere to fail over to. Payment outcome follows the selected rail's settlement policy.\n\n**Catalog:** [SEO LLM Top Domains pricing and uptime](https://getanyapi.com/api/seo/llm-top-domains) - live USD price, lane routing, and measured 30-day uptime. [Every Seo endpoint](https://getanyapi.com/api/seo).",
         "operationId": "seo_llm_top_domains",
         "parameters": [
           {
@@ -230271,6 +230341,17 @@
                   "keyword": "seo tools",
                   "limit": 5
                 },
+                "if": {
+                  "properties": {
+                    "includeSubpaths": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "url",
+                    "includeSubpaths"
+                  ]
+                },
                 "oneOf": [
                   {
                     "required": [
@@ -230280,6 +230361,11 @@
                   {
                     "required": [
                       "keyword"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "url"
                     ]
                   }
                 ],
@@ -230297,7 +230383,7 @@
                     "type": "integer"
                   },
                   "domain": {
-                    "description": "Only count AI answers that mention or cite this domain, without a protocol or leading www. Send domain or keyword, not both.",
+                    "description": "Only count AI answers that mention or cite this domain, without a protocol or leading www. Send one of domain, keyword or url.",
                     "maxLength": 63,
                     "minLength": 3,
                     "type": "string"
@@ -230311,8 +230397,13 @@
                     "type": "array",
                     "uniqueItems": true
                   },
+                  "includeSubpaths": {
+                    "default": false,
+                    "description": "With url, also match every page under that address's path, for example every post under /marketing/. The url must then have no query string. Ignored without url.",
+                    "type": "boolean"
+                  },
                   "keyword": {
-                    "description": "Only count AI answers that contain this word or phrase. Send domain or keyword, not both.",
+                    "description": "Only count AI answers that contain this word or phrase. Send one of domain, keyword or url.",
                     "maxLength": 250,
                     "minLength": 1,
                     "type": "string"
@@ -230353,6 +230444,20 @@
                     },
                     "type": "array",
                     "uniqueItems": true
+                  },
+                  "url": {
+                    "description": "Only count AI answers that cite this page, given as an absolute address such as https://blog.hubspot.com/marketing/. Matches that exact page unless includeSubpaths is true. Send one of domain, keyword or url.",
+                    "maxLength": 2048,
+                    "minLength": 10,
+                    "pattern": "^https?://[^\\s/?#]+\\.[^\\s/?#]+(?:[/?#]\\S*)?$",
+                    "type": "string"
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "url": {
+                      "pattern": "^[^?]*$"
+                    }
                   }
                 },
                 "title": "SEO LLM Top Domains input",
@@ -231074,7 +231179,7 @@
     },
     "/v1/run/seo.llm_top_pages": {
       "post": {
-        "description": "Rank the pages Google AI Overviews and ChatGPT cite most often in answers about a keyword or domain, each with mention count, AI search volume, and breakdowns by platform, location, and co-cited sources as normalized JSON.\n\n**Routing:** one lane serves this API today, so a failed attempt has nowhere to fail over to. Payment outcome follows the selected rail's settlement policy.\n\n**Catalog:** [SEO LLM Top Pages pricing and uptime](https://getanyapi.com/api/seo/llm-top-pages) - live USD price, lane routing, and measured 30-day uptime. [Every Seo endpoint](https://getanyapi.com/api/seo).",
+        "description": "Rank the pages Google AI Overviews and ChatGPT cite most often in answers about a keyword, a domain, a page, or a whole site section, each with mention count, AI search volume, and breakdowns by platform, location, and co-cited sources as normalized JSON.\n\n**Routing:** one lane serves this API today, so a failed attempt has nowhere to fail over to. Payment outcome follows the selected rail's settlement policy.\n\n**Catalog:** [SEO LLM Top Pages pricing and uptime](https://getanyapi.com/api/seo/llm-top-pages) - live USD price, lane routing, and measured 30-day uptime. [Every Seo endpoint](https://getanyapi.com/api/seo).",
         "operationId": "seo_llm_top_pages",
         "parameters": [
           {
@@ -231148,6 +231253,17 @@
                   "keyword": "seo tools",
                   "limit": 5
                 },
+                "if": {
+                  "properties": {
+                    "includeSubpaths": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "url",
+                    "includeSubpaths"
+                  ]
+                },
                 "oneOf": [
                   {
                     "required": [
@@ -231157,6 +231273,11 @@
                   {
                     "required": [
                       "keyword"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "url"
                     ]
                   }
                 ],
@@ -231174,7 +231295,7 @@
                     "type": "integer"
                   },
                   "domain": {
-                    "description": "Only count AI answers that mention or cite this domain, without a protocol or leading www. Send domain or keyword, not both.",
+                    "description": "Only count AI answers that mention or cite this domain, without a protocol or leading www. Send one of domain, keyword or url.",
                     "maxLength": 63,
                     "minLength": 3,
                     "type": "string"
@@ -231188,8 +231309,13 @@
                     "type": "array",
                     "uniqueItems": true
                   },
+                  "includeSubpaths": {
+                    "default": false,
+                    "description": "With url, also match every page under that address's path, for example every post under /marketing/. The url must then have no query string. Ignored without url.",
+                    "type": "boolean"
+                  },
                   "keyword": {
-                    "description": "Only count AI answers that contain this word or phrase. Send domain or keyword, not both.",
+                    "description": "Only count AI answers that contain this word or phrase. Send one of domain, keyword or url.",
                     "maxLength": 250,
                     "minLength": 1,
                     "type": "string"
@@ -231230,6 +231356,20 @@
                     },
                     "type": "array",
                     "uniqueItems": true
+                  },
+                  "url": {
+                    "description": "Only count AI answers that cite this page, given as an absolute address such as https://blog.hubspot.com/marketing/. Matches that exact page unless includeSubpaths is true. Send one of domain, keyword or url.",
+                    "maxLength": 2048,
+                    "minLength": 10,
+                    "pattern": "^https?://[^\\s/?#]+\\.[^\\s/?#]+(?:[/?#]\\S*)?$",
+                    "type": "string"
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "url": {
+                      "pattern": "^[^?]*$"
+                    }
                   }
                 },
                 "title": "SEO LLM Top Pages input",
@@ -232176,7 +232316,7 @@
                                             "type": "string"
                                           },
                                           "domain": {
-                                            "description": "Host name of the business website, such as www.example.com.",
+                                            "description": "Host name of the business website, such as www.example.com. Absent when url is a Google redirect link.",
                                             "type": "string"
                                           },
                                           "hours": {
@@ -232228,7 +232368,7 @@
                                             "x-anyapi-must-populate": true
                                           },
                                           "url": {
-                                            "description": "Business website URL, when listed, with tracking query parameters removed.",
+                                            "description": "Business website URL, when listed, with tracking query parameters removed. When Google gives the website only as its own redirect link and the link cannot be followed at request time, this is that working https://www.google.com/goto link instead.",
                                             "type": "string"
                                           }
                                         },
@@ -234388,7 +234528,7 @@
                   },
                   "language": {
                     "default": "en",
-                    "description": "Language code for search intent classification.",
+                    "description": "Language code of the keywords, for example en. Search intent is classified by one multilingual model, so this no longer changes the result: keywords in different languages can be classified together in one call.",
                     "type": "string"
                   },
                   "preferLatencyUnderMs": {
@@ -286416,7 +286556,7 @@
     },
     "/v1/run/twitter.search_users": {
       "post": {
-        "description": "Search X (Twitter) accounts by keyword - the People tab of X search. Matches handles, display names, and profile bios, and returns normalized profile records with follower, following, and post counts plus cursor pagination. Use twitter.search for posts.\n\n**Routing:** 3 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [X / Twitter User Search pricing and uptime](https://getanyapi.com/api/x-twitter/search-users) - live USD price, lane routing, and measured 30-day uptime. [Every X (Twitter) endpoint](https://getanyapi.com/api/x-twitter).",
+        "description": "Search X (Twitter) accounts by keyword - the People tab of X search. Matches handles, display names, and profile bios, and returns normalized profile records with follower, following, and post counts plus cursor pagination. Use twitter.search for posts.\n\n**Routing:** 2 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [X / Twitter User Search pricing and uptime](https://getanyapi.com/api/x-twitter/search-users) - live USD price, lane routing, and measured 30-day uptime. [Every X (Twitter) endpoint](https://getanyapi.com/api/x-twitter).",
         "operationId": "twitter_search_users",
         "parameters": [
           {
@@ -289245,7 +289385,7 @@
     },
     "/v1/run/twitter.user_posts": {
       "post": {
-        "description": "Get an X (Twitter) account's profile Posts-tab timeline by handle. Results follow profile order: a pinned post may appear first, followed by otherwise reverse-chronological authored posts, reposts, quotes, and self-thread continuations.\n\n**Routing:** 6 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [X / Twitter User Posts pricing and uptime](https://getanyapi.com/api/x-twitter/user-posts) - live USD price, lane routing, and measured 30-day uptime. [Every X (Twitter) endpoint](https://getanyapi.com/api/x-twitter).",
+        "description": "Get an X (Twitter) account's profile Posts-tab timeline by handle. Results follow profile order: a pinned post may appear first, followed by otherwise reverse-chronological authored posts, reposts, quotes, and self-thread continuations.\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [X / Twitter User Posts pricing and uptime](https://getanyapi.com/api/x-twitter/user-posts) - live USD price, lane routing, and measured 30-day uptime. [Every X (Twitter) endpoint](https://getanyapi.com/api/x-twitter).",
         "operationId": "twitter_user_posts",
         "parameters": [
           {
@@ -289872,7 +290012,7 @@
     },
     "/v1/run/twitter.user_tweets": {
       "post": {
-        "description": "Get the tweets and replies authored by an X (Twitter) account, with engagement, views, language, and cursor pagination. Every call returns one full native page of about 20 tweets; follow nextCursor for more.\n\n**Routing:** 6 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [X / Twitter User Tweets and Replies pricing and uptime](https://getanyapi.com/api/x-twitter/user-tweets) - live USD price, lane routing, and measured 30-day uptime. [Every X (Twitter) endpoint](https://getanyapi.com/api/x-twitter).",
+        "description": "Get the tweets and replies authored by an X (Twitter) account, with engagement, views, language, and cursor pagination. Every call returns one full native page of about 20 tweets; follow nextCursor for more.\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [X / Twitter User Tweets and Replies pricing and uptime](https://getanyapi.com/api/x-twitter/user-tweets) - live USD price, lane routing, and measured 30-day uptime. [Every X (Twitter) endpoint](https://getanyapi.com/api/x-twitter).",
         "operationId": "twitter_user_tweets",
         "parameters": [
           {
@@ -290493,7 +290633,7 @@
     },
     "/v1/run/unsplash.search_photos": {
       "post": {
-        "description": "Search Unsplash for free stock photos by keyword. Returns image URLs in several sizes, dimensions, alt text, the photographer's name and profile, and the photo's Unsplash page.\n\n**Routing:** one lane serves this API today, so a failed attempt has nowhere to fail over to. Payment outcome follows the selected rail's settlement policy.\n\n**Catalog:** [Unsplash Photo Search pricing and uptime](https://getanyapi.com/api/unsplash/search-photos) - live USD price, lane routing, and measured 30-day uptime. [Every Unsplash endpoint](https://getanyapi.com/api/unsplash).",
+        "description": "Search Unsplash for free stock photos by keyword. Returns image URLs in several sizes, dimensions, alt text, the photographer's name and profile, and the photo's Unsplash page.\n\n**Routing:** 2 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Unsplash Photo Search pricing and uptime](https://getanyapi.com/api/unsplash/search-photos) - live USD price, lane routing, and measured 30-day uptime. [Every Unsplash endpoint](https://getanyapi.com/api/unsplash).",
         "operationId": "unsplash_search_photos",
         "parameters": [
           {
@@ -296457,7 +296597,7 @@
     },
     "/v1/run/web.scrape": {
       "post": {
-        "description": "Scrape any web page and get its content back as clean Markdown (or HTML, or raw HTML) plus title and metadata.\n\n**Routing:** 6 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Web Scrape pricing and uptime](https://getanyapi.com/api/web/scrape) - live USD price, lane routing, and measured 30-day uptime. [Every Web endpoint](https://getanyapi.com/api/web).",
+        "description": "Scrape any web page and get its content back as clean Markdown (or HTML, or raw HTML) plus title and metadata.\n\n**Routing:** 5 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Web Scrape pricing and uptime](https://getanyapi.com/api/web/scrape) - live USD price, lane routing, and measured 30-day uptime. [Every Web endpoint](https://getanyapi.com/api/web).",
         "operationId": "web_scrape",
         "parameters": [
           {
@@ -305032,7 +305172,7 @@
     },
     "/v1/run/youtube.channel_shorts": {
       "post": {
-        "description": "List a YouTube channel's Shorts by handle or channel ID with cursor pagination, views, and publish timestamps.\n\n**Routing:** 4 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [YouTube Channel Shorts pricing and uptime](https://getanyapi.com/api/youtube/channel-shorts) - live USD price, lane routing, and measured 30-day uptime. [Every YouTube endpoint](https://getanyapi.com/api/youtube).",
+        "description": "List a YouTube channel's Shorts by handle or channel ID with cursor pagination, views, and publish timestamps.\n\n**Routing:** 5 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [YouTube Channel Shorts pricing and uptime](https://getanyapi.com/api/youtube/channel-shorts) - live USD price, lane routing, and measured 30-day uptime. [Every YouTube endpoint](https://getanyapi.com/api/youtube).",
         "operationId": "youtube_channel_shorts",
         "parameters": [
           {

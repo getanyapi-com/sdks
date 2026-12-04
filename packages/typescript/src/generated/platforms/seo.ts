@@ -1937,7 +1937,7 @@ export interface SeoLlmMentionsInput {
    */
   allowFallbacks?: boolean;
   /**
-   * Domain whose mentions to find, without a protocol or leading www. Send domain or keyword, not both.
+   * Domain whose mentions to find, without a protocol or leading www. Send one of domain, keyword or url.
    */
   domain?: string;
   /**
@@ -1945,7 +1945,12 @@ export interface SeoLlmMentionsInput {
    */
   ignoreSources?: string[];
   /**
-   * Brand name or phrase whose mentions to find. Send domain or keyword, not both.
+   * With url, also match every page under that address's path, for example every post under /marketing/. The url must then have no query string. Ignored without url.
+   * Default: false.
+   */
+  includeSubpaths?: boolean;
+  /**
+   * Brand name or phrase whose mentions to find. Send one of domain, keyword or url.
    */
   keyword?: string;
   /**
@@ -1977,6 +1982,10 @@ export interface SeoLlmMentionsInput {
    * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
    */
   source?: string[];
+  /**
+   * Page whose citations in AI answers to find, as an absolute address such as https://blog.hubspot.com/marketing/. Matches that exact page unless includeSubpaths is true. Send one of domain, keyword or url.
+   */
+  url?: string;
 }
 
 export interface SeoLlmMentionsMention {
@@ -2104,7 +2113,7 @@ export interface SeoLlmTopBrandsInput {
    */
   breakdownLimit?: number;
   /**
-   * Only count AI answers that mention or cite this domain, without a protocol or leading www. Send domain or keyword, not both.
+   * Only count AI answers that mention or cite this domain, without a protocol or leading www. Send one of domain, keyword or url.
    */
   domain?: string;
   /**
@@ -2112,7 +2121,12 @@ export interface SeoLlmTopBrandsInput {
    */
   ignoreSources?: string[];
   /**
-   * Only count AI answers that contain this word or phrase. Send domain or keyword, not both.
+   * With url, also match every page under that address's path, for example every post under /marketing/. The url must then have no query string. Ignored without url.
+   * Default: false.
+   */
+  includeSubpaths?: boolean;
+  /**
+   * Only count AI answers that contain this word or phrase. Send one of domain, keyword or url.
    */
   keyword?: string;
   /**
@@ -2138,6 +2152,10 @@ export interface SeoLlmTopBrandsInput {
    * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
    */
   source?: string[];
+  /**
+   * Only count AI answers that cite this page, given as an absolute address such as https://blog.hubspot.com/marketing/. Matches that exact page unless includeSubpaths is true. Send one of domain, keyword or url.
+   */
+  url?: string;
 }
 
 export interface SeoLlmTopBrandsBrand {
@@ -2477,7 +2495,7 @@ export interface SeoLlmTopDomainsInput {
    */
   breakdownLimit?: number;
   /**
-   * Only count AI answers that mention or cite this domain, without a protocol or leading www. Send domain or keyword, not both.
+   * Only count AI answers that mention or cite this domain, without a protocol or leading www. Send one of domain, keyword or url.
    */
   domain?: string;
   /**
@@ -2485,7 +2503,12 @@ export interface SeoLlmTopDomainsInput {
    */
   ignoreSources?: string[];
   /**
-   * Only count AI answers that contain this word or phrase. Send domain or keyword, not both.
+   * With url, also match every page under that address's path, for example every post under /marketing/. The url must then have no query string. Ignored without url.
+   * Default: false.
+   */
+  includeSubpaths?: boolean;
+  /**
+   * Only count AI answers that contain this word or phrase. Send one of domain, keyword or url.
    */
   keyword?: string;
   /**
@@ -2516,6 +2539,10 @@ export interface SeoLlmTopDomainsInput {
    * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
    */
   source?: string[];
+  /**
+   * Only count AI answers that cite this page, given as an absolute address such as https://blog.hubspot.com/marketing/. Matches that exact page unless includeSubpaths is true. Send one of domain, keyword or url.
+   */
+  url?: string;
 }
 
 export interface SeoLlmTopDomainsDomain {
@@ -2855,7 +2882,7 @@ export interface SeoLlmTopPagesInput {
    */
   breakdownLimit?: number;
   /**
-   * Only count AI answers that mention or cite this domain, without a protocol or leading www. Send domain or keyword, not both.
+   * Only count AI answers that mention or cite this domain, without a protocol or leading www. Send one of domain, keyword or url.
    */
   domain?: string;
   /**
@@ -2863,7 +2890,12 @@ export interface SeoLlmTopPagesInput {
    */
   ignoreSources?: string[];
   /**
-   * Only count AI answers that contain this word or phrase. Send domain or keyword, not both.
+   * With url, also match every page under that address's path, for example every post under /marketing/. The url must then have no query string. Ignored without url.
+   * Default: false.
+   */
+  includeSubpaths?: boolean;
+  /**
+   * Only count AI answers that contain this word or phrase. Send one of domain, keyword or url.
    */
   keyword?: string;
   /**
@@ -2894,6 +2926,10 @@ export interface SeoLlmTopPagesInput {
    * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
    */
   source?: string[];
+  /**
+   * Only count AI answers that cite this page, given as an absolute address such as https://blog.hubspot.com/marketing/. Matches that exact page unless includeSubpaths is true. Send one of domain, keyword or url.
+   */
+  url?: string;
 }
 
 export interface SeoLlmTopPagesOverallBrandCategorie {
@@ -3301,7 +3337,7 @@ export interface SeoLocalPackPlace {
    */
   directionsUrl?: string;
   /**
-   * Host name of the business website, such as www.example.com.
+   * Host name of the business website, such as www.example.com. Absent when url is a Google redirect link.
    */
   domain?: string;
   /**
@@ -3351,7 +3387,7 @@ export interface SeoLocalPackPlace {
    */
   reviewsCount?: number;
   /**
-   * Business website URL, when listed, with tracking query parameters removed.
+   * Business website URL, when listed, with tracking query parameters removed. When Google gives the website only as its own redirect link and the link cannot be followed at request time, this is that working https://www.google.com/goto link instead.
    */
   url?: string;
   [extra: string]: unknown;
@@ -3807,7 +3843,7 @@ export interface SeoSearchIntentInput {
    */
   keywords: string[];
   /**
-   * Language code for search intent classification.
+   * Language code of the keywords, for example en. Search intent is classified by one multilingual model, so this no longer changes the result: keywords in different languages can be classified together in one call.
    * Default: en.
    */
   language?: string;
@@ -4432,7 +4468,7 @@ export class SeoNamespace {
   /**
    * SEO LLM Mentions
    *
-   * Find AI answers that mention a domain or keyword, from Google AI Overviews or ChatGPT, each with the question asked, the answer, its cited sources, and AI search volume as normalized JSON.
+   * Find AI answers that mention a domain or keyword, or cite a page or a whole site section, from Google AI Overviews or ChatGPT, each with the question asked, the answer, its cited sources, and AI search volume as normalized JSON.
    *
    * @example
    * const res = await client.seo.llmMentions({ domain: "ahrefs.com", limit: 5, platform: "google" });
@@ -4447,7 +4483,7 @@ export class SeoNamespace {
   /**
    * SEO LLM Top Brands
    *
-   * Rank the brands ChatGPT names most often in answers about a keyword or domain, each with mention count, AI search volume, and the sources and categories behind them as normalized JSON.
+   * Rank the brands ChatGPT names most often in answers about a keyword, a domain, a page, or a whole site section, each with mention count, AI search volume, and the sources and categories behind them as normalized JSON.
    *
    * @example
    * const res = await client.seo.llmTopBrands({ keyword: "seo tools", limit: 5 });
@@ -4462,7 +4498,7 @@ export class SeoNamespace {
   /**
    * SEO LLM Top Domains
    *
-   * Rank the domains Google AI Overviews and ChatGPT cite most often in answers about a keyword or domain, each with mention count, AI search volume, and breakdowns by platform, location, and co-cited sources as normalized JSON.
+   * Rank the domains Google AI Overviews and ChatGPT cite most often in answers about a keyword, a domain, a page, or a whole site section, each with mention count, AI search volume, and breakdowns by platform, location, and co-cited sources as normalized JSON.
    *
    * @example
    * const res = await client.seo.llmTopDomains({ keyword: "seo tools", limit: 5 });
@@ -4477,7 +4513,7 @@ export class SeoNamespace {
   /**
    * SEO LLM Top Pages
    *
-   * Rank the pages Google AI Overviews and ChatGPT cite most often in answers about a keyword or domain, each with mention count, AI search volume, and breakdowns by platform, location, and co-cited sources as normalized JSON.
+   * Rank the pages Google AI Overviews and ChatGPT cite most often in answers about a keyword, a domain, a page, or a whole site section, each with mention count, AI search volume, and breakdowns by platform, location, and co-cited sources as normalized JSON.
    *
    * @example
    * const res = await client.seo.llmTopPages({ keyword: "seo tools", limit: 5 });

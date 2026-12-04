@@ -115306,7 +115306,7 @@
       "operationId": "seo_llm_mentions",
       "name": "SEO LLM Mentions",
       "category": "search",
-      "description": "Find AI answers that mention a domain or keyword, from Google AI Overviews or ChatGPT, each with the question asked, the answer, its cited sources, and AI search volume as normalized JSON.",
+      "description": "Find AI answers that mention a domain or keyword, or cite a page or a whole site section, from Google AI Overviews or ChatGPT, each with the question asked, the answer, its cited sources, and AI search volume as normalized JSON.",
       "tsNamespace": "seo",
       "tsMethod": "llmMentions",
       "tsIterMethod": null,
@@ -115330,7 +115330,7 @@
           },
           "domain": {
             "kind": "string",
-            "description": "Domain whose mentions to find, without a protocol or leading www. Send domain or keyword, not both.",
+            "description": "Domain whose mentions to find, without a protocol or leading www. Send one of domain, keyword or url.",
             "enum": null,
             "default": null,
             "format": null
@@ -115346,9 +115346,14 @@
             },
             "mustPopulate": false
           },
+          "includeSubpaths": {
+            "kind": "boolean",
+            "description": "With url, also match every page under that address's path, for example every post under /marketing/. The url must then have no query string. Ignored without url.",
+            "default": false
+          },
           "keyword": {
             "kind": "string",
-            "description": "Brand name or phrase whose mentions to find. Send domain or keyword, not both.",
+            "description": "Brand name or phrase whose mentions to find. Send one of domain, keyword or url.",
             "enum": null,
             "default": null,
             "format": null
@@ -115401,6 +115406,13 @@
               "format": null
             },
             "mustPopulate": false
+          },
+          "url": {
+            "kind": "string",
+            "description": "Page whose citations in AI answers to find, as an absolute address such as https://blog.hubspot.com/marketing/. Matches that exact page unless includeSubpaths is true. Send one of domain, keyword or url.",
+            "enum": null,
+            "default": null,
+            "format": null
           }
         },
         "required": [],
@@ -115614,7 +115626,7 @@
       "operationId": "seo_llm_top_brands",
       "name": "SEO LLM Top Brands",
       "category": "search",
-      "description": "Rank the brands ChatGPT names most often in answers about a keyword or domain, each with mention count, AI search volume, and the sources and categories behind them as normalized JSON.",
+      "description": "Rank the brands ChatGPT names most often in answers about a keyword, a domain, a page, or a whole site section, each with mention count, AI search volume, and the sources and categories behind them as normalized JSON.",
       "tsNamespace": "seo",
       "tsMethod": "llmTopBrands",
       "tsIterMethod": null,
@@ -115644,7 +115656,7 @@
           },
           "domain": {
             "kind": "string",
-            "description": "Only count AI answers that mention or cite this domain, without a protocol or leading www. Send domain or keyword, not both.",
+            "description": "Only count AI answers that mention or cite this domain, without a protocol or leading www. Send one of domain, keyword or url.",
             "enum": null,
             "default": null,
             "format": null
@@ -115660,9 +115672,14 @@
             },
             "mustPopulate": false
           },
+          "includeSubpaths": {
+            "kind": "boolean",
+            "description": "With url, also match every page under that address's path, for example every post under /marketing/. The url must then have no query string. Ignored without url.",
+            "default": false
+          },
           "keyword": {
             "kind": "string",
-            "description": "Only count AI answers that contain this word or phrase. Send domain or keyword, not both.",
+            "description": "Only count AI answers that contain this word or phrase. Send one of domain, keyword or url.",
             "enum": null,
             "default": null,
             "format": null
@@ -115705,6 +115722,13 @@
               "format": null
             },
             "mustPopulate": false
+          },
+          "url": {
+            "kind": "string",
+            "description": "Only count AI answers that cite this page, given as an absolute address such as https://blog.hubspot.com/marketing/. Matches that exact page unless includeSubpaths is true. Send one of domain, keyword or url.",
+            "enum": null,
+            "default": null,
+            "format": null
           }
         },
         "required": [],
@@ -116291,7 +116315,7 @@
       "operationId": "seo_llm_top_domains",
       "name": "SEO LLM Top Domains",
       "category": "search",
-      "description": "Rank the domains Google AI Overviews and ChatGPT cite most often in answers about a keyword or domain, each with mention count, AI search volume, and breakdowns by platform, location, and co-cited sources as normalized JSON.",
+      "description": "Rank the domains Google AI Overviews and ChatGPT cite most often in answers about a keyword, a domain, a page, or a whole site section, each with mention count, AI search volume, and breakdowns by platform, location, and co-cited sources as normalized JSON.",
       "tsNamespace": "seo",
       "tsMethod": "llmTopDomains",
       "tsIterMethod": null,
@@ -116321,7 +116345,7 @@
           },
           "domain": {
             "kind": "string",
-            "description": "Only count AI answers that mention or cite this domain, without a protocol or leading www. Send domain or keyword, not both.",
+            "description": "Only count AI answers that mention or cite this domain, without a protocol or leading www. Send one of domain, keyword or url.",
             "enum": null,
             "default": null,
             "format": null
@@ -116337,9 +116361,14 @@
             },
             "mustPopulate": false
           },
+          "includeSubpaths": {
+            "kind": "boolean",
+            "description": "With url, also match every page under that address's path, for example every post under /marketing/. The url must then have no query string. Ignored without url.",
+            "default": false
+          },
           "keyword": {
             "kind": "string",
-            "description": "Only count AI answers that contain this word or phrase. Send domain or keyword, not both.",
+            "description": "Only count AI answers that contain this word or phrase. Send one of domain, keyword or url.",
             "enum": null,
             "default": null,
             "format": null
@@ -116392,6 +116421,13 @@
               "format": null
             },
             "mustPopulate": false
+          },
+          "url": {
+            "kind": "string",
+            "description": "Only count AI answers that cite this page, given as an absolute address such as https://blog.hubspot.com/marketing/. Matches that exact page unless includeSubpaths is true. Send one of domain, keyword or url.",
+            "enum": null,
+            "default": null,
+            "format": null
           }
         },
         "required": [],
@@ -116978,7 +117014,7 @@
       "operationId": "seo_llm_top_pages",
       "name": "SEO LLM Top Pages",
       "category": "search",
-      "description": "Rank the pages Google AI Overviews and ChatGPT cite most often in answers about a keyword or domain, each with mention count, AI search volume, and breakdowns by platform, location, and co-cited sources as normalized JSON.",
+      "description": "Rank the pages Google AI Overviews and ChatGPT cite most often in answers about a keyword, a domain, a page, or a whole site section, each with mention count, AI search volume, and breakdowns by platform, location, and co-cited sources as normalized JSON.",
       "tsNamespace": "seo",
       "tsMethod": "llmTopPages",
       "tsIterMethod": null,
@@ -117008,7 +117044,7 @@
           },
           "domain": {
             "kind": "string",
-            "description": "Only count AI answers that mention or cite this domain, without a protocol or leading www. Send domain or keyword, not both.",
+            "description": "Only count AI answers that mention or cite this domain, without a protocol or leading www. Send one of domain, keyword or url.",
             "enum": null,
             "default": null,
             "format": null
@@ -117024,9 +117060,14 @@
             },
             "mustPopulate": false
           },
+          "includeSubpaths": {
+            "kind": "boolean",
+            "description": "With url, also match every page under that address's path, for example every post under /marketing/. The url must then have no query string. Ignored without url.",
+            "default": false
+          },
           "keyword": {
             "kind": "string",
-            "description": "Only count AI answers that contain this word or phrase. Send domain or keyword, not both.",
+            "description": "Only count AI answers that contain this word or phrase. Send one of domain, keyword or url.",
             "enum": null,
             "default": null,
             "format": null
@@ -117079,6 +117120,13 @@
               "format": null
             },
             "mustPopulate": false
+          },
+          "url": {
+            "kind": "string",
+            "description": "Only count AI answers that cite this page, given as an absolute address such as https://blog.hubspot.com/marketing/. Matches that exact page unless includeSubpaths is true. Send one of domain, keyword or url.",
+            "enum": null,
+            "default": null,
+            "format": null
           }
         },
         "required": [],
@@ -117829,7 +117877,7 @@
                   },
                   "domain": {
                     "kind": "string",
-                    "description": "Host name of the business website, such as www.example.com.",
+                    "description": "Host name of the business website, such as www.example.com. Absent when url is a Google redirect link.",
                     "enum": null,
                     "default": null,
                     "format": null
@@ -117913,7 +117961,7 @@
                   },
                   "url": {
                     "kind": "string",
-                    "description": "Business website URL, when listed, with tracking query parameters removed.",
+                    "description": "Business website URL, when listed, with tracking query parameters removed. When Google gives the website only as its own redirect link and the link cannot be followed at request time, this is that working https://www.google.com/goto link instead.",
                     "enum": null,
                     "default": null,
                     "format": null
@@ -118821,7 +118869,7 @@
           },
           "language": {
             "kind": "string",
-            "description": "Language code for search intent classification.",
+            "description": "Language code of the keywords, for example en. Search intent is classified by one multilingual model, so this no longer changes the result: keywords in different languages can be classified together in one call.",
             "enum": null,
             "default": "en",
             "format": null
