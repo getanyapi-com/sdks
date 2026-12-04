@@ -105,7 +105,7 @@ export interface EbayAcceptedOffersItem {
    */
   soldCurrency?: string;
   /**
-   * Price the buyer actually paid, in USD. On a Best Offer sale this is the accepted offer where available; when a listing sold more than one unit it is the average per unit (see unitsSold and totalSales).
+   * Price the buyer actually paid, in USD. On a Best Offer sale this is the accepted offer where available; when a listing sold more than one unit it is the average per unit (see unitsSold and totalSales, where reported).
    */
   soldPrice?: number;
   /**
@@ -117,13 +117,13 @@ export interface EbayAcceptedOffersItem {
    */
   title: string;
   /**
-   * Total paid across all units sold, in USD, as the listing reported it. soldPrice is this total divided by unitsSold, rounded, so their product can differ slightly.
+   * Total paid across all units sold, in USD, as the listing reported it. soldPrice is this total divided by unitsSold, rounded, so their product can differ slightly. Absent when eBay did not report it for this sale.
    */
-  totalSales: number;
+  totalSales?: number;
   /**
-   * Units sold in this sale; above 1 for a multi-unit listing.
+   * Units sold in this sale; above 1 for a multi-unit listing. Absent when eBay did not report it for this sale.
    */
-  unitsSold: number;
+  unitsSold?: number;
   /**
    * Canonical listing URL. Populated whenever the provider has data for the entity.
    */
@@ -140,7 +140,7 @@ export interface EbayAcceptedOffersData {
    */
   hasMore?: boolean;
   /**
-   * Completed eBay sales, newest first: title, the price the buyer actually paid, sale date, units sold, shipping, format, and item URL. Populated whenever the provider has data for the entity.
+   * Completed eBay sales, newest first: title, the price the buyer actually paid, sale date, units sold where reported, shipping, format, and item URL. Populated whenever the provider has data for the entity.
    */
   items: EbayAcceptedOffersItem[];
 }

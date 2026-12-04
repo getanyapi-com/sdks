@@ -201,7 +201,7 @@ class EbayAcceptedOffersData(BaseModel):
         description="True when another results page exists. A page can be short or empty while this is still true, because sales without a title or image and sales outside minPrice or maxPrice are left out; request page + 1 with the same inputs to continue. Paging needs a limit of at least 10, so with a smaller limit treat hasMore as a hint to search again with a larger limit.",
     )
     items: list[EbayAcceptedOffersItem] = Field(
-        description="Completed eBay sales, newest first: title, the price the buyer actually paid, sale date, units sold, shipping, format, and item URL. Populated whenever the provider has data for the entity."
+        description="Completed eBay sales, newest first: title, the price the buyer actually paid, sale date, units sold where reported, shipping, format, and item URL. Populated whenever the provider has data for the entity."
     )
 
 
@@ -247,7 +247,7 @@ class EbayAcceptedOffersItem(BaseModel):
     sold_price: float | None = Field(
         default=None,
         alias="soldPrice",
-        description="Price the buyer actually paid, in USD. On a Best Offer sale this is the accepted offer where available; when a listing sold more than one unit it is the average per unit (see unitsSold and totalSales).",
+        description="Price the buyer actually paid, in USD. On a Best Offer sale this is the accepted offer where available; when a listing sold more than one unit it is the average per unit (see unitsSold and totalSales, where reported).",
     )
     sold_utc: float | None = Field(
         default=None,
@@ -257,13 +257,15 @@ class EbayAcceptedOffersItem(BaseModel):
     title: str = Field(
         description="Listing title as it appeared on eBay. Populated whenever the provider has data for the entity."
     )
-    total_sales: float = Field(
+    total_sales: float | None = Field(
+        default=None,
         alias="totalSales",
-        description="Total paid across all units sold, in USD, as the listing reported it. soldPrice is this total divided by unitsSold, rounded, so their product can differ slightly.",
+        description="Total paid across all units sold, in USD, as the listing reported it. soldPrice is this total divided by unitsSold, rounded, so their product can differ slightly. Absent when eBay did not report it for this sale.",
     )
-    units_sold: int = Field(
+    units_sold: int | None = Field(
+        default=None,
         alias="unitsSold",
-        description="Units sold in this sale; above 1 for a multi-unit listing.",
+        description="Units sold in this sale; above 1 for a multi-unit listing. Absent when eBay did not report it for this sale.",
     )
     url: str = Field(
         description="Canonical listing URL. Populated whenever the provider has data for the entity."

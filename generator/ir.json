@@ -26675,7 +26675,7 @@
             },
             "items": {
               "kind": "array",
-              "description": "Completed eBay sales, newest first: title, the price the buyer actually paid, sale date, units sold, shipping, format, and item URL. Populated whenever the provider has data for the entity.",
+              "description": "Completed eBay sales, newest first: title, the price the buyer actually paid, sale date, units sold where reported, shipping, format, and item URL. Populated whenever the provider has data for the entity.",
               "items": {
                 "kind": "object",
                 "properties": {
@@ -26735,7 +26735,7 @@
                   },
                   "soldPrice": {
                     "kind": "number",
-                    "description": "Price the buyer actually paid, in USD. On a Best Offer sale this is the accepted offer where available; when a listing sold more than one unit it is the average per unit (see unitsSold and totalSales).",
+                    "description": "Price the buyer actually paid, in USD. On a Best Offer sale this is the accepted offer where available; when a listing sold more than one unit it is the average per unit (see unitsSold and totalSales, where reported).",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -26756,14 +26756,14 @@
                   },
                   "totalSales": {
                     "kind": "number",
-                    "description": "Total paid across all units sold, in USD, as the listing reported it. soldPrice is this total divided by unitsSold, rounded, so their product can differ slightly.",
+                    "description": "Total paid across all units sold, in USD, as the listing reported it. soldPrice is this total divided by unitsSold, rounded, so their product can differ slightly. Absent when eBay did not report it for this sale.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
                   },
                   "unitsSold": {
                     "kind": "integer",
-                    "description": "Units sold in this sale; above 1 for a multi-unit listing.",
+                    "description": "Units sold in this sale; above 1 for a multi-unit listing. Absent when eBay did not report it for this sale.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -26780,9 +26780,7 @@
                   "itemId",
                   "title",
                   "url",
-                  "image",
-                  "unitsSold",
-                  "totalSales"
+                  "image"
                 ],
                 "open": true,
                 "mustPopulate": [
