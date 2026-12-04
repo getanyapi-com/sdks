@@ -508,8 +508,6 @@ export class TargetNamespace {
    *
    * Fetch a Target.com product by URL and get title, price, brand, rating, description, and images in one normalized response.
    *
-   * Price: $0.00085 per request.
-   *
    * @example
    * const res = await client.target.product({ url: "https://www.target.com/p/mr-coffee-12c-programmable-drip-coffee-maker-stainless-steel-finish/-/A-91863920" });
    */
@@ -525,8 +523,6 @@ export class TargetNamespace {
    *
    * Pull a page of 10 customer reviews for any Target.com product by URL, newest first or by helpfulness or rating: rating, title, text, date, reviewer, and verified-purchase badge.
    *
-   * Price: $0.00085 per request.
-   *
    * @example
    * const res = await client.target.reviews({ url: "https://www.target.com/p/mr-coffee-12c-programmable-drip-coffee-maker-stainless-steel-finish/-/A-91863920" });
    */
@@ -541,8 +537,6 @@ export class TargetNamespace {
    * Target Search
    *
    * Search Target.com by keyword with optional sort, price-range, and page filters and get title, price, rating, and brand for each product in one normalized response.
-   *
-   * Price: $0.00085 per request.
    *
    * @example
    * const res = await client.target.search({ query: "coffee maker" });

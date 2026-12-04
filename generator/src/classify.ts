@@ -52,26 +52,6 @@ function classifySku(
     state.changed.push(item("metadata", slug, "category updated"));
   }
 
-  const pricingKeys = [
-    "priceUsd",
-    "baseUsd",
-    "perItemUsd",
-    "perItemUnit",
-  ] as const;
-  if (
-    pricingKeys.some((key) => !same(before.pricing[key], after.pricing[key]))
-  ) {
-    state.changed.push(item("pricing", slug, "pricing documentation updated"));
-  }
-  unknownChanges(
-    before.pricing,
-    after.pricing,
-    pricingKeys,
-    slug,
-    "pricing",
-    state,
-  );
-
   const pathFields = ["platform", "action"] as const;
   for (const key of pathFields) {
     if (!same(before[key], after[key])) {
@@ -129,7 +109,6 @@ function classifySku(
       "name",
       "category",
       "description",
-      "pricing",
       "tsNamespace",
       "tsMethod",
       "tsIterMethod",
@@ -274,9 +253,7 @@ export function classifyIr(
   const explained =
     state.added.length > 0 ||
     state.breaking.length > 0 ||
-    state.changed.some(
-      (change) => change.kind === "documentation" || change.kind === "pricing",
-    );
+    state.changed.some((change) => change.kind === "documentation");
   for (const [language, changed] of [
     ["TypeScript", files.typescriptChanged],
     ["Python", files.pythonChanged],

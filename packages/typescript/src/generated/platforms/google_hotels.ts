@@ -766,8 +766,6 @@ export class GoogleHotelsNamespace {
    *
    * Get one hotel from Google Hotels by its property ID: address, phone, website, rating, nightly price, prices from each booking site, amenities and check-in times as normalized JSON.
    *
-   * Price: $0.0015 per request.
-   *
    * @example
    * const res = await client.googleHotels.details({ checkIn: "2027-01-03", checkOut: "2027-01-05", country: "us", propertyToken: "ChcImaG28Zbom8uuARoKL20vMDNncTd2NBAB" });
    */
@@ -782,8 +780,6 @@ export class GoogleHotelsNamespace {
    * Google Hotels Search
    *
    * Search Google Hotels by destination and dates and get hotels with their Google property ID, nightly price, rating, review count, coordinates, star class and photos as normalized JSON.
-   *
-   * Price: $0.0015 per request.
    *
    * @example
    * const res = await client.googleHotels.search({ checkIn: "2027-01-03", checkOut: "2027-01-05", country: "us", query: "hotels near times square new york" });

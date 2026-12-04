@@ -157,39 +157,3 @@ export function claimTypeName(
     if (owner === shape) return { name, fresh: false };
   }
 }
-
-/**
- * Format a USD amount for a doc comment: a fixed-decimal string with trailing zeros
- * trimmed, so a sub-1e-6 price never renders in exponential form (`String(1e-7)` would be
- * "1e-7"). Whole numbers keep no decimal point. See SPEC S1 (LOW formatter).
- */
-export function formatUsd(amount: number): string {
-  if (!Number.isFinite(amount)) return "0";
-  // 8 decimals covers the smallest per-request/per-item prices in the catalog; trim the
-  // trailing zeros (and a bare trailing dot) so "0.01625" stays clean and "0" has no dot.
-  let s = amount.toFixed(8);
-  if (s.includes(".")) {
-    s = s.replace(/0+$/, "").replace(/\.$/, "");
-  }
-  return s;
-}
-
-/**
- * The single "Price:" doc line shared by BOTH emitters (SPEC S1). Flat offers name their
- * request maximum. Linear offers preserve every part of the pricing.from runtime offer:
- * base, per-unit amount, explicit billable unit, and maximum.
- */
-export function priceLine(pricing: {
-  priceUsd: number;
-  baseUsd: number | null;
-  perItemUsd: number | null;
-  perItemUnit: string | null;
-}): string {
-  const { priceUsd, baseUsd, perItemUsd, perItemUnit } = pricing;
-  if (baseUsd !== null && perItemUsd !== null && perItemUnit !== null) {
-    return `Price: $${formatUsd(baseUsd)} per request plus $${formatUsd(
-      perItemUsd,
-    )} per ${perItemUnit} (maximum $${formatUsd(priceUsd)}).`;
-  }
-  return `Price: $${formatUsd(priceUsd)} per request.`;
-}

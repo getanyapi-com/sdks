@@ -1653,8 +1653,6 @@ export class GithubNamespace {
    *
    * List the comments on a GitHub issue or pull request by its URL, oldest first, with each commenter's login, their relationship to the repository, reactions and the comment text.
    *
-   * Price: $0.0012 per request.
-   *
    * @example
    * const res = await client.github.issueComments({ url: "https://github.com/openai/whisper/pull/1838", limit: 10 });
    */
@@ -1693,8 +1691,6 @@ export class GithubNamespace {
    *
    * Fetch a GitHub repository's metadata by URL (stars, forks, language, topics, license, and timestamps).
    *
-   * Price: $0.0012 per request.
-   *
    * @example
    * const res = await client.github.repository({ url: "https://github.com/facebook/react" });
    */
@@ -1709,8 +1705,6 @@ export class GithubNamespace {
    * GitHub Repository Contributors
    *
    * List the people who have committed to a GitHub repository by repository URL, ordered by number of commits, with each contributor's login, profile URL and commit count. Look each one up with github.user for their profile, website and socials.
-   *
-   * Price: $0.0012 per request.
    *
    * @example
    * const res = await client.github.repositoryContributors({ url: "https://github.com/openai/whisper", limit: 10 });
@@ -1727,8 +1721,6 @@ export class GithubNamespace {
    *
    * List the forks of a GitHub repository by repository URL, with each fork's owner, description, stars, language and last push. Sort by newest, oldest or most starred.
    *
-   * Price: $0.0012 per request.
-   *
    * @example
    * const res = await client.github.repositoryForks({ url: "https://github.com/openai/whisper" });
    */
@@ -1743,8 +1735,6 @@ export class GithubNamespace {
    * GitHub Repository Issues
    *
    * List a GitHub repository's issues and pull requests by repository URL (GitHub lists pull requests as issues), with each one's author, state, labels, counts and body. Filter by state, sort and update date.
-   *
-   * Price: $0.0012 per request.
    *
    * @example
    * const res = await client.github.repositoryIssues({ url: "https://github.com/openai/whisper" });
@@ -1761,8 +1751,6 @@ export class GithubNamespace {
    *
    * Get a GitHub repository's README by repository URL, as the Markdown text the maintainers wrote, with its file name, path and size. Use it to learn what a project does, which models and tools it uses, and how to reach its authors.
    *
-   * Price: $0.0012 per request.
-   *
    * @example
    * const res = await client.github.repositoryReadme({ url: "https://github.com/openai/whisper" });
    */
@@ -1777,8 +1765,6 @@ export class GithubNamespace {
    * GitHub Issue and PR Search
    *
    * Search issues and pull requests across GitHub with GitHub's own search syntax (repo:, is:pr, is:issue, author:, label:, created:...), with each result's author, state, labels, counts and body. Use it to find who opens issues and pull requests on a repository.
-   *
-   * Price: $0.0024 per request.
    *
    * @example
    * const res = await client.github.searchIssues({ query: "repo:openai/whisper is:pr" });
@@ -1795,8 +1781,6 @@ export class GithubNamespace {
    *
    * List trending GitHub developers (rank, username, name, avatar, and their most popular repository), optionally filtered by programming language and time range.
    *
-   * Price: $0.0012 per request.
-   *
    * @example
    * const res = await client.github.trendingDevelopers({ language: "go", since: "weekly" });
    */
@@ -1811,8 +1795,6 @@ export class GithubNamespace {
    * GitHub Trending Repositories
    *
    * List GitHub Trending repositories (rank, stars, stars gained today, language, and description), filterable by language and time window.
-   *
-   * Price: $0.0012 per request.
    *
    * @example
    * const res = await client.github.trendingRepositories({ language: "python", since: "daily" });
@@ -1829,8 +1811,6 @@ export class GithubNamespace {
    *
    * Fetch a GitHub user's public profile by handle (name, bio, company, location, followers, and repo counts).
    *
-   * Price: $0.0012 per request.
-   *
    * @example
    * const res = await client.github.user({ handle: "torvalds" });
    */
@@ -1845,8 +1825,6 @@ export class GithubNamespace {
    * GitHub User Activity
    *
    * List a GitHub user's public contribution activity by handle (grouped monthly summaries of commits, pull requests, and issues with repository links) for a given year.
-   *
-   * Price: $0.0012 per request.
    *
    * @example
    * const res = await client.github.userActivity({ handle: "kentcdodds" });
@@ -1886,8 +1864,6 @@ export class GithubNamespace {
    *
    * Fetch a GitHub user's contribution graph for a year (total contributions plus per-day counts and heatmap intensity).
    *
-   * Price: $0.0012 per request.
-   *
    * @example
    * const res = await client.github.userContributions({ handle: "torvalds", year: 2024 });
    */
@@ -1902,8 +1878,6 @@ export class GithubNamespace {
    * GitHub User Followers
    *
    * List a GitHub user's followers by handle (each follower's login, type, avatar, and profile URL) with pagination.
-   *
-   * Price: $0.0012 per request.
    *
    * @example
    * const res = await client.github.userFollowers({ handle: "torvalds" });
@@ -1946,8 +1920,6 @@ export class GithubNamespace {
    *
    * List the GitHub users a given user follows by handle (each account's login, type, avatar, and profile URL) with pagination.
    *
-   * Price: $0.0012 per request.
-   *
    * @example
    * const res = await client.github.userFollowing({ handle: "kentcdodds" });
    */
@@ -1989,8 +1961,6 @@ export class GithubNamespace {
    *
    * List a GitHub user's public pull requests by handle (title, repository, state, creation date, and URL) with optional date filtering and pagination.
    *
-   * Price: $0.0012 per request.
-   *
    * @example
    * const res = await client.github.userPullRequests({ handle: "torvalds" });
    */
@@ -2031,8 +2001,6 @@ export class GithubNamespace {
    * GitHub User Repositories
    *
    * List a GitHub user's public repositories (name, description, language, stars, and forks) with sorting and cursor pagination.
-   *
-   * Price: $0.0012 per request.
    *
    * @example
    * const res = await client.github.userRepositories({ handle: "torvalds" });

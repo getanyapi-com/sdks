@@ -1,6 +1,6 @@
 // Synthetic IR builders for emitter tests. These exercise naming / typing edge cases that
 // the 3-SKU sample does not cover (keyword collisions, functional TypedDict, google_ads
-// namespace, per-item + null pricing, paginated-without-itemsField, node nullability).
+// namespace, paginated-without-itemsField, node nullability).
 
 import type { IR, SchemaNode, SkuEntry } from "../src/py-ir.js";
 
@@ -39,12 +39,6 @@ export function sku(partial: Partial<SkuEntry> & Pick<SkuEntry, "slug">): SkuEnt
     name: partial.name ?? "Test SKU",
     category: partial.category ?? "",
     description: partial.description ?? "A test SKU.",
-    pricing: partial.pricing ?? {
-      priceUsd: 0.001,
-      baseUsd: null,
-      perItemUsd: null,
-      perItemUnit: null,
-    },
     tsNamespace: partial.tsNamespace ?? platform!,
     tsMethod: partial.tsMethod ?? action!,
     tsIterMethod: partial.tsIterMethod ?? null,

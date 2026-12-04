@@ -401,8 +401,6 @@ export class TelegramNamespace {
    *
    * Get a public Telegram channel by username: name, bio, photo, verified badge, exact subscriber count, and how many photos, videos, files and links it has posted.
    *
-   * Price: $0.0011 per request.
-   *
    * @example
    * const res = await client.telegram.channel({ handle: "telegram" });
    */
@@ -417,8 +415,6 @@ export class TelegramNamespace {
    * Telegram Channel Posts
    *
    * Get a public Telegram channel's posts by username, about 20 per page with a cursor for older pages: text, posting time, views, photo and video links, and reactions.
-   *
-   * Price: $0.0011 per request.
    *
    * @example
    * const res = await client.telegram.channelPosts({ handle: "telegram" });
@@ -457,8 +453,6 @@ export class TelegramNamespace {
    * Telegram Post
    *
    * Get one public Telegram channel post by its t.me link: text, posting time, views, photo and video links, and reactions.
-   *
-   * Price: $0.0011 per request.
    *
    * @example
    * const res = await client.telegram.post({ url: "https://t.me/telegram/460" });

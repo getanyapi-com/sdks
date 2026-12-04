@@ -165,8 +165,6 @@ export class EmailNamespace {
    *
    * Find a person's work email address from their name and company domain.
    *
-   * Price: $0.0308 per request.
-   *
    * @example
    * const res = await client.email.find({ person: { domain: "google.com", firstName: "Damien", surname: "Neil" } });
    */
@@ -181,8 +179,6 @@ export class EmailNamespace {
    * Email Verifier
    *
    * Verify an email address for deliverability: a status verdict (good, risky, or bad) with domain, mailbox, catch-all, disposable, and role signals plus a confidence score. Malformed addresses are rejected by the input schema with no charge; every syntactically valid address returns a billed verdict, including undeliverable ones.
-   *
-   * Price: $0.0066 per request.
    *
    * @example
    * const res = await client.email.verify({ email: "patrick@stripe.com" });

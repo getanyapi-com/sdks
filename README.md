@@ -111,12 +111,11 @@ openapi.json + catalog.json   (committed upstream snapshots)
   packages/*/src/generated/**   +   generator/fixtures.json
 ```
 
-The emitters read ONLY `ir.json`, never the raw OpenAPI. During generation, snapshot pricing
-is checked for the fields required to document generated methods and every USD amount must be
-finite and non-negative rather than silently becoming zero. This build-time snapshot check is
-separate from the handwritten tolerant discovery readers. An operation OpenAPI marks
-`x-anyapi-availability: "staged"` is not customer-callable and gets no generated method; every
-other operation without a complete discovery price fails generation (SPEC 1.2).
+The emitters read ONLY `ir.json`, never the raw OpenAPI. The committed snapshots and the IR
+carry no customer price: AnyAPI's production database owns prices and changes them without a
+deploy, so callers read them from live discovery through the handwritten readers. An operation
+OpenAPI marks `x-anyapi-availability: "staged"` is not customer-callable and gets no generated
+method; every other operation without a discovery row fails generation (SPEC 1.2).
 `pnpm generate` runs the whole
 pipeline; `pnpm generate:check` regenerates in memory and byte-compares against the
 committed output (the CI drift gate). Two runs on the same snapshots are byte-identical.

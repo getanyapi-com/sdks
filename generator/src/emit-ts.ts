@@ -27,7 +27,6 @@ import {
   normalizeDashes,
   objectKey,
   pascalCase,
-  priceLine,
   titleCase,
   type TypeNameClaims,
 } from "./emit-shared.js";
@@ -362,11 +361,10 @@ function emitSkuTypes(sku: SkuEntry): string {
 
 /** Build the TSDoc for a generated namespace method (SPEC 2.4). */
 function methodDoc(sku: SkuEntry): string {
-  const lines: string[] = [sku.name, ""];
+  const lines: string[] = [sku.name];
   if (sku.description) {
-    lines.push(normalizeDashes(sku.description), "");
+    lines.push("", normalizeDashes(sku.description));
   }
-  lines.push(priceLine(sku.pricing));
   const example = exampleCall(sku);
   if (example) {
     lines.push("", "@example", example);

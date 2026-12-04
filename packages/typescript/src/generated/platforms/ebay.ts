@@ -962,8 +962,6 @@ export class EbayNamespace {
    *
    * Retrieve completed eBay sales for any keyword with the price the buyer actually paid, including accepted Best Offer amounts where available, plus the sale date, units sold, shipping, and format. History is available back to December 2023. Auctions are never Best Offers, so look at fixed-price sales. Results come back newest first, so with a small limit the sales can cover only the last few days of a date window; raise limit (up to 240) or walk pages to cover more of it. To page, send page 2, 3 and so on while hasMore is true, keeping query, dates, filters and limit the same; paging needs a limit of at least 10.
    *
-   * Price: $0.003 per request.
-   *
    * @example
    * const res = await client.ebay.acceptedOffers({ query: "Gibson Les Paul Standard 60s", condition: "used", limit: 10 });
    */
@@ -978,8 +976,6 @@ export class EbayNamespace {
    * eBay Product
    *
    * Fetch one eBay listing by URL and get the full offer record: price, condition, shipping, item location, seller feedback, quantity, watchers, and live auction state (bid count and end time).
-   *
-   * Price: $0.0012 per request.
    *
    * @example
    * const res = await client.ebay.product({ url: "https://www.ebay.com/itm/133576802017" });
@@ -996,8 +992,6 @@ export class EbayNamespace {
    *
    * Fetch one eBay listing by URL with the complete item-specifics table the seller filled in (MPN, model, capacity, compatibility and every other per-category attribute), the seller's full description, every listing image, and the seller's feedback record.
    *
-   * Price: $0.0012 per request.
-   *
    * @example
    * const res = await client.ebay.productFull({ url: "https://www.ebay.com/itm/133576802017" });
    */
@@ -1012,8 +1006,6 @@ export class EbayNamespace {
    * eBay Search
    *
    * Search eBay active listings by keyword with optional price-range, item-condition, listing-type, and sort filters and get title, price, condition, shipping, and seller in one normalized response.
-   *
-   * Price: $0.0012 per request.
    *
    * @example
    * const res = await client.ebay.search({ query: "nintendo switch", limit: 3, sort: "price_low" });
@@ -1030,8 +1022,6 @@ export class EbayNamespace {
    *
    * Retrieve recently sold eBay listings for any keyword with optional price-range, condition, category, sold-date, and sort filters, page by page (sold price, sale date, condition, seller, item details); ideal for pricing research.
    *
-   * Price: $0.003 per request.
-   *
    * @example
    * const res = await client.ebay.soldListings({ query: "iphone 13 pro", sort: "ended_recently" });
    */
@@ -1046,8 +1036,6 @@ export class EbayNamespace {
    * eBay Sold Listings (Basic)
    *
    * Retrieve recently sold eBay listings for any keyword with the sold price, sale date, condition, format, bids, and whether a Best Offer was accepted, without seller details; the lighter sibling of eBay Sold Listings for price comps.
-   *
-   * Price: $0.003 per request.
    *
    * @example
    * const res = await client.ebay.soldListingsThin({ query: "iphone 13 pro", limit: 10, sort: "ended_recently" });

@@ -622,8 +622,6 @@ export class MercariNamespace {
    *
    * Get one Mercari US or Japan listing by item id or URL: title, description, price, original price, status, condition, brand, category, size, photos, shipping terms (who pays, method, ships-from region, handling days), whether offers are accepted, likes, seller name, rating, listing count and join date, when it was listed, and for a sold US item when it sold. For a sold item the price is the final sale price after any accepted offer.
    *
-   * Price: $0.0012 per request.
-   *
    * @example
    * const res = await client.mercari.product({ itemId: "m73121443159" });
    */
@@ -638,8 +636,6 @@ export class MercariNamespace {
    * Mercari Search
    *
    * Search active Mercari US or Japan listings for sale by keyword with optional price-range, condition, category, brand, and sort filters, page by page, with the total result count (price, original price, condition, brand, category path, size, seller, image; who pays shipping in Japan). The price excludes buyer fees, and whether shipping is included depends on the listing's shipping terms.
-   *
-   * Price: $0.0012 per request.
    *
    * @example
    * const res = await client.mercari.search({ query: "nike air jordan 1" });
@@ -675,8 +671,6 @@ export class MercariNamespace {
    * Mercari Sold Listings
    *
    * Search Mercari US or Japan sold listings by keyword with optional price-range, condition, category, brand, and sort filters, page by page, with the total result count; ideal for resale pricing research. The sold price is the final price after any accepted offer; it does not include buyer fees, and whether shipping is included depends on the listing's shipping terms. Rows carry no sale date: call mercari.product for soldUtc (US only).
-   *
-   * Price: $0.0012 per request.
    *
    * @example
    * const res = await client.mercari.soldListings({ query: "nike air jordan 1" });

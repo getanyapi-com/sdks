@@ -313,8 +313,6 @@ export class SimilarwebNamespace {
    *
    * Get the Similarweb traffic overview for any website: estimated monthly visits and a three-month history, global, country, and category rank, bounce rate, pages per visit, visit duration, traffic sources including AI chatbots, top countries, and top search keywords - as normalized JSON.
    *
-   * Price: $0.00081 per request.
-   *
    * @example
    * const res = await client.similarweb.overview({ domain: "stripe.com" });
    */
@@ -329,8 +327,6 @@ export class SimilarwebNamespace {
    * Similarweb Similar Sites
    *
    * Find the websites Similarweb ranks as most similar to any website: up to 20 competitor and alternative sites in similarity order, each with its similarity score, category, top-country rank, estimated monthly visits, and description - as normalized JSON.
-   *
-   * Price: $0 per request plus $0.00083 per result (maximum $0.00083).
    *
    * @example
    * const res = await client.similarweb.similarSites({ domain: "stripe.com" });

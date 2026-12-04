@@ -116,11 +116,10 @@ describe("classifyIr release states", () => {
     );
   });
 
-  it("allows documentation and pricing-only patch changes", () => {
+  it("allows documentation-only patch changes", () => {
     const result = classifyMutation(
       (next) => {
         next.description = "Updated documentation.";
-        next.pricing.priceUsd = 0.02;
         field(next, "product").description = "Product identifier.";
       },
       fileChanges({
@@ -131,7 +130,7 @@ describe("classifyIr release states", () => {
     );
     expect(result.bump).toBe("patch");
     expect(result.changed.map((change) => change.kind)).toEqual(
-      expect.arrayContaining(["documentation", "pricing"]),
+      expect.arrayContaining(["documentation"]),
     );
   });
 

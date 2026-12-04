@@ -1621,8 +1621,6 @@ export class GoogleNamespace {
    *
    * Ask Google AI Mode a prompt and receive the cited answer it generates. AI Mode composes the answer at search time, so repeat calls on one prompt can differ in wording and in which sources are cited.
    *
-   * Price: $0.002 per request.
-   *
    * @example
    * const res = await client.google.aiMode({ prompt: "What is AnyAPI at getanyapi.com, and what does it offer?" });
    */
@@ -1637,8 +1635,6 @@ export class GoogleNamespace {
    * Google AI Overview
    *
    * Ask Google Search a prompt and receive the AI Overview it generated for that scrape, with every source Google listed. Google regenerates the overview per search, so the same prompt can return different wording and a different source list.
-   *
-   * Price: $0.0015 per request.
    *
    * @example
    * const res = await client.google.aiOverview({ prompt: "How does photosynthesis work?" });
@@ -1655,8 +1651,6 @@ export class GoogleNamespace {
    *
    * Ask Google Search a prompt and receive the AI Overview as a searcher first sees it, before selecting Show more: the opening text and the sources linked inside it. When Google shows the whole overview without a Show more button, that is what you receive. For the complete expanded overview with every source Google listed, use google.ai_overview.
    *
-   * Price: $0.0007 per request.
-   *
    * @example
    * const res = await client.google.aiOverviewPreview({ prompt: "How does photosynthesis work?" });
    */
@@ -1671,8 +1665,6 @@ export class GoogleNamespace {
    * Google Autocomplete
    *
    * Get Google search autocomplete suggestions for a partial query (keyword ideas).
-   *
-   * Price: $0.00085 per request.
    *
    * @example
    * const res = await client.google.autocomplete({ query: "best coff" });
@@ -1689,8 +1681,6 @@ export class GoogleNamespace {
    *
    * Run a Google Images search and get structured results: image URLs, dimensions, titles, and source pages.
    *
-   * Price: $0.00085 per request.
-   *
    * @example
    * const res = await client.google.images({ query: "golden retriever", gl: "us", hl: "en", limit: 5 });
    */
@@ -1706,8 +1696,6 @@ export class GoogleNamespace {
    *
    * Fetch one Google Jobs listing by the listingToken that google.jobs returns: title, company, location, the site it was found on, the full description, apply links on every board that carries it, the posting details Google shows (posted, pay, job type, benefits), and the employer's ratings on review sites such as Glassdoor and Indeed when Google shows them.
    *
-   * Price: $0.00085 per request.
-   *
    * @example
    * const res = await client.google.job({ listingToken: "gcb1.eyJ2IjoxLCJvcCI6Imdvb2dsZV9qb2JzX2xpc3RpbmciLCJzY29wZSI6InctN2lTM2lzV09LSUhqZTMwaVR5NkEiLCJxIjoicmVnaXN0ZXJlZCBudXJzZSIsImZjIjoiRXN3QkNvd0JRVXBwVkRSMFRGVnBlamxoVFdaQ2FVZHpiMWh4Y0cxVE1TMDBlV2c1UWxWSFZpMWpjelpYVmtOaFpUSjBXbmRQT0ZCQ01VWXlURFl5TWs0NFgyOVFTM1pEVjFSaU5VRkZhR1JzYTBGTU1IUnRPR0Z2V1ZaemFGUk5XRlJRVTFSU2JETkZSaTFOVUV4eVkwcDJTbGd0YkZWUlZXTktjMHhMYjBWdWFHWjFPRFpZUldoUFFtVnlaRk5tYlhVU0YzbHNYMU5oZEdvM1FYRmhjbWt0WjFBME9UTlJMVkZ6R2lKQlJITnlPV1pVV2pGS05XbENSMnRyUTJkelNqbGhkelpIVnkxT1RscE1NbU5CIiwiZWkiOiJ5bF9TYXRqN0FxYXJpLWdQNDkzUS1RcyIsImlkIjoiMFRHZ0p6WW1XT0drWFZCR0FBQUFBQT09IiwidmVkIjoiMmFoVUtFd2pZaUlQeGlMLVhBeFdtMVFJSEhlTXVOTDhRcDR3Q2VnUUlKUkFCIn0" });
    */
@@ -1722,8 +1710,6 @@ export class GoogleNamespace {
    * Google Jobs
    *
    * Search Google Jobs, the job listings Google gathers from LinkedIn, Indeed, ZipRecruiter, company career sites and other boards, and get about 10 listings per call: title, company, location, the site it was found on, the full description, apply links on every board that carries it, and the posting details Google shows (posted, pay, job type, benefits). Each listing carries a listingToken you can pass to google.job for employer ratings. Send nextCursor back as cursor to walk further pages.
-   *
-   * Price: $0.00085 per request.
    *
    * @example
    * const res = await client.google.jobs({ query: "registered nurse", gl: "us", hl: "en", location: "Chicago, IL" });
@@ -1760,8 +1746,6 @@ export class GoogleNamespace {
    *
    * Reverse image search: find web pages and visual matches for an image URL.
    *
-   * Price: $0.00085 per request.
-   *
    * @example
    * const res = await client.google.lens({ url: "https://i.imgur.com/HBrB8p0.png" });
    */
@@ -1776,8 +1760,6 @@ export class GoogleNamespace {
    * Google Local Services
    *
    * Find the businesses Google lists in Local Services ads for a service in a US city (plumbers, electricians, cleaners...): up to 20 per request, each with phone, star rating, review count, category, service area and Google profile link.
-   *
-   * Price: $0.00085 per request.
    *
    * @example
    * const res = await client.google.localServices({ location: "Denver, CO", query: "plumber", limit: 5 });
@@ -1794,8 +1776,6 @@ export class GoogleNamespace {
    *
    * Search Google News by keyword and get fresh articles (headlines, sources, links, and publish times) as clean JSON.
    *
-   * Price: $0.00074 per request.
-   *
    * @example
    * const res = await client.google.news({ query: "openai", gl: "us", hl: "en" });
    */
@@ -1810,8 +1790,6 @@ export class GoogleNamespace {
    * Google Patents
    *
    * Search Google Patents with title, patent number, inventor, assignee, key dates, and PDF link.
-   *
-   * Price: $0.00085 per request.
    *
    * @example
    * const res = await client.google.patents({ query: "wireless charging" });
@@ -1828,8 +1806,6 @@ export class GoogleNamespace {
    *
    * Turn Google redirect links (google.com/goto?url=...) into the destination URLs they point to. Google search, video, jobs and AI Overview results carry such a link in place of the destination when Google withholds it. Send up to 100 links in one call and get each one back in the order sent, with its destination, or resolved false when Google would not reveal it. One price per call whatever the number of links; a call usually answers in under 30 seconds and can take about a minute.
    *
-   * Price: $0.0005 per request.
-   *
    * @example
    * const res = await client.google.resolveLinks({ urls: ["https://www.google.com/goto?url=CAESXAHEIkXX-k1JDF6Qm-ZU80RgctK1e1kdU0lHAgJ3GmEYXJNuaDgsSFU8mZVr16FAhiZU72RhtPVNfgRmzgSrpkhv_3XB4FyHiTxWRGeAJxe08-tV3aHUReJ4kC6m", "https://www.google.com/goto?url=CAESWwHEIkXXUR3b8PmwqSp-vpUo7COcGYqs-lcvqN4jG_We2j1tLsoCdGeHmqS3QgYaD-ZgCuRLp_DiuWLobg_oiXpEk7o6rEZVKMB7sLza0I6uWpYgj3_rJwO5POs"] });
    */
@@ -1845,8 +1821,6 @@ export class GoogleNamespace {
    *
    * Search Google Scholar for academic papers with title, authors, citation count, and PDF link.
    *
-   * Price: $0.00085 per request.
-   *
    * @example
    * const res = await client.google.scholar({ query: "attention is all you need" });
    */
@@ -1861,8 +1835,6 @@ export class GoogleNamespace {
    * Google Search
    *
    * Run a Google web search and get the organic results (title, link, snippet, position) as clean JSON. Returns about 10 results per call - Google stopped honoring bulk result counts in September 2025, so a limit above 10 is accepted but returns no more than a page. Send page 2, 3, ... to walk further, or use google.search_100 for up to 100 ranked results in one call, which is normally cheaper past roughly 20 results.
-   *
-   * Price: $0.00044 per request.
    *
    * @example
    * const res = await client.google.search({ query: "best coffee maker", gl: "us", hl: "en", limit: 10 });
@@ -1899,8 +1871,6 @@ export class GoogleNamespace {
    *
    * Run a Google web search and get up to 100 ranked organic results in one call, with true absolute positions rather than per-page numbering. One charge per call whatever the depth, which normally makes it cheaper than paging google.search past roughly 20 results; when the backup source has to answer, the call costs more. It reads ten pages of Google to build the list, so a call can take up to about five minutes - use google.search when you want the first page back in a second.
    *
-   * Price: $0.0018 per request.
-   *
    * @example
    * const res = await client.google.search100({ query: "best crm software", gl: "us", hl: "en" });
    */
@@ -1915,8 +1885,6 @@ export class GoogleNamespace {
    * Google Trends
    *
    * Google Trends interest over time for up to 5 search terms compared on one 0-100 scale, where 100 is the peak search interest of any term in the window. Returns one series per term, in the order you sent them, with a value for every time bucket. Choose the country or region with geo (worldwide when omitted) and the window with timeframe (the past 12 months when omitted); both are echoed in the response. Interest over time only, not related queries or regions.
-   *
-   * Price: $0.002 per request.
    *
    * @example
    * const res = await client.google.trends({ keywords: ["coffee", "tea"], geo: "US", timeframe: "12m" });
@@ -1933,8 +1901,6 @@ export class GoogleNamespace {
    *
    * Google Trends interest by region for up to 5 search terms: one row per country worldwide, or per state or province inside one country, with each term's value there. One term gives each place a 0-100 interest score; several give the share of searches each term took in that place. Choose the country with geo (worldwide when omitted) and the window with timeframe (the past 12 months when omitted); both are echoed in the response. Places without enough searches are left out. Regions only, not interest over time or cities.
    *
-   * Price: $0.002 per request.
-   *
    * @example
    * const res = await client.google.trendsRegions({ keywords: ["coffee"], geo: "US", timeframe: "12m" });
    */
@@ -1949,8 +1915,6 @@ export class GoogleNamespace {
    * Google Videos
    *
    * Search Google for video results (YouTube and others) with title, link, thumbnail, and source.
-   *
-   * Price: $0.00085 per request.
    *
    * @example
    * const res = await client.google.videos({ query: "lofi hip hop", gl: "us", hl: "en" });

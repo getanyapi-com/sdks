@@ -172,23 +172,3 @@ describe("pagination detection (SPEC 1.4.10)", () => {
     expect(missingInputCursor.pagination.paginated).toBe(false);
   });
 });
-
-describe("pricing modes (SPEC 1.2 notes)", () => {
-  it("extracts fixed and dynamic modes without consulting live SKU examples", () => {
-    const fixed = fixtureSku(ir, "fixture.flat").pricing;
-    expect(fixed).toEqual({
-      priceUsd: 0.00325,
-      baseUsd: null,
-      perItemUsd: null,
-      perItemUnit: null,
-    });
-
-    const dynamic = fixtureSku(ir, "fixture.linear").pricing;
-    expect(dynamic).toEqual({
-      priceUsd: 0.04002,
-      baseUsd: 0.00005,
-      perItemUsd: 0.0008,
-      perItemUnit: "result",
-    });
-  });
-});

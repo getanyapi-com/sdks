@@ -686,8 +686,6 @@ export class PlaystoreNamespace {
    *
    * Get an Android app's Google Play listing by package name, in any store country: title, developer and contact details, rating, ratings count, installs, price, description, screenshots, and more.
    *
-   * Price: $0.00085 per request.
-   *
    * @example
    * const res = await client.playstore.app({ appId: "com.playdigious.deadcells.mobile", country: "us" });
    */
@@ -703,8 +701,6 @@ export class PlaystoreNamespace {
    *
    * Fetch Google Play reviews for any Android app by package name or store URL: ratings, review text, dates, and helpfulness votes.
    *
-   * Price: $0.0009 per request.
-   *
    * @example
    * const res = await client.playstore.reviews({ appId: "com.whatsapp", limit: 3 });
    */
@@ -719,8 +715,6 @@ export class PlaystoreNamespace {
    * Google Play Search
    *
    * Search Google Play for Android apps by keyword, in any store country: package name, title, developer, rating, installs, price, and category for each result.
-   *
-   * Price: $0.00085 per request.
    *
    * @example
    * const res = await client.playstore.search({ query: "budget tracker", country: "us" });

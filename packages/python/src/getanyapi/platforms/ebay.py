@@ -792,8 +792,6 @@ class EbayNamespace:
         hasMore is true, keeping query, dates, filters and limit the same; paging
         needs a limit of at least 10.
 
-        Price: $0.003 per request.
-
         Example:
             res = client.ebay.accepted_offers(condition="used", limit=10, query="Gibson Les Paul Standard 60s")
         """
@@ -813,8 +811,6 @@ class EbayNamespace:
         Fetch one eBay listing by URL and get the full offer record: price,
         condition, shipping, item location, seller feedback, quantity, watchers, and
         live auction state (bid count and end time).
-
-        Price: $0.0012 per request.
 
         Example:
             res = client.ebay.product(url="https://www.ebay.com/itm/133576802017")
@@ -837,8 +833,6 @@ class EbayNamespace:
         per-category attribute), the seller's full description, every listing image,
         and the seller's feedback record.
 
-        Price: $0.0012 per request.
-
         Example:
             res = client.ebay.product_full(url="https://www.ebay.com/itm/133576802017")
         """
@@ -855,8 +849,6 @@ class EbayNamespace:
         Search eBay active listings by keyword with optional price-range,
         item-condition, listing-type, and sort filters and get title, price,
         condition, shipping, and seller in one normalized response.
-
-        Price: $0.0012 per request.
 
         Example:
             res = client.ebay.search(limit=3, query="nintendo switch", sort="price_low")
@@ -879,8 +871,6 @@ class EbayNamespace:
         (sold price, sale date, condition, seller, item details); ideal for pricing
         research.
 
-        Price: $0.003 per request.
-
         Example:
             res = client.ebay.sold_listings(query="iphone 13 pro", sort="ended_recently")
         """
@@ -901,8 +891,6 @@ class EbayNamespace:
         sale date, condition, format, bids, and whether a Best Offer was accepted,
         without seller details; the lighter sibling of eBay Sold Listings for price
         comps.
-
-        Price: $0.003 per request.
 
         Example:
             res = client.ebay.sold_listings_thin(limit=10, query="iphone 13 pro", sort="ended_recently")
@@ -937,8 +925,6 @@ class AsyncEbayNamespace:
         hasMore is true, keeping query, dates, filters and limit the same; paging
         needs a limit of at least 10.
 
-        Price: $0.003 per request.
-
         Example:
             res = client.ebay.accepted_offers(condition="used", limit=10, query="Gibson Les Paul Standard 60s")
         """
@@ -958,8 +944,6 @@ class AsyncEbayNamespace:
         Fetch one eBay listing by URL and get the full offer record: price,
         condition, shipping, item location, seller feedback, quantity, watchers, and
         live auction state (bid count and end time).
-
-        Price: $0.0012 per request.
 
         Example:
             res = client.ebay.product(url="https://www.ebay.com/itm/133576802017")
@@ -982,8 +966,6 @@ class AsyncEbayNamespace:
         per-category attribute), the seller's full description, every listing image,
         and the seller's feedback record.
 
-        Price: $0.0012 per request.
-
         Example:
             res = client.ebay.product_full(url="https://www.ebay.com/itm/133576802017")
         """
@@ -1000,8 +982,6 @@ class AsyncEbayNamespace:
         Search eBay active listings by keyword with optional price-range,
         item-condition, listing-type, and sort filters and get title, price,
         condition, shipping, and seller in one normalized response.
-
-        Price: $0.0012 per request.
 
         Example:
             res = client.ebay.search(limit=3, query="nintendo switch", sort="price_low")
@@ -1024,8 +1004,6 @@ class AsyncEbayNamespace:
         (sold price, sale date, condition, seller, item details); ideal for pricing
         research.
 
-        Price: $0.003 per request.
-
         Example:
             res = client.ebay.sold_listings(query="iphone 13 pro", sort="ended_recently")
         """
@@ -1046,8 +1024,6 @@ class AsyncEbayNamespace:
         sale date, condition, format, bids, and whether a Best Offer was accepted,
         without seller details; the lighter sibling of eBay Sold Listings for price
         comps.
-
-        Price: $0.003 per request.
 
         Example:
             res = client.ebay.sold_listings_thin(limit=10, query="iphone 13 pro", sort="ended_recently")

@@ -3702,8 +3702,6 @@ class PeopleSearchNamespace:
 
         Search professional profiles with account, contact, and saved-list filters.
 
-        Price: $0 per request plus $0.0084 per result (maximum $0.84).
-
         Example:
             res = client.people_search.ai_ark(page=0, size=1)
         """
@@ -3723,8 +3721,6 @@ class PeopleSearchNamespace:
         Search Aviato's people database by name, current title, current employer and
         location, up to 100 people per page for one flat price. Each row carries the
         current role and employer; enrich a row with Person Enrichment - Aviato.
-
-        Price: $0.003 per request.
 
         Example:
             res = client.people_search.aviato(city="Redmond", country="United States", fullName="Satya Nadella", region="Washington")
@@ -3746,8 +3742,6 @@ class PeopleSearchNamespace:
         name, LinkedIn profile, title, department and start and end dates, from a
         domain, a LinkedIn company URL, or an Aviato company id.
 
-        Price: $0.006 per request.
-
         Example:
             res = client.people_search.aviato_company_employees(domain="posthog.com", limit=10)
         """
@@ -3766,8 +3760,6 @@ class PeopleSearchNamespace:
 
         Find up to 100 professional profiles by company domain and title keywords.
 
-        Price: $0.0012 per request plus $0.00144 per result (maximum $0.1452).
-
         Example:
             res = client.people_search.crustdata(companyDomain="posthog.com", limit=1, titleKeywords="engineer")
         """
@@ -3785,8 +3777,6 @@ class PeopleSearchNamespace:
         """People Search - Crustdata v3 (legacy)
 
         Find up to 100 professional profiles by company domain and title keywords.
-
-        Price: $0.144 per request.
 
         Example:
             res = client.people_search.crustdata_v3(companyDomain="posthog.com", limit=1, titleKeywords="engineer")
@@ -3807,8 +3797,6 @@ class PeopleSearchNamespace:
         Prospect FullEnrich's person database by title, seniority, function, skill,
         language and location, plus any current or past employer firmographic. Every
         row carries the person's employer record. Billed per person returned.
-
-        Price: $0 per request plus $0.0252 per result (maximum $2.52).
 
         Example:
             res = client.people_search.fullenrich(currentCompanyDomains=[{"exact_match": True, "value": "stripe.com"}], limit=1)
@@ -3853,8 +3841,6 @@ class PeopleSearchNamespace:
         location, company size, industry and technology. One flat price per page;
         reveal a contact's email and phone with Person Enrichment - Lusha.
 
-        Price: $0.084 per request.
-
         Example:
             res = client.people_search.lusha(filters={"companies": {"include": {"names": ["PostHog"]}}, "contacts": {"include": {"departments": ["Engineering & Technical"]}}}, pages={"page": 0, "size": 10})
         """
@@ -3876,8 +3862,6 @@ class PeopleSearchNamespace:
         flags for contact data; pull the actual email and phone with Person
         Enrichment - People Data Labs. Billed per profile returned.
 
-        Price: $0 per request plus $0.168 per result (maximum $9.912).
-
         Example:
             res = client.people_search.peopledatalabs(limit=1, sql="SELECT * FROM person WHERE job_company_website = 'posthog.com'")
         """
@@ -3897,8 +3881,6 @@ class PeopleSearchNamespace:
         Prospect Prospeo's contact database by job title, department, seniority,
         experience, location and any company firmographic. One flat price per page
         of 25.
-
-        Price: $0.066 per request.
 
         Example:
             res = client.people_search.prospeo(company={"websites": {"include": ["stripe.com"]}}, page=1)
@@ -3921,8 +3903,6 @@ class PeopleSearchNamespace:
         reveal one. Contact values themselves are masked here; use Person Enrichment
         or the QuickEnrich company contacts search to resolve them.
 
-        Price: $0.0005 per request.
-
         Example:
             res = client.people_search.quickenrich(country={"include": ["US"]}, hasEmail=True, title={"include": ["CEO"]})
         """
@@ -3943,8 +3923,6 @@ class PeopleSearchNamespace:
         phone lines where they are held. Returns up to 20 people per page, charged
         per contact returned; a page with no contacts is free. Coverage is strongest
         for small and local businesses.
-
-        Price: $0.0012 per request plus $0.00672 per result (maximum $0.1356).
 
         Example:
             res = client.people_search.quickenrich_company(companyDomain="southmemphisfence.com")
@@ -3971,8 +3949,6 @@ class AsyncPeopleSearchNamespace:
 
         Search professional profiles with account, contact, and saved-list filters.
 
-        Price: $0 per request plus $0.0084 per result (maximum $0.84).
-
         Example:
             res = client.people_search.ai_ark(page=0, size=1)
         """
@@ -3992,8 +3968,6 @@ class AsyncPeopleSearchNamespace:
         Search Aviato's people database by name, current title, current employer and
         location, up to 100 people per page for one flat price. Each row carries the
         current role and employer; enrich a row with Person Enrichment - Aviato.
-
-        Price: $0.003 per request.
 
         Example:
             res = client.people_search.aviato(city="Redmond", country="United States", fullName="Satya Nadella", region="Washington")
@@ -4015,8 +3989,6 @@ class AsyncPeopleSearchNamespace:
         name, LinkedIn profile, title, department and start and end dates, from a
         domain, a LinkedIn company URL, or an Aviato company id.
 
-        Price: $0.006 per request.
-
         Example:
             res = client.people_search.aviato_company_employees(domain="posthog.com", limit=10)
         """
@@ -4035,8 +4007,6 @@ class AsyncPeopleSearchNamespace:
 
         Find up to 100 professional profiles by company domain and title keywords.
 
-        Price: $0.0012 per request plus $0.00144 per result (maximum $0.1452).
-
         Example:
             res = client.people_search.crustdata(companyDomain="posthog.com", limit=1, titleKeywords="engineer")
         """
@@ -4054,8 +4024,6 @@ class AsyncPeopleSearchNamespace:
         """People Search - Crustdata v3 (legacy)
 
         Find up to 100 professional profiles by company domain and title keywords.
-
-        Price: $0.144 per request.
 
         Example:
             res = client.people_search.crustdata_v3(companyDomain="posthog.com", limit=1, titleKeywords="engineer")
@@ -4076,8 +4044,6 @@ class AsyncPeopleSearchNamespace:
         Prospect FullEnrich's person database by title, seniority, function, skill,
         language and location, plus any current or past employer firmographic. Every
         row carries the person's employer record. Billed per person returned.
-
-        Price: $0 per request plus $0.0252 per result (maximum $2.52).
 
         Example:
             res = client.people_search.fullenrich(currentCompanyDomains=[{"exact_match": True, "value": "stripe.com"}], limit=1)
@@ -4122,8 +4088,6 @@ class AsyncPeopleSearchNamespace:
         location, company size, industry and technology. One flat price per page;
         reveal a contact's email and phone with Person Enrichment - Lusha.
 
-        Price: $0.084 per request.
-
         Example:
             res = client.people_search.lusha(filters={"companies": {"include": {"names": ["PostHog"]}}, "contacts": {"include": {"departments": ["Engineering & Technical"]}}}, pages={"page": 0, "size": 10})
         """
@@ -4145,8 +4109,6 @@ class AsyncPeopleSearchNamespace:
         flags for contact data; pull the actual email and phone with Person
         Enrichment - People Data Labs. Billed per profile returned.
 
-        Price: $0 per request plus $0.168 per result (maximum $9.912).
-
         Example:
             res = client.people_search.peopledatalabs(limit=1, sql="SELECT * FROM person WHERE job_company_website = 'posthog.com'")
         """
@@ -4166,8 +4128,6 @@ class AsyncPeopleSearchNamespace:
         Prospect Prospeo's contact database by job title, department, seniority,
         experience, location and any company firmographic. One flat price per page
         of 25.
-
-        Price: $0.066 per request.
 
         Example:
             res = client.people_search.prospeo(company={"websites": {"include": ["stripe.com"]}}, page=1)
@@ -4190,8 +4150,6 @@ class AsyncPeopleSearchNamespace:
         reveal one. Contact values themselves are masked here; use Person Enrichment
         or the QuickEnrich company contacts search to resolve them.
 
-        Price: $0.0005 per request.
-
         Example:
             res = client.people_search.quickenrich(country={"include": ["US"]}, hasEmail=True, title={"include": ["CEO"]})
         """
@@ -4212,8 +4170,6 @@ class AsyncPeopleSearchNamespace:
         phone lines where they are held. Returns up to 20 people per page, charged
         per contact returned; a page with no contacts is free. Coverage is strongest
         for small and local businesses.
-
-        Price: $0.0012 per request plus $0.00672 per result (maximum $0.1356).
 
         Example:
             res = client.people_search.quickenrich_company(companyDomain="southmemphisfence.com")

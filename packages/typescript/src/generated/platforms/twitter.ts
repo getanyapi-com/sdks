@@ -1894,8 +1894,6 @@ export class TwitterNamespace {
    *
    * Get a public X long-form article from its wrapper post URL, including its author, engagement, cover image, and structured content blocks.
    *
-   * Price: $0.00049 per request.
-   *
    * @example
    * const res = await client.twitter.article({ url: "https://x.com/Decentralisedco/status/1905545699552375179" });
    */
@@ -1910,8 +1908,6 @@ export class TwitterNamespace {
    * Twitter Community
    *
    * Fetch a Twitter/X community's public details (name, description, member count, join policy) by URL.
-   *
-   * Price: $0.0001 per request.
    *
    * @example
    * const res = await client.twitter.community({ url: "https://x.com/i/communities/1926186499399139650" });
@@ -1928,8 +1924,6 @@ export class TwitterNamespace {
    *
    * List tweets posted in a Twitter/X community by URL: top tweets by default, or the newest with sort=latest.
    *
-   * Price: $0.00045 per request.
-   *
    * @example
    * const res = await client.twitter.communityTweets({ url: "https://x.com/i/communities/1926186499399139650" });
    */
@@ -1944,8 +1938,6 @@ export class TwitterNamespace {
    * X / Twitter Followers
    *
    * Fetch the follower list of any public X (Twitter) account by username with cursor pagination. Limit is a per-page maximum and a native page holds up to 200 accounts; follow the response's nextCursor for more.
-   *
-   * Price: $0.00045 per request.
    *
    * @example
    * const res = await client.twitter.followers({ username: "nasa", limit: 200 });
@@ -1982,8 +1974,6 @@ export class TwitterNamespace {
    *
    * List the accounts a public X (Twitter) account follows by username with cursor pagination. Limit is a per-page maximum; follow the response's nextCursor for more.
    *
-   * Price: $0.00045 per request.
-   *
    * @example
    * const res = await client.twitter.following({ username: "nasa", limit: 200 });
    */
@@ -2019,8 +2009,6 @@ export class TwitterNamespace {
    *
    * Fetch a Twitter/X account's public profile (followers, tweets, bio, verification) by handle.
    *
-   * Price: $0.00012 per request.
-   *
    * @example
    * const res = await client.twitter.profile({ handle: "nasa" });
    */
@@ -2035,8 +2023,6 @@ export class TwitterNamespace {
    * X / Twitter Post Replies
    *
    * Fetch the replies to any X (Twitter) post URL as structured records: author, text, and engagement. An empty result is valid and does not assert whether the target post exists.
-   *
-   * Price: $0.00024 per request.
    *
    * @example
    * const res = await client.twitter.replies({ url: "https://x.com/jack/status/20" });
@@ -2073,8 +2059,6 @@ export class TwitterNamespace {
    *
    * Search X (Twitter) with full advanced-search syntax (operators like from:, since:, until:, min_faves: work inline in the query) and get structured tweets with text, author, engagement, and cursor pagination. Every call returns one full native page of about 20 tweets; follow nextCursor for more.
    *
-   * Price: $0.00046 per request.
-   *
    * @example
    * const res = await client.twitter.search({ query: "openai" });
    */
@@ -2109,8 +2093,6 @@ export class TwitterNamespace {
    * X / Twitter Community Search
    *
    * Search X (Twitter) communities by keyword and get their id, name, topic, and member count with cursor pagination. This is how you find a community URL to pass to twitter.community or twitter.community_tweets.
-   *
-   * Price: $0.0001 per request plus $0.0001 per result (maximum $0.0011).
    *
    * @example
    * const res = await client.twitter.searchCommunities({ query: "artificial intelligence" });
@@ -2153,8 +2135,6 @@ export class TwitterNamespace {
    *
    * Search X (Twitter) accounts by keyword - the People tab of X search. Matches handles, display names, and profile bios, and returns normalized profile records with follower, following, and post counts plus cursor pagination. Use twitter.search for posts.
    *
-   * Price: $0.00049 per request.
-   *
    * @example
    * const res = await client.twitter.searchUsers({ query: "ai agents" });
    */
@@ -2190,8 +2170,6 @@ export class TwitterNamespace {
    *
    * Resolve the linear self-thread containing an X (Twitter) post, from its root through the author's linked continuations. This excludes replies from other users.
    *
-   * Price: $0.00239 per request.
-   *
    * @example
    * const res = await client.twitter.thread({ url: "https://x.com/SpaceX/status/1732824684683784516" });
    */
@@ -2206,8 +2184,6 @@ export class TwitterNamespace {
    * X / Twitter Trends
    *
    * Get current X (Twitter) trends for worldwide, a country, or a city in X ranking order, including the resolved location.
-   *
-   * Price: $0.0001 per request.
    *
    * @example
    * const res = await client.twitter.trends({ limit: 10, location: "US" });
@@ -2224,8 +2200,6 @@ export class TwitterNamespace {
    *
    * Fetch a single Twitter/X tweet by URL with its full text and engagement counts (likes, retweets, replies, quotes, bookmarks, views).
    *
-   * Price: $0.00012 per request.
-   *
    * @example
    * const res = await client.twitter.tweet({ url: "https://x.com/SpaceX/status/1732824684683784516" });
    */
@@ -2241,8 +2215,6 @@ export class TwitterNamespace {
    *
    * Extract the spoken transcript from a Twitter/X video tweet by URL.
    *
-   * Price: $0.0012 per request.
-   *
    * @example
    * const res = await client.twitter.tweetTranscript({ url: "https://x.com/TheoVon/status/1916982720317821050" });
    */
@@ -2257,8 +2229,6 @@ export class TwitterNamespace {
    * X / Twitter User Posts
    *
    * Get an X (Twitter) account's profile Posts-tab timeline by handle. Results follow profile order: a pinned post may appear first, followed by otherwise reverse-chronological authored posts, reposts, quotes, and self-thread continuations.
-   *
-   * Price: $0.00037 per request.
    *
    * @example
    * const res = await client.twitter.userPosts({ handle: "levelsio" });
@@ -2294,8 +2264,6 @@ export class TwitterNamespace {
    * X / Twitter User Tweets and Replies
    *
    * Get the tweets and replies authored by an X (Twitter) account, with engagement, views, language, and cursor pagination. Every call returns one full native page of about 20 tweets; follow nextCursor for more.
-   *
-   * Price: $0.0003 per request.
    *
    * @example
    * const res = await client.twitter.userTweets({ handle: "levelsio" });

@@ -220,8 +220,6 @@ export class AmazonNamespace {
    *
    * Pull up to 50 customer reviews for any Amazon product by ASIN or URL - rating, title, text, date, and verified-purchase badge - at a flat per-request USD price.
    *
-   * Price: $0.01625 per request.
-   *
    * @example
    * const res = await client.amazon.reviews({ product: "B07FZ8S74R", limit: 3 });
    */
@@ -326,8 +324,6 @@ export class FacebookNamespace {
    *
    * Search the Meta Ad Library by keyword and country, paging through active or inactive ads with an opaque cursor.
    *
-   * Price: $0.002 per request.
-   *
    * @example
    * const res = await client.facebook.adsSearch({ query: "nike", country: "US" });
    */
@@ -403,8 +399,6 @@ export class ThreadsNamespace {
    * Threads Profile
    *
    * Look up a Threads profile by username: id, name, bio, follower count, and verification and privacy flags.
-   *
-   * Price: $0.002 per request.
    *
    * @example
    * const res = await client.threads.profile({ username: "zuck" });

@@ -189,8 +189,6 @@ class IndeedNamespace:
         normalized job records per request. Outside the US, salary may be null even
         when the Indeed listing shows pay.
 
-        Price: $0.00115 per request.
-
         Example:
             res = client.indeed.jobs(limit=3, location="Austin, TX", query="data analyst")
         """
@@ -214,8 +212,6 @@ class AsyncIndeedNamespace:
         Search Indeed job listings by keyword, location, and country, with up to 100
         normalized job records per request. Outside the US, salary may be null even
         when the Indeed listing shows pay.
-
-        Price: $0.00115 per request.
 
         Example:
             res = client.indeed.jobs(limit=3, location="Austin, TX", query="data analyst")

@@ -121,8 +121,6 @@ class EmailNamespace:
 
         Find a person's work email address from their name and company domain.
 
-        Price: $0.0308 per request.
-
         Example:
             res = client.email.find(person={"domain": "google.com", "firstName": "Damien", "surname": "Neil"})
         """
@@ -144,8 +142,6 @@ class EmailNamespace:
         confidence score. Malformed addresses are rejected by the input schema with
         no charge; every syntactically valid address returns a billed verdict,
         including undeliverable ones.
-
-        Price: $0.0066 per request.
 
         Example:
             res = client.email.verify(email="patrick@stripe.com")
@@ -169,8 +165,6 @@ class AsyncEmailNamespace:
 
         Find a person's work email address from their name and company domain.
 
-        Price: $0.0308 per request.
-
         Example:
             res = client.email.find(person={"domain": "google.com", "firstName": "Damien", "surname": "Neil"})
         """
@@ -192,8 +186,6 @@ class AsyncEmailNamespace:
         confidence score. Malformed addresses are rejected by the input schema with
         no charge; every syntactically valid address returns a billed verdict,
         including undeliverable ones.
-
-        Price: $0.0066 per request.
 
         Example:
             res = client.email.verify(email="patrick@stripe.com")

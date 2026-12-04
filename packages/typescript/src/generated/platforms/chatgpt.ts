@@ -329,8 +329,6 @@ export class ChatgptNamespace {
    *
    * Ask ChatGPT a web-grounded question and receive an answer with source citations. ChatGPT composes each answer per request, so the same prompt returns different wording and a different source set.
    *
-   * Price: $0.0018 per request.
-   *
    * @example
    * const res = await client.chatgpt.search({ prompt: "What is AnyAPI at getanyapi.com, and what does it offer?" });
    */

@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import {
   buildIr,
   buildIrFromDocuments,
-  extractCatalogPricing,
+  requireAnyApiDiscovery,
   serializeIr,
-  stripGeneratedPrice,
+  stripGatewayNotes,
 } from "../src/ir.js";
 import type { ArrayNode, ObjectNode } from "../src/types.js";
 import { validateIr } from "../src/validate.js";
@@ -37,21 +37,9 @@ describe("IR top-level shape (SPEC 1.1)", () => {
     expect(() => validateIr(liveIr)).not.toThrow();
   });
 
-  it("keeps pricing finite, non-negative, and internally consistent", () => {
+  it("carries no customer price, which live discovery owns", () => {
     for (const sku of liveIr.skus) {
-      expect(Number.isFinite(sku.pricing.priceUsd), sku.slug).toBe(true);
-      expect(sku.pricing.priceUsd, sku.slug).toBeGreaterThanOrEqual(0);
-      if (sku.pricing.baseUsd !== null) {
-        expect(sku.pricing.baseUsd, sku.slug).toBeGreaterThanOrEqual(0);
-        expect(sku.pricing.baseUsd, sku.slug).toBeLessThanOrEqual(
-          sku.pricing.priceUsd,
-        );
-        expect(sku.pricing.perItemUsd, sku.slug).not.toBeNull();
-        expect(sku.pricing.perItemUnit, sku.slug).not.toBeNull();
-      } else {
-        expect(sku.pricing.perItemUsd, sku.slug).toBeNull();
-        expect(sku.pricing.perItemUnit, sku.slug).toBeNull();
-      }
+      expect(Object.keys(sku), sku.slug).not.toContain("pricing");
     }
   });
 });
@@ -114,7 +102,7 @@ describe("operation selection: staged operations are not runnable methods", () =
   // The gateway keeps publishing a staged SKU's schema in OpenAPI, marked
   // x-anyapi-availability: "staged", while discovery drops its row because nothing
   // can call it. Generation skips exactly that marker; an active operation without
-  // a discovery row still fails, so pricing never silently disappears.
+  // a discovery row still fails, so no operation is generated without one.
   it("excludes a staged operation with no discovery row and leaves active SKUs unchanged", () => {
     const docs = syntheticExtractorDocuments();
     docs.openapi.paths["/v1/run/fixture.staged"] = stagedOperation(
@@ -155,254 +143,25 @@ describe("determinism (SPEC 1.1)", () => {
   });
 });
 
-describe("strict nested discovery pricing", () => {
-  it("removes OpenAPI's rendered price copy so discovery owns generated docs", () => {
-    expect(
-      stripGeneratedPrice(
-        "Useful API description. **Price:** billed per result - \\$1.00 maximum.",
-      ),
-    ).toBe("Useful API description.");
-  });
-
-  it("parses complete flat and linear pricing.from offers", () => {
-    expect(
-      extractCatalogPricing(
-        {
-          slug: "fixture.flat",
-          provider: "AnyAPI",
-          pricing: {
-            from: { model: "flat", unit: "request", maxUsd: 0.00325 },
-            failoverMaxUsd: 0.00325,
-          },
-        },
-        "fixture.flat",
-      ),
-    ).toEqual({
-      priceUsd: 0.00325,
-      baseUsd: null,
-      perItemUsd: null,
-      perItemUnit: null,
-    });
-    expect(
-      extractCatalogPricing(
-        {
-          slug: "fixture.linear",
-          provider: "AnyAPI",
-          pricing: {
-            from: {
-              model: "linear",
-              unit: "result",
-              baseUsd: 0.00005,
-              perUnitUsd: 0.0008,
-              maxUsd: 0.04002,
-            },
-            failoverMaxUsd: 0.04002,
-          },
-        },
-        "fixture.linear",
-      ),
-    ).toEqual({
-      priceUsd: 0.04002,
-      baseUsd: 0.00005,
-      perItemUsd: 0.0008,
-      perItemUnit: "result",
-    });
-  });
-
+describe("discovery rows and generated price prose", () => {
   it.each([
-    [
-      {
-        from: { model: "flat", unit: "request", maxUsd: 0.00325 },
-      },
-      "missing discovery pricing.failoverMaxUsd",
-    ],
-    [
-      {
-        from: { model: "flat", unit: "request", maxUsd: 0.00325 },
-        failoverMaxUsd: 0.00325,
-        fromCredits: 325,
-      },
-      "unexpected discovery pricing field fromCredits",
-    ],
-  ])(
-    "rejects incomplete or extra pricing wrapper fields %#",
-    (pricing, message) => {
-      expect(() =>
-        extractCatalogPricing(
-          { slug: "fixture.flat", provider: "AnyAPI", pricing },
-          "fixture.flat",
-        ),
-      ).toThrow(message);
-    },
-  );
-
-  // The gateway publishes every maximum in a second denomination. This
-  // generator does not consume those figures, but it must parse a row carrying
-  // them: `regen.yml` fetches the LIVE catalog on every gateway deploy, while
-  // `pnpm check` only ever sees the committed snapshot. That gap let the strict
-  // allowlist ship green and then fail the refresh against production.
-  it("parses a live-shaped row carrying the per-1k rates", () => {
-    expect(
-      extractCatalogPricing(
-        {
-          slug: "fixture.per1k",
-          provider: "AnyAPI",
-          pricing: {
-            from: {
-              model: "linear",
-              unit: "result",
-              baseUsd: 0.0021,
-              perUnitUsd: 0.00473,
-              maxUsd: 0.0966,
-              maxPer1kUsd: 96.6,
-            },
-            failoverMaxUsd: 0.0966,
-            failoverMaxPer1kUsd: 96.6,
-          },
-        },
-        "fixture.per1k",
-      ),
-    ).toEqual({
-      priceUsd: 0.0966,
-      baseUsd: 0.0021,
-      perItemUsd: 0.00473,
-      perItemUnit: "result",
-    });
+    "Useful API description. **Price:** billed per result - \\$1.00 maximum.",
+    "Useful API description.\n\n**Routing:** one lane.\n\n**Catalog:** [live price](https://getanyapi.com/api/x).",
+  ])("removes the gateway's appended notes from method docs %#", (description) => {
+    expect(stripGatewayNotes(description)).toBe("Useful API description.");
   });
 
-  // An offer may carry `addons`: optional extras a caller switches on with a
-  // named boolean input, charged flat on top of `maxUsd`. The generator does not
-  // emit them, but it must parse a row that has them, on either offer model, for
-  // the same reason as the per-1k rates: `regen.yml` reads the LIVE catalog and
-  // `pnpm check` only ever sees this repository's older snapshot.
-  it.each([
-    [
-      {
-        model: "flat",
-        unit: "request",
-        maxUsd: 0.00325,
-        maxPer1kUsd: 3.25,
-        addons: [
-          {
-            id: "hosting",
-            label: "hosted MP4 link",
-            field: "hostVideo",
-            usd: 0.0035,
-          },
-        ],
-      },
-      0.00325,
-    ],
-    [
-      {
-        model: "linear",
-        unit: "second",
-        baseUsd: 0.0021,
-        perUnitUsd: 0.00473,
-        maxUsd: 0.0966,
-        addons: [
-          {
-            id: "hosting",
-            label: "hosted MP4 link",
-            field: "hostVideo",
-            usd: 0.0035,
-          },
-        ],
-      },
-      0.0966,
-    ],
-  ])("parses a live-shaped offer carrying add-ons %#", (from, priceUsd) => {
-    expect(
-      extractCatalogPricing(
-        {
-          slug: "fixture.addons",
-          provider: "AnyAPI",
-          pricing: { from, failoverMaxUsd: 0.1 },
-        },
-        "fixture.addons",
-      ).priceUsd,
-    ).toBe(priceUsd);
-  });
-
-  // Optional means tolerated, not required: the committed snapshot predates the
-  // field and must keep parsing until the next refresh rewrites it.
-  it("still parses a snapshot row published before the per-1k rates", () => {
-    expect(
-      extractCatalogPricing(
-        {
-          slug: "fixture.flat",
-          provider: "AnyAPI",
-          pricing: {
-            from: { model: "flat", unit: "request", maxUsd: 0.00325 },
-            failoverMaxUsd: 0.00325,
-          },
-        },
-        "fixture.flat",
-      ).priceUsd,
-    ).toBe(0.00325);
-  });
-
-  it.each([
-    [
-      {
-        model: "flat",
-        unit: "request",
-        maxUsd: 0.00325,
-        maxCredits: 325,
-      },
-      "unexpected discovery pricing.from field maxCredits",
-    ],
-    [
-      {
-        model: "linear",
-        unit: "result",
-        baseUsd: 0.00005,
-        perUnitUsd: 0.0008,
-        maxUsd: 0.04002,
-        legacyPriceUsd: 0.04,
-      },
-      "unexpected discovery pricing.from field legacyPriceUsd",
-    ],
-  ])("rejects extra flat or linear offer fields %#", (from, message) => {
+  it("accepts an AnyAPI discovery row with no price", () => {
     expect(() =>
-      extractCatalogPricing(
-        {
-          slug: "fixture.offer",
-          provider: "AnyAPI",
-          pricing: { from, failoverMaxUsd: 0.05 },
-        },
-        "fixture.offer",
-      ),
-    ).toThrow(message);
+      requireAnyApiDiscovery({ slug: "x", provider: "AnyAPI" }, "fixture.ok"),
+    ).not.toThrow();
   });
 
   it.each([
     [undefined, "missing catalog discovery entry"],
-    [{ slug: "x", provider: "AnyAPI" }, "missing discovery pricing"],
-    [
-      {
-        slug: "x",
-        provider: "AnyAPI",
-        pricing: {
-          from: { model: "mystery", unit: "request", maxUsd: 1 },
-          failoverMaxUsd: 1,
-        },
-      },
-      "unknown discovery pricing model",
-    ],
-    [
-      {
-        slug: "x",
-        provider: "Other",
-        pricing: {
-          from: { model: "flat", unit: "request", maxUsd: 1 },
-          failoverMaxUsd: 1,
-        },
-      },
-      "provider must be AnyAPI",
-    ],
-  ])("rejects malformed pricing fixture %#", (entry, message) => {
-    expect(() => extractCatalogPricing(entry, "fixture.bad")).toThrow(message);
+    [{ slug: "x", provider: "Other" }, "provider must be AnyAPI"],
+  ])("rejects a missing or non-AnyAPI discovery row %#", (entry, message) => {
+    expect(() => requireAnyApiDiscovery(entry, "fixture.bad")).toThrow(message);
   });
 });
 

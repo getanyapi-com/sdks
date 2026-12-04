@@ -445,8 +445,6 @@ export class EmailVerificationNamespace {
    *
    * Validate an email address and return its deliverability verdict and mailbox signals.
    *
-   * Price: $0.0144 per request.
-   *
    * @example
    * const res = await client.emailVerification.allegrow({ email: "tim@apollo.io" });
    */
@@ -461,8 +459,6 @@ export class EmailVerificationNamespace {
    * Email Verification - BounceBan
    *
    * Verify an email address, including catch-all handling. Completion uses the durable Request lifecycle; a negative verdict is a successful result.
-   *
-   * Price: $0.0072 per request.
    *
    * @example
    * const res = await client.emailVerification.bounceban({ email: "tim@apollo.io", mode: "regular" });
@@ -479,8 +475,6 @@ export class EmailVerificationNamespace {
    *
    * Verify an email address. A valid negative verdict is a successful, billable result.
    *
-   * Price: $0.0024 per request.
-   *
    * @example
    * const res = await client.emailVerification.icypeas({ email: "support@stripe.com" });
    */
@@ -496,8 +490,6 @@ export class EmailVerificationNamespace {
    *
    * Validate one email address against ZeroBounce, with the deliverability verdict, why it was reached, the mailbox provider, and any owner details ZeroBounce holds. A negative verdict is a successful, billable result.
    *
-   * Price: $0.0336 per request.
-   *
    * @example
    * const res = await client.emailVerification.zerobounce({ email: "tim@apollo.io" });
    */
@@ -512,8 +504,6 @@ export class EmailVerificationNamespace {
    * Email Activity - ZeroBounce
    *
    * Check whether an email address has shown recent activity across ZeroBounce's engagement network before you re-engage it. A no-activity answer is a successful, billable result.
-   *
-   * Price: $0.0336 per request.
    *
    * @example
    * const res = await client.emailVerification.zerobounceActivity({ email: "dshah@hubspot.com" });

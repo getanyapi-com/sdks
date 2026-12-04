@@ -608,8 +608,6 @@ export class AppstoreNamespace {
    *
    * Get an iOS app's App Store listing by app ID, in any storefront country: title, developer, rating, price, version, description, screenshots, and more.
    *
-   * Price: $0.00085 per request.
-   *
    * @example
    * const res = await client.appstore.app({ appId: "479516143", country: "us" });
    */
@@ -624,8 +622,6 @@ export class AppstoreNamespace {
    * App Store Reviews
    *
    * Get App Store reviews for any iOS app by app ID, in any storefront country: ratings, titles, and review text.
-   *
-   * Price: $0.0009 per request.
    *
    * @example
    * const res = await client.appstore.reviews({ appId: "389801252", country: "us", limit: 3 });
@@ -661,8 +657,6 @@ export class AppstoreNamespace {
    * App Store Search
    *
    * Search the App Store for iOS apps by keyword, in any storefront country: app ID, title, developer, rating, ratings count, price, version, and more for each result.
-   *
-   * Price: $0.00085 per request.
    *
    * @example
    * const res = await client.appstore.search({ query: "minecraft", country: "us" });

@@ -118,8 +118,6 @@ export class YahooFinanceNamespace {
    *
    * Look up a stock or ETF by ticker symbol and get its Yahoo Finance quote (price, market cap, volume, and key stats) as normalized JSON.
    *
-   * Price: $0.00006 per request plus $0.00108 per result (maximum $0.00114).
-   *
    * @example
    * const res = await client.yahooFinance.quote({ ticker: "AAPL" });
    */

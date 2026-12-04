@@ -914,8 +914,6 @@ export class JobSearchNamespace {
    *
    * Search TheirStack's job-post index by company, technology, keyword, title, seniority, salary, location and how recently the post appeared, and get the hiring company's full firmographic record with every post. Billed per job returned.
    *
-   * Price: $0 per request plus $0.0672 per result (maximum $9.9456).
-   *
    * @example
    * const res = await client.jobSearch.theirstack({ companyDomainOr: ["stripe.com"], limit: 1, postedAtMaxAgeDays: 30 });
    */

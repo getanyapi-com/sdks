@@ -4670,8 +4670,6 @@ export class PeopleSearchNamespace {
    *
    * Search professional profiles with account, contact, and saved-list filters.
    *
-   * Price: $0 per request plus $0.0084 per result (maximum $0.84).
-   *
    * @example
    * const res = await client.peopleSearch.aiArk({ page: 0, size: 1 });
    */
@@ -4687,8 +4685,6 @@ export class PeopleSearchNamespace {
    *
    * Search Aviato's people database by name, current title, current employer and location, up to 100 people per page for one flat price. Each row carries the current role and employer; enrich a row with Person Enrichment - Aviato.
    *
-   * Price: $0.003 per request.
-   *
    * @example
    * const res = await client.peopleSearch.aviato({ city: "Redmond", country: "United States", fullName: "Satya Nadella", region: "Washington" });
    */
@@ -4703,8 +4699,6 @@ export class PeopleSearchNamespace {
    * Company Employees - Aviato
    *
    * List the current and former employees of one company, 100 per page, with name, LinkedIn profile, title, department and start and end dates, from a domain, a LinkedIn company URL, or an Aviato company id.
-   *
-   * Price: $0.006 per request.
    *
    * @example
    * const res = await client.peopleSearch.aviatoCompanyEmployees({ domain: "posthog.com", limit: 10 });
@@ -4725,8 +4719,6 @@ export class PeopleSearchNamespace {
    *
    * Find up to 100 professional profiles by company domain and title keywords.
    *
-   * Price: $0.0012 per request plus $0.00144 per result (maximum $0.1452).
-   *
    * @example
    * const res = await client.peopleSearch.crustdata({ companyDomain: "posthog.com", titleKeywords: "engineer", limit: 1 });
    */
@@ -4742,8 +4734,6 @@ export class PeopleSearchNamespace {
    *
    * Find up to 100 professional profiles by company domain and title keywords.
    *
-   * Price: $0.144 per request.
-   *
    * @example
    * const res = await client.peopleSearch.crustdataV3({ companyDomain: "posthog.com", titleKeywords: "engineer", limit: 1 });
    */
@@ -4758,8 +4748,6 @@ export class PeopleSearchNamespace {
    * People Search - FullEnrich
    *
    * Prospect FullEnrich's person database by title, seniority, function, skill, language and location, plus any current or past employer firmographic. Every row carries the person's employer record. Billed per person returned.
-   *
-   * Price: $0 per request plus $0.0252 per result (maximum $2.52).
    *
    * @example
    * const res = await client.peopleSearch.fullenrich({ currentCompanyDomains: [{ exact_match: true, value: "stripe.com" }], limit: 1 });
@@ -4802,8 +4790,6 @@ export class PeopleSearchNamespace {
    *
    * Prospect Lusha's contact database by department, seniority, job title, location, company size, industry and technology. One flat price per page; reveal a contact's email and phone with Person Enrichment - Lusha.
    *
-   * Price: $0.084 per request.
-   *
    * @example
    * const res = await client.peopleSearch.lusha({ filters: { companies: { include: { names: ["PostHog"] } }, contacts: { include: { departments: ["Engineering & Technical"] } } }, pages: { page: 0, size: 10 } });
    */
@@ -4818,8 +4804,6 @@ export class PeopleSearchNamespace {
    * People Search - People Data Labs
    *
    * Search People Data Labs' person dataset with SQL or an Elasticsearch query. Results carry the professional and firmographic record plus availability flags for contact data; pull the actual email and phone with Person Enrichment - People Data Labs. Billed per profile returned.
-   *
-   * Price: $0 per request plus $0.168 per result (maximum $9.912).
    *
    * @example
    * const res = await client.peopleSearch.peopledatalabs({ limit: 1, sql: "SELECT * FROM person WHERE job_company_website = 'posthog.com'" });
@@ -4836,8 +4820,6 @@ export class PeopleSearchNamespace {
    *
    * Prospect Prospeo's contact database by job title, department, seniority, experience, location and any company firmographic. One flat price per page of 25.
    *
-   * Price: $0.066 per request.
-   *
    * @example
    * const res = await client.peopleSearch.prospeo({ company: { websites: { include: ["stripe.com"] } }, page: 1 });
    */
@@ -4853,8 +4835,6 @@ export class PeopleSearchNamespace {
    *
    * Build a prospect list by title, industry, headcount, revenue, or location, and see which people have a work email or phone on file before you pay to reveal one. Contact values themselves are masked here; use Person Enrichment or the QuickEnrich company contacts search to resolve them.
    *
-   * Price: $0.0005 per request.
-   *
    * @example
    * const res = await client.peopleSearch.quickenrich({ country: { include: ["US"] }, hasEmail: true, title: { include: ["CEO"] } });
    */
@@ -4869,8 +4849,6 @@ export class PeopleSearchNamespace {
    * People Search - QuickEnrich Company Contacts
    *
    * List the known contacts at one company domain, with work emails and direct phone lines where they are held. Returns up to 20 people per page, charged per contact returned; a page with no contacts is free. Coverage is strongest for small and local businesses.
-   *
-   * Price: $0.0012 per request plus $0.00672 per result (maximum $0.1356).
    *
    * @example
    * const res = await client.peopleSearch.quickenrichCompany({ companyDomain: "southmemphisfence.com" });

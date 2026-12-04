@@ -489,8 +489,6 @@ export class AhrefsNamespace {
    *
    * Get the referring pages linking to a domain or URL, each with the source page, anchor text, linking domain rating, and page title.
    *
-   * Price: $0.00546 per request plus $0 per result (maximum $0.00546).
-   *
    * @example
    * const res = await client.ahrefs.backlinks({ url: "ahrefs.com", mode: "exact" });
    */
@@ -505,8 +503,6 @@ export class AhrefsNamespace {
    * Ahrefs Keyword Ideas
    *
    * Get related keyword suggestions for any seed term, each with an Ahrefs difficulty and search-volume bucket.
-   *
-   * Price: $0.00006 per request plus $0.0054 per result (maximum $0.00546).
    *
    * @example
    * const res = await client.ahrefs.keywordIdeas({ keyword: "coffee", country: "us" });
@@ -523,8 +519,6 @@ export class AhrefsNamespace {
    *
    * Get the Ahrefs keyword-difficulty metrics for any search term: the difficulty score (0-100) and the number of referring domains a page needs to rank in the top 10 - as normalized JSON.
    *
-   * Price: $0.00006 per request plus $0.0054 per result (maximum $0.00546).
-   *
    * @example
    * const res = await client.ahrefs.keywords({ keyword: "seo tools", country: "us" });
    */
@@ -540,8 +534,6 @@ export class AhrefsNamespace {
    *
    * Get an SEO authority overview for any domain or URL: Domain Rating, total backlinks, and referring domains - as normalized JSON. For the keywords a domain ranks for, use seo.ranked_keywords.
    *
-   * Price: $0.00006 per request plus $0.0054 per result (maximum $0.00546).
-   *
    * @example
    * const res = await client.ahrefs.overview({ url: "ahrefs.com", mode: "subdomains" });
    */
@@ -556,8 +548,6 @@ export class AhrefsNamespace {
    * Ahrefs Traffic Overview
    *
    * Get the Ahrefs organic traffic overview for a website Ahrefs publishes traffic for (its Top Websites list, mostly larger sites): monthly organic traffic estimate and value, the top 5 keywords it ranks for with position and traffic, traffic by country, and a monthly traffic history - as normalized JSON. Other websites return not found. Top pages are not available. For a domain's full ranked-keyword list with search volume and difficulty, use seo.ranked_keywords.
-   *
-   * Price: $0.0012 per request plus $0.00456 per result (maximum $0.00576).
    *
    * @example
    * const res = await client.ahrefs.traffic({ url: "ahrefs.com", mode: "subdomains" });

@@ -193,8 +193,6 @@ export class YelpNamespace {
    *
    * Search Yelp for businesses by keyword and location: up to 20 listings with ratings, categories, and core business info per request.
    *
-   * Price: $0.0035 per request.
-   *
    * @example
    * const res = await client.yelp.search({ location: "Chicago, IL", query: "pizza", limit: 20 });
    */

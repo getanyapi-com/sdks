@@ -668,8 +668,6 @@ export class RednoteNamespace {
    *
    * Look up a RedNote (Xiaohongshu) note by note ID and return normalized note details.
    *
-   * Price: $0.01 per request.
-   *
    * @example
    * const res = await client.rednote.note({ noteId: "6a8fe7c20000000026003bbf" });
    */
@@ -684,8 +682,6 @@ export class RednoteNamespace {
    * RedNote (Xiaohongshu) Note Comments
    *
    * List comments on a RedNote (Xiaohongshu) note and return normalized comment records with pagination.
-   *
-   * Price: $0.01 per request.
    *
    * @example
    * const res = await client.rednote.noteComments({ noteId: "6a8fe7c20000000026003bbf" });
@@ -725,8 +721,6 @@ export class RednoteNamespace {
    *
    * Look up a RedNote (Xiaohongshu) profile by user ID and return normalized profile details.
    *
-   * Price: $0.01 per request.
-   *
    * @example
    * const res = await client.rednote.profile({ userId: "56b0a4491c07df6365277af7" });
    */
@@ -741,8 +735,6 @@ export class RednoteNamespace {
    * RedNote (Xiaohongshu) Search
    *
    * Search RedNote (Xiaohongshu) notes by keyword and return normalized note records with pagination.
-   *
-   * Price: $0.01 per request.
    *
    * @example
    * const res = await client.rednote.search({ query: "coffee", sort: "general" });
@@ -779,8 +771,6 @@ export class RednoteNamespace {
    *
    * Search RedNote (Xiaohongshu) users by keyword and return normalized user records with pagination.
    *
-   * Price: $0.012 per request.
-   *
    * @example
    * const res = await client.rednote.searchUsers({ query: "coffee" });
    */
@@ -815,8 +805,6 @@ export class RednoteNamespace {
    * RedNote (Xiaohongshu) User Notes
    *
    * List notes posted by a RedNote (Xiaohongshu) user and return normalized note records with pagination.
-   *
-   * Price: $0.01 per request.
    *
    * @example
    * const res = await client.rednote.userNotes({ userId: "56b0a4491c07df6365277af7" });

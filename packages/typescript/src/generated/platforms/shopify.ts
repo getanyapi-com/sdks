@@ -640,8 +640,6 @@ export class ShopifyNamespace {
    *
    * Look up one product on any public Shopify store by its handle or product page URL and get title, vendor, type, tags, description, price range, sale price, stock, images, options and every variant's SKU, price and stock in one normalized response.
    *
-   * Price: $0.00085 per request.
-   *
    * @example
    * const res = await client.shopify.product({ product: "anytime-ankle-sock-natural-grey-heather", store: "allbirds.com" });
    */
@@ -656,8 +654,6 @@ export class ShopifyNamespace {
    * Shopify Store Products
    *
    * List the products of any public Shopify store by its domain, a page at a time, with title, vendor, type, tags, price range, sale price, stock, images, options and every variant's SKU, price and stock. Filter by vendor, type, tag, title, SKU, price, sale, stock or recent arrivals. A domain that is not a public Shopify store comes back not found.
-   *
-   * Price: $0.00085 per request.
    *
    * @example
    * const res = await client.shopify.products({ store: "allbirds.com" });
@@ -674,8 +670,6 @@ export class ShopifyNamespace {
    *
    * Search one public Shopify store's products by keyword with the store's own search and get its top matches with title, vendor, type, tags, price range, sale price, stock and images. A domain that is not a public Shopify store comes back not found.
    *
-   * Price: $0.00085 per request.
-   *
    * @example
    * const res = await client.shopify.search({ query: "wool", store: "allbirds.com" });
    */
@@ -690,8 +684,6 @@ export class ShopifyNamespace {
    * Shopify Store Profile
    *
    * Look up any public Shopify store by its domain and get its name, description, currency, country and city, the countries it ships to, its published product and collection counts and its social links in one normalized response. A domain that is not a public Shopify store comes back not found.
-   *
-   * Price: $0.00085 per request.
    *
    * @example
    * const res = await client.shopify.store({ store: "allbirds.com" });

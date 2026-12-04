@@ -23,11 +23,7 @@
 
 import type { IR, SchemaNode, ObjectNode, SkuEntry } from "./py-ir.js";
 import { DASH_RE, isObjectNode, isArrayNode } from "./py-ir.js";
-import {
-  claimTypeName,
-  priceLine as sharedPriceLine,
-  type TypeNameClaims,
-} from "./emit-shared.js";
+import { claimTypeName, type TypeNameClaims } from "./emit-shared.js";
 import { formatPy } from "./py-format.js";
 import {
   GENERATED_HEADER_PY,
@@ -686,8 +682,6 @@ function methodDocstring(sku: SkuEntry, method: string): string[] {
     lines.push("");
     for (const wrapped of wrapText(desc, 76)) lines.push(wrapped);
   }
-  lines.push("");
-  lines.push(sharedPriceLine(sku.pricing));
   const ex = exampleLine(sku, method);
   if (ex) {
     lines.push("");

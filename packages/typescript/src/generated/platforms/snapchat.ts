@@ -112,8 +112,6 @@ export class SnapchatNamespace {
    *
    * Fetch a Snapchat user's public profile by username: display name, bio, subscriber count, and recent public content.
    *
-   * Price: $0.0011 per request.
-   *
    * @example
    * const res = await client.snapchat.profile({ username: "nasa" });
    */

@@ -1785,8 +1785,6 @@ export class YoutubeNamespace {
    *
    * Fetch a YouTube channel's stats (subscribers, video count, total views, description) and the links on its About page, by handle or channel ID.
    *
-   * Price: $0.0002 per request.
-   *
    * @example
    * const res = await client.youtube.channel({ handle: "@mkbhd" });
    */
@@ -1801,8 +1799,6 @@ export class YoutubeNamespace {
    * YouTube Channel Community Posts
    *
    * List a YouTube channel's community posts by handle or channel ID with cursor pagination (text, likes, image, publish time).
-   *
-   * Price: $0.0012 per request.
    *
    * @example
    * const res = await client.youtube.channelCommunityPosts({ handle: "@MrBeast" });
@@ -1845,8 +1841,6 @@ export class YoutubeNamespace {
    *
    * Reveal the business inquiry email a YouTube creator publishes behind the channel's View email address button. YouTube gates that address behind a signed-in Google session and a CAPTCHA, so it is absent from the channel page a logged-out scraper reads. Each lookup runs on one source only and never moves to another: the cheapest source unless the call names one. An email found inside the call is charged that source's price, and a channel with no email is free. A lookup the source cannot answer yet takes minutes to hours: it is charged when the lookup starts, refunded automatically if no email is found within 48 hours, and the call returns a request id at once with a link that collects the answer later with no API key. A finished answer stays readable for 3 days after it is found. Set `fresh` to true to have the address read from YouTube now instead of one a source already holds: that costs more per email found, and it runs only on the source that offers it.
    *
-   * Price: $0.11 per request.
-   *
    * @example
    * const res = await client.youtube.channelContact({ handle: "@mkbhd" });
    */
@@ -1861,8 +1855,6 @@ export class YoutubeNamespace {
    * YouTube Channel Live Streams
    *
    * List a YouTube channel's live and past-live streams by handle or channel ID with cursor pagination (title, views, length, publish time).
-   *
-   * Price: $0.0012 per request.
    *
    * @example
    * const res = await client.youtube.channelLives({ handle: "@IShowSpeed" });
@@ -1901,8 +1893,6 @@ export class YoutubeNamespace {
    * YouTube Channel Playlists
    *
    * List a YouTube channel's playlists by handle or channel ID with cursor pagination (title, video count, thumbnail).
-   *
-   * Price: $0.0012 per request.
    *
    * @example
    * const res = await client.youtube.channelPlaylists({ handle: "@veritasium" });
@@ -1945,8 +1935,6 @@ export class YoutubeNamespace {
    *
    * Get the email address a YouTube creator writes in the channel's public description, the text anyone can read on the About tab. It never returns the business email YouTube hides behind the View email address button; youtube.channel_contact reveals that one.
    *
-   * Price: $0.0012 per request.
-   *
    * @example
    * const res = await client.youtube.channelPublicEmail({ handle: "@mkbhd" });
    */
@@ -1961,8 +1949,6 @@ export class YoutubeNamespace {
    * YouTube Channel Shorts
    *
    * List a YouTube channel's Shorts by handle or channel ID with cursor pagination, views, and publish timestamps.
-   *
-   * Price: $0.001 per request.
    *
    * @example
    * const res = await client.youtube.channelShorts({ handle: "@zachking", sort: "latest" });
@@ -2002,8 +1988,6 @@ export class YoutubeNamespace {
    *
    * List the regular videos on a YouTube channel's Videos tab by handle or channel ID, with cursor pagination (title, views, length, publish time). Shorts are not included; use youtube.channel_shorts for them and youtube.channel_lives for live streams.
    *
-   * Price: $0.00044 per request.
-   *
    * @example
    * const res = await client.youtube.channelVideos({ handle: "@mkbhd" });
    */
@@ -2042,8 +2026,6 @@ export class YoutubeNamespace {
    *
    * List replies to a YouTube comment using a continuation token with cursor pagination (text, author, likes, publish time).
    *
-   * Price: $0.0012 per request.
-   *
    * @example
    * const res = await client.youtube.commentReplies({ continuationToken: "Eg0SC19fZm1EajBaSjFRGAYygwEaUBIaVWd3aXRjRk9fdmtpM0x4LUNfZDRBYUFCQWciAggAKhhVQ1g2T1EzRGtjc2JZTkU2SDh1UVF1VkEyC19fZm1EajBaSjFRQABICoIBAggBQi9jb21tZW50LXJlcGxpZXMtaXRlbS1VZ3dpdGNGT192a2kzTHgtQ19kNEFhQUJBZw==" });
    */
@@ -2059,8 +2041,6 @@ export class YoutubeNamespace {
    *
    * Fetch a single YouTube community post by URL (text, images, channel, publish time).
    *
-   * Price: $0.0012 per request.
-   *
    * @example
    * const res = await client.youtube.communityPost({ url: "https://www.youtube.com/post/Ugkx1LonSRBBUqASv-J8j9_FesxwlMAhT3_e" });
    */
@@ -2075,8 +2055,6 @@ export class YoutubeNamespace {
    * YouTube Playlist
    *
    * List every video in a YouTube playlist (title, length, and channel per video plus playlist owner and totals).
-   *
-   * Price: $0.0012 per request.
    *
    * @example
    * const res = await client.youtube.playlist({ playlistId: "PLMC9KNkIncKtPzgY-5rmhvj7fax8fdxoj" });
@@ -2113,8 +2091,6 @@ export class YoutubeNamespace {
    *
    * Search YouTube and get matching videos (title, channel, views, length, publish time) as normalized JSON.
    *
-   * Price: $0.00022 per request.
-   *
    * @example
    * const res = await client.youtube.search({ query: "how to cook rice" });
    */
@@ -2149,8 +2125,6 @@ export class YoutubeNamespace {
    * YouTube Hashtag Search
    *
    * Search YouTube videos by hashtag with cursor pagination (title, channel, views, length, publish time).
-   *
-   * Price: $0.0012 per request.
    *
    * @example
    * const res = await client.youtube.searchHashtag({ hashtag: "funny" });
@@ -2190,8 +2164,6 @@ export class YoutubeNamespace {
    *
    * Search YouTube Shorts by keyword and get matching Shorts (title, views, URL) with cursor pagination as normalized JSON.
    *
-   * Price: $0.00118 per request.
-   *
    * @example
    * const res = await client.youtube.searchShorts({ query: "cats" });
    */
@@ -2230,8 +2202,6 @@ export class YoutubeNamespace {
    *
    * List currently trending YouTube Shorts (title, channel, views, likes, duration).
    *
-   * Price: $0.0012 per request.
-   *
    * @example
    * const res = await client.youtube.trendingShorts({});
    */
@@ -2247,8 +2217,6 @@ export class YoutubeNamespace {
    *
    * Fetch a YouTube video or Short's metadata (title, channel, views, likes, duration, publish date) by URL or ID.
    *
-   * Price: $0.00028 per request.
-   *
    * @example
    * const res = await client.youtube.video({ url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ" });
    */
@@ -2263,8 +2231,6 @@ export class YoutubeNamespace {
    * YouTube Video Comments
    *
    * List the comments on a YouTube video or Short by URL with cursor pagination (text, author, likes, reply count).
-   *
-   * Price: $0.00043 per request.
    *
    * @example
    * const res = await client.youtube.videoComments({ url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ" });
@@ -2307,8 +2273,6 @@ export class YoutubeNamespace {
    *
    * Detect suspected sponsors and paid promotions in a YouTube video by URL (sponsor names, websites, confidence).
    *
-   * Price: $0.0012 per request.
-   *
    * @example
    * const res = await client.youtube.videoSponsors({ url: "https://www.youtube.com/watch?v=AVO0ifle-OU" });
    */
@@ -2324,8 +2288,6 @@ export class YoutubeNamespace {
    *
    * Fetch the transcript/captions of a YouTube video or Short by URL or ID.
    *
-   * Price: $0.00055 per request.
-   *
    * @example
    * const res = await client.youtube.videoTranscript({ url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ" });
    */
@@ -2340,8 +2302,6 @@ export class YoutubeNamespace {
    * YouTube Video Transcript (Provenance)
    *
    * Fetch a YouTube video or Short transcript with timed segments and its provenance: whether the words are creator-written captions or machine speech recognition.
-   *
-   * Price: $0.00199 per request.
    *
    * @example
    * const res = await client.youtube.videoTranscriptFull({ url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ" });
