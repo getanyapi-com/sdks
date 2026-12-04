@@ -6139,7 +6139,7 @@ export class InstagramNamespace {
    *
    * List the comments on an Instagram post or reel by URL with cursor pagination (text, author, likes).
    *
-   * Price: $0.00065 per request.
+   * Price: $0.00064 per request.
    *
    * @example
    * const res = await client.instagram.postComments({ url: "https://www.instagram.com/reel/DWzrfE2kaY8/" });
@@ -6663,7 +6663,7 @@ export class InstagramNamespace {
    *
    * List an Instagram account's recent posts (likes, comments, captions) by handle with cursor pagination.
    *
-   * Price: $0.00059 per request.
+   * Price: $0.00058 per request.
    *
    * @example
    * const res = await client.instagram.userPosts({ handle: "nasa" });
