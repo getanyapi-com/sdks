@@ -2928,8 +2928,8 @@ class FacebookNamespace:
     ) -> RunResult[FacebookAdsSearchData]:
         """Facebook Ad Search
 
-        Search the Meta Ad Library by keyword and get matching ads (advertiser,
-        creative text, CTA, platforms, and run dates) with cursor pagination.
+        Search Facebook ads in the Meta Ad Library by keyword: advertiser, ad text,
+        call to action, platforms, and run dates.
 
         Example:
             res = client.facebook.ads_search(country="US", query="nike", searchType="keyword_exact_phrase")
@@ -3012,8 +3012,8 @@ class FacebookNamespace:
     ) -> RunResult[FacebookCompanyAdsData]:
         """Facebook Company Ads
 
-        List the Meta Ad Library ads a company is running by page ID or company name
-        (creative text, format, platforms, and run dates) with cursor pagination.
+        Get the Facebook ads a company is running, from the Meta Ad Library by page
+        ID or company name: ad text, format, platforms, and run dates.
 
         Example:
             res = client.facebook.company_ads(pageId="15087023444", sortBy="recent")
@@ -3729,8 +3729,8 @@ class AsyncFacebookNamespace:
     ) -> RunResult[FacebookAdsSearchData]:
         """Facebook Ad Search
 
-        Search the Meta Ad Library by keyword and get matching ads (advertiser,
-        creative text, CTA, platforms, and run dates) with cursor pagination.
+        Search Facebook ads in the Meta Ad Library by keyword: advertiser, ad text,
+        call to action, platforms, and run dates.
 
         Example:
             res = client.facebook.ads_search(country="US", query="nike", searchType="keyword_exact_phrase")
@@ -3813,8 +3813,8 @@ class AsyncFacebookNamespace:
     ) -> RunResult[FacebookCompanyAdsData]:
         """Facebook Company Ads
 
-        List the Meta Ad Library ads a company is running by page ID or company name
-        (creative text, format, platforms, and run dates) with cursor pagination.
+        Get the Facebook ads a company is running, from the Meta Ad Library by page
+        ID or company name: ad text, format, platforms, and run dates.
 
         Example:
             res = client.facebook.company_ads(pageId="15087023444", sortBy="recent")

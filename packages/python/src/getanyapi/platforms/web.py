@@ -362,8 +362,8 @@ class WebNamespace:
     ) -> RunResult[WebScrapeData]:
         """Web Scrape
 
-        Scrape any web page and get its content back as clean Markdown (or HTML, or
-        raw HTML) plus title and metadata.
+        Scrape any URL into clean Markdown: a web page's content as LLM-ready
+        Markdown or HTML, with title and metadata.
 
         Example:
             res = client.web.scrape(formats=["markdown", "html"], onlyMainContent=False, url="https://example.com")
@@ -438,8 +438,8 @@ class AsyncWebNamespace:
     ) -> RunResult[WebScrapeData]:
         """Web Scrape
 
-        Scrape any web page and get its content back as clean Markdown (or HTML, or
-        raw HTML) plus title and metadata.
+        Scrape any URL into clean Markdown: a web page's content as LLM-ready
+        Markdown or HTML, with title and metadata.
 
         Example:
             res = client.web.scrape(formats=["markdown", "html"], onlyMainContent=False, url="https://example.com")

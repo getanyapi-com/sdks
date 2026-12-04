@@ -2286,7 +2286,7 @@ export class YoutubeNamespace {
   /**
    * YouTube Video Transcript
    *
-   * Fetch the transcript/captions of a YouTube video or Short by URL or ID.
+   * Get a YouTube transcript: the captions or subtitles of a YouTube video or Short, by URL or video ID.
    *
    * @example
    * const res = await client.youtube.videoTranscript({ url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ" });
@@ -2301,7 +2301,7 @@ export class YoutubeNamespace {
   /**
    * YouTube Video Transcript (Provenance)
    *
-   * Fetch a YouTube video or Short transcript with timed segments and its provenance: whether the words are creator-written captions or machine speech recognition.
+   * Get a YouTube transcript with timestamps: timed caption segments for a video or Short, and whether they are creator-written or auto-generated.
    *
    * @example
    * const res = await client.youtube.videoTranscriptFull({ url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ" });

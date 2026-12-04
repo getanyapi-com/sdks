@@ -1286,7 +1286,7 @@ export class AmazonNamespace {
   /**
    * Amazon Search
    *
-   * Search Amazon from any search or category URL and get up to 20 matching products (title, price, rating, and thumbnail) in one normalized response.
+   * Search Amazon products by search or category URL: title, price, rating, and image for up to 20 products per call.
    *
    * @example
    * const res = await client.amazon.search({ url: "https://www.amazon.com/s?k=laptop", limit: 3 });

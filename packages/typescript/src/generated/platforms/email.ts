@@ -79,7 +79,7 @@ export interface EmailVerifyInput {
    */
   allowFallbacks?: boolean;
   /**
-   * The email address to verify (e.g. jane.doe@acme.com). Exactly one @, a dotted domain, no whitespace or angle brackets. Addresses on reserved, never-deliverable TLDs (.invalid, .test, .example, .localhost, .local, .internal, .blink) and HTML/JSON escape artifacts (a u003e prefix) are rejected locally with no charge.
+   * The email address to verify (e.g. jane.doe@acme.com). Exactly one @, a dotted domain, no whitespace or angle brackets. Addresses on reserved, never-deliverable TLDs (.invalid, .test, .example, .localhost, .local, .internal, .blink) and HTML/JSON escape artifacts (a u003e prefix) are rejected locally with no charge. A malformed address is rejected by the input schema with no charge; every syntactically valid address returns a billed verdict, including undeliverable ones.
    */
   email: string;
   /**
@@ -178,7 +178,7 @@ export class EmailNamespace {
   /**
    * Email Verifier
    *
-   * Verify an email address for deliverability: a status verdict (good, risky, or bad) with domain, mailbox, catch-all, disposable, and role signals plus a confidence score. Malformed addresses are rejected by the input schema with no charge; every syntactically valid address returns a billed verdict, including undeliverable ones.
+   * Verify an email address: check whether it can receive mail, with a good, risky, or bad verdict plus catch-all, disposable, and role signals.
    *
    * @example
    * const res = await client.email.verify({ email: "patrick@stripe.com" });

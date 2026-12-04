@@ -720,8 +720,8 @@ class MapsNamespace:
     ) -> RunResult[MapsReviewsData]:
         """Google Maps Reviews
 
-        Fetch up to 100 Google Maps reviews for a place by place ID, sorted the way
-        you need, in one normalized response.
+        Get Google reviews for a business or place: up to 100 Google Maps reviews
+        with rating, text, author, and date, by place ID.
 
         Example:
             res = client.maps.reviews(limit=3, placeId="ChIJN1t_tDeuEmsRUsoyG83frY4")
@@ -736,9 +736,8 @@ class MapsNamespace:
     ) -> RunResult[MapsSearchData]:
         """Google Maps Search
 
-        Search Google Maps for places matching a query and location: up to 20
-        normalized place records with ratings, addresses, and contact basics per
-        request.
+        Search Google Maps places and local businesses by query and location: name,
+        rating, address, and contact details, up to 20 places per call.
 
         Example:
             res = client.maps.search(limit=3, location="Austin, TX", query="coffee")
@@ -846,8 +845,8 @@ class AsyncMapsNamespace:
     ) -> RunResult[MapsReviewsData]:
         """Google Maps Reviews
 
-        Fetch up to 100 Google Maps reviews for a place by place ID, sorted the way
-        you need, in one normalized response.
+        Get Google reviews for a business or place: up to 100 Google Maps reviews
+        with rating, text, author, and date, by place ID.
 
         Example:
             res = client.maps.reviews(limit=3, placeId="ChIJN1t_tDeuEmsRUsoyG83frY4")
@@ -862,9 +861,8 @@ class AsyncMapsNamespace:
     ) -> RunResult[MapsSearchData]:
         """Google Maps Search
 
-        Search Google Maps for places matching a query and location: up to 20
-        normalized place records with ratings, addresses, and contact basics per
-        request.
+        Search Google Maps places and local businesses by query and location: name,
+        rating, address, and contact details, up to 20 places per call.
 
         Example:
             res = client.maps.search(limit=3, location="Austin, TX", query="coffee")

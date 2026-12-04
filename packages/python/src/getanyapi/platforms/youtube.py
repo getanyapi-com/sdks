@@ -1947,7 +1947,8 @@ class YoutubeNamespace:
     ) -> RunResult[YoutubeVideoTranscriptData]:
         """YouTube Video Transcript
 
-        Fetch the transcript/captions of a YouTube video or Short by URL or ID.
+        Get a YouTube transcript: the captions or subtitles of a YouTube video or
+        Short, by URL or video ID.
 
         Example:
             res = client.youtube.video_transcript(url="https://www.youtube.com/watch?v=dQw4w9WgXcQ")
@@ -1965,9 +1966,8 @@ class YoutubeNamespace:
     ) -> RunResult[YoutubeVideoTranscriptFullData]:
         """YouTube Video Transcript (Provenance)
 
-        Fetch a YouTube video or Short transcript with timed segments and its
-        provenance: whether the words are creator-written captions or machine speech
-        recognition.
+        Get a YouTube transcript with timestamps: timed caption segments for a video
+        or Short, and whether they are creator-written or auto-generated.
 
         Example:
             res = client.youtube.video_transcript_full(url="https://www.youtube.com/watch?v=dQw4w9WgXcQ")
@@ -2582,7 +2582,8 @@ class AsyncYoutubeNamespace:
     ) -> RunResult[YoutubeVideoTranscriptData]:
         """YouTube Video Transcript
 
-        Fetch the transcript/captions of a YouTube video or Short by URL or ID.
+        Get a YouTube transcript: the captions or subtitles of a YouTube video or
+        Short, by URL or video ID.
 
         Example:
             res = client.youtube.video_transcript(url="https://www.youtube.com/watch?v=dQw4w9WgXcQ")
@@ -2600,9 +2601,8 @@ class AsyncYoutubeNamespace:
     ) -> RunResult[YoutubeVideoTranscriptFullData]:
         """YouTube Video Transcript (Provenance)
 
-        Fetch a YouTube video or Short transcript with timed segments and its
-        provenance: whether the words are creator-written captions or machine speech
-        recognition.
+        Get a YouTube transcript with timestamps: timed caption segments for a video
+        or Short, and whether they are creator-written or auto-generated.
 
         Example:
             res = client.youtube.video_transcript_full(url="https://www.youtube.com/watch?v=dQw4w9WgXcQ")

@@ -495,7 +495,7 @@ class InstagramReelsSearchInput(TypedDict, total=False):
     allowFallbacks: NotRequired[bool]
     """Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price. Default: true."""
     cursor: NotRequired[str]
-    """Pagination cursor from a previous response's nextCursor."""
+    """Pagination cursor from a previous response's nextCursor. Results are relevance-ranked, not chronological. Overlap with recent pages is removed, but older reels may reappear during a long search. nextCursor is null when a page contains only reels seen in recent pages."""
     ignoreSources: NotRequired[list[str]]
     """Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way."""
     preferLatencyUnderMs: NotRequired[int]
@@ -905,7 +905,7 @@ class InstagramWebReelsSearchInput(TypedDict, total=False):
     ignoreSources: NotRequired[list[str]]
     """Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way."""
     page: NotRequired[int]
-    """1-based results page. Minimum: 1. Default: 1."""
+    """1-based results page of about 10 reels. Results are what a web search index has crawled, not Instagram's live ranking, and paging tops out around 110 reels per query (11 pages of 10). Minimum: 1. Default: 1."""
     preferLatencyUnderMs: NotRequired[int]
     """Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted. Minimum: 1."""
     query: Required[str]
@@ -5208,8 +5208,8 @@ class InstagramNamespace:
     ) -> RunResult[InstagramPostCommentsData]:
         """Instagram Post Comments
 
-        List the comments on an Instagram post or reel by URL with cursor pagination
-        (text, author, likes).
+        Get Instagram comments: list the comments on an Instagram post or reel by
+        URL, with text, author, and likes.
 
         Example:
             res = client.instagram.post_comments(url="https://www.instagram.com/reel/DWzrfE2kaY8/")
@@ -5269,8 +5269,8 @@ class InstagramNamespace:
     ) -> RunResult[InstagramProfileData]:
         """Instagram Profile
 
-        Fetch an Instagram account's public profile (followers, posts, bio,
-        verification) by handle.
+        Get an Instagram profile and user info by username: followers, following,
+        post count, bio, links, and verified status for any public account.
 
         Example:
             res = client.instagram.profile(handle="nasa")
@@ -5335,13 +5335,9 @@ class InstagramNamespace:
     ) -> RunResult[InstagramReelsSearchData]:
         """Instagram Reels Search
 
-        Search Instagram Reels by keyword against Instagram's own reels search and
-        get matching reels with view, like and comment counts, caption, creator and
-        duration. Results are relevance-ranked, not chronological. We remove overlap
-        with recent pages, but older reels may reappear during a long search.
-        nextCursor is null when a page contains only reels seen in recent pages. For
-        a web-search-index view of the same keyword, with a recency filter and
-        numbered pages, use instagram.web_reels_search.
+        Search Instagram Reels by keyword: matching reels with views, likes,
+        comments, caption, creator, and duration, ranked by relevance. To narrow by
+        recency, use instagram.web_reels_search.
 
         Example:
             res = client.instagram.reels_search(query="travel")
@@ -5800,8 +5796,8 @@ class InstagramNamespace:
     ) -> RunResult[InstagramUserPostsData]:
         """Instagram User Posts
 
-        List an Instagram account's recent posts (likes, comments, captions) by
-        handle with cursor pagination.
+        Get an Instagram user's posts by username: recent posts and reels with
+        captions, likes, and comments.
 
         Example:
             res = client.instagram.user_posts(handle="nasa")
@@ -5971,14 +5967,9 @@ class InstagramNamespace:
     ) -> RunResult[InstagramWebReelsSearchData]:
         """Instagram Reels Web Search
 
-        Search Instagram Reels through a web search index rather than Instagram's
-        own search, and get matching reels (caption, likes, comments, creator, and
-        duration). That is what lets it filter by a recency window and page by
-        number, and it is also why the results are whatever the index has crawled
-        rather than what Instagram ranks right now, and why paging tops out around
-        110 reels per query (11 pages of 10). Instagram does not return view or play
-        counts here. For Instagram's own live reels search, with view counts, use
-        instagram.reels_search.
+        Search Instagram Reels by keyword, optionally narrowed by recency: matching
+        reels with likes, comments, caption, creator, and duration. No view counts;
+        for those, use instagram.reels_search.
 
         Example:
             res = client.instagram.web_reels_search(query="travel")
@@ -6527,8 +6518,8 @@ class AsyncInstagramNamespace:
     ) -> RunResult[InstagramPostCommentsData]:
         """Instagram Post Comments
 
-        List the comments on an Instagram post or reel by URL with cursor pagination
-        (text, author, likes).
+        Get Instagram comments: list the comments on an Instagram post or reel by
+        URL, with text, author, and likes.
 
         Example:
             res = client.instagram.post_comments(url="https://www.instagram.com/reel/DWzrfE2kaY8/")
@@ -6588,8 +6579,8 @@ class AsyncInstagramNamespace:
     ) -> RunResult[InstagramProfileData]:
         """Instagram Profile
 
-        Fetch an Instagram account's public profile (followers, posts, bio,
-        verification) by handle.
+        Get an Instagram profile and user info by username: followers, following,
+        post count, bio, links, and verified status for any public account.
 
         Example:
             res = client.instagram.profile(handle="nasa")
@@ -6654,13 +6645,9 @@ class AsyncInstagramNamespace:
     ) -> RunResult[InstagramReelsSearchData]:
         """Instagram Reels Search
 
-        Search Instagram Reels by keyword against Instagram's own reels search and
-        get matching reels with view, like and comment counts, caption, creator and
-        duration. Results are relevance-ranked, not chronological. We remove overlap
-        with recent pages, but older reels may reappear during a long search.
-        nextCursor is null when a page contains only reels seen in recent pages. For
-        a web-search-index view of the same keyword, with a recency filter and
-        numbered pages, use instagram.web_reels_search.
+        Search Instagram Reels by keyword: matching reels with views, likes,
+        comments, caption, creator, and duration, ranked by relevance. To narrow by
+        recency, use instagram.web_reels_search.
 
         Example:
             res = client.instagram.reels_search(query="travel")
@@ -7119,8 +7106,8 @@ class AsyncInstagramNamespace:
     ) -> RunResult[InstagramUserPostsData]:
         """Instagram User Posts
 
-        List an Instagram account's recent posts (likes, comments, captions) by
-        handle with cursor pagination.
+        Get an Instagram user's posts by username: recent posts and reels with
+        captions, likes, and comments.
 
         Example:
             res = client.instagram.user_posts(handle="nasa")
@@ -7290,14 +7277,9 @@ class AsyncInstagramNamespace:
     ) -> RunResult[InstagramWebReelsSearchData]:
         """Instagram Reels Web Search
 
-        Search Instagram Reels through a web search index rather than Instagram's
-        own search, and get matching reels (caption, likes, comments, creator, and
-        duration). That is what lets it filter by a recency window and page by
-        number, and it is also why the results are whatever the index has crawled
-        rather than what Instagram ranks right now, and why paging tops out around
-        110 reels per query (11 pages of 10). Instagram does not return view or play
-        counts here. For Instagram's own live reels search, with view counts, use
-        instagram.reels_search.
+        Search Instagram Reels by keyword, optionally narrowed by recency: matching
+        reels with likes, comments, caption, creator, and duration. No view counts;
+        for those, use instagram.reels_search.
 
         Example:
             res = client.instagram.web_reels_search(query="travel")

@@ -6427,9 +6427,8 @@ class LinkedinNamespace:
     ) -> RunResult[LinkedinCompanyData]:
         """LinkedIn Company
 
-        Fetch a full LinkedIn company page by URL: name, description, industry,
-        employee count and range, follower count, founded year, headquarters and
-        office locations, funding data, tagline, logo, website, and specialities.
+        Look up a company on LinkedIn by company page URL: industry, employee count,
+        headquarters, founded year, website, and description.
 
         Example:
             res = client.linkedin.company(url="https://www.linkedin.com/company/stripe")
@@ -6608,9 +6607,9 @@ class LinkedinNamespace:
     ) -> RunResult[LinkedinJobsData]:
         """LinkedIn Jobs
 
-        Search LinkedIn job listings by title and location - full records with
-        description, salary, applicant count, seniority, company details, and
-        benefits. Up to 25 jobs per request.
+        Search LinkedIn jobs by title and location: full job listings with
+        description, salary, seniority, applicant count, and company, up to 25 per
+        call.
 
         Example:
             res = client.linkedin.jobs(limit=3, location="United States", query="software engineer", workplaceType="remote")
@@ -6768,12 +6767,8 @@ class LinkedinNamespace:
     ) -> RunResult[LinkedinProfileData]:
         """LinkedIn Profile
 
-        Fetch a rich LinkedIn member profile by URL: name, headline, avatar,
-        location, connections and followers, current position, and full work
-        experience with job titles, descriptions, dates, employment/workplace type,
-        and per-role skills, plus education, skills, certifications, honors and
-        awards, languages, projects, publications, and verified/premium/open-to-work
-        flags.
+        Get a LinkedIn profile by URL: name, headline, location, current job, full
+        work experience, education, and skills for any LinkedIn member.
 
         Example:
             res = client.linkedin.profile(url="https://www.linkedin.com/in/patrickcollison")
@@ -7352,9 +7347,8 @@ class AsyncLinkedinNamespace:
     ) -> RunResult[LinkedinCompanyData]:
         """LinkedIn Company
 
-        Fetch a full LinkedIn company page by URL: name, description, industry,
-        employee count and range, follower count, founded year, headquarters and
-        office locations, funding data, tagline, logo, website, and specialities.
+        Look up a company on LinkedIn by company page URL: industry, employee count,
+        headquarters, founded year, website, and description.
 
         Example:
             res = client.linkedin.company(url="https://www.linkedin.com/company/stripe")
@@ -7533,9 +7527,9 @@ class AsyncLinkedinNamespace:
     ) -> RunResult[LinkedinJobsData]:
         """LinkedIn Jobs
 
-        Search LinkedIn job listings by title and location - full records with
-        description, salary, applicant count, seniority, company details, and
-        benefits. Up to 25 jobs per request.
+        Search LinkedIn jobs by title and location: full job listings with
+        description, salary, seniority, applicant count, and company, up to 25 per
+        call.
 
         Example:
             res = client.linkedin.jobs(limit=3, location="United States", query="software engineer", workplaceType="remote")
@@ -7693,12 +7687,8 @@ class AsyncLinkedinNamespace:
     ) -> RunResult[LinkedinProfileData]:
         """LinkedIn Profile
 
-        Fetch a rich LinkedIn member profile by URL: name, headline, avatar,
-        location, connections and followers, current position, and full work
-        experience with job titles, descriptions, dates, employment/workplace type,
-        and per-role skills, plus education, skills, certifications, honors and
-        awards, languages, projects, publications, and verified/premium/open-to-work
-        flags.
+        Get a LinkedIn profile by URL: name, headline, location, current job, full
+        work experience, education, and skills for any LinkedIn member.
 
         Example:
             res = client.linkedin.profile(url="https://www.linkedin.com/in/patrickcollison")

@@ -3610,8 +3610,8 @@ class TiktokNamespace:
     ) -> RunResult[TiktokProfileData]:
         """TikTok Profile
 
-        Fetch a TikTok creator's public profile (followers, likes, bio,
-        verification) by handle.
+        Get a TikTok profile and user info by username: followers, following, likes,
+        video count, bio, and verified status for any public account.
 
         Example:
             res = client.tiktok.profile(handle="zachking")
@@ -3752,8 +3752,8 @@ class TiktokNamespace:
     ) -> RunResult[TiktokProfileVideosData]:
         """TikTok Profile Videos
 
-        List a TikTok creator's recent videos (views, likes, comments) by handle
-        with cursor pagination.
+        Get a TikTok user's videos by username: a creator's recent videos with
+        views, likes, and comments.
 
         Example:
             res = client.tiktok.profile_videos(handle="zachking")
@@ -4183,8 +4183,8 @@ class TiktokNamespace:
     ) -> RunResult[TiktokVideoCommentsData]:
         """TikTok Video Comments
 
-        List the comments on a TikTok video by URL with cursor pagination (text,
-        author, likes, reply count).
+        Get TikTok comments: list the comments on a TikTok video by URL, with text,
+        author, likes, and reply count.
 
         Example:
             res = client.tiktok.video_comments(url="https://www.tiktok.com/@zachking/video/7650468599424945422?_r=1&u_code=f0hj7d780760m9&preview_pb=0&sharer_language=en&_d=f0hj7blh067h71&share_item_id=7650468599424945422&source=h5_m")
@@ -4677,8 +4677,8 @@ class AsyncTiktokNamespace:
     ) -> RunResult[TiktokProfileData]:
         """TikTok Profile
 
-        Fetch a TikTok creator's public profile (followers, likes, bio,
-        verification) by handle.
+        Get a TikTok profile and user info by username: followers, following, likes,
+        video count, bio, and verified status for any public account.
 
         Example:
             res = client.tiktok.profile(handle="zachking")
@@ -4819,8 +4819,8 @@ class AsyncTiktokNamespace:
     ) -> RunResult[TiktokProfileVideosData]:
         """TikTok Profile Videos
 
-        List a TikTok creator's recent videos (views, likes, comments) by handle
-        with cursor pagination.
+        Get a TikTok user's videos by username: a creator's recent videos with
+        views, likes, and comments.
 
         Example:
             res = client.tiktok.profile_videos(handle="zachking")
@@ -5250,8 +5250,8 @@ class AsyncTiktokNamespace:
     ) -> RunResult[TiktokVideoCommentsData]:
         """TikTok Video Comments
 
-        List the comments on a TikTok video by URL with cursor pagination (text,
-        author, likes, reply count).
+        Get TikTok comments: list the comments on a TikTok video by URL, with text,
+        author, likes, and reply count.
 
         Example:
             res = client.tiktok.video_comments(url="https://www.tiktok.com/@zachking/video/7650468599424945422?_r=1&u_code=f0hj7d780760m9&preview_pb=0&sharer_language=en&_d=f0hj7blh067h71&share_item_id=7650468599424945422&source=h5_m")

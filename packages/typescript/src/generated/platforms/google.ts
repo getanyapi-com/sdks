@@ -1774,7 +1774,7 @@ export class GoogleNamespace {
   /**
    * Google News
    *
-   * Search Google News by keyword and get fresh articles (headlines, sources, links, and publish times) as clean JSON.
+   * Search Google News by keyword and get recent news articles: headline, source, link, and publish time.
    *
    * @example
    * const res = await client.google.news({ query: "openai", gl: "us", hl: "en" });
@@ -1834,7 +1834,7 @@ export class GoogleNamespace {
   /**
    * Google Search
    *
-   * Run a Google web search and get the organic results (title, link, snippet, position) as clean JSON. Returns about 10 results per call - Google stopped honoring bulk result counts in September 2025, so a limit above 10 is accepted but returns no more than a page. Send page 2, 3, ... to walk further, or use google.search_100 for up to 100 ranked results in one call, which is normally cheaper past roughly 20 results.
+   * Search Google and get the organic search results (SERP): title, link, snippet, and position for each result, about 10 per page.
    *
    * @example
    * const res = await client.google.search({ query: "best coffee maker", gl: "us", hl: "en", limit: 10 });

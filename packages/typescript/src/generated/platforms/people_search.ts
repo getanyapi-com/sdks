@@ -4524,7 +4524,7 @@ export interface PeopleSearchQuickenrichCompanyInput {
    */
   ignoreSources?: string[];
   /**
-   * One-based result page. Each page holds up to 20 people.
+   * One-based result page. Each page holds up to 20 people. Charged per person returned; a page with no people is free.
    * Range: minimum 1.
    * Default: 1.
    */
@@ -4848,7 +4848,7 @@ export class PeopleSearchNamespace {
   /**
    * People Search - QuickEnrich Company Contacts
    *
-   * List the known contacts at one company domain, with work emails and direct phone lines where they are held. Returns up to 20 people per page, charged per contact returned; a page with no contacts is free. Coverage is strongest for small and local businesses.
+   * Find people at a company by domain: contacts with work emails and direct phone numbers where known, up to 20 per page. Coverage is strongest for small and local businesses.
    *
    * @example
    * const res = await client.peopleSearch.quickenrichCompany({ companyDomain: "southmemphisfence.com" });

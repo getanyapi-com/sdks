@@ -2709,7 +2709,7 @@ export interface InstagramReelsSearchInput {
    */
   allowFallbacks?: boolean;
   /**
-   * Pagination cursor from a previous response's nextCursor.
+   * Pagination cursor from a previous response's nextCursor. Results are relevance-ranked, not chronological. Overlap with recent pages is removed, but older reels may reappear during a long search. nextCursor is null when a page contains only reels seen in recent pages.
    */
   cursor?: string;
   /**
@@ -5537,7 +5537,7 @@ export interface InstagramWebReelsSearchInput {
    */
   ignoreSources?: string[];
   /**
-   * 1-based results page.
+   * 1-based results page of about 10 reels. Results are what a web search index has crawled, not Instagram's live ranking, and paging tops out around 110 reels per query (11 pages of 10).
    * Range: minimum 1.
    * Default: 1.
    */
@@ -6103,7 +6103,7 @@ export class InstagramNamespace {
   /**
    * Instagram Post Comments
    *
-   * List the comments on an Instagram post or reel by URL with cursor pagination (text, author, likes).
+   * Get Instagram comments: list the comments on an Instagram post or reel by URL, with text, author, and likes.
    *
    * @example
    * const res = await client.instagram.postComments({ url: "https://www.instagram.com/reel/DWzrfE2kaY8/" });
@@ -6159,7 +6159,7 @@ export class InstagramNamespace {
   /**
    * Instagram Profile
    *
-   * Fetch an Instagram account's public profile (followers, posts, bio, verification) by handle.
+   * Get an Instagram profile and user info by username: followers, following, post count, bio, links, and verified status for any public account.
    *
    * @example
    * const res = await client.instagram.profile({ handle: "nasa" });
@@ -6204,7 +6204,7 @@ export class InstagramNamespace {
   /**
    * Instagram Reels Search
    *
-   * Search Instagram Reels by keyword against Instagram's own reels search and get matching reels with view, like and comment counts, caption, creator and duration. Results are relevance-ranked, not chronological. We remove overlap with recent pages, but older reels may reappear during a long search. nextCursor is null when a page contains only reels seen in recent pages. For a web-search-index view of the same keyword, with a recency filter and numbered pages, use instagram.web_reels_search.
+   * Search Instagram Reels by keyword: matching reels with views, likes, comments, caption, creator, and duration, ranked by relevance. To narrow by recency, use instagram.web_reels_search.
    *
    * @example
    * const res = await client.instagram.reelsSearch({ query: "travel" });
@@ -6583,7 +6583,7 @@ export class InstagramNamespace {
   /**
    * Instagram User Posts
    *
-   * List an Instagram account's recent posts (likes, comments, captions) by handle with cursor pagination.
+   * Get an Instagram user's posts by username: recent posts and reels with captions, likes, and comments.
    *
    * @example
    * const res = await client.instagram.userPosts({ handle: "nasa" });
@@ -6732,7 +6732,7 @@ export class InstagramNamespace {
   /**
    * Instagram Reels Web Search
    *
-   * Search Instagram Reels through a web search index rather than Instagram's own search, and get matching reels (caption, likes, comments, creator, and duration). That is what lets it filter by a recency window and page by number, and it is also why the results are whatever the index has crawled rather than what Instagram ranks right now, and why paging tops out around 110 reels per query (11 pages of 10). Instagram does not return view or play counts here. For Instagram's own live reels search, with view counts, use instagram.reels_search.
+   * Search Instagram Reels by keyword, optionally narrowed by recency: matching reels with likes, comments, caption, creator, and duration. No view counts; for those, use instagram.reels_search.
    *
    * @example
    * const res = await client.instagram.webReelsSearch({ query: "travel" });

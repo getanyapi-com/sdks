@@ -784,9 +784,9 @@ class EmailFindingNamespace:
     ) -> RunResult[EmailFindingQuickenrichData]:
         """Email Finding - QuickEnrich
 
-        Find a work email from a LinkedIn profile, or from a company domain plus a
-        name. Coverage is strongest for small and local businesses and thin for
-        large technology employers.
+        Find a person's work email from their name and company domain, or from a
+        LinkedIn profile URL. Coverage is strongest for small and local businesses
+        and thin for large technology employers.
 
         Example:
             res = client.email_finding.quickenrich(companyDomain="southmemphisfence.com", firstName="Warren", lastName="Price")
@@ -928,9 +928,9 @@ class AsyncEmailFindingNamespace:
     ) -> RunResult[EmailFindingQuickenrichData]:
         """Email Finding - QuickEnrich
 
-        Find a work email from a LinkedIn profile, or from a company domain plus a
-        name. Coverage is strongest for small and local businesses and thin for
-        large technology employers.
+        Find a person's work email from their name and company domain, or from a
+        LinkedIn profile URL. Coverage is strongest for small and local businesses
+        and thin for large technology employers.
 
         Example:
             res = client.email_finding.quickenrich(companyDomain="southmemphisfence.com", firstName="Warren", lastName="Price")
