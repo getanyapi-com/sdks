@@ -1695,7 +1695,7 @@ class TwitterNamespace:
         tweets with text, author, engagement, and cursor pagination. Every call
         returns one full native page of about 20 tweets; follow nextCursor for more.
 
-        Price: $0.00046 per request.
+        Price: $0.00048 per request.
 
         Example:
             res = client.twitter.search(query="openai")
@@ -1916,7 +1916,7 @@ class TwitterNamespace:
         reverse-chronological authored posts, reposts, quotes, and self-thread
         continuations.
 
-        Price: $0.00039 per request.
+        Price: $0.00037 per request.
 
         Example:
             res = client.twitter.user_posts(handle="levelsio")
@@ -1961,7 +1961,7 @@ class TwitterNamespace:
         engagement, views, language, and cursor pagination. Every call returns one
         full native page of about 20 tweets; follow nextCursor for more.
 
-        Price: $0.00027 per request.
+        Price: $0.00025 per request.
 
         Example:
             res = client.twitter.user_tweets(handle="levelsio")
@@ -2233,7 +2233,7 @@ class AsyncTwitterNamespace:
         tweets with text, author, engagement, and cursor pagination. Every call
         returns one full native page of about 20 tweets; follow nextCursor for more.
 
-        Price: $0.00046 per request.
+        Price: $0.00048 per request.
 
         Example:
             res = client.twitter.search(query="openai")
@@ -2456,7 +2456,7 @@ class AsyncTwitterNamespace:
         reverse-chronological authored posts, reposts, quotes, and self-thread
         continuations.
 
-        Price: $0.00039 per request.
+        Price: $0.00037 per request.
 
         Example:
             res = client.twitter.user_posts(handle="levelsio")
@@ -2501,7 +2501,7 @@ class AsyncTwitterNamespace:
         engagement, views, language, and cursor pagination. Every call returns one
         full native page of about 20 tweets; follow nextCursor for more.
 
-        Price: $0.00027 per request.
+        Price: $0.00025 per request.
 
         Example:
             res = client.twitter.user_tweets(handle="levelsio")

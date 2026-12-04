@@ -359,7 +359,7 @@ export class GoogleFlightsNamespace {
    * Price: $0.00085 per request.
    *
    * @example
-   * const res = await client.googleFlights.calendar({ departureDateFrom: "2027-01-02", departureDateTo: "2027-01-31", destination: "LHR", origin: "JFK" });
+   * const res = await client.googleFlights.calendar({ departureDateFrom: "2027-01-03", departureDateTo: "2027-02-01", destination: "LHR", origin: "JFK" });
    */
   calendar(
     input: GoogleFlightsCalendarInput,
@@ -376,7 +376,7 @@ export class GoogleFlightsNamespace {
    * Price: $0.00085 per request.
    *
    * @example
-   * const res = await client.googleFlights.search({ departureDate: "2027-01-02", destination: "LHR", origin: "JFK" });
+   * const res = await client.googleFlights.search({ departureDate: "2027-01-03", destination: "LHR", origin: "JFK" });
    */
   search(
     input: GoogleFlightsSearchInput,

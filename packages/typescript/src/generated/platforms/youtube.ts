@@ -1962,7 +1962,7 @@ export class YoutubeNamespace {
    *
    * List a YouTube channel's Shorts by handle or channel ID with cursor pagination, views, and publish timestamps.
    *
-   * Price: $0.00098 per request.
+   * Price: $0.001 per request.
    *
    * @example
    * const res = await client.youtube.channelShorts({ handle: "@zachking", sort: "latest" });
@@ -2324,7 +2324,7 @@ export class YoutubeNamespace {
    *
    * Fetch the transcript/captions of a YouTube video or Short by URL or ID.
    *
-   * Price: $0.00056 per request.
+   * Price: $0.00055 per request.
    *
    * @example
    * const res = await client.youtube.videoTranscript({ url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ" });

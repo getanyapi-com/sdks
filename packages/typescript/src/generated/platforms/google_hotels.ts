@@ -769,7 +769,7 @@ export class GoogleHotelsNamespace {
    * Price: $0.0015 per request.
    *
    * @example
-   * const res = await client.googleHotels.details({ checkIn: "2027-01-02", checkOut: "2027-01-04", country: "us", propertyToken: "ChcImaG28Zbom8uuARoKL20vMDNncTd2NBAB" });
+   * const res = await client.googleHotels.details({ checkIn: "2027-01-03", checkOut: "2027-01-05", country: "us", propertyToken: "ChcImaG28Zbom8uuARoKL20vMDNncTd2NBAB" });
    */
   details(
     input: GoogleHotelsDetailsInput,
@@ -786,7 +786,7 @@ export class GoogleHotelsNamespace {
    * Price: $0.0015 per request.
    *
    * @example
-   * const res = await client.googleHotels.search({ checkIn: "2027-01-02", checkOut: "2027-01-04", country: "us", query: "hotels near times square new york" });
+   * const res = await client.googleHotels.search({ checkIn: "2027-01-03", checkOut: "2027-01-05", country: "us", query: "hotels near times square new york" });
    */
   search(
     input: GoogleHotelsSearchInput,
