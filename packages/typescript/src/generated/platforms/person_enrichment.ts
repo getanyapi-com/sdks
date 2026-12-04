@@ -3437,7 +3437,7 @@ export interface PersonEnrichmentProspeoInput {
    */
   email?: string;
   /**
-   * Reveal the mobile number. Without it the number comes back masked. Adds $0.5892 to the call, charged to your balance only when a mobile number is found; a call paid on its own with x402 pays it either way.
+   * Reveal the mobile number. Without it the number comes back masked. Adds an extra charge to the call, charged to your balance only when a mobile number is found; a call paid on its own with x402 pays it either way.
    */
   enrichMobile?: boolean;
   /**

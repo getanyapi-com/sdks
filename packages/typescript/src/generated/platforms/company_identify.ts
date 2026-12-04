@@ -140,7 +140,7 @@ export class CompanyIdentifyNamespace {
   /**
    * Company Identify - Crustdata v3
    *
-   * Resolve one company from its domain, LinkedIn company page, Crustdata company id, or name to its Crustdata id, primary domain, LinkedIn page, and basic profile. Identify a company for $1 per 1,000 requests before paying to enrich it.
+   * Resolve one company from its domain, LinkedIn company page, Crustdata company id, or name to its Crustdata id, primary domain, LinkedIn page, and basic profile. Identify a company cheaply before paying to enrich it.
    *
    * Price: $0.001 per request.
    *

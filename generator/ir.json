@@ -17929,7 +17929,7 @@
       "operationId": "company_identify_crustdata_v3",
       "name": "Company Identify - Crustdata v3",
       "category": "data",
-      "description": "Resolve one company from its domain, LinkedIn company page, Crustdata company id, or name to its Crustdata id, primary domain, LinkedIn page, and basic profile. Identify a company for $1 per 1,000 requests before paying to enrich it.",
+      "description": "Resolve one company from its domain, LinkedIn company page, Crustdata company id, or name to its Crustdata id, primary domain, LinkedIn page, and basic profile. Identify a company cheaply before paying to enrich it.",
       "pricing": {
         "priceUsd": 0.001,
         "baseUsd": null,
@@ -29434,7 +29434,7 @@
       "operationId": "email_finding_hunter_count",
       "name": "Email Finding - Hunter Email Count",
       "category": "data",
-      "description": "Count how many contacts a company domain has, split by personal and generic mailboxes and broken down by department and seniority. Scope a domain for $1 per 1,000 requests before paying per contact.",
+      "description": "Count how many contacts a company domain has, split by personal and generic mailboxes and broken down by department and seniority. Scope a domain cheaply before paying per contact.",
       "pricing": {
         "priceUsd": 0.001,
         "baseUsd": null,
@@ -48539,7 +48539,7 @@
       "operationId": "google_search_100",
       "name": "Google Search Top 100",
       "category": "search",
-      "description": "Run a Google web search and get up to 100 ranked organic results in one call, with true absolute positions rather than per-page numbering. One charge per call whatever the depth, which normally makes it cheaper than paging google.search past roughly 20 results; when the backup source has to answer, the call costs more, up to $0.024. It reads ten pages of Google to build the list, so a call can take up to about five minutes - use google.search when you want the first page back in a second.",
+      "description": "Run a Google web search and get up to 100 ranked organic results in one call, with true absolute positions rather than per-page numbering. One charge per call whatever the depth, which normally makes it cheaper than paging google.search past roughly 20 results; when the backup source has to answer, the call costs more. It reads ten pages of Google to build the list, so a call can take up to about five minutes - use google.search when you want the first page back in a second.",
       "pricing": {
         "priceUsd": 0.0018,
         "baseUsd": null,
@@ -70778,7 +70778,7 @@
       "category": "social",
       "description": "Basic company: name, description, employee count, industry, logo, website, tagline, plus follower count and founded year when available. No office locations or funding data - for those use linkedin.company.",
       "pricing": {
-        "priceUsd": 0.001,
+        "priceUsd": 0.00076,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -73438,7 +73438,7 @@
       "category": "social",
       "description": "Fetch a single LinkedIn post or article by URL (title, text, author, like and comment counts, publish date).",
       "pricing": {
-        "priceUsd": 0.00055,
+        "priceUsd": 0.00054,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -73630,7 +73630,7 @@
       "category": "social",
       "description": "List comments on a LinkedIn post - full text, commenter name/URL/job title, timestamps, and engagement.",
       "pricing": {
-        "priceUsd": 0.00386,
+        "priceUsd": 0.00225,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -102345,7 +102345,7 @@
           },
           "enrichMobile": {
             "kind": "boolean",
-            "description": "Reveal the mobile number. Without it the number comes back masked. Adds $0.5892 to the call, charged to your balance only when a mobile number is found; a call paid on its own with x402 pays it either way.",
+            "description": "Reveal the mobile number. Without it the number comes back masked. Adds an extra charge to the call, charged to your balance only when a mobile number is found; a call paid on its own with x402 pays it either way.",
             "default": null
           },
           "firstName": {
@@ -144479,7 +144479,7 @@
       "category": "social",
       "description": "Search X (Twitter) with full advanced-search syntax (operators like from:, since:, until:, min_faves: work inline in the query) and get structured tweets with text, author, engagement, and cursor pagination. Every call returns one full native page of about 20 tweets; follow nextCursor for more.",
       "pricing": {
-        "priceUsd": 0.00055,
+        "priceUsd": 0.00046,
         "baseUsd": null,
         "perItemUsd": null,
         "perItemUnit": null
@@ -152889,7 +152889,7 @@
       "operationId": "youtube_channel_contact",
       "name": "YouTube Channel Contact Email",
       "category": "video",
-      "description": "Reveal the business inquiry email a YouTube creator publishes behind the channel's View email address button. YouTube gates that address behind a signed-in Google session and a CAPTCHA, so it is absent from the channel page a logged-out scraper reads. Each lookup runs on one source only and never moves to another: the cheapest source unless the call names one. An email found inside the call is charged that source's price, and a channel with no email is free. A lookup the source cannot answer yet takes minutes to hours: it is charged when the lookup starts, refunded automatically if no email is found within 48 hours, and the call returns a request id at once with a link that collects the answer later with no API key. A finished answer stays readable for 3 days after it is found. Set `fresh` to true to have the address read from YouTube now instead of one a source already holds: that costs more, $0.452 per email found instead of the normal $0.11 or $0.144, and it runs only on the source that offers it.",
+      "description": "Reveal the business inquiry email a YouTube creator publishes behind the channel's View email address button. YouTube gates that address behind a signed-in Google session and a CAPTCHA, so it is absent from the channel page a logged-out scraper reads. Each lookup runs on one source only and never moves to another: the cheapest source unless the call names one. An email found inside the call is charged that source's price, and a channel with no email is free. A lookup the source cannot answer yet takes minutes to hours: it is charged when the lookup starts, refunded automatically if no email is found within 48 hours, and the call returns a request id at once with a link that collects the answer later with no API key. A finished answer stays readable for 3 days after it is found. Set `fresh` to true to have the address read from YouTube now instead of one a source already holds: that costs more per email found, and it runs only on the source that offers it.",
       "pricing": {
         "priceUsd": 0.11,
         "baseUsd": null,
@@ -152924,7 +152924,7 @@
           },
           "fresh": {
             "kind": "boolean",
-            "description": "Optional, and it costs more. Set true to have the address read from YouTube now instead of one a source already holds, for a channel that may have changed its email. With it on, the price is $0.452 per email found instead of this API's normal $0.11 or $0.144; a channel with no email is still free. Only one source offers it, so leave `source` out or name that source (the lane whose offer lists the `fresh` add-on); naming another source is refused with no charge. A lookup that is not ready inside the call is charged $0.452 when it starts and refunded if no email is found within 48 hours. Leave it out and nothing changes.",
+            "description": "Optional, and it costs more. Set true to have the address read from YouTube now instead of one a source already holds, for a channel that may have changed its email. With it on, each email found costs more than this API's normal price; a channel with no email is still free. Only one source offers it, so leave `source` out or name that source (the lane whose offer lists the `fresh` add-on); naming another source is refused with no charge. A lookup that is not ready inside the call is charged the higher price when it starts and refunded if no email is found within 48 hours. Leave it out and nothing changes.",
             "default": false
           },
           "handle": {
