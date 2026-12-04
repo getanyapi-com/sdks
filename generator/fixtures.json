@@ -6252,6 +6252,25 @@
     "items": 1,
     "replayed": false
   },
+  "rednote.search": {
+    "output": {
+      "found": true,
+      "data": {
+        "notes": [
+          {
+            "noteId": "sample",
+            "_extra": "passthrough"
+          }
+        ],
+        "nextCursor": "sample",
+        "_extra": "passthrough"
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
   "rednote.search_users": {
     "output": {
       "found": true,
@@ -6259,6 +6278,25 @@
         "users": [
           {
             "userId": "sample",
+            "_extra": "passthrough"
+          }
+        ],
+        "nextCursor": "sample",
+        "_extra": "passthrough"
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "rednote.user_notes": {
+    "output": {
+      "found": true,
+      "data": {
+        "notes": [
+          {
+            "noteId": "sample",
             "_extra": "passthrough"
           }
         ],

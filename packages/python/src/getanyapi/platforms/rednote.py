@@ -72,6 +72,25 @@ class RednoteProfileInput(TypedDict, total=False):
     """RedNote (Xiaohongshu) user ID."""
 
 
+class RednoteSearchInput(TypedDict, total=False):
+    """Input for RedNote (Xiaohongshu) Search."""
+
+    allowFallbacks: NotRequired[bool]
+    """Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price. Default: true."""
+    cursor: NotRequired[str]
+    """Pagination cursor from the previous response."""
+    ignoreSources: NotRequired[list[str]]
+    """Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way."""
+    preferLatencyUnderMs: NotRequired[int]
+    """Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted. Minimum: 1."""
+    query: Required[str]
+    """Keyword to search for on RedNote (Xiaohongshu)."""
+    sort: NotRequired[Literal["general", "hot", "time"]]
+    """Sort order for matching notes. Default: general."""
+    source: NotRequired[list[str]]
+    """Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`."""
+
+
 class RednoteSearchUsersInput(TypedDict, total=False):
     """Input for RedNote (Xiaohongshu) User Search."""
 
@@ -89,6 +108,25 @@ class RednoteSearchUsersInput(TypedDict, total=False):
     """Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `description`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a user that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge."""
     source: NotRequired[list[str]]
     """Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`."""
+
+
+class RednoteUserNotesInput(TypedDict, total=False):
+    """Input for RedNote (Xiaohongshu) User Notes."""
+
+    allowFallbacks: NotRequired[bool]
+    """Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price. Default: true."""
+    cursor: NotRequired[str]
+    """Pagination cursor from the previous response."""
+    ignoreSources: NotRequired[list[str]]
+    """Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way."""
+    preferLatencyUnderMs: NotRequired[int]
+    """Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted. Minimum: 1."""
+    requireFields: NotRequired[list[Literal["updatedUtc"]]]
+    """Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `updatedUtc`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a note that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge."""
+    source: NotRequired[list[str]]
+    """Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`."""
+    userId: Required[str]
+    """RedNote (Xiaohongshu) user ID."""
 
 
 class RednoteNoteData(BaseModel):
@@ -294,6 +332,97 @@ class RednoteProfileData(BaseModel):
     verify_type: int | None = Field(default=None, alias="verifyType")
 
 
+class RednoteSearchData(BaseModel):
+    model_config = ConfigDict(extra="allow", populate_by_name=True)
+
+    next_cursor: str | None = Field(
+        alias="nextCursor",
+        description="Opaque cursor for the next page of notes, or null when this lane has no more. Pass it back as cursor to continue.",
+    )
+    notes: list[RednoteSearchNote] = Field(
+        description="Notes matching the search. Populated whenever the provider has data for the entity."
+    )
+
+
+class RednoteSearchNote(BaseModel):
+    model_config = ConfigDict(extra="allow", populate_by_name=True)
+
+    author_image: str | None = Field(
+        default=None,
+        alias="authorImage",
+        description="URL of the author's avatar. Populated whenever the provider has data for the entity. Present whenever the upstream returns this record.",
+    )
+    author_nickname: str | None = Field(
+        default=None,
+        alias="authorNickname",
+        description="Display name of the note author. Populated whenever the provider has data for the entity. Present whenever the upstream returns this record.",
+    )
+    author_red_id: str | None = Field(
+        default=None,
+        alias="authorRedId",
+        description="Author's public RedNote ID. Populated whenever the provider has data for the entity. Present whenever the upstream returns this record.",
+    )
+    author_user_id: str | None = Field(
+        default=None,
+        alias="authorUserId",
+        description="Identifier of the note author. Populated whenever the provider has data for the entity. Present whenever the upstream returns this record.",
+    )
+    collect_count: int | None = Field(
+        default=None,
+        alias="collectCount",
+        description="Number of times the note was collected.",
+    )
+    comment_count: int | None = Field(
+        default=None,
+        alias="commentCount",
+        description="Number of comments on the note.",
+    )
+    created_utc: float | None = Field(
+        default=None,
+        alias="createdUtc",
+        description="UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+    )
+    description: str | None = Field(
+        default=None,
+        description="Short preview of the note text, often cut off mid-sentence; it is not the full note. Pass this noteId to rednote.note for the full text. Populated whenever the provider has data for the entity. Present whenever the upstream returns this record.",
+    )
+    image: str | None = Field(
+        default=None,
+        description="URL of the note cover image. Populated whenever the provider has data for the entity. Present whenever the upstream returns this record.",
+    )
+    like_count: int | None = Field(
+        default=None, alias="likeCount", description="Number of likes on the note."
+    )
+    note_id: str = Field(
+        alias="noteId",
+        description="Note identifier. Populated whenever the provider has data for the entity.",
+    )
+    share_count: int | None = Field(
+        default=None,
+        alias="shareCount",
+        description="Number of times the note was shared.",
+    )
+    title: str | None = Field(
+        default=None,
+        description="Note title. Populated whenever the provider has data for the entity. Present whenever the upstream returns this record.",
+    )
+    type_: str | None = Field(
+        default=None,
+        alias="type",
+        description='Note type, e.g. "normal" or "video". Populated whenever the provider has data for the entity. Present whenever the upstream returns this record.',
+    )
+    updated_utc: float | None = Field(
+        default=None,
+        alias="updatedUtc",
+        description="UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+    )
+    xsec_token: str | None = Field(
+        default=None,
+        alias="xsecToken",
+        description="Security token required to fetch the note's full detail. Populated whenever the provider has data for the entity. Present whenever the upstream returns this record.",
+    )
+
+
 class RednoteSearchUsersData(BaseModel):
     model_config = ConfigDict(extra="allow", populate_by_name=True)
 
@@ -334,6 +463,92 @@ class RednoteSearchUsersUser(BaseModel):
     )
     verified: bool | None = None
     verify_type: int | None = Field(default=None, alias="verifyType")
+
+
+class RednoteUserNotesData(BaseModel):
+    model_config = ConfigDict(extra="allow", populate_by_name=True)
+
+    has_more: bool | None = Field(
+        default=None,
+        alias="hasMore",
+        description="Whether another page of notes is available.",
+    )
+    next_cursor: str | None = Field(
+        alias="nextCursor",
+        description="Opaque cursor for the next page of notes, or null when this lane has no more. Pass it back as cursor to continue.",
+    )
+    notes: list[RednoteUserNotesNote] = Field(
+        description="The user's notes. Populated whenever the provider has data for the entity."
+    )
+
+
+class RednoteUserNotesNote(BaseModel):
+    model_config = ConfigDict(extra="allow", populate_by_name=True)
+
+    author_image: str | None = Field(
+        default=None,
+        alias="authorImage",
+        description="URL of the author's avatar. Populated whenever the provider has data for the entity. Present whenever the upstream returns this record.",
+    )
+    author_nickname: str | None = Field(
+        default=None,
+        alias="authorNickname",
+        description="Display name of the note author. Populated whenever the provider has data for the entity. Present whenever the upstream returns this record.",
+    )
+    author_user_id: str | None = Field(
+        default=None,
+        alias="authorUserId",
+        description="Identifier of the note author. Populated whenever the provider has data for the entity. Present whenever the upstream returns this record.",
+    )
+    collect_count: int | None = Field(
+        default=None,
+        alias="collectCount",
+        description="Number of times the note was collected.",
+    )
+    comment_count: int | None = Field(
+        default=None,
+        alias="commentCount",
+        description="Number of comments on the note.",
+    )
+    created_utc: float | None = Field(
+        default=None,
+        alias="createdUtc",
+        description="UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+    )
+    description: str | None = Field(
+        default=None,
+        description="Short preview of the note text, often cut off mid-sentence; it is not the full note. Pass this noteId to rednote.note for the full text. Populated whenever the provider has data for the entity. Present whenever the upstream returns this record.",
+    )
+    image: str | None = Field(
+        default=None,
+        description="URL of the note cover image. Populated whenever the provider has data for the entity. Present whenever the upstream returns this record.",
+    )
+    like_count: int | None = Field(
+        default=None, alias="likeCount", description="Number of likes on the note."
+    )
+    note_id: str = Field(
+        alias="noteId",
+        description="Note identifier. Populated whenever the provider has data for the entity.",
+    )
+    share_count: int | None = Field(
+        default=None,
+        alias="shareCount",
+        description="Number of times the note was shared.",
+    )
+    title: str | None = Field(
+        default=None,
+        description="Note title. Populated whenever the provider has data for the entity. Present whenever the upstream returns this record.",
+    )
+    type_: str | None = Field(
+        default=None,
+        alias="type",
+        description='Note type, e.g. "normal" or "video". Populated whenever the provider has data for the entity. Present whenever the upstream returns this record.',
+    )
+    updated_utc: float | None = Field(
+        default=None,
+        alias="updatedUtc",
+        description="UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+    )
 
 
 class RednoteNamespace:
@@ -422,6 +637,48 @@ class RednoteNamespace:
         )
         return RunResult[RednoteProfileData].model_validate(raw)
 
+    def search(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **input: Unpack[RednoteSearchInput],
+    ) -> RunResult[RednoteSearchData]:
+        """RedNote (Xiaohongshu) Search
+
+        Search RedNote (Xiaohongshu) notes by keyword and return normalized note
+        records with pagination.
+
+        Example:
+            res = client.rednote.search(query="coffee", sort="general")
+        """
+        raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
+            "rednote.search", dict(input), options
+        )
+        return RunResult[RednoteSearchData].model_validate(raw)
+
+    def iter_search(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **input: Unpack[RednoteSearchInput],
+    ) -> Paginator[RednoteSearchNote, RednoteSearchData]:
+        """Iterate RedNote (Xiaohongshu) Search results, following pagination cursors.
+
+        Yields validated `RednoteSearchNote` items from the `notes` field of
+        each page. Use `.pages()` on the returned paginator to walk whole
+        `RunResult` pages.
+        """
+        return paginate(
+            self._client,
+            "rednote.search",
+            dict(input),
+            "notes",
+            item_model=RednoteSearchNote,
+            data_model=RednoteSearchData,
+            bare=False,
+            options=options,
+        )
+
     def search_users(
         self,
         *,
@@ -460,6 +717,48 @@ class RednoteNamespace:
             "users",
             item_model=RednoteSearchUsersUser,
             data_model=RednoteSearchUsersData,
+            bare=False,
+            options=options,
+        )
+
+    def user_notes(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **input: Unpack[RednoteUserNotesInput],
+    ) -> RunResult[RednoteUserNotesData]:
+        """RedNote (Xiaohongshu) User Notes
+
+        List notes posted by a RedNote (Xiaohongshu) user and return normalized note
+        records with pagination.
+
+        Example:
+            res = client.rednote.user_notes(userId="56b0a4491c07df6365277af7")
+        """
+        raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
+            "rednote.user_notes", dict(input), options
+        )
+        return RunResult[RednoteUserNotesData].model_validate(raw)
+
+    def iter_user_notes(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **input: Unpack[RednoteUserNotesInput],
+    ) -> Paginator[RednoteUserNotesNote, RednoteUserNotesData]:
+        """Iterate RedNote (Xiaohongshu) User Notes results, following pagination cursors.
+
+        Yields validated `RednoteUserNotesNote` items from the `notes` field of
+        each page. Use `.pages()` on the returned paginator to walk whole
+        `RunResult` pages.
+        """
+        return paginate(
+            self._client,
+            "rednote.user_notes",
+            dict(input),
+            "notes",
+            item_model=RednoteUserNotesNote,
+            data_model=RednoteUserNotesData,
             bare=False,
             options=options,
         )
@@ -551,6 +850,48 @@ class AsyncRednoteNamespace:
         )
         return RunResult[RednoteProfileData].model_validate(raw)
 
+    async def search(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **input: Unpack[RednoteSearchInput],
+    ) -> RunResult[RednoteSearchData]:
+        """RedNote (Xiaohongshu) Search
+
+        Search RedNote (Xiaohongshu) notes by keyword and return normalized note
+        records with pagination.
+
+        Example:
+            res = client.rednote.search(query="coffee", sort="general")
+        """
+        raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
+            "rednote.search", dict(input), options
+        )
+        return RunResult[RednoteSearchData].model_validate(raw)
+
+    def iter_search(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **input: Unpack[RednoteSearchInput],
+    ) -> AsyncPaginator[RednoteSearchNote, RednoteSearchData]:
+        """Iterate RedNote (Xiaohongshu) Search results, following pagination cursors.
+
+        Yields validated `RednoteSearchNote` items from the `notes` field of
+        each page. Use `.pages()` on the returned paginator to walk whole
+        `RunResult` pages.
+        """
+        return apaginate(
+            self._client,
+            "rednote.search",
+            dict(input),
+            "notes",
+            item_model=RednoteSearchNote,
+            data_model=RednoteSearchData,
+            bare=False,
+            options=options,
+        )
+
     async def search_users(
         self,
         *,
@@ -589,6 +930,48 @@ class AsyncRednoteNamespace:
             "users",
             item_model=RednoteSearchUsersUser,
             data_model=RednoteSearchUsersData,
+            bare=False,
+            options=options,
+        )
+
+    async def user_notes(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **input: Unpack[RednoteUserNotesInput],
+    ) -> RunResult[RednoteUserNotesData]:
+        """RedNote (Xiaohongshu) User Notes
+
+        List notes posted by a RedNote (Xiaohongshu) user and return normalized note
+        records with pagination.
+
+        Example:
+            res = client.rednote.user_notes(userId="56b0a4491c07df6365277af7")
+        """
+        raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
+            "rednote.user_notes", dict(input), options
+        )
+        return RunResult[RednoteUserNotesData].model_validate(raw)
+
+    def iter_user_notes(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **input: Unpack[RednoteUserNotesInput],
+    ) -> AsyncPaginator[RednoteUserNotesNote, RednoteUserNotesData]:
+        """Iterate RedNote (Xiaohongshu) User Notes results, following pagination cursors.
+
+        Yields validated `RednoteUserNotesNote` items from the `notes` field of
+        each page. Use `.pages()` on the returned paginator to walk whole
+        `RunResult` pages.
+        """
+        return apaginate(
+            self._client,
+            "rednote.user_notes",
+            dict(input),
+            "notes",
+            item_model=RednoteUserNotesNote,
+            data_model=RednoteUserNotesData,
             bare=False,
             options=options,
         )
