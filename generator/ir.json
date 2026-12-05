@@ -9293,8 +9293,8 @@
       "outputTypeName": "BookingSearchData",
       "example": {
         "adults": 2,
-        "checkIn": "2027-01-03",
-        "checkOut": "2027-01-05",
+        "checkIn": "2027-01-04",
+        "checkOut": "2027-01-06",
         "limit": 3,
         "query": "New York"
       },
@@ -49567,8 +49567,8 @@
       "inputTypeName": "GoogleFlightsCalendarInput",
       "outputTypeName": "GoogleFlightsCalendarData",
       "example": {
-        "departureDateFrom": "2027-01-03",
-        "departureDateTo": "2027-02-01",
+        "departureDateFrom": "2027-01-04",
+        "departureDateTo": "2027-02-02",
         "destination": "LHR",
         "origin": "JFK"
       },
@@ -49852,7 +49852,7 @@
       "inputTypeName": "GoogleFlightsSearchInput",
       "outputTypeName": "GoogleFlightsSearchData",
       "example": {
-        "departureDate": "2027-01-03",
+        "departureDate": "2027-01-04",
         "destination": "LHR",
         "origin": "JFK"
       },
@@ -50247,8 +50247,8 @@
       "inputTypeName": "GoogleHotelsDetailsInput",
       "outputTypeName": "GoogleHotelsDetailsData",
       "example": {
-        "checkIn": "2027-01-03",
-        "checkOut": "2027-01-05",
+        "checkIn": "2027-01-04",
+        "checkOut": "2027-01-06",
         "country": "us",
         "propertyToken": "ChcImaG28Zbom8uuARoKL20vMDNncTd2NBAB"
       },
@@ -50839,8 +50839,8 @@
       "inputTypeName": "GoogleHotelsSearchInput",
       "outputTypeName": "GoogleHotelsSearchData",
       "example": {
-        "checkIn": "2027-01-03",
-        "checkOut": "2027-01-05",
+        "checkIn": "2027-01-04",
+        "checkOut": "2027-01-06",
         "country": "us",
         "query": "hotels near times square new york"
       },
@@ -77345,7 +77345,7 @@
       "operationId": "linkedin_search_leads",
       "name": "LinkedIn Sales Navigator Lead Search",
       "category": "social",
-      "description": "LinkedIn lead search with Sales Navigator's search and filters: one call returns a page of up to 25 people matching a keyword and Sales Navigator lead filters (location, job title, current and past company, school, seniority, function, company size, and more), or the results of a Sales Navigator lead-search URL you built yourself. Each lead comes with name, current positions, location, summary, and photo, and its url opens the profile and can be passed to linkedin.profile for the full record. For full profiles in one call use linkedin.search_profiles.",
+      "description": "LinkedIn lead search with Sales Navigator's search and filters: one call returns a page of up to 25 people matching a keyword and Sales Navigator lead filters (location, job title, current and past company, school, seniority, function, company size, and more), or the results of a Sales Navigator lead-search URL you built yourself. Each lead comes with name, current positions, location, and photo, and its url opens the profile and can be passed to linkedin.profile for the full record. For full profiles in one call use linkedin.search_profiles.",
       "tsNamespace": "linkedin",
       "tsMethod": "searchLeads",
       "tsIterMethod": null,
@@ -77832,11 +77832,11 @@
               "description": "Matching leads, up to 25 per page. Populated whenever the provider has data for the entity.",
               "items": {
                 "kind": "object",
-                "description": "A LinkedIn lead: name, current positions, location, summary, and photo, plus a profile URL you can pass to linkedin.profile for the full record.",
+                "description": "A LinkedIn lead: name, current positions, location, and photo, plus a profile URL you can pass to linkedin.profile for the full record.",
                 "properties": {
                   "about": {
                     "kind": "string",
-                    "description": "Profile summary text, when the member wrote one.",
+                    "description": "Profile summary text, when the source serving the request provides it.",
                     "enum": null,
                     "default": null,
                     "format": null
@@ -144992,8 +144992,8 @@
       "outputTypeName": "VrboListingData",
       "example": {
         "adults": 2,
-        "checkIn": "2027-01-03",
-        "checkOut": "2027-01-06",
+        "checkIn": "2027-01-04",
+        "checkOut": "2027-01-07",
         "propertyId": "69764328"
       },
       "input": {
@@ -145760,8 +145760,8 @@
       "outputTypeName": "VrboSearchData",
       "example": {
         "adults": 2,
-        "checkIn": "2027-01-03",
-        "checkOut": "2027-01-06",
+        "checkIn": "2027-01-04",
+        "checkOut": "2027-01-07",
         "location": "Lake Tahoe"
       },
       "input": {

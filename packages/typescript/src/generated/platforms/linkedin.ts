@@ -6107,11 +6107,11 @@ export interface LinkedinSearchLeadsInput {
 }
 
 /**
- * A LinkedIn lead: name, current positions, location, summary, and photo, plus a profile URL you can pass to linkedin.profile for the full record.
+ * A LinkedIn lead: name, current positions, location, and photo, plus a profile URL you can pass to linkedin.profile for the full record.
  */
 export interface LinkedinSearchLeadsItem {
   /**
-   * Profile summary text, when the member wrote one.
+   * Profile summary text, when the source serving the request provides it.
    */
   about?: string;
   /**
@@ -8150,7 +8150,7 @@ export class LinkedinNamespace {
   /**
    * LinkedIn Sales Navigator Lead Search
    *
-   * LinkedIn lead search with Sales Navigator's search and filters: one call returns a page of up to 25 people matching a keyword and Sales Navigator lead filters (location, job title, current and past company, school, seniority, function, company size, and more), or the results of a Sales Navigator lead-search URL you built yourself. Each lead comes with name, current positions, location, summary, and photo, and its url opens the profile and can be passed to linkedin.profile for the full record. For full profiles in one call use linkedin.search_profiles.
+   * LinkedIn lead search with Sales Navigator's search and filters: one call returns a page of up to 25 people matching a keyword and Sales Navigator lead filters (location, job title, current and past company, school, seniority, function, company size, and more), or the results of a Sales Navigator lead-search URL you built yourself. Each lead comes with name, current positions, location, and photo, and its url opens the profile and can be passed to linkedin.profile for the full record. For full profiles in one call use linkedin.search_profiles.
    *
    * @example
    * const res = await client.linkedin.searchLeads({ currentCompanies: ["Google"], query: "engineer" });

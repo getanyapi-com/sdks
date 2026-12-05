@@ -5643,7 +5643,8 @@ class LinkedinSearchLeadsItem(BaseModel):
     model_config = ConfigDict(extra="allow", populate_by_name=True)
 
     about: str | None = Field(
-        default=None, description="Profile summary text, when the member wrote one."
+        default=None,
+        description="Profile summary text, when the source serving the request provides it.",
     )
     current_positions: list[LinkedinSearchLeadsCurrentPosition] | None = Field(
         default=None,
@@ -7003,9 +7004,9 @@ class LinkedinNamespace:
         lead filters (location, job title, current and past company, school,
         seniority, function, company size, and more), or the results of a Sales
         Navigator lead-search URL you built yourself. Each lead comes with name,
-        current positions, location, summary, and photo, and its url opens the
-        profile and can be passed to linkedin.profile for the full record. For full
-        profiles in one call use linkedin.search_profiles.
+        current positions, location, and photo, and its url opens the profile and
+        can be passed to linkedin.profile for the full record. For full profiles in
+        one call use linkedin.search_profiles.
 
         Example:
             res = client.linkedin.search_leads(currentCompanies=["Google"], query="engineer")
@@ -7923,9 +7924,9 @@ class AsyncLinkedinNamespace:
         lead filters (location, job title, current and past company, school,
         seniority, function, company size, and more), or the results of a Sales
         Navigator lead-search URL you built yourself. Each lead comes with name,
-        current positions, location, summary, and photo, and its url opens the
-        profile and can be passed to linkedin.profile for the full record. For full
-        profiles in one call use linkedin.search_profiles.
+        current positions, location, and photo, and its url opens the profile and
+        can be passed to linkedin.profile for the full record. For full profiles in
+        one call use linkedin.search_profiles.
 
         Example:
             res = client.linkedin.search_leads(currentCompanies=["Google"], query="engineer")

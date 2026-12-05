@@ -589,7 +589,7 @@ export class VrboNamespace {
    * Get one Vrbo vacation rental by its property ID: name, link, address, coordinates, bedrooms, bathrooms, beds and guest capacity, guest rating with category scores and review count, amenities by group, full description, house rules, important information, availability and price for your dates (total and average per night, fees included), every photo with its caption and the latest guest reviews, as normalized JSON. Takes the id vrbo.search returns.
    *
    * @example
-   * const res = await client.vrbo.listing({ propertyId: "69764328", adults: 2, checkIn: "2027-01-03", checkOut: "2027-01-06" });
+   * const res = await client.vrbo.listing({ propertyId: "69764328", adults: 2, checkIn: "2027-01-04", checkOut: "2027-01-07" });
    */
   listing(
     input: VrboListingInput,
@@ -604,7 +604,7 @@ export class VrboNamespace {
    * Search Vrbo vacation rentals by destination and dates, with guest, bedroom, bed, bathroom and price filters, and get up to 50 listings per call: Vrbo property ID and link, name, summary line, property type, bedrooms, beds, guest rating and review count, nightly and total stay price with the original nightly price before any discount, and photos as normalized JSON. Page with offset; the price is the same whatever the limit.
    *
    * @example
-   * const res = await client.vrbo.search({ checkIn: "2027-01-03", checkOut: "2027-01-06", location: "Lake Tahoe", adults: 2 });
+   * const res = await client.vrbo.search({ checkIn: "2027-01-04", checkOut: "2027-01-07", location: "Lake Tahoe", adults: 2 });
    */
   search(
     input: VrboSearchInput,
