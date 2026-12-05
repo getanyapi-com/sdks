@@ -132,7 +132,7 @@ class PexelsSearchPhotosPhoto(BaseModel):
     )
     tags: list[str] | None = Field(
         default=None,
-        description="Pexels' tags for the photo. One source returns at most 25 tags; name tags in requireFields to be served the full list.",
+        description="Pexels' tags for the photo. Absent when the serving source does not return them; name tags in requireFields to be served by a source that returns the full list.",
     )
     thumbnail: str | None = Field(
         default=None, description="Thumbnail image URL, 130 px tall."
