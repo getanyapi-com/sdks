@@ -5335,9 +5335,9 @@ class InstagramNamespace:
     ) -> RunResult[InstagramReelsSearchData]:
         """Instagram Reels Search
 
-        Search Instagram Reels by keyword: matching reels with views, likes,
-        comments, caption, creator, and duration, ranked by relevance. To narrow by
-        recency, use instagram.web_reels_search.
+        Search Instagram Reels by keyword: matching reels with view, like, and
+        comment counts, caption, creator, and duration, ranked by relevance. To
+        narrow by recency, use instagram.web_reels_search.
 
         Example:
             res = client.instagram.reels_search(query="travel")
@@ -5797,7 +5797,7 @@ class InstagramNamespace:
         """Instagram User Posts
 
         Get an Instagram user's posts by username: recent posts and reels with
-        captions, likes, and comments.
+        captions, like counts, and comment counts.
 
         Example:
             res = client.instagram.user_posts(handle="nasa")
@@ -5968,8 +5968,8 @@ class InstagramNamespace:
         """Instagram Reels Web Search
 
         Search Instagram Reels by keyword, optionally narrowed by recency: matching
-        reels with likes, comments, caption, creator, and duration. No view counts;
-        for those, use instagram.reels_search.
+        reels with like and comment counts, caption, creator, and duration. No view
+        counts; for those, use instagram.reels_search.
 
         Example:
             res = client.instagram.web_reels_search(query="travel")
@@ -6645,9 +6645,9 @@ class AsyncInstagramNamespace:
     ) -> RunResult[InstagramReelsSearchData]:
         """Instagram Reels Search
 
-        Search Instagram Reels by keyword: matching reels with views, likes,
-        comments, caption, creator, and duration, ranked by relevance. To narrow by
-        recency, use instagram.web_reels_search.
+        Search Instagram Reels by keyword: matching reels with view, like, and
+        comment counts, caption, creator, and duration, ranked by relevance. To
+        narrow by recency, use instagram.web_reels_search.
 
         Example:
             res = client.instagram.reels_search(query="travel")
@@ -7107,7 +7107,7 @@ class AsyncInstagramNamespace:
         """Instagram User Posts
 
         Get an Instagram user's posts by username: recent posts and reels with
-        captions, likes, and comments.
+        captions, like counts, and comment counts.
 
         Example:
             res = client.instagram.user_posts(handle="nasa")
@@ -7278,8 +7278,8 @@ class AsyncInstagramNamespace:
         """Instagram Reels Web Search
 
         Search Instagram Reels by keyword, optionally narrowed by recency: matching
-        reels with likes, comments, caption, creator, and duration. No view counts;
-        for those, use instagram.reels_search.
+        reels with like and comment counts, caption, creator, and duration. No view
+        counts; for those, use instagram.reels_search.
 
         Example:
             res = client.instagram.web_reels_search(query="travel")

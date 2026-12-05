@@ -3752,8 +3752,8 @@ class TiktokNamespace:
     ) -> RunResult[TiktokProfileVideosData]:
         """TikTok Profile Videos
 
-        Get a TikTok user's videos by username: a creator's recent videos with
-        views, likes, and comments.
+        Get a TikTok user's videos by username: a creator's recent videos with view,
+        like, and comment counts.
 
         Example:
             res = client.tiktok.profile_videos(handle="zachking")
@@ -4819,8 +4819,8 @@ class AsyncTiktokNamespace:
     ) -> RunResult[TiktokProfileVideosData]:
         """TikTok Profile Videos
 
-        Get a TikTok user's videos by username: a creator's recent videos with
-        views, likes, and comments.
+        Get a TikTok user's videos by username: a creator's recent videos with view,
+        like, and comment counts.
 
         Example:
             res = client.tiktok.profile_videos(handle="zachking")

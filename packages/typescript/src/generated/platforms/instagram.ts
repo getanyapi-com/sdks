@@ -6204,7 +6204,7 @@ export class InstagramNamespace {
   /**
    * Instagram Reels Search
    *
-   * Search Instagram Reels by keyword: matching reels with views, likes, comments, caption, creator, and duration, ranked by relevance. To narrow by recency, use instagram.web_reels_search.
+   * Search Instagram Reels by keyword: matching reels with view, like, and comment counts, caption, creator, and duration, ranked by relevance. To narrow by recency, use instagram.web_reels_search.
    *
    * @example
    * const res = await client.instagram.reelsSearch({ query: "travel" });
@@ -6583,7 +6583,7 @@ export class InstagramNamespace {
   /**
    * Instagram User Posts
    *
-   * Get an Instagram user's posts by username: recent posts and reels with captions, likes, and comments.
+   * Get an Instagram user's posts by username: recent posts and reels with captions, like counts, and comment counts.
    *
    * @example
    * const res = await client.instagram.userPosts({ handle: "nasa" });
@@ -6732,7 +6732,7 @@ export class InstagramNamespace {
   /**
    * Instagram Reels Web Search
    *
-   * Search Instagram Reels by keyword, optionally narrowed by recency: matching reels with likes, comments, caption, creator, and duration. No view counts; for those, use instagram.reels_search.
+   * Search Instagram Reels by keyword, optionally narrowed by recency: matching reels with like and comment counts, caption, creator, and duration. No view counts; for those, use instagram.reels_search.
    *
    * @example
    * const res = await client.instagram.webReelsSearch({ query: "travel" });

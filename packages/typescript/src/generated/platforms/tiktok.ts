@@ -4430,7 +4430,7 @@ export class TiktokNamespace {
   /**
    * TikTok Profile Videos
    *
-   * Get a TikTok user's videos by username: a creator's recent videos with views, likes, and comments.
+   * Get a TikTok user's videos by username: a creator's recent videos with view, like, and comment counts.
    *
    * @example
    * const res = await client.tiktok.profileVideos({ handle: "zachking" });

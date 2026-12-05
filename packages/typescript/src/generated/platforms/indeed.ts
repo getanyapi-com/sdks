@@ -16,7 +16,7 @@ export interface IndeedJobsInput {
    */
   allowFallbacks?: boolean;
   /**
-   * Two-letter country site code (e.g. us, uk, de).
+   * Two-letter country site code (e.g. us, uk, de). Outside the US, salary may be null even when the Indeed listing shows pay.
    * Default: us.
    */
   country?: string;
