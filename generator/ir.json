@@ -58845,7 +58845,7 @@
       "operationId": "instagram_search",
       "name": "Instagram Search",
       "category": "social",
-      "description": "Search Instagram for users, hashtags, or places by keyword and get matching results with names, counts, and links.",
+      "description": "Search Instagram for user profiles by keyword and get matching accounts with handles, names, and links.",
       "tsNamespace": "instagram",
       "tsMethod": "search",
       "tsIterMethod": null,
@@ -58926,11 +58926,9 @@
           },
           "type": {
             "kind": "string",
-            "description": "What to search for: user profiles, hashtags, or places (e.g. hashtag).",
+            "description": "What to search for. Only user (profiles) is served: search hashtags with instagram.find_hashtags and places with instagram.search_locations.",
             "enum": [
-              "user",
-              "hashtag",
-              "place"
+              "user"
             ],
             "default": "user",
             "format": null

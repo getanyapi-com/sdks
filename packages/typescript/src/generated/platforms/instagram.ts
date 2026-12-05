@@ -2910,11 +2910,11 @@ export interface InstagramSearchInput {
    */
   source?: string[];
   /**
-   * What to search for: user profiles, hashtags, or places (e.g. hashtag).
-   * One of: user, hashtag, place.
+   * What to search for. Only user (profiles) is served: search hashtags with instagram.find_hashtags and places with instagram.search_locations.
+   * One of: user.
    * Default: user.
    */
-  type?: "user" | "hashtag" | "place";
+  type?: "user";
 }
 
 export interface InstagramSearchItem {
@@ -6242,7 +6242,7 @@ export class InstagramNamespace {
   /**
    * Instagram Search
    *
-   * Search Instagram for users, hashtags, or places by keyword and get matching results with names, counts, and links.
+   * Search Instagram for user profiles by keyword and get matching accounts with handles, names, and links.
    *
    * @example
    * const res = await client.instagram.search({ query: "nasa" });
