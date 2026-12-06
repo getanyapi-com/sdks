@@ -73,6 +73,18 @@ import type {
   BestbuySearchInput,
 } from "./platforms/bestbuy.js";
 import type {
+  BilibiliProfileData,
+  BilibiliProfileInput,
+  BilibiliSearchData,
+  BilibiliSearchInput,
+  BilibiliUserVideosData,
+  BilibiliUserVideosInput,
+  BilibiliVideoCommentsData,
+  BilibiliVideoCommentsInput,
+  BilibiliVideoData,
+  BilibiliVideoInput,
+} from "./platforms/bilibili.js";
+import type {
   BingCopilotData,
   BingCopilotInput,
   BingSearchData,
@@ -1308,6 +1320,31 @@ export interface SkuMap {
     input: BestbuySearchInput;
     data: BestbuySearchData;
     result: RunResult<BestbuySearchData>;
+  };
+  "bilibili.profile": {
+    input: BilibiliProfileInput;
+    data: BilibiliProfileData;
+    result: RunResult<BilibiliProfileData>;
+  };
+  "bilibili.search": {
+    input: BilibiliSearchInput;
+    data: BilibiliSearchData;
+    result: RunResult<BilibiliSearchData>;
+  };
+  "bilibili.user_videos": {
+    input: BilibiliUserVideosInput;
+    data: BilibiliUserVideosData;
+    result: RunResult<BilibiliUserVideosData>;
+  };
+  "bilibili.video": {
+    input: BilibiliVideoInput;
+    data: BilibiliVideoData;
+    result: RunResult<BilibiliVideoData>;
+  };
+  "bilibili.video_comments": {
+    input: BilibiliVideoCommentsInput;
+    data: BilibiliVideoCommentsData;
+    result: RunResult<BilibiliVideoCommentsData>;
   };
   "bing.copilot": {
     input: BingCopilotInput;

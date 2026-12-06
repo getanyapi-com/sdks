@@ -496,6 +496,133 @@
     "items": 1,
     "replayed": false
   },
+  "bilibili.profile": {
+    "output": {
+      "found": true,
+      "data": {
+        "userId": "sample",
+        "name": "sample",
+        "image": "https://example.com/x",
+        "level": 1,
+        "followers": 1,
+        "following": 1,
+        "verified": true,
+        "profileUrl": "https://example.com/x",
+        "_extra": "passthrough"
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "bilibili.search": {
+    "output": {
+      "found": true,
+      "data": {
+        "videos": [
+          {
+            "id": "sample",
+            "url": "https://example.com/x",
+            "title": "sample",
+            "createdUtc": 1.5,
+            "durationSeconds": 1,
+            "image": "https://example.com/x",
+            "authorUserId": "sample",
+            "authorName": "sample",
+            "views": 1,
+            "comments": 1,
+            "danmaku": 1,
+            "saves": 1,
+            "_extra": "passthrough"
+          }
+        ],
+        "nextCursor": "sample"
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "bilibili.user_videos": {
+    "output": {
+      "found": true,
+      "data": {
+        "videos": [
+          {
+            "id": "sample",
+            "url": "https://example.com/x",
+            "title": "sample",
+            "createdUtc": 1.5,
+            "durationSeconds": 1,
+            "image": "https://example.com/x",
+            "authorName": "sample",
+            "views": 1,
+            "danmaku": 1,
+            "_extra": "passthrough"
+          }
+        ],
+        "nextCursor": "sample"
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "bilibili.video": {
+    "output": {
+      "found": true,
+      "data": {
+        "id": "sample",
+        "url": "https://example.com/x",
+        "title": "sample",
+        "createdUtc": 1.5,
+        "durationSeconds": 1,
+        "image": "https://example.com/x",
+        "authorUserId": "sample",
+        "authorName": "sample",
+        "views": 1,
+        "likes": 1,
+        "comments": 1,
+        "danmaku": 1,
+        "saves": 1,
+        "coins": 1,
+        "shares": 1,
+        "_extra": "passthrough"
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "bilibili.video_comments": {
+    "output": {
+      "found": true,
+      "data": {
+        "comments": [
+          {
+            "id": "sample",
+            "videoId": "sample",
+            "text": "sample",
+            "createdUtc": 1.5,
+            "likes": 1,
+            "replyCount": 1,
+            "authorUserId": "sample",
+            "authorName": "sample",
+            "_extra": "passthrough"
+          }
+        ],
+        "nextCursor": "sample"
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
   "bing.copilot": {
     "output": {
       "found": true,

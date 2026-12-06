@@ -15,6 +15,7 @@ export * from "./platforms/amazon.js";
 export * from "./platforms/appstore.js";
 export * from "./platforms/asos.js";
 export * from "./platforms/bestbuy.js";
+export * from "./platforms/bilibili.js";
 export * from "./platforms/bing.js";
 export * from "./platforms/bluesky.js";
 export * from "./platforms/booking.js";

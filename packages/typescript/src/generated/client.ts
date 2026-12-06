@@ -14,6 +14,7 @@ import { AmazonNamespace } from "./platforms/amazon.js";
 import { AppstoreNamespace } from "./platforms/appstore.js";
 import { AsosNamespace } from "./platforms/asos.js";
 import { BestbuyNamespace } from "./platforms/bestbuy.js";
+import { BilibiliNamespace } from "./platforms/bilibili.js";
 import { BingNamespace } from "./platforms/bing.js";
 import { BlueskyNamespace } from "./platforms/bluesky.js";
 import { BookingNamespace } from "./platforms/booking.js";
@@ -206,6 +207,15 @@ export class AnyAPI extends AnyAPIBase {
     return (this._namespaces["bestbuy"] ??= new BestbuyNamespace(
       this._core,
     )) as BestbuyNamespace;
+  }
+
+  /**
+   * Typed methods for the bilibili platform.
+   */
+  get bilibili(): BilibiliNamespace {
+    return (this._namespaces["bilibili"] ??= new BilibiliNamespace(
+      this._core,
+    )) as BilibiliNamespace;
   }
 
   /**

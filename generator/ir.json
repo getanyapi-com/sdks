@@ -8091,6 +8091,1318 @@
       }
     },
     {
+      "slug": "bilibili.profile",
+      "platform": "bilibili",
+      "action": "profile",
+      "operationId": "bilibili_profile",
+      "name": "Bilibili Profile",
+      "category": "social",
+      "description": "Fetch a public Bilibili creator profile by user id with follower, following, video and like counts.",
+      "tsNamespace": "bilibili",
+      "tsMethod": "profile",
+      "tsIterMethod": null,
+      "pyNamespace": "bilibili",
+      "pyMethod": "profile",
+      "pyIterMethod": null,
+      "inputTypeName": "BilibiliProfileInput",
+      "outputTypeName": "BilibiliProfileData",
+      "example": {
+        "userId": "546195"
+      },
+      "input": {
+        "kind": "object",
+        "properties": {
+          "allowFallbacks": {
+            "kind": "boolean",
+            "description": "Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
+            "default": true
+          },
+          "ignoreSources": {
+            "kind": "array",
+            "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
+          "preferLatencyUnderMs": {
+            "kind": "integer",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+            "minimum": 1,
+            "maximum": null,
+            "default": null
+          },
+          "requireFields": {
+            "kind": "array",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `likes`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a profile that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.",
+            "items": {
+              "kind": "string",
+              "enum": [
+                "likes",
+                "videos"
+              ],
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
+          "source": {
+            "kind": "array",
+            "description": "Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
+          "userId": {
+            "kind": "string",
+            "description": "Bilibili user id (mid), the number in https://space.bilibili.com/<mid>.",
+            "enum": null,
+            "default": null,
+            "format": null
+          }
+        },
+        "required": [
+          "userId"
+        ],
+        "open": false
+      },
+      "output": {
+        "envelope": "found-data",
+        "data": {
+          "kind": "object",
+          "properties": {
+            "bio": {
+              "kind": "string",
+              "description": "Profile signature (bio).",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "followers": {
+              "kind": "integer",
+              "description": "Follower count. Populated whenever the provider has data for the entity.",
+              "minimum": null,
+              "maximum": null,
+              "default": null
+            },
+            "following": {
+              "kind": "integer",
+              "description": "Following count.",
+              "minimum": null,
+              "maximum": null,
+              "default": null
+            },
+            "image": {
+              "kind": "string",
+              "description": "Avatar image URL. Populated whenever the provider has data for the entity.",
+              "enum": null,
+              "default": null,
+              "format": "uri"
+            },
+            "level": {
+              "kind": "integer",
+              "description": "Bilibili account level, 0 to 6.",
+              "minimum": null,
+              "maximum": null,
+              "default": null
+            },
+            "likes": {
+              "kind": "integer",
+              "description": "Total likes received across videos, posts and articles, or null when the serving source does not report it.",
+              "nullable": true,
+              "minimum": null,
+              "maximum": null,
+              "default": null
+            },
+            "name": {
+              "kind": "string",
+              "description": "Display name. Populated whenever the provider has data for the entity.",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "profileUrl": {
+              "kind": "string",
+              "description": "Canonical URL of the Bilibili profile. Populated whenever the provider has data for the entity.",
+              "enum": null,
+              "default": null,
+              "format": "uri"
+            },
+            "userId": {
+              "kind": "string",
+              "description": "Bilibili user id (mid). Populated whenever the provider has data for the entity.",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "verified": {
+              "kind": "boolean",
+              "description": "Whether the account carries Bilibili's personal or organization verification.",
+              "default": null
+            },
+            "verifiedReason": {
+              "kind": "string",
+              "description": "Verification title shown on the profile.",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "videos": {
+              "kind": "integer",
+              "description": "Number of published videos, or null when the serving source does not report it.",
+              "nullable": true,
+              "minimum": null,
+              "maximum": null,
+              "default": null
+            }
+          },
+          "required": [
+            "userId",
+            "name",
+            "image",
+            "level",
+            "followers",
+            "following",
+            "verified",
+            "profileUrl"
+          ],
+          "open": true,
+          "mustPopulate": [
+            "followers",
+            "image",
+            "name",
+            "profileUrl",
+            "userId"
+          ]
+        }
+      },
+      "pagination": {
+        "paginated": false,
+        "itemsField": null,
+        "cursorInputField": null,
+        "nextCursorField": null
+      }
+    },
+    {
+      "slug": "bilibili.search",
+      "platform": "bilibili",
+      "action": "search",
+      "operationId": "bilibili_search",
+      "name": "Bilibili Search",
+      "category": "social",
+      "description": "Search public Bilibili videos by keyword with sort and duration filters, returning title, uploader, duration, cover, publish time and view, comment, danmaku and favorite counts, one page of up to 20 per call.",
+      "tsNamespace": "bilibili",
+      "tsMethod": "search",
+      "tsIterMethod": "iterSearch",
+      "pyNamespace": "bilibili",
+      "pyMethod": "search",
+      "pyIterMethod": "iter_search",
+      "inputTypeName": "BilibiliSearchInput",
+      "outputTypeName": "BilibiliSearchData",
+      "example": {
+        "duration": "any",
+        "query": "原神",
+        "sort": "relevance"
+      },
+      "input": {
+        "kind": "object",
+        "properties": {
+          "allowFallbacks": {
+            "kind": "boolean",
+            "description": "Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
+            "default": true
+          },
+          "cursor": {
+            "kind": "string",
+            "description": "Pagination cursor: pass the previous response's nextCursor; omit for the first page.",
+            "enum": null,
+            "default": null,
+            "format": null
+          },
+          "duration": {
+            "kind": "string",
+            "description": "Video length filter: any, under 10 minutes, 10 to 30, 30 to 60, or over 60 minutes.",
+            "enum": [
+              "any",
+              "under-10m",
+              "10-30m",
+              "30-60m",
+              "over-60m"
+            ],
+            "default": "any",
+            "format": null
+          },
+          "ignoreSources": {
+            "kind": "array",
+            "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
+          "preferLatencyUnderMs": {
+            "kind": "integer",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+            "minimum": 1,
+            "maximum": null,
+            "default": null
+          },
+          "query": {
+            "kind": "string",
+            "description": "Keyword to search Bilibili videos for, in Chinese or any other language.",
+            "enum": null,
+            "default": null,
+            "format": null
+          },
+          "requireFields": {
+            "kind": "array",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `aid`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a video that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.",
+            "items": {
+              "kind": "string",
+              "enum": [
+                "aid",
+                "authorImage",
+                "category",
+                "description",
+                "likes"
+              ],
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
+          "sort": {
+            "kind": "string",
+            "description": "Result order: relevance (Bilibili's default ranking), newest, most-viewed, most-commented, or most-saved (most favorited).",
+            "enum": [
+              "relevance",
+              "newest",
+              "most-viewed",
+              "most-commented",
+              "most-saved"
+            ],
+            "default": "relevance",
+            "format": null
+          },
+          "source": {
+            "kind": "array",
+            "description": "Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "open": false
+      },
+      "output": {
+        "envelope": "found-data",
+        "data": {
+          "kind": "object",
+          "properties": {
+            "nextCursor": {
+              "kind": "string",
+              "description": "Opaque cursor for the next page of videos, or null when this lane has no more. Pass it back as cursor to continue.",
+              "nullable": true,
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "videos": {
+              "kind": "array",
+              "description": "Matching Bilibili videos. Populated whenever the provider has data for the entity.",
+              "items": {
+                "kind": "object",
+                "properties": {
+                  "aid": {
+                    "kind": "string",
+                    "description": "Numeric av id of the video, or null when the serving source does not report it.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "authorImage": {
+                    "kind": "string",
+                    "description": "Uploader avatar image URL, or null when the serving source does not report it.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "authorName": {
+                    "kind": "string",
+                    "description": "Uploader display name. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "authorUserId": {
+                    "kind": "string",
+                    "description": "Uploader user id (mid). Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "category": {
+                    "kind": "string",
+                    "description": "Bilibili category name, or null when the serving source does not report it.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "comments": {
+                    "kind": "integer",
+                    "description": "Comment count. Populated whenever the provider has data for the entity.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "createdUtc": {
+                    "kind": "number",
+                    "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Populated whenever the provider has data for the entity.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "danmaku": {
+                    "kind": "integer",
+                    "description": "Danmaku (on-screen bullet comment) count. Populated whenever the provider has data for the entity.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "description": {
+                    "kind": "string",
+                    "description": "Video description, or null when the serving source does not report it.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "durationSeconds": {
+                    "kind": "integer",
+                    "description": "Video duration in seconds. Populated whenever the provider has data for the entity.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "id": {
+                    "kind": "string",
+                    "description": "BV id of the video. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "image": {
+                    "kind": "string",
+                    "description": "Video cover image URL. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": "uri"
+                  },
+                  "likes": {
+                    "kind": "integer",
+                    "description": "Like count, or null when the serving source does not report it.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "saves": {
+                    "kind": "integer",
+                    "description": "Favorite (saved) count. Populated whenever the provider has data for the entity.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "tags": {
+                    "kind": "array",
+                    "description": "Tags on the video.",
+                    "items": {
+                      "kind": "string",
+                      "enum": null,
+                      "default": null,
+                      "format": null
+                    },
+                    "mustPopulate": false
+                  },
+                  "title": {
+                    "kind": "string",
+                    "description": "Video title as plain text. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "url": {
+                    "kind": "string",
+                    "description": "Canonical Bilibili video URL. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": "uri"
+                  },
+                  "views": {
+                    "kind": "integer",
+                    "description": "Play count. Populated whenever the provider has data for the entity.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  }
+                },
+                "required": [
+                  "id",
+                  "url",
+                  "title",
+                  "createdUtc",
+                  "durationSeconds",
+                  "image",
+                  "authorUserId",
+                  "authorName",
+                  "views",
+                  "comments",
+                  "danmaku",
+                  "saves"
+                ],
+                "open": true,
+                "mustPopulate": [
+                  "authorName",
+                  "authorUserId",
+                  "comments",
+                  "createdUtc",
+                  "danmaku",
+                  "durationSeconds",
+                  "id",
+                  "image",
+                  "saves",
+                  "title",
+                  "url",
+                  "views"
+                ]
+              },
+              "mustPopulate": true
+            }
+          },
+          "required": [
+            "videos",
+            "nextCursor"
+          ],
+          "open": false,
+          "mustPopulate": [
+            "videos"
+          ]
+        }
+      },
+      "pagination": {
+        "paginated": true,
+        "itemsField": "videos",
+        "cursorInputField": "cursor",
+        "nextCursorField": "nextCursor"
+      }
+    },
+    {
+      "slug": "bilibili.user_videos",
+      "platform": "bilibili",
+      "action": "user_videos",
+      "operationId": "bilibili_user_videos",
+      "name": "Bilibili User Videos",
+      "category": "social",
+      "description": "List a Bilibili creator's uploaded videos, newest first, with title, duration, cover, publish time and view and danmaku counts, one page of 20 per call.",
+      "tsNamespace": "bilibili",
+      "tsMethod": "userVideos",
+      "tsIterMethod": "iterUserVideos",
+      "pyNamespace": "bilibili",
+      "pyMethod": "user_videos",
+      "pyIterMethod": "iter_user_videos",
+      "inputTypeName": "BilibiliUserVideosInput",
+      "outputTypeName": "BilibiliUserVideosData",
+      "example": {
+        "userId": "546195"
+      },
+      "input": {
+        "kind": "object",
+        "properties": {
+          "allowFallbacks": {
+            "kind": "boolean",
+            "description": "Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
+            "default": true
+          },
+          "cursor": {
+            "kind": "string",
+            "description": "Pagination cursor: pass the previous response's nextCursor; omit for the first page.",
+            "enum": null,
+            "default": null,
+            "format": null
+          },
+          "ignoreSources": {
+            "kind": "array",
+            "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
+          "preferLatencyUnderMs": {
+            "kind": "integer",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+            "minimum": 1,
+            "maximum": null,
+            "default": null
+          },
+          "requireFields": {
+            "kind": "array",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `aid`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a video that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.",
+            "items": {
+              "kind": "string",
+              "enum": [
+                "aid",
+                "authorUserId",
+                "category",
+                "comments",
+                "description",
+                "likes",
+                "nextCursor",
+                "saves"
+              ],
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
+          "source": {
+            "kind": "array",
+            "description": "Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
+          "userId": {
+            "kind": "string",
+            "description": "Bilibili user id (mid), the number in https://space.bilibili.com/<mid>.",
+            "enum": null,
+            "default": null,
+            "format": null
+          }
+        },
+        "required": [
+          "userId"
+        ],
+        "open": false
+      },
+      "output": {
+        "envelope": "found-data",
+        "data": {
+          "kind": "object",
+          "properties": {
+            "nextCursor": {
+              "kind": "string",
+              "description": "Opaque cursor for the next page of videos, or null when this lane has no more. Pass it back as cursor to continue.",
+              "nullable": true,
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "videos": {
+              "kind": "array",
+              "description": "The creator's uploaded videos, newest first. Populated whenever the provider has data for the entity.",
+              "items": {
+                "kind": "object",
+                "properties": {
+                  "aid": {
+                    "kind": "string",
+                    "description": "Numeric av id of the video, or null when the serving source does not report it.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "authorName": {
+                    "kind": "string",
+                    "description": "Uploader display name. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "authorUserId": {
+                    "kind": "string",
+                    "description": "Uploader user id (mid), or null when the serving source does not report it.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "category": {
+                    "kind": "string",
+                    "description": "Bilibili category name, or null when the serving source does not report it.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "comments": {
+                    "kind": "integer",
+                    "description": "Comment count, or null when the serving source does not report it.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "createdUtc": {
+                    "kind": "number",
+                    "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Populated whenever the provider has data for the entity.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "danmaku": {
+                    "kind": "integer",
+                    "description": "Danmaku (on-screen bullet comment) count. Populated whenever the provider has data for the entity.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "description": {
+                    "kind": "string",
+                    "description": "Video description, or null when the serving source does not report it.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "durationSeconds": {
+                    "kind": "integer",
+                    "description": "Video duration in seconds. Populated whenever the provider has data for the entity.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "id": {
+                    "kind": "string",
+                    "description": "BV id of the video. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "image": {
+                    "kind": "string",
+                    "description": "Video cover image URL. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": "uri"
+                  },
+                  "likes": {
+                    "kind": "integer",
+                    "description": "Like count, or null when the serving source does not report it.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "saves": {
+                    "kind": "integer",
+                    "description": "Favorite (saved) count, or null when the serving source does not report it.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "title": {
+                    "kind": "string",
+                    "description": "Video title. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "url": {
+                    "kind": "string",
+                    "description": "Canonical Bilibili video URL. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": "uri"
+                  },
+                  "views": {
+                    "kind": "integer",
+                    "description": "Play count. Populated whenever the provider has data for the entity.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  }
+                },
+                "required": [
+                  "id",
+                  "url",
+                  "title",
+                  "createdUtc",
+                  "durationSeconds",
+                  "image",
+                  "authorName",
+                  "views",
+                  "danmaku"
+                ],
+                "open": true,
+                "mustPopulate": [
+                  "authorName",
+                  "createdUtc",
+                  "danmaku",
+                  "durationSeconds",
+                  "id",
+                  "image",
+                  "title",
+                  "url",
+                  "views"
+                ]
+              },
+              "mustPopulate": true
+            }
+          },
+          "required": [
+            "videos",
+            "nextCursor"
+          ],
+          "open": false,
+          "mustPopulate": [
+            "videos"
+          ]
+        }
+      },
+      "pagination": {
+        "paginated": true,
+        "itemsField": "videos",
+        "cursorInputField": "cursor",
+        "nextCursorField": "nextCursor"
+      }
+    },
+    {
+      "slug": "bilibili.video",
+      "platform": "bilibili",
+      "action": "video",
+      "operationId": "bilibili_video",
+      "name": "Bilibili Video",
+      "category": "social",
+      "description": "Fetch one public Bilibili video by URL or BV id with title, description, uploader, duration, cover and view, like, comment, danmaku, favorite, coin and share counts.",
+      "tsNamespace": "bilibili",
+      "tsMethod": "video",
+      "tsIterMethod": null,
+      "pyNamespace": "bilibili",
+      "pyMethod": "video",
+      "pyIterMethod": null,
+      "inputTypeName": "BilibiliVideoInput",
+      "outputTypeName": "BilibiliVideoData",
+      "example": {
+        "url": "https://www.bilibili.com/video/BV1gLkWzzETx"
+      },
+      "input": {
+        "kind": "object",
+        "properties": {
+          "allowFallbacks": {
+            "kind": "boolean",
+            "description": "Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
+            "default": true
+          },
+          "ignoreSources": {
+            "kind": "array",
+            "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
+          "preferLatencyUnderMs": {
+            "kind": "integer",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+            "minimum": 1,
+            "maximum": null,
+            "default": null
+          },
+          "requireFields": {
+            "kind": "array",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `aid`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a video that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.",
+            "items": {
+              "kind": "string",
+              "enum": [
+                "aid",
+                "authorImage",
+                "height",
+                "tags",
+                "width"
+              ],
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
+          "source": {
+            "kind": "array",
+            "description": "Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
+          "url": {
+            "kind": "string",
+            "description": "Bilibili video URL carrying its BV id (https://www.bilibili.com/video/BV1...), or the bare BV id. A b23.tv short link or an av-number URL is refused as invalid input.",
+            "enum": null,
+            "default": null,
+            "format": null
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "open": false
+      },
+      "output": {
+        "envelope": "found-data",
+        "data": {
+          "kind": "object",
+          "properties": {
+            "aid": {
+              "kind": "string",
+              "description": "Numeric av id of the video, or null when the serving source does not report it.",
+              "nullable": true,
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "authorImage": {
+              "kind": "string",
+              "description": "Uploader avatar image URL, or null when the serving source does not report it.",
+              "nullable": true,
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "authorName": {
+              "kind": "string",
+              "description": "Uploader display name. Populated whenever the provider has data for the entity.",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "authorUserId": {
+              "kind": "string",
+              "description": "Uploader user id (mid). Populated whenever the provider has data for the entity.",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "coins": {
+              "kind": "integer",
+              "description": "Coins given to the video. Populated whenever the provider has data for the entity.",
+              "minimum": null,
+              "maximum": null,
+              "default": null
+            },
+            "comments": {
+              "kind": "integer",
+              "description": "Comment count. Populated whenever the provider has data for the entity.",
+              "minimum": null,
+              "maximum": null,
+              "default": null
+            },
+            "createdUtc": {
+              "kind": "number",
+              "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Populated whenever the provider has data for the entity.",
+              "minimum": null,
+              "maximum": null,
+              "default": null
+            },
+            "danmaku": {
+              "kind": "integer",
+              "description": "Danmaku (on-screen bullet comment) count. Populated whenever the provider has data for the entity.",
+              "minimum": null,
+              "maximum": null,
+              "default": null
+            },
+            "description": {
+              "kind": "string",
+              "description": "Video description.",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "durationSeconds": {
+              "kind": "integer",
+              "description": "Video duration in seconds, all parts together for a multi-part video. Populated whenever the provider has data for the entity.",
+              "minimum": null,
+              "maximum": null,
+              "default": null
+            },
+            "height": {
+              "kind": "integer",
+              "description": "Pixel height of the video, or null when the serving source does not report it.",
+              "nullable": true,
+              "minimum": null,
+              "maximum": null,
+              "default": null
+            },
+            "id": {
+              "kind": "string",
+              "description": "BV id of the video. Populated whenever the provider has data for the entity.",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "image": {
+              "kind": "string",
+              "description": "Video cover image URL. Populated whenever the provider has data for the entity.",
+              "enum": null,
+              "default": null,
+              "format": "uri"
+            },
+            "likes": {
+              "kind": "integer",
+              "description": "Like count. Populated whenever the provider has data for the entity.",
+              "minimum": null,
+              "maximum": null,
+              "default": null
+            },
+            "saves": {
+              "kind": "integer",
+              "description": "Favorite (saved) count. Populated whenever the provider has data for the entity.",
+              "minimum": null,
+              "maximum": null,
+              "default": null
+            },
+            "shares": {
+              "kind": "integer",
+              "description": "Share count. Populated whenever the provider has data for the entity.",
+              "minimum": null,
+              "maximum": null,
+              "default": null
+            },
+            "tags": {
+              "kind": "array",
+              "description": "Tags the uploader set on the video, or null when the serving source does not report them.",
+              "nullable": true,
+              "items": {
+                "kind": "string",
+                "enum": null,
+                "default": null,
+                "format": null
+              },
+              "mustPopulate": false
+            },
+            "title": {
+              "kind": "string",
+              "description": "Video title. Populated whenever the provider has data for the entity.",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "url": {
+              "kind": "string",
+              "description": "Canonical Bilibili video URL. Populated whenever the provider has data for the entity.",
+              "enum": null,
+              "default": null,
+              "format": "uri"
+            },
+            "views": {
+              "kind": "integer",
+              "description": "Play count. Populated whenever the provider has data for the entity.",
+              "minimum": null,
+              "maximum": null,
+              "default": null
+            },
+            "width": {
+              "kind": "integer",
+              "description": "Pixel width of the video, or null when the serving source does not report it.",
+              "nullable": true,
+              "minimum": null,
+              "maximum": null,
+              "default": null
+            }
+          },
+          "required": [
+            "id",
+            "url",
+            "title",
+            "createdUtc",
+            "durationSeconds",
+            "image",
+            "authorUserId",
+            "authorName",
+            "views",
+            "likes",
+            "comments",
+            "danmaku",
+            "saves",
+            "coins",
+            "shares"
+          ],
+          "open": true,
+          "mustPopulate": [
+            "authorName",
+            "authorUserId",
+            "coins",
+            "comments",
+            "createdUtc",
+            "danmaku",
+            "durationSeconds",
+            "id",
+            "image",
+            "likes",
+            "saves",
+            "shares",
+            "title",
+            "url",
+            "views"
+          ]
+        }
+      },
+      "pagination": {
+        "paginated": false,
+        "itemsField": null,
+        "cursorInputField": null,
+        "nextCursorField": null
+      }
+    },
+    {
+      "slug": "bilibili.video_comments",
+      "platform": "bilibili",
+      "action": "video_comments",
+      "operationId": "bilibili_video_comments",
+      "name": "Bilibili Video Comments",
+      "category": "social",
+      "description": "List the top-level comments on a public Bilibili video, hottest first, with text, author, publish time, likes and reply count, one page of up to 20 per call.",
+      "tsNamespace": "bilibili",
+      "tsMethod": "videoComments",
+      "tsIterMethod": "iterVideoComments",
+      "pyNamespace": "bilibili",
+      "pyMethod": "video_comments",
+      "pyIterMethod": "iter_video_comments",
+      "inputTypeName": "BilibiliVideoCommentsInput",
+      "outputTypeName": "BilibiliVideoCommentsData",
+      "example": {
+        "url": "https://www.bilibili.com/video/BV1gLkWzzETx"
+      },
+      "input": {
+        "kind": "object",
+        "properties": {
+          "allowFallbacks": {
+            "kind": "boolean",
+            "description": "Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
+            "default": true
+          },
+          "cursor": {
+            "kind": "string",
+            "description": "Pagination cursor: pass the previous response's nextCursor; omit for the first page.",
+            "enum": null,
+            "default": null,
+            "format": null
+          },
+          "ignoreSources": {
+            "kind": "array",
+            "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
+          "preferLatencyUnderMs": {
+            "kind": "integer",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+            "minimum": 1,
+            "maximum": null,
+            "default": null
+          },
+          "requireFields": {
+            "kind": "array",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `authorImage`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a comment that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.",
+            "items": {
+              "kind": "string",
+              "enum": [
+                "authorImage"
+              ],
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
+          "source": {
+            "kind": "array",
+            "description": "Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
+          "url": {
+            "kind": "string",
+            "description": "Bilibili video URL carrying its BV id (https://www.bilibili.com/video/BV1...), or the bare BV id. A b23.tv short link or an av-number URL is refused as invalid input.",
+            "enum": null,
+            "default": null,
+            "format": null
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "open": false
+      },
+      "output": {
+        "envelope": "found-data",
+        "data": {
+          "kind": "object",
+          "properties": {
+            "comments": {
+              "kind": "array",
+              "description": "Top-level comments on the video, hottest first. Populated whenever the provider has data for the entity.",
+              "items": {
+                "kind": "object",
+                "properties": {
+                  "authorImage": {
+                    "kind": "string",
+                    "description": "Comment author avatar image URL, or null when the serving source does not report it.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "authorName": {
+                    "kind": "string",
+                    "description": "Comment author display name. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "authorUserId": {
+                    "kind": "string",
+                    "description": "Comment author user id (mid). Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "createdUtc": {
+                    "kind": "number",
+                    "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Populated whenever the provider has data for the entity.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "id": {
+                    "kind": "string",
+                    "description": "Comment identifier (rpid). Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "likes": {
+                    "kind": "integer",
+                    "description": "Comment like count. Populated whenever the provider has data for the entity.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "replyCount": {
+                    "kind": "integer",
+                    "description": "Number of replies to the comment. Populated whenever the provider has data for the entity.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "text": {
+                    "kind": "string",
+                    "description": "Comment text. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "videoId": {
+                    "kind": "string",
+                    "description": "BV id of the commented video. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  }
+                },
+                "required": [
+                  "id",
+                  "videoId",
+                  "text",
+                  "createdUtc",
+                  "likes",
+                  "replyCount",
+                  "authorUserId",
+                  "authorName"
+                ],
+                "open": true,
+                "mustPopulate": [
+                  "authorName",
+                  "authorUserId",
+                  "createdUtc",
+                  "id",
+                  "likes",
+                  "replyCount",
+                  "text",
+                  "videoId"
+                ]
+              },
+              "mustPopulate": true
+            },
+            "nextCursor": {
+              "kind": "string",
+              "description": "Opaque cursor for the next page of comments, or null when this lane has no more. Pass it back as cursor to continue.",
+              "nullable": true,
+              "enum": null,
+              "default": null,
+              "format": null
+            }
+          },
+          "required": [
+            "comments",
+            "nextCursor"
+          ],
+          "open": false,
+          "mustPopulate": [
+            "comments"
+          ]
+        }
+      },
+      "pagination": {
+        "paginated": true,
+        "itemsField": "comments",
+        "cursorInputField": "cursor",
+        "nextCursorField": "nextCursor"
+      }
+    },
+    {
       "slug": "bing.copilot",
       "platform": "bing",
       "action": "copilot",
