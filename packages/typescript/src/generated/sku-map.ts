@@ -973,6 +973,8 @@ import type {
   TiktokTrendingHashtagsInput,
   TiktokUserStoriesData,
   TiktokUserStoriesInput,
+  TiktokVideoAnalyticsData,
+  TiktokVideoAnalyticsInput,
   TiktokVideoCommentsData,
   TiktokVideoCommentsInput,
   TiktokVideoData,
@@ -3241,6 +3243,11 @@ export interface SkuMap {
     input: TiktokVideoInput;
     data: TiktokVideoData;
     result: RunResult<TiktokVideoData>;
+  };
+  "tiktok.video_analytics": {
+    input: TiktokVideoAnalyticsInput;
+    data: TiktokVideoAnalyticsData;
+    result: RunResult<TiktokVideoAnalyticsData>;
   };
   "tiktok.video_comments": {
     input: TiktokVideoCommentsInput;

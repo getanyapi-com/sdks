@@ -3542,6 +3542,137 @@ export interface TiktokVideoData {
 }
 
 /**
+ * Input for TikTok Video Analytics (tiktok.video_analytics).
+ */
+export interface TiktokVideoAnalyticsInput {
+  /**
+   * Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.
+   * Default: true.
+   */
+  allowFallbacks?: boolean;
+  /**
+   * TikTok video ID, the long number at the end of a video URL. Use it when you have the video ID but no URL.
+   */
+  id?: string;
+  /**
+   * Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.
+   */
+  ignoreSources?: string[];
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
+   * Range: minimum 1.
+   */
+  preferLatencyUnderMs?: number;
+  /**
+   * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
+   */
+  source?: string[];
+  /**
+   * Full TikTok video URL.
+   */
+  url?: string;
+}
+
+export interface TiktokVideoAnalyticsCommentsTimeline {
+  /**
+   * Start of the interval. UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.
+   */
+  atUtc: number;
+  /**
+   * Comments gained in that interval; negative when more were taken back than added. Null when TikTok reported no figure for that interval.
+   */
+  value: number | null;
+  [extra: string]: unknown;
+}
+
+export interface TiktokVideoAnalyticsLikesTimeline {
+  /**
+   * Start of the interval. UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.
+   */
+  atUtc: number;
+  /**
+   * Likes gained in that interval; negative when more were taken back than added. Null when TikTok reported no figure for that interval.
+   */
+  value: number | null;
+  [extra: string]: unknown;
+}
+
+export interface TiktokVideoAnalyticsSavesTimeline {
+  /**
+   * Start of the interval. UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.
+   */
+  atUtc: number;
+  /**
+   * Saves gained in that interval; negative when more were taken back than added. Null when TikTok reported no figure for that interval.
+   */
+  value: number | null;
+  [extra: string]: unknown;
+}
+
+export interface TiktokVideoAnalyticsViewsTimeline {
+  /**
+   * Start of the interval. UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.
+   */
+  atUtc: number;
+  /**
+   * Views gained in that interval; negative when more were taken back than added. Null when TikTok reported no figure for that interval.
+   */
+  value: number | null;
+  [extra: string]: unknown;
+}
+
+/**
+ * The `data` payload of TikTok Video Analytics (tiktok.video_analytics).
+ */
+export interface TiktokVideoAnalyticsData {
+  /**
+   * Lifetime number of comments.
+   */
+  comments?: number;
+  /**
+   * Comments gained in each interval of the post's first 14 days, oldest first: one point per hour while the post is young, one per day after that (see `interval`). A point's value is the change in that interval, so it can be negative when people take back more than they add. Points are evenly spaced at the interval; a point's value is null when TikTok reported no figure for that interval. Empty when TikTok publishes no timeline, as for posts older than 14 days.
+   */
+  commentsTimeline: TiktokVideoAnalyticsCommentsTimeline[];
+  /**
+   * TikTok video ID. Populated whenever the provider has data for the entity.
+   */
+  id: string;
+  /**
+   * Spacing of the timeline points: `hour` while the post is young, `day` after that. Null when TikTok publishes no timeline.
+   * One of: hour, day, null.
+   */
+  interval: "hour" | "day" | "null" | null;
+  /**
+   * Lifetime number of likes.
+   */
+  likes?: number;
+  /**
+   * Likes gained in each interval of the post's first 14 days, oldest first: one point per hour while the post is young, one per day after that (see `interval`). A point's value is the change in that interval, so it can be negative when people take back more than they add. Points are evenly spaced at the interval; a point's value is null when TikTok reported no figure for that interval. Empty when TikTok publishes no timeline, as for posts older than 14 days.
+   */
+  likesTimeline: TiktokVideoAnalyticsLikesTimeline[];
+  /**
+   * Lifetime number of times the video was saved to favorites.
+   */
+  saves?: number;
+  /**
+   * Saves gained in each interval of the post's first 14 days, oldest first: one point per hour while the post is young, one per day after that (see `interval`). A point's value is the change in that interval, so it can be negative when people take back more than they add. Points are evenly spaced at the interval; a point's value is null when TikTok reported no figure for that interval. Empty when TikTok publishes no timeline, as for posts older than 14 days.
+   */
+  savesTimeline: TiktokVideoAnalyticsSavesTimeline[];
+  /**
+   * TikTok's one-line overview of how the post performed, for example that it drew more comments per view than most posts. Absent when TikTok gives none.
+   */
+  summary?: string;
+  /**
+   * Lifetime number of plays. Populated whenever the provider has data for the entity.
+   */
+  views: number;
+  /**
+   * Views gained in each interval of the post's first 14 days, oldest first: one point per hour while the post is young, one per day after that (see `interval`). A point's value is the change in that interval, so it can be negative when people take back more than they add. Points are evenly spaced at the interval; a point's value is null when TikTok reported no figure for that interval. Empty when TikTok publishes no timeline, as for posts older than 14 days.
+   */
+  viewsTimeline: TiktokVideoAnalyticsViewsTimeline[];
+}
+
+/**
  * Input for TikTok Video Comments (tiktok.video_comments).
  */
 export interface TiktokVideoCommentsInput {
@@ -4784,6 +4915,21 @@ export class TiktokNamespace {
     options?: RequestOptions,
   ): Promise<RunResult<TiktokVideoData>> {
     return this._core.run("tiktok.video", input, options);
+  }
+
+  /**
+   * TikTok Video Analytics
+   *
+   * TikTok video analytics by URL: how one post performed over time. Returns views, likes, comments and saves per hour while the post is young and per day after that, covering its first 14 days from posting, plus the lifetime totals and TikTok's one-line overview of the post's performance. Posts older than 14 days return the totals with empty timelines. For the totals alone, tiktok.video is the cheaper lookup.
+   *
+   * @example
+   * const res = await client.tiktok.videoAnalytics({ url: "https://www.tiktok.com/@nike/video/7714381579564387598" });
+   */
+  videoAnalytics(
+    input: TiktokVideoAnalyticsInput,
+    options?: RequestOptions,
+  ): Promise<RunResult<TiktokVideoAnalyticsData>> {
+    return this._core.run("tiktok.video_analytics", input, options);
   }
 
   /**

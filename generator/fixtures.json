@@ -8142,6 +8142,48 @@
     "items": 1,
     "replayed": false
   },
+  "tiktok.video_analytics": {
+    "output": {
+      "found": true,
+      "data": {
+        "id": "sample",
+        "views": 1,
+        "interval": "hour",
+        "viewsTimeline": [
+          {
+            "atUtc": 1.5,
+            "value": 1,
+            "_extra": "passthrough"
+          }
+        ],
+        "likesTimeline": [
+          {
+            "atUtc": 1.5,
+            "value": 1,
+            "_extra": "passthrough"
+          }
+        ],
+        "commentsTimeline": [
+          {
+            "atUtc": 1.5,
+            "value": 1,
+            "_extra": "passthrough"
+          }
+        ],
+        "savesTimeline": [
+          {
+            "atUtc": 1.5,
+            "value": 1,
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
   "tiktok.video_comments": {
     "output": {
       "found": true,
