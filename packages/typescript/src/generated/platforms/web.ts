@@ -255,7 +255,7 @@ export interface WebMapData {
 }
 
 /**
- * Input for Web Scrape (web.scrape).
+ * Input for Scrape Markdown (web.scrape).
  */
 export interface WebScrapeInput {
   /**
@@ -318,7 +318,7 @@ export interface WebScrapeInput {
 }
 
 /**
- * The `data` payload of Web Scrape (web.scrape).
+ * The `data` payload of Scrape Markdown (web.scrape).
  */
 export interface WebScrapeData {
   /**
@@ -451,7 +451,7 @@ export class WebNamespace {
   }
 
   /**
-   * Web Scrape
+   * Scrape Markdown
    *
    * Scrape any URL into clean Markdown: a web page's content as LLM-ready Markdown or HTML, with title and metadata.
    *

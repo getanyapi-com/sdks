@@ -147459,7 +147459,7 @@
       "platform": "web",
       "action": "scrape",
       "operationId": "web_scrape",
-      "name": "Web Scrape",
+      "name": "Scrape Markdown",
       "category": "search",
       "description": "Scrape any URL into clean Markdown: a web page's content as LLM-ready Markdown or HTML, with title and metadata.",
       "tsNamespace": "web",

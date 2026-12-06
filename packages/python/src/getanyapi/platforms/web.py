@@ -73,7 +73,7 @@ class WebMapInput(TypedDict, total=False):
 
 
 class WebScrapeInput(TypedDict, total=False):
-    """Input for Web Scrape."""
+    """Input for Scrape Markdown."""
 
     allowFallbacks: NotRequired[bool]
     """Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price. Default: true."""
@@ -360,7 +360,7 @@ class WebNamespace:
     def scrape(
         self, *, options: RequestOptions | None = None, **input: Unpack[WebScrapeInput]
     ) -> RunResult[WebScrapeData]:
-        """Web Scrape
+        """Scrape Markdown
 
         Scrape any URL into clean Markdown: a web page's content as LLM-ready
         Markdown or HTML, with title and metadata.
@@ -436,7 +436,7 @@ class AsyncWebNamespace:
     async def scrape(
         self, *, options: RequestOptions | None = None, **input: Unpack[WebScrapeInput]
     ) -> RunResult[WebScrapeData]:
-        """Web Scrape
+        """Scrape Markdown
 
         Scrape any URL into clean Markdown: a web page's content as LLM-ready
         Markdown or HTML, with title and metadata.
