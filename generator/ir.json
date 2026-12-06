@@ -9293,8 +9293,8 @@
       "outputTypeName": "BookingSearchData",
       "example": {
         "adults": 2,
-        "checkIn": "2027-01-04",
-        "checkOut": "2027-01-06",
+        "checkIn": "2027-01-05",
+        "checkOut": "2027-01-07",
         "limit": 3,
         "query": "New York"
       },
@@ -49567,8 +49567,8 @@
       "inputTypeName": "GoogleFlightsCalendarInput",
       "outputTypeName": "GoogleFlightsCalendarData",
       "example": {
-        "departureDateFrom": "2027-01-04",
-        "departureDateTo": "2027-02-02",
+        "departureDateFrom": "2027-01-05",
+        "departureDateTo": "2027-02-03",
         "destination": "LHR",
         "origin": "JFK"
       },
@@ -49852,7 +49852,7 @@
       "inputTypeName": "GoogleFlightsSearchInput",
       "outputTypeName": "GoogleFlightsSearchData",
       "example": {
-        "departureDate": "2027-01-04",
+        "departureDate": "2027-01-05",
         "destination": "LHR",
         "origin": "JFK"
       },
@@ -50247,8 +50247,8 @@
       "inputTypeName": "GoogleHotelsDetailsInput",
       "outputTypeName": "GoogleHotelsDetailsData",
       "example": {
-        "checkIn": "2027-01-04",
-        "checkOut": "2027-01-06",
+        "checkIn": "2027-01-05",
+        "checkOut": "2027-01-07",
         "country": "us",
         "propertyToken": "ChcImaG28Zbom8uuARoKL20vMDNncTd2NBAB"
       },
@@ -50839,8 +50839,8 @@
       "inputTypeName": "GoogleHotelsSearchInput",
       "outputTypeName": "GoogleHotelsSearchData",
       "example": {
-        "checkIn": "2027-01-04",
-        "checkOut": "2027-01-06",
+        "checkIn": "2027-01-05",
+        "checkOut": "2027-01-07",
         "country": "us",
         "query": "hotels near times square new york"
       },
@@ -144977,8 +144977,8 @@
       "outputTypeName": "VrboListingData",
       "example": {
         "adults": 2,
-        "checkIn": "2027-01-04",
-        "checkOut": "2027-01-07",
+        "checkIn": "2027-01-05",
+        "checkOut": "2027-01-08",
         "propertyId": "69764328"
       },
       "input": {
@@ -145745,8 +145745,8 @@
       "outputTypeName": "VrboSearchData",
       "example": {
         "adults": 2,
-        "checkIn": "2027-01-04",
-        "checkOut": "2027-01-07",
+        "checkIn": "2027-01-05",
+        "checkOut": "2027-01-08",
         "location": "Lake Tahoe"
       },
       "input": {

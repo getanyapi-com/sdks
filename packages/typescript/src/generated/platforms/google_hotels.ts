@@ -767,7 +767,7 @@ export class GoogleHotelsNamespace {
    * Get one hotel from Google Hotels by its property ID: address, phone, website, rating, nightly price, prices from each booking site, amenities and check-in times as normalized JSON.
    *
    * @example
-   * const res = await client.googleHotels.details({ checkIn: "2027-01-04", checkOut: "2027-01-06", country: "us", propertyToken: "ChcImaG28Zbom8uuARoKL20vMDNncTd2NBAB" });
+   * const res = await client.googleHotels.details({ checkIn: "2027-01-05", checkOut: "2027-01-07", country: "us", propertyToken: "ChcImaG28Zbom8uuARoKL20vMDNncTd2NBAB" });
    */
   details(
     input: GoogleHotelsDetailsInput,
@@ -782,7 +782,7 @@ export class GoogleHotelsNamespace {
    * Search Google Hotels by destination and dates and get hotels with their Google property ID, nightly price, rating, review count, coordinates, star class and photos as normalized JSON.
    *
    * @example
-   * const res = await client.googleHotels.search({ checkIn: "2027-01-04", checkOut: "2027-01-06", country: "us", query: "hotels near times square new york" });
+   * const res = await client.googleHotels.search({ checkIn: "2027-01-05", checkOut: "2027-01-07", country: "us", query: "hotels near times square new york" });
    */
   search(
     input: GoogleHotelsSearchInput,
