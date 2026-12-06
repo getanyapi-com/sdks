@@ -6,6 +6,21 @@
   "warnings": [
     {
       "kind": "dead-cursor",
+      "slug": "douyin.comment_replies",
+      "message": "accepts a cursor input but our pagination rules do not wire it (no string cursor + nextCursor pair)"
+    },
+    {
+      "kind": "dead-cursor",
+      "slug": "douyin.hashtag_videos",
+      "message": "accepts a cursor input but our pagination rules do not wire it (no string cursor + nextCursor pair)"
+    },
+    {
+      "kind": "dead-cursor",
+      "slug": "douyin.search_users",
+      "message": "accepts a cursor input but our pagination rules do not wire it (no string cursor + nextCursor pair)"
+    },
+    {
+      "kind": "dead-cursor",
       "slug": "douyin.search_videos",
       "message": "accepts a cursor input but our pagination rules do not wire it (no string cursor + nextCursor pair)"
     },
@@ -26319,6 +26334,891 @@
       }
     },
     {
+      "slug": "douyin.audience_demographics",
+      "platform": "douyin",
+      "action": "audience_demographics",
+      "operationId": "douyin_audience_demographics",
+      "name": "Douyin Audience Demographics",
+      "category": "social",
+      "description": "Follower demographics of a Douyin creator: gender, age, province, city, city tier, phone brand, interests and audience group.",
+      "tsNamespace": "douyin",
+      "tsMethod": "audienceDemographics",
+      "tsIterMethod": null,
+      "pyNamespace": "douyin",
+      "pyMethod": "audience_demographics",
+      "pyIterMethod": null,
+      "inputTypeName": "DouyinAudienceDemographicsInput",
+      "outputTypeName": "DouyinAudienceDemographicsData",
+      "example": {
+        "secUserId": "MS4wLjABAAAANXSltcLCzDGmdNFI2Q_QixVTr67NiYzjKOIP5s03CAE"
+      },
+      "input": {
+        "kind": "object",
+        "properties": {
+          "allowFallbacks": {
+            "kind": "boolean",
+            "description": "Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
+            "default": true
+          },
+          "ignoreSources": {
+            "kind": "array",
+            "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
+          "preferLatencyUnderMs": {
+            "kind": "integer",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+            "minimum": 1,
+            "maximum": null,
+            "default": null
+          },
+          "secUserId": {
+            "kind": "string",
+            "description": "Douyin sec_user_id of the creator. Only creators registered on Douyin's creator marketplace have demographics; any other account returns found false.",
+            "enum": null,
+            "default": null,
+            "format": null
+          },
+          "source": {
+            "kind": "array",
+            "description": "Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          }
+        },
+        "required": [
+          "secUserId"
+        ],
+        "open": false
+      },
+      "output": {
+        "envelope": "found-data",
+        "data": {
+          "kind": "object",
+          "properties": {
+            "age": {
+              "kind": "array",
+              "description": "Followers by age band: key is 18-23, 24-30, 31-40, 41-50 or 50+. count is the number of followers in that group; divide by the dimension's total for a share. Populated whenever the provider has data for the entity.",
+              "items": {
+                "kind": "object",
+                "properties": {
+                  "count": {
+                    "kind": "integer",
+                    "description": "Followers in this group. Populated whenever the provider has data for the entity.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "key": {
+                    "kind": "string",
+                    "description": "Group name as Douyin reports it. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  }
+                },
+                "required": [
+                  "key",
+                  "count"
+                ],
+                "open": true,
+                "mustPopulate": [
+                  "count",
+                  "key"
+                ]
+              },
+              "mustPopulate": true
+            },
+            "audienceGroups": {
+              "kind": "array",
+              "description": "Followers by Douyin's eight consumer audience groups, keyed in Chinese: Z世代 (Gen Z), 小镇青年 (small-town youth), 新锐白领 (young white-collar), 都市蓝领 (urban blue-collar), 资深中产 (established middle class), 精致妈妈 (affluent mothers), 都市银发 (urban seniors), 小镇中老年 (small-town middle-aged and seniors). count is the number of followers in that group; divide by the dimension's total for a share. Populated whenever the provider has data for the entity.",
+              "items": {
+                "kind": "object",
+                "properties": {
+                  "count": {
+                    "kind": "integer",
+                    "description": "Followers in this group. Populated whenever the provider has data for the entity.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "key": {
+                    "kind": "string",
+                    "description": "Group name as Douyin reports it. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  }
+                },
+                "required": [
+                  "key",
+                  "count"
+                ],
+                "open": true,
+                "mustPopulate": [
+                  "count",
+                  "key"
+                ]
+              },
+              "mustPopulate": true
+            },
+            "cities": {
+              "kind": "array",
+              "description": "Followers in the top cities, keyed by the city's Chinese name (广州 is Guangzhou). count is the number of followers in that group; divide by the dimension's total for a share. Populated whenever the provider has data for the entity.",
+              "items": {
+                "kind": "object",
+                "properties": {
+                  "count": {
+                    "kind": "integer",
+                    "description": "Followers in this group. Populated whenever the provider has data for the entity.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "key": {
+                    "kind": "string",
+                    "description": "Group name as Douyin reports it. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  }
+                },
+                "required": [
+                  "key",
+                  "count"
+                ],
+                "open": true,
+                "mustPopulate": [
+                  "count",
+                  "key"
+                ]
+              },
+              "mustPopulate": true
+            },
+            "cityTiers": {
+              "kind": "array",
+              "description": "Followers by Chinese city tier, keyed in Chinese: 一线 (tier 1), 二线 (tier 2), 三线 (tier 3), 四线 (tier 4), 五线 (tier 5). count is the number of followers in that group; divide by the dimension's total for a share. Populated whenever the provider has data for the entity.",
+              "items": {
+                "kind": "object",
+                "properties": {
+                  "count": {
+                    "kind": "integer",
+                    "description": "Followers in this group. Populated whenever the provider has data for the entity.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "key": {
+                    "kind": "string",
+                    "description": "Group name as Douyin reports it. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  }
+                },
+                "required": [
+                  "key",
+                  "count"
+                ],
+                "open": true,
+                "mustPopulate": [
+                  "count",
+                  "key"
+                ]
+              },
+              "mustPopulate": true
+            },
+            "deviceBrands": {
+              "kind": "array",
+              "description": "Followers by phone brand, keyed as Douyin names it, partly in Chinese: iPhone, 华为 (Huawei), 小米 (Xiaomi), 红米 (Redmi), 荣耀 (Honor), oppo, vivo, 其他 (other). count is the number of followers in that group; divide by the dimension's total for a share. Populated whenever the provider has data for the entity.",
+              "items": {
+                "kind": "object",
+                "properties": {
+                  "count": {
+                    "kind": "integer",
+                    "description": "Followers in this group. Populated whenever the provider has data for the entity.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "key": {
+                    "kind": "string",
+                    "description": "Group name as Douyin reports it. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  }
+                },
+                "required": [
+                  "key",
+                  "count"
+                ],
+                "open": true,
+                "mustPopulate": [
+                  "count",
+                  "key"
+                ]
+              },
+              "mustPopulate": true
+            },
+            "gender": {
+              "kind": "array",
+              "description": "Followers by gender: key is female or male. count is the number of followers in that group; divide by the dimension's total for a share. Populated whenever the provider has data for the entity.",
+              "items": {
+                "kind": "object",
+                "properties": {
+                  "count": {
+                    "kind": "integer",
+                    "description": "Followers in this group. Populated whenever the provider has data for the entity.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "key": {
+                    "kind": "string",
+                    "description": "Group name as Douyin reports it. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  }
+                },
+                "required": [
+                  "key",
+                  "count"
+                ],
+                "open": true,
+                "mustPopulate": [
+                  "count",
+                  "key"
+                ]
+              },
+              "mustPopulate": true
+            },
+            "interests": {
+              "kind": "array",
+              "description": "Followers by content interest, keyed by Douyin's Chinese interest name (随拍 is casual vlogs, 舞蹈 dance, 颜值 looks, 动物 animals, 游戏 gaming). count is the number of followers in that group; divide by the dimension's total for a share. Populated whenever the provider has data for the entity.",
+              "items": {
+                "kind": "object",
+                "properties": {
+                  "count": {
+                    "kind": "integer",
+                    "description": "Followers in this group. Populated whenever the provider has data for the entity.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "key": {
+                    "kind": "string",
+                    "description": "Group name as Douyin reports it. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  }
+                },
+                "required": [
+                  "key",
+                  "count"
+                ],
+                "open": true,
+                "mustPopulate": [
+                  "count",
+                  "key"
+                ]
+              },
+              "mustPopulate": true
+            },
+            "provinces": {
+              "kind": "array",
+              "description": "Followers by Chinese province or region, keyed by its Chinese name (广东 is Guangdong). count is the number of followers in that group; divide by the dimension's total for a share. Populated whenever the provider has data for the entity.",
+              "items": {
+                "kind": "object",
+                "properties": {
+                  "count": {
+                    "kind": "integer",
+                    "description": "Followers in this group. Populated whenever the provider has data for the entity.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "key": {
+                    "kind": "string",
+                    "description": "Group name as Douyin reports it. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  }
+                },
+                "required": [
+                  "key",
+                  "count"
+                ],
+                "open": true,
+                "mustPopulate": [
+                  "count",
+                  "key"
+                ]
+              },
+              "mustPopulate": true
+            }
+          },
+          "required": [
+            "gender",
+            "age",
+            "provinces",
+            "cities",
+            "cityTiers",
+            "deviceBrands",
+            "interests",
+            "audienceGroups"
+          ],
+          "open": false,
+          "mustPopulate": [
+            "age",
+            "audienceGroups",
+            "cities",
+            "cityTiers",
+            "deviceBrands",
+            "gender",
+            "interests",
+            "provinces"
+          ]
+        }
+      },
+      "pagination": {
+        "paginated": false,
+        "itemsField": null,
+        "cursorInputField": null,
+        "nextCursorField": null
+      }
+    },
+    {
+      "slug": "douyin.comment_replies",
+      "platform": "douyin",
+      "action": "comment_replies",
+      "operationId": "douyin_comment_replies",
+      "name": "Douyin Comment Replies",
+      "category": "social",
+      "description": "List public replies to a comment on a Douyin video with author and engagement data.",
+      "tsNamespace": "douyin",
+      "tsMethod": "commentReplies",
+      "tsIterMethod": null,
+      "pyNamespace": "douyin",
+      "pyMethod": "comment_replies",
+      "pyIterMethod": null,
+      "inputTypeName": "DouyinCommentRepliesInput",
+      "outputTypeName": "DouyinCommentRepliesData",
+      "example": {
+        "commentId": "7715486454411756338",
+        "videoId": "7715395975083452529"
+      },
+      "input": {
+        "kind": "object",
+        "properties": {
+          "allowFallbacks": {
+            "kind": "boolean",
+            "description": "Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
+            "default": true
+          },
+          "commentId": {
+            "kind": "string",
+            "description": "Id of the comment whose replies to list: a comment's id from douyin.video_comments.",
+            "enum": null,
+            "default": null,
+            "format": null
+          },
+          "cursor": {
+            "kind": "unknown",
+            "description": "Pagination cursor: pass the previous response's nextCursor; omit for the first page. A raw integer cursor is still accepted."
+          },
+          "ignoreSources": {
+            "kind": "array",
+            "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
+          "preferLatencyUnderMs": {
+            "kind": "integer",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+            "minimum": 1,
+            "maximum": null,
+            "default": null
+          },
+          "source": {
+            "kind": "array",
+            "description": "Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
+          "videoId": {
+            "kind": "string",
+            "description": "Douyin aweme_id of the video the comment is on.",
+            "enum": null,
+            "default": null,
+            "format": null
+          }
+        },
+        "required": [
+          "videoId",
+          "commentId"
+        ],
+        "open": false
+      },
+      "output": {
+        "envelope": "found-data",
+        "data": {
+          "kind": "object",
+          "properties": {
+            "comments": {
+              "kind": "array",
+              "description": "Normalized replies to the comment. Populated whenever the provider has data for the entity.",
+              "items": {
+                "kind": "object",
+                "properties": {
+                  "authorImage": {
+                    "kind": "string",
+                    "description": "Author profile image URL.",
+                    "enum": null,
+                    "default": null,
+                    "format": "uri"
+                  },
+                  "authorNickname": {
+                    "kind": "string",
+                    "description": "Author display name. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "authorSecUserId": {
+                    "kind": "string",
+                    "description": "Author sec_user_id. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "authorUniqueId": {
+                    "kind": "string",
+                    "description": "Author public handle.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "authorUserId": {
+                    "kind": "string",
+                    "description": "Author user identifier. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "createdUtc": {
+                    "kind": "number",
+                    "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Populated whenever the provider has data for the entity.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "id": {
+                    "kind": "string",
+                    "description": "Reply comment identifier. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "ipLabel": {
+                    "kind": "string",
+                    "description": "Approximate location label shown by Douyin.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "likes": {
+                    "kind": "integer",
+                    "description": "Reply like count.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "text": {
+                    "kind": "string",
+                    "description": "Reply text. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "videoId": {
+                    "kind": "string",
+                    "description": "Commented video identifier. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  }
+                },
+                "required": [
+                  "id",
+                  "videoId"
+                ],
+                "open": true,
+                "mustPopulate": [
+                  "authorNickname",
+                  "authorSecUserId",
+                  "authorUserId",
+                  "createdUtc",
+                  "id",
+                  "text",
+                  "videoId"
+                ]
+              },
+              "mustPopulate": true
+            },
+            "hasMore": {
+              "kind": "boolean",
+              "description": "Whether another page is available.",
+              "default": null
+            },
+            "nextCursor": {
+              "kind": "string",
+              "description": "Opaque cursor for the next page of replies, or null when this lane has no more. Pass it back as cursor to continue.",
+              "nullable": true,
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "total": {
+              "kind": "integer",
+              "description": "Total reply count Douyin reports for the comment.",
+              "minimum": null,
+              "maximum": null,
+              "default": null
+            }
+          },
+          "required": [
+            "comments",
+            "nextCursor",
+            "hasMore",
+            "total"
+          ],
+          "open": false,
+          "mustPopulate": [
+            "comments"
+          ]
+        }
+      },
+      "pagination": {
+        "paginated": false,
+        "itemsField": null,
+        "cursorInputField": null,
+        "nextCursorField": null
+      }
+    },
+    {
+      "slug": "douyin.hashtag_videos",
+      "platform": "douyin",
+      "action": "hashtag_videos",
+      "operationId": "douyin_hashtag_videos",
+      "name": "Douyin Hashtag Videos",
+      "category": "social",
+      "description": "List public Douyin videos under a hashtag with engagement data, author details and pagination.",
+      "tsNamespace": "douyin",
+      "tsMethod": "hashtagVideos",
+      "tsIterMethod": null,
+      "pyNamespace": "douyin",
+      "pyMethod": "hashtag_videos",
+      "pyIterMethod": null,
+      "inputTypeName": "DouyinHashtagVideosInput",
+      "outputTypeName": "DouyinHashtagVideosData",
+      "example": {
+        "hashtagId": "1562727459956738",
+        "sort": "relevance"
+      },
+      "input": {
+        "kind": "object",
+        "properties": {
+          "allowFallbacks": {
+            "kind": "boolean",
+            "description": "Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
+            "default": true
+          },
+          "cursor": {
+            "kind": "unknown",
+            "description": "Pagination cursor: pass the previous response's nextCursor; omit for the first page. A raw integer cursor is still accepted."
+          },
+          "hashtagId": {
+            "kind": "string",
+            "description": "Numeric Douyin hashtag id, the number in a douyin.com/hashtag/<id> link (1562727459956738 is #猫咪). A hashtag name is not accepted.",
+            "enum": null,
+            "default": null,
+            "format": null
+          },
+          "ignoreSources": {
+            "kind": "array",
+            "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
+          "preferLatencyUnderMs": {
+            "kind": "integer",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+            "minimum": 1,
+            "maximum": null,
+            "default": null
+          },
+          "sort": {
+            "kind": "string",
+            "description": "Video order: relevance (Douyin's comprehensive ranking), most-liked, newest.",
+            "enum": [
+              "relevance",
+              "most-liked",
+              "newest"
+            ],
+            "default": "relevance",
+            "format": null
+          },
+          "source": {
+            "kind": "array",
+            "description": "Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          }
+        },
+        "required": [
+          "hashtagId"
+        ],
+        "open": false
+      },
+      "output": {
+        "envelope": "found-data",
+        "data": {
+          "kind": "object",
+          "properties": {
+            "hasMore": {
+              "kind": "boolean",
+              "description": "Whether another page is available.",
+              "default": null
+            },
+            "nextCursor": {
+              "kind": "string",
+              "description": "Opaque cursor for the next page of videos, or null when this lane has no more. Pass it back as cursor to continue.",
+              "nullable": true,
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "videos": {
+              "kind": "array",
+              "description": "Normalized Douyin videos under the hashtag. Populated whenever the provider has data for the entity.",
+              "items": {
+                "kind": "object",
+                "properties": {
+                  "authorImage": {
+                    "kind": "string",
+                    "description": "Author's avatar image URL.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "authorNickname": {
+                    "kind": "string",
+                    "description": "Author display name. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "authorSecUserId": {
+                    "kind": "string",
+                    "description": "Author sec_user_id. Pass it to douyin.profile or douyin.user_posts as secUserId. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "authorUniqueId": {
+                    "kind": "string",
+                    "description": "Author's Douyin handle (unique id).",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "authorUserId": {
+                    "kind": "string",
+                    "description": "Author user identifier. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "authorVerified": {
+                    "kind": "boolean",
+                    "description": "Whether the author's account is verified.",
+                    "default": null
+                  },
+                  "caption": {
+                    "kind": "string",
+                    "description": "Video caption. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "comments": {
+                    "kind": "integer",
+                    "description": "Comment count.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "createdUtc": {
+                    "kind": "number",
+                    "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Populated whenever the provider has data for the entity.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "durationMs": {
+                    "kind": "integer",
+                    "description": "Media duration in milliseconds.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "height": {
+                    "kind": "integer",
+                    "description": "Pixel height of the media.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "id": {
+                    "kind": "string",
+                    "description": "Video identifier (aweme_id). Pass it as videoId to douyin.video_comments or douyin.comment_replies. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "image": {
+                    "kind": "string",
+                    "description": "Cover image URL.",
+                    "enum": null,
+                    "default": null,
+                    "format": "uri"
+                  },
+                  "likes": {
+                    "kind": "integer",
+                    "description": "Like count.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "region": {
+                    "kind": "string",
+                    "description": "Two-letter region code the video was published from.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "saves": {
+                    "kind": "integer",
+                    "description": "Save count.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "shares": {
+                    "kind": "integer",
+                    "description": "Share count.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "url": {
+                    "kind": "string",
+                    "description": "Canonical video share URL. Pass it as url to douyin.video for the full video record. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": "uri"
+                  },
+                  "videoUrl": {
+                    "kind": "string",
+                    "description": "Playable video URL; for an image post, its soundtrack. Signed and short-lived, so the query string is load-bearing and kept intact.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "width": {
+                    "kind": "integer",
+                    "description": "Pixel width of the media.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "open": true,
+                "mustPopulate": [
+                  "authorNickname",
+                  "authorSecUserId",
+                  "authorUserId",
+                  "caption",
+                  "createdUtc",
+                  "id",
+                  "url"
+                ]
+              },
+              "mustPopulate": true
+            }
+          },
+          "required": [
+            "videos",
+            "nextCursor",
+            "hasMore"
+          ],
+          "open": false,
+          "mustPopulate": [
+            "videos"
+          ]
+        }
+      },
+      "pagination": {
+        "paginated": false,
+        "itemsField": null,
+        "cursorInputField": null,
+        "nextCursorField": null
+      }
+    },
+    {
       "slug": "douyin.profile",
       "platform": "douyin",
       "action": "profile",
@@ -26494,6 +27394,180 @@
             "secUserId",
             "uniqueId",
             "userId"
+          ]
+        }
+      },
+      "pagination": {
+        "paginated": false,
+        "itemsField": null,
+        "cursorInputField": null,
+        "nextCursorField": null
+      }
+    },
+    {
+      "slug": "douyin.search_users",
+      "platform": "douyin",
+      "action": "search_users",
+      "operationId": "douyin_search_users",
+      "name": "Douyin User Search",
+      "category": "search",
+      "description": "Search Douyin accounts by keyword and return each account's sec_user_id, followers, likes and post count.",
+      "tsNamespace": "douyin",
+      "tsMethod": "searchUsers",
+      "tsIterMethod": null,
+      "pyNamespace": "douyin",
+      "pyMethod": "search_users",
+      "pyIterMethod": null,
+      "inputTypeName": "DouyinSearchUsersInput",
+      "outputTypeName": "DouyinSearchUsersData",
+      "example": {
+        "query": "美食"
+      },
+      "input": {
+        "kind": "object",
+        "properties": {
+          "allowFallbacks": {
+            "kind": "boolean",
+            "description": "Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
+            "default": true
+          },
+          "cursor": {
+            "kind": "unknown",
+            "description": "Pagination cursor: pass the previous response's nextCursor; omit for the first page. A raw integer cursor is still accepted."
+          },
+          "ignoreSources": {
+            "kind": "array",
+            "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
+          "preferLatencyUnderMs": {
+            "kind": "integer",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+            "minimum": 1,
+            "maximum": null,
+            "default": null
+          },
+          "query": {
+            "kind": "string",
+            "description": "Keyword to search Douyin accounts for.",
+            "enum": null,
+            "default": null,
+            "format": null
+          },
+          "source": {
+            "kind": "array",
+            "description": "Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "open": false
+      },
+      "output": {
+        "envelope": "found-data",
+        "data": {
+          "kind": "object",
+          "properties": {
+            "hasMore": {
+              "kind": "boolean",
+              "description": "Whether another page is available.",
+              "default": null
+            },
+            "nextCursor": {
+              "kind": "string",
+              "description": "Opaque cursor for the next page of users, or null when this lane has no more. Pass it back as cursor to continue.",
+              "nullable": true,
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "users": {
+              "kind": "array",
+              "description": "Matching Douyin accounts. Populated whenever the provider has data for the entity.",
+              "items": {
+                "kind": "object",
+                "properties": {
+                  "followers": {
+                    "kind": "integer",
+                    "description": "Follower count. Populated whenever the provider has data for the entity.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "image": {
+                    "kind": "string",
+                    "description": "Avatar image URL.",
+                    "enum": null,
+                    "default": null,
+                    "format": "uri"
+                  },
+                  "likes": {
+                    "kind": "integer",
+                    "description": "Total likes the account has received.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "nickname": {
+                    "kind": "string",
+                    "description": "Account display name. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "posts": {
+                    "kind": "integer",
+                    "description": "Number of posts the account has published.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "secUserId": {
+                    "kind": "string",
+                    "description": "Account sec_user_id. Pass it to douyin.profile, douyin.user_posts or douyin.audience_demographics as secUserId. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  }
+                },
+                "required": [
+                  "secUserId"
+                ],
+                "open": true,
+                "mustPopulate": [
+                  "followers",
+                  "nickname",
+                  "secUserId"
+                ]
+              },
+              "mustPopulate": true
+            }
+          },
+          "required": [
+            "users",
+            "nextCursor",
+            "hasMore"
+          ],
+          "open": false,
+          "mustPopulate": [
+            "users"
           ]
         }
       },
@@ -26820,6 +27894,280 @@
             "searchId",
             "backtrace",
             "hasMore"
+          ],
+          "open": false,
+          "mustPopulate": [
+            "videos"
+          ]
+        }
+      },
+      "pagination": {
+        "paginated": false,
+        "itemsField": null,
+        "cursorInputField": null,
+        "nextCursorField": null
+      }
+    },
+    {
+      "slug": "douyin.trending_videos",
+      "platform": "douyin",
+      "action": "trending_videos",
+      "operationId": "douyin_trending_videos",
+      "name": "Douyin Trending Videos",
+      "category": "social",
+      "description": "List Douyin's trending video charts by time window and chart type, with views, likes and author reach.",
+      "tsNamespace": "douyin",
+      "tsMethod": "trendingVideos",
+      "tsIterMethod": null,
+      "pyNamespace": "douyin",
+      "pyMethod": "trending_videos",
+      "pyIterMethod": null,
+      "inputTypeName": "DouyinTrendingVideosInput",
+      "outputTypeName": "DouyinTrendingVideosData",
+      "example": {
+        "chart": "overall",
+        "limit": 10,
+        "window": "24h"
+      },
+      "input": {
+        "kind": "object",
+        "properties": {
+          "allowFallbacks": {
+            "kind": "boolean",
+            "description": "Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
+            "default": true
+          },
+          "chart": {
+            "kind": "string",
+            "description": "Which chart to read: overall (Douyin's overall hot video chart), low-follower-hits (breakout videos from accounts with few followers), high-completion-rate (videos most often watched to the end), high-follower-growth (videos that brought their author the most new followers for their views), high-like-rate (videos with the highest likes per view).",
+            "enum": [
+              "overall",
+              "low-follower-hits",
+              "high-completion-rate",
+              "high-follower-growth",
+              "high-like-rate"
+            ],
+            "default": "overall",
+            "format": null
+          },
+          "ignoreSources": {
+            "kind": "array",
+            "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
+          "keyword": {
+            "kind": "string",
+            "description": "Optional keyword that filters the chart to videos matching it. Omit for the whole chart.",
+            "enum": null,
+            "default": null,
+            "format": null
+          },
+          "limit": {
+            "kind": "integer",
+            "description": "Requested page size, up to 200. A page often holds fewer videos than requested; page through with page, not by counting videos.",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 10
+          },
+          "page": {
+            "kind": "integer",
+            "description": "1-based page number of the chart.",
+            "minimum": 1,
+            "maximum": null,
+            "default": 1
+          },
+          "preferLatencyUnderMs": {
+            "kind": "integer",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+            "minimum": 1,
+            "maximum": null,
+            "default": null
+          },
+          "source": {
+            "kind": "array",
+            "description": "Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
+          "window": {
+            "kind": "string",
+            "description": "Time window the chart ranks over: 1h (last hour), 24h (last day), 3d (last 3 days) or 7d (last 7 days).",
+            "enum": [
+              "1h",
+              "24h",
+              "3d",
+              "7d"
+            ],
+            "default": "24h",
+            "format": null
+          }
+        },
+        "required": [],
+        "open": false
+      },
+      "output": {
+        "envelope": "found-data",
+        "data": {
+          "kind": "object",
+          "properties": {
+            "total": {
+              "kind": "integer",
+              "description": "Number of videos on the whole chart for this window, chart and keyword.",
+              "minimum": null,
+              "maximum": null,
+              "default": null
+            },
+            "videos": {
+              "kind": "array",
+              "description": "Videos on this page of the chart, in chart order (rank 1 first). Populated whenever the provider has data for the entity.",
+              "items": {
+                "kind": "object",
+                "properties": {
+                  "authorFollowers": {
+                    "kind": "integer",
+                    "description": "Author's follower count.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "authorImage": {
+                    "kind": "string",
+                    "description": "Author's avatar image URL.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "authorNickname": {
+                    "kind": "string",
+                    "description": "Author display name. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "caption": {
+                    "kind": "string",
+                    "description": "Video caption. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "createdUtc": {
+                    "kind": "number",
+                    "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Populated whenever the provider has data for the entity.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "durationMs": {
+                    "kind": "integer",
+                    "description": "Video duration in milliseconds; 0 for an image post.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "followRate": {
+                    "kind": "number",
+                    "description": "New followers per view, as a fraction.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "followsGained": {
+                    "kind": "integer",
+                    "description": "New followers the video brought its author.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "id": {
+                    "kind": "string",
+                    "description": "Video identifier (aweme_id). Pass it as videoId to douyin.video_comments or douyin.comment_replies. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "image": {
+                    "kind": "string",
+                    "description": "Cover image URL. Signed and short-lived, so the query string is load-bearing and kept intact.",
+                    "enum": null,
+                    "default": null,
+                    "format": "uri"
+                  },
+                  "likeRate": {
+                    "kind": "number",
+                    "description": "Likes per view, as a fraction (0.077 means 7.7%).",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "likes": {
+                    "kind": "integer",
+                    "description": "Like count. Populated whenever the provider has data for the entity.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "score": {
+                    "kind": "integer",
+                    "description": "Douyin's heat score for the video. The chart is not sorted by it; the order of the videos array is the chart order.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "url": {
+                    "kind": "string",
+                    "description": "Douyin web page of the video. Pass it as url to douyin.video for the full video record. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": "uri"
+                  },
+                  "views": {
+                    "kind": "integer",
+                    "description": "Play count. Populated whenever the provider has data for the entity.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  }
+                },
+                "required": [
+                  "id",
+                  "url"
+                ],
+                "open": true,
+                "mustPopulate": [
+                  "authorNickname",
+                  "caption",
+                  "createdUtc",
+                  "id",
+                  "likes",
+                  "url",
+                  "views"
+                ]
+              },
+              "mustPopulate": true
+            }
+          },
+          "required": [
+            "videos",
+            "total"
           ],
           "open": false,
           "mustPopulate": [
@@ -149398,6 +150746,700 @@
         "itemsField": null,
         "cursorInputField": null,
         "nextCursorField": null
+      }
+    },
+    {
+      "slug": "wechat.account_articles",
+      "platform": "wechat",
+      "action": "account_articles",
+      "operationId": "wechat_account_articles",
+      "name": "WeChat Account Articles",
+      "category": "social",
+      "description": "List the articles a WeChat Official Account has published, newest first, one page at a time, by its original ID (gh_...) or WeChat ID.",
+      "tsNamespace": "wechat",
+      "tsMethod": "accountArticles",
+      "tsIterMethod": "iterAccountArticles",
+      "pyNamespace": "wechat",
+      "pyMethod": "account_articles",
+      "pyIterMethod": "iter_account_articles",
+      "inputTypeName": "WechatAccountArticlesInput",
+      "outputTypeName": "WechatAccountArticlesData",
+      "example": {
+        "account": "gh_363b924965e9"
+      },
+      "input": {
+        "kind": "object",
+        "properties": {
+          "account": {
+            "kind": "string",
+            "description": "The Official Account: its original ID starting with gh_ (wechat.article returns it as accountId) or its WeChat ID, e.g. rmrbwx.",
+            "enum": null,
+            "default": null,
+            "format": null
+          },
+          "allowFallbacks": {
+            "kind": "boolean",
+            "description": "Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
+            "default": true
+          },
+          "cursor": {
+            "kind": "string",
+            "description": "Pagination cursor: pass the previous response's nextCursor; omit for the first page.",
+            "enum": null,
+            "default": null,
+            "format": null
+          },
+          "ignoreSources": {
+            "kind": "array",
+            "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
+          "preferLatencyUnderMs": {
+            "kind": "integer",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+            "minimum": 1,
+            "maximum": null,
+            "default": null
+          },
+          "requireFields": {
+            "kind": "array",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `isOriginal`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on an article that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.",
+            "items": {
+              "kind": "string",
+              "enum": [
+                "digest",
+                "isOriginal"
+              ],
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
+          "source": {
+            "kind": "array",
+            "description": "Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          }
+        },
+        "required": [
+          "account"
+        ],
+        "open": false
+      },
+      "output": {
+        "envelope": "found-data",
+        "data": {
+          "kind": "object",
+          "properties": {
+            "articles": {
+              "kind": "array",
+              "description": "One page of the account's articles, newest first. Populated whenever the provider has data for the entity.",
+              "items": {
+                "kind": "object",
+                "properties": {
+                  "createdUtc": {
+                    "kind": "number",
+                    "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. When the article was published. On some sources this is when the post was drafted, which can be earlier than publication for scheduled posts. Populated whenever the provider has data for the entity.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "digest": {
+                    "kind": "string",
+                    "description": "Short summary the account wrote for the article; null when the serving source does not report it.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "id": {
+                    "kind": "string",
+                    "description": "Message id of the group send the article went out in. Articles sent together share it; position tells them apart. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "image": {
+                    "kind": "string",
+                    "description": "URL of the article cover image. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "isOriginal": {
+                    "kind": "boolean",
+                    "description": "True when the account marked the article as original content; null when the serving source does not report it.",
+                    "nullable": true,
+                    "default": null
+                  },
+                  "position": {
+                    "kind": "integer",
+                    "description": "Position of the article in its group send, 1 for the lead article. Populated whenever the provider has data for the entity.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "title": {
+                    "kind": "string",
+                    "description": "Article title. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "url": {
+                    "kind": "string",
+                    "description": "Link to the article (https, with tracking parameters removed). Pass it to wechat.article or wechat.article_stats.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  }
+                },
+                "required": [
+                  "url"
+                ],
+                "open": true,
+                "mustPopulate": [
+                  "createdUtc",
+                  "id",
+                  "image",
+                  "position",
+                  "title"
+                ]
+              },
+              "mustPopulate": true
+            },
+            "nextCursor": {
+              "kind": "string",
+              "description": "Opaque cursor for the next page of articles, or null when there are no more. Pass it back as cursor to continue.",
+              "nullable": true,
+              "enum": null,
+              "default": null,
+              "format": null
+            }
+          },
+          "required": [
+            "articles",
+            "nextCursor"
+          ],
+          "open": true,
+          "mustPopulate": [
+            "articles"
+          ]
+        }
+      },
+      "pagination": {
+        "paginated": true,
+        "itemsField": "articles",
+        "cursorInputField": "cursor",
+        "nextCursorField": "nextCursor"
+      }
+    },
+    {
+      "slug": "wechat.article",
+      "platform": "wechat",
+      "action": "article",
+      "operationId": "wechat_article",
+      "name": "WeChat Article",
+      "category": "social",
+      "description": "Read one WeChat Official Account article by its link: title, account, author, summary, cover image, publish time, full text, IP region and original-content flag.",
+      "tsNamespace": "wechat",
+      "tsMethod": "article",
+      "tsIterMethod": null,
+      "pyNamespace": "wechat",
+      "pyMethod": "article",
+      "pyIterMethod": null,
+      "inputTypeName": "WechatArticleInput",
+      "outputTypeName": "WechatArticleData",
+      "example": {
+        "url": "https://mp.weixin.qq.com/s/TSNQKkRpN1qbKsT7BvzqIw"
+      },
+      "input": {
+        "kind": "object",
+        "properties": {
+          "allowFallbacks": {
+            "kind": "boolean",
+            "description": "Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
+            "default": true
+          },
+          "ignoreSources": {
+            "kind": "array",
+            "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
+          "preferLatencyUnderMs": {
+            "kind": "integer",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+            "minimum": 1,
+            "maximum": null,
+            "default": null
+          },
+          "source": {
+            "kind": "array",
+            "description": "Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
+          "url": {
+            "kind": "string",
+            "description": "Link to one WeChat Official Account article: the short https://mp.weixin.qq.com/s/... link, or the long link carrying __biz, mid, idx and sn. A temporary link copied from search results (with signature and timestamp) may not open.",
+            "enum": null,
+            "default": null,
+            "format": null
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "open": false
+      },
+      "output": {
+        "envelope": "found-data",
+        "data": {
+          "kind": "object",
+          "properties": {
+            "accountId": {
+              "kind": "string",
+              "description": "Original ID of the publishing Official Account (starts with gh_). Pass it to wechat.account_articles. Populated whenever the provider has data for the entity.",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "accountName": {
+              "kind": "string",
+              "description": "Display name of the Official Account that published the article. Populated whenever the provider has data for the entity.",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "author": {
+              "kind": "string",
+              "description": "Author byline shown on the article, when it has one.",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "createdUtc": {
+              "kind": "number",
+              "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. When the article was published. Populated whenever the provider has data for the entity.",
+              "minimum": null,
+              "maximum": null,
+              "default": null
+            },
+            "digest": {
+              "kind": "string",
+              "description": "Short summary the account wrote for the article.",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "image": {
+              "kind": "string",
+              "description": "URL of the article cover image. Populated whenever the provider has data for the entity.",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "ipRegion": {
+              "kind": "string",
+              "description": "IP region WeChat shows for the publisher, usually a Chinese province such as 北京.",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "isOriginal": {
+              "kind": "boolean",
+              "description": "True when the account marked the article as original content.",
+              "default": null
+            },
+            "text": {
+              "kind": "string",
+              "description": "Full article text as plain text, without images or formatting. Line breaks may be kept or turned into spaces depending on the source. Populated whenever the provider has data for the entity.",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "title": {
+              "kind": "string",
+              "description": "Article title. Populated whenever the provider has data for the entity.",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "url": {
+              "kind": "string",
+              "description": "Link to the article as requested, with tracking parameters removed (the __biz, mid, idx and sn of a long link are kept).",
+              "enum": null,
+              "default": null,
+              "format": null
+            }
+          },
+          "required": [
+            "url",
+            "title"
+          ],
+          "open": true,
+          "mustPopulate": [
+            "accountId",
+            "accountName",
+            "createdUtc",
+            "image",
+            "text",
+            "title"
+          ]
+        }
+      },
+      "pagination": {
+        "paginated": false,
+        "itemsField": null,
+        "cursorInputField": null,
+        "nextCursorField": null
+      }
+    },
+    {
+      "slug": "wechat.article_stats",
+      "platform": "wechat",
+      "action": "article_stats",
+      "operationId": "wechat_article_stats",
+      "name": "WeChat Article Stats",
+      "category": "social",
+      "description": "Get the engagement counts of one WeChat Official Account article by its link: reads, likes, watching, shares, saves and comments.",
+      "tsNamespace": "wechat",
+      "tsMethod": "articleStats",
+      "tsIterMethod": null,
+      "pyNamespace": "wechat",
+      "pyMethod": "article_stats",
+      "pyIterMethod": null,
+      "inputTypeName": "WechatArticleStatsInput",
+      "outputTypeName": "WechatArticleStatsData",
+      "example": {
+        "url": "https://mp.weixin.qq.com/s/TSNQKkRpN1qbKsT7BvzqIw"
+      },
+      "input": {
+        "kind": "object",
+        "properties": {
+          "allowFallbacks": {
+            "kind": "boolean",
+            "description": "Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
+            "default": true
+          },
+          "ignoreSources": {
+            "kind": "array",
+            "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
+          "preferLatencyUnderMs": {
+            "kind": "integer",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+            "minimum": 1,
+            "maximum": null,
+            "default": null
+          },
+          "source": {
+            "kind": "array",
+            "description": "Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
+          "url": {
+            "kind": "string",
+            "description": "Link to one WeChat Official Account article: the short https://mp.weixin.qq.com/s/... link, or the long link carrying __biz, mid, idx and sn. A temporary link copied from search results (with signature and timestamp) may not open.",
+            "enum": null,
+            "default": null,
+            "format": null
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "open": false
+      },
+      "output": {
+        "envelope": "found-data",
+        "data": {
+          "kind": "object",
+          "properties": {
+            "comments": {
+              "kind": "integer",
+              "description": "Number of comments. Populated whenever the provider has data for the entity.",
+              "minimum": null,
+              "maximum": null,
+              "default": null
+            },
+            "likes": {
+              "kind": "integer",
+              "description": "Number of likes (赞). Populated whenever the provider has data for the entity.",
+              "minimum": null,
+              "maximum": null,
+              "default": null
+            },
+            "reads": {
+              "kind": "integer",
+              "description": "Number of reads. WeChat caps the count it reports at 100001, which it shows as \"100k+\" (10万+); 100001 means at least that many.",
+              "minimum": null,
+              "maximum": null,
+              "default": null
+            },
+            "saves": {
+              "kind": "integer",
+              "description": "Number of times the article was saved to favorites. Populated whenever the provider has data for the entity.",
+              "minimum": null,
+              "maximum": null,
+              "default": null
+            },
+            "shares": {
+              "kind": "integer",
+              "description": "Number of shares. Populated whenever the provider has data for the entity.",
+              "minimum": null,
+              "maximum": null,
+              "default": null
+            },
+            "watching": {
+              "kind": "integer",
+              "description": "Number of \"Wow\" / watching marks (在看), WeChat's separate recommend-to-friends button. Populated whenever the provider has data for the entity.",
+              "minimum": null,
+              "maximum": null,
+              "default": null
+            }
+          },
+          "required": [
+            "reads"
+          ],
+          "open": true,
+          "mustPopulate": [
+            "comments",
+            "likes",
+            "saves",
+            "shares",
+            "watching"
+          ]
+        }
+      },
+      "pagination": {
+        "paginated": false,
+        "itemsField": null,
+        "cursorInputField": null,
+        "nextCursorField": null
+      }
+    },
+    {
+      "slug": "wechat.search",
+      "platform": "wechat",
+      "action": "search",
+      "operationId": "wechat_search",
+      "name": "WeChat Article Search",
+      "category": "search",
+      "description": "Search WeChat Official Account articles by keyword, sorted by relevance, newest or most liked, optionally limited to a recent time window, one page at a time.",
+      "tsNamespace": "wechat",
+      "tsMethod": "search",
+      "tsIterMethod": "iterSearch",
+      "pyNamespace": "wechat",
+      "pyMethod": "search",
+      "pyIterMethod": "iter_search",
+      "inputTypeName": "WechatSearchInput",
+      "outputTypeName": "WechatSearchData",
+      "example": {
+        "query": "人民日报"
+      },
+      "input": {
+        "kind": "object",
+        "properties": {
+          "allowFallbacks": {
+            "kind": "boolean",
+            "description": "Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
+            "default": true
+          },
+          "cursor": {
+            "kind": "string",
+            "description": "Pagination cursor: pass the previous response's nextCursor; omit for the first page.",
+            "enum": null,
+            "default": null,
+            "format": null
+          },
+          "ignoreSources": {
+            "kind": "array",
+            "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
+          "preferLatencyUnderMs": {
+            "kind": "integer",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+            "minimum": 1,
+            "maximum": null,
+            "default": null
+          },
+          "publishedWithin": {
+            "kind": "integer",
+            "description": "Publication window in days: 0 for any time, 1 for the last day, 7 for the last week, or 180 for the last half year.",
+            "minimum": null,
+            "maximum": null,
+            "default": 0
+          },
+          "query": {
+            "kind": "string",
+            "description": "Keyword to search for, 1 to 100 characters.",
+            "enum": null,
+            "default": null,
+            "format": null
+          },
+          "sort": {
+            "kind": "string",
+            "description": "Sort order: relevance, latest (newest first) or hot (most liked first).",
+            "enum": [
+              "relevance",
+              "latest",
+              "hot"
+            ],
+            "default": "relevance",
+            "format": null
+          },
+          "source": {
+            "kind": "array",
+            "description": "Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "open": false
+      },
+      "output": {
+        "envelope": "found-data",
+        "data": {
+          "kind": "object",
+          "properties": {
+            "articles": {
+              "kind": "array",
+              "description": "One page of matching articles. Results that are not articles (such as account or video cards) are left out, so a page can hold fewer rows than WeChat's page size. Populated whenever the provider has data for the entity.",
+              "items": {
+                "kind": "object",
+                "properties": {
+                  "accountName": {
+                    "kind": "string",
+                    "description": "Display name of the Official Account that published the article. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "createdUtc": {
+                    "kind": "number",
+                    "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. When the article was published. Populated whenever the provider has data for the entity.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "description": {
+                    "kind": "string",
+                    "description": "Snippet of the article text around the match, often cut off; highlighting removed. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "image": {
+                    "kind": "string",
+                    "description": "URL of the article thumbnail.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "title": {
+                    "kind": "string",
+                    "description": "Article title, with search-match highlighting removed. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "url": {
+                    "kind": "string",
+                    "description": "Link to the article (https, with tracking parameters removed). Pass it to wechat.article or wechat.article_stats.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  }
+                },
+                "required": [
+                  "url"
+                ],
+                "open": true,
+                "mustPopulate": [
+                  "accountName",
+                  "createdUtc",
+                  "description",
+                  "title"
+                ]
+              },
+              "mustPopulate": true
+            },
+            "nextCursor": {
+              "kind": "string",
+              "description": "Opaque cursor for the next page of results, or null when there are no more. Pass it back as cursor to continue.",
+              "nullable": true,
+              "enum": null,
+              "default": null,
+              "format": null
+            }
+          },
+          "required": [
+            "articles",
+            "nextCursor"
+          ],
+          "open": true,
+          "mustPopulate": [
+            "articles"
+          ]
+        }
+      },
+      "pagination": {
+        "paginated": true,
+        "itemsField": "articles",
+        "cursorInputField": "cursor",
+        "nextCursorField": "nextCursor"
       }
     },
     {

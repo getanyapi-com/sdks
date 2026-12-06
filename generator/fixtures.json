@@ -1280,6 +1280,113 @@
     "items": 1,
     "replayed": false
   },
+  "douyin.audience_demographics": {
+    "output": {
+      "found": true,
+      "data": {
+        "gender": [
+          {
+            "key": "sample",
+            "count": 1,
+            "_extra": "passthrough"
+          }
+        ],
+        "age": [
+          {
+            "key": "sample",
+            "count": 1,
+            "_extra": "passthrough"
+          }
+        ],
+        "provinces": [
+          {
+            "key": "sample",
+            "count": 1,
+            "_extra": "passthrough"
+          }
+        ],
+        "cities": [
+          {
+            "key": "sample",
+            "count": 1,
+            "_extra": "passthrough"
+          }
+        ],
+        "cityTiers": [
+          {
+            "key": "sample",
+            "count": 1,
+            "_extra": "passthrough"
+          }
+        ],
+        "deviceBrands": [
+          {
+            "key": "sample",
+            "count": 1,
+            "_extra": "passthrough"
+          }
+        ],
+        "interests": [
+          {
+            "key": "sample",
+            "count": 1,
+            "_extra": "passthrough"
+          }
+        ],
+        "audienceGroups": [
+          {
+            "key": "sample",
+            "count": 1,
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "douyin.comment_replies": {
+    "output": {
+      "found": true,
+      "data": {
+        "comments": [
+          {
+            "id": "sample",
+            "videoId": "sample",
+            "_extra": "passthrough"
+          }
+        ],
+        "nextCursor": "sample",
+        "hasMore": true,
+        "total": 1
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "douyin.hashtag_videos": {
+    "output": {
+      "found": true,
+      "data": {
+        "videos": [
+          {
+            "id": "sample",
+            "_extra": "passthrough"
+          }
+        ],
+        "nextCursor": "sample",
+        "hasMore": true
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
   "douyin.profile": {
     "output": {
       "found": true,
@@ -1287,6 +1394,25 @@
         "userId": "sample",
         "secUserId": "sample",
         "_extra": "passthrough"
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "douyin.search_users": {
+    "output": {
+      "found": true,
+      "data": {
+        "users": [
+          {
+            "secUserId": "sample",
+            "_extra": "passthrough"
+          }
+        ],
+        "nextCursor": "sample",
+        "hasMore": true
       }
     },
     "provider": "AnyAPI",
@@ -1308,6 +1434,25 @@
         "searchId": "sample",
         "backtrace": "sample",
         "hasMore": true
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "douyin.trending_videos": {
+    "output": {
+      "found": true,
+      "data": {
+        "videos": [
+          {
+            "id": "sample",
+            "url": "https://example.com/x",
+            "_extra": "passthrough"
+          }
+        ],
+        "total": 1
       }
     },
     "provider": "AnyAPI",
@@ -9224,6 +9369,71 @@
             "_extra": "passthrough"
           }
         ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "wechat.account_articles": {
+    "output": {
+      "found": true,
+      "data": {
+        "articles": [
+          {
+            "url": "sample",
+            "_extra": "passthrough"
+          }
+        ],
+        "nextCursor": "sample",
+        "_extra": "passthrough"
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "wechat.article": {
+    "output": {
+      "found": true,
+      "data": {
+        "url": "sample",
+        "title": "sample",
+        "_extra": "passthrough"
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "wechat.article_stats": {
+    "output": {
+      "found": true,
+      "data": {
+        "reads": 1,
+        "_extra": "passthrough"
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "wechat.search": {
+    "output": {
+      "found": true,
+      "data": {
+        "articles": [
+          {
+            "url": "sample",
+            "_extra": "passthrough"
+          }
+        ],
+        "nextCursor": "sample",
+        "_extra": "passthrough"
       }
     },
     "provider": "AnyAPI",

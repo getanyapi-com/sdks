@@ -182,10 +182,20 @@ import type {
   ContactEnrichmentCrustdataV3Input,
 } from "./platforms/contact_enrichment.js";
 import type {
+  DouyinAudienceDemographicsData,
+  DouyinAudienceDemographicsInput,
+  DouyinCommentRepliesData,
+  DouyinCommentRepliesInput,
+  DouyinHashtagVideosData,
+  DouyinHashtagVideosInput,
   DouyinProfileData,
   DouyinProfileInput,
+  DouyinSearchUsersData,
+  DouyinSearchUsersInput,
   DouyinSearchVideosData,
   DouyinSearchVideosInput,
+  DouyinTrendingVideosData,
+  DouyinTrendingVideosInput,
   DouyinUserPostsData,
   DouyinUserPostsInput,
   DouyinVideoCommentsData,
@@ -1098,6 +1108,16 @@ import type {
   WebScreenshotInput,
 } from "./platforms/web.js";
 import type {
+  WechatAccountArticlesData,
+  WechatAccountArticlesInput,
+  WechatArticleData,
+  WechatArticleInput,
+  WechatArticleStatsData,
+  WechatArticleStatsInput,
+  WechatSearchData,
+  WechatSearchInput,
+} from "./platforms/wechat.js";
+import type {
   WeiboHotSearchData,
   WeiboHotSearchInput,
   WeiboPostCommentsData,
@@ -1531,15 +1551,40 @@ export interface SkuMap {
     data: ContactEnrichmentCrustdataV3Data;
     result: RunResult<ContactEnrichmentCrustdataV3Data>;
   };
+  "douyin.audience_demographics": {
+    input: DouyinAudienceDemographicsInput;
+    data: DouyinAudienceDemographicsData;
+    result: RunResult<DouyinAudienceDemographicsData>;
+  };
+  "douyin.comment_replies": {
+    input: DouyinCommentRepliesInput;
+    data: DouyinCommentRepliesData;
+    result: RunResult<DouyinCommentRepliesData>;
+  };
+  "douyin.hashtag_videos": {
+    input: DouyinHashtagVideosInput;
+    data: DouyinHashtagVideosData;
+    result: RunResult<DouyinHashtagVideosData>;
+  };
   "douyin.profile": {
     input: DouyinProfileInput;
     data: DouyinProfileData;
     result: RunResult<DouyinProfileData>;
   };
+  "douyin.search_users": {
+    input: DouyinSearchUsersInput;
+    data: DouyinSearchUsersData;
+    result: RunResult<DouyinSearchUsersData>;
+  };
   "douyin.search_videos": {
     input: DouyinSearchVideosInput;
     data: DouyinSearchVideosData;
     result: RunResult<DouyinSearchVideosData>;
+  };
+  "douyin.trending_videos": {
+    input: DouyinTrendingVideosInput;
+    data: DouyinTrendingVideosData;
+    result: RunResult<DouyinTrendingVideosData>;
   };
   "douyin.user_posts": {
     input: DouyinUserPostsInput;
@@ -3510,6 +3555,26 @@ export interface SkuMap {
     input: WebScreenshotInput;
     data: WebScreenshotData;
     result: RunResult<WebScreenshotData>;
+  };
+  "wechat.account_articles": {
+    input: WechatAccountArticlesInput;
+    data: WechatAccountArticlesData;
+    result: RunResult<WechatAccountArticlesData>;
+  };
+  "wechat.article": {
+    input: WechatArticleInput;
+    data: WechatArticleData;
+    result: RunResult<WechatArticleData>;
+  };
+  "wechat.article_stats": {
+    input: WechatArticleStatsInput;
+    data: WechatArticleStatsData;
+    result: RunResult<WechatArticleStatsData>;
+  };
+  "wechat.search": {
+    input: WechatSearchInput;
+    data: WechatSearchData;
+    result: RunResult<WechatSearchData>;
   };
   "weibo.hot_search": {
     input: WeiboHotSearchInput;

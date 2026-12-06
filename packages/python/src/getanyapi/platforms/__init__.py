@@ -166,6 +166,7 @@ REGISTRY: dict[str, tuple[str, str, str]] = {
     "vrbo": ("vrbo", "VrboNamespace", "AsyncVrboNamespace"),
     "walmart": ("walmart", "WalmartNamespace", "AsyncWalmartNamespace"),
     "web": ("web", "WebNamespace", "AsyncWebNamespace"),
+    "wechat": ("wechat", "WechatNamespace", "AsyncWechatNamespace"),
     "weibo": ("weibo", "WeiboNamespace", "AsyncWeiboNamespace"),
     "yahoo_finance": (
         "yahoo_finance",

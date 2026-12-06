@@ -99,6 +99,7 @@ import { UpworkNamespace } from "./platforms/upwork.js";
 import { VrboNamespace } from "./platforms/vrbo.js";
 import { WalmartNamespace } from "./platforms/walmart.js";
 import { WebNamespace } from "./platforms/web.js";
+import { WechatNamespace } from "./platforms/wechat.js";
 import { WeiboNamespace } from "./platforms/weibo.js";
 import { YahooFinanceNamespace } from "./platforms/yahoo_finance.js";
 import { YelpNamespace } from "./platforms/yelp.js";
@@ -966,6 +967,15 @@ export class AnyAPI extends AnyAPIBase {
     return (this._namespaces["web"] ??= new WebNamespace(
       this._core,
     )) as WebNamespace;
+  }
+
+  /**
+   * Typed methods for the wechat platform.
+   */
+  get wechat(): WechatNamespace {
+    return (this._namespaces["wechat"] ??= new WechatNamespace(
+      this._core,
+    )) as WechatNamespace;
   }
 
   /**
