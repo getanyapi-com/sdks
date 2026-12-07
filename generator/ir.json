@@ -109440,8 +109440,11 @@
             "items": {
               "kind": "string",
               "enum": [
+                "authorId",
                 "isArchived",
-                "isLocked"
+                "isLocked",
+                "nsfw",
+                "upvoteRatio"
               ],
               "default": null,
               "format": null
