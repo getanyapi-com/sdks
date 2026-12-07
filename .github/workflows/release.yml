@@ -207,15 +207,28 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      # npm's tarball CDN edges can lag behind the version metadata JSON: verify-published
+      # saw the metadata, and this job's `npm install` hit 404 on the .tgz seconds later
+      # (e.g. v0.191.1, v0.192.10, v0.203.6, v0.204.6). Retry on the same deadline and
+      # interval as scripts/check-registry-version.mjs (DEADLINE_MS, INTERVAL_MS; pinned by test).
       - name: install exact package into a clean directory and smoke it
         env:
           VERSION: ${{ needs.verify.outputs.version }}
+          DEADLINE_S: 248
+          INTERVAL_S: 12
         run: |
           set -euo pipefail
           smoke_dir="$(mktemp -d)"
           cd "$smoke_dir"
           npm init -y >/dev/null
-          npm install "@getanyapi/sdk@$VERSION"
+          deadline=$((SECONDS + DEADLINE_S))
+          until npm install --prefer-online "@getanyapi/sdk@$VERSION"; do
+            if (( SECONDS + INTERVAL_S > deadline )); then
+              echo "::error::@getanyapi/sdk@$VERSION not installable after $DEADLINE_S s"
+              exit 1
+            fi
+            sleep "$INTERVAL_S"
+          done
           cp "$GITHUB_WORKSPACE/smoke/npm-smoke.mjs" ./npm-smoke.mjs
           node npm-smoke.mjs
 

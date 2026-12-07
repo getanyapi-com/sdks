@@ -141,6 +141,31 @@ describe("Literal emission", () => {
     );
   });
 
+  it("emits input.requireFields as an open Literal[...] | str list while keeping other input enums closed", () => {
+    const files = emitDeterministic(
+      ir([
+        sku({
+          slug: "twitter.profile",
+          operationId: "twitter_profile",
+          inputTypeName: "TwitterProfileInput",
+          outputTypeName: "TwitterProfileData",
+          input: obj(
+            {
+              sort: str({ enum: ["recent", "top"] }),
+              requireFields: arr(str({ enum: ["bio", "verified"] })),
+            },
+            [],
+          ),
+        }),
+      ]),
+    );
+    const f = files["platforms/twitter.py"]!;
+    expect(f).toContain('sort: NotRequired[Literal["recent", "top"]]');
+    expect(f).toContain(
+      'requireFields: NotRequired[list[Literal["bio", "verified"] | str]]',
+    );
+  });
+
   it("paginated scalar arrays emit scalar item type and item_model=None", () => {
     const files = emitDeterministic(
       ir([

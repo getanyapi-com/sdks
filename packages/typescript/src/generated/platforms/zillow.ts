@@ -379,6 +379,7 @@ export interface ZillowSearchInput {
     | "isZillowOwned"
     | "taxAssessedValue"
     | "yearBuilt"
+    | (string & {})
   )[];
   /**
    * Only show listings with a price reduction. Buy searches only; ignored for rentals (e.g. true).

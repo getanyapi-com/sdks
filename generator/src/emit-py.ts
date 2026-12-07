@@ -274,7 +274,9 @@ function emitInputTypedDict(sku: SkuEntry): string {
     const hasDefault = nodeHasDefault(node);
     // Required per 1.4.3: in `required` AND without a default.
     const required = requiredSet.has(k) && !hasDefault;
-    const inner = pyInputType(node);
+    // `requireFields` is lane-derived on the gateway and shifts as lanes change, so emit an
+    // open string union while keeping other input enums closed.
+    const inner = pyInputType(node, k === "requireFields");
     const wrapped = required ? `Required[${inner}]` : `NotRequired[${inner}]`;
     return { key: k, type: wrapped, doc: fieldDocComment(node) };
   });
@@ -323,13 +325,14 @@ function nodeHasDefault(node: SchemaNode): boolean {
 }
 
 /** The Python type annotation for an INPUT schema node (Literal for enums, else scalar). */
-function pyInputType(node: SchemaNode): string {
+function pyInputType(node: SchemaNode, openEnums = false): string {
   let type: string;
   switch (node.kind) {
     case "string": {
       const en = node.enum;
       if (en && en.length > 0) {
-        type = `Literal[${en.map((v) => pyStringLiteral(v)).join(", ")}]`;
+        const lit = `Literal[${en.map((v) => pyStringLiteral(v)).join(", ")}]`;
+        type = openEnums ? `${lit} | str` : lit;
         break;
       }
       type = "str";
@@ -345,7 +348,7 @@ function pyInputType(node: SchemaNode): string {
       type = "bool";
       break;
     case "array": {
-      const item = isArrayNode(node) ? pyInputType(node.items) : "Any";
+      const item = isArrayNode(node) ? pyInputType(node.items, openEnums) : "Any";
       type = `list[${item}]`;
       break;
     }

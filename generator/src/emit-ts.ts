@@ -262,6 +262,9 @@ function renderObjectMembers(
     const optional = topLevelInput
       ? isInputOptional(child, required.has(key))
       : !required.has(key);
+    // `requireFields` is lane-derived on the gateway and shifts as lanes come and go, so
+    // keep its union open even on inputs while preserving autocomplete for current fields.
+    const propOpenEnums = openEnums || (topLevelInput && key === "requireFields");
     // N1: the must-populate note is emitted only on OPTIONAL fields (a required field is
     // always present, so the note adds nothing).
     const doc = propDocComment(
@@ -277,13 +280,13 @@ function renderObjectMembers(
         operationId,
         key,
         hoist,
-        openEnums,
+        propOpenEnums,
       );
       topLevelArrayElements.set(key, elem);
       const arrType = /[ |&]/.test(elem) ? `(${elem})[]` : `${elem}[]`;
       type = child.nullable ? `${arrType} | null` : arrType;
     } else {
-      type = renderType(child, operationId, key, hoist, openEnums);
+      type = renderType(child, operationId, key, hoist, propOpenEnums);
     }
     if (doc) lines.push(doc.trimEnd());
     lines.push(`  ${objectKey(key)}${optional ? "?" : ""}: ${type};`);

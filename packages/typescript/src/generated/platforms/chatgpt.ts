@@ -67,6 +67,7 @@ export interface ChatgptSearchInput {
     | "snippet"
     | "webSearchTriggered"
     | "websiteUrl"
+    | (string & {})
   )[];
   /**
    * Serve only from a source that can return places shown with the answer. Leaving this off still returns places whenever the source that answered can. Turning it on selects the single source that guarantees them, which costs more and has nothing to fall back to if it is unavailable.

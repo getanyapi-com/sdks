@@ -208,6 +208,31 @@ describe("literalUnion + enum emission", () => {
     expect(platform).toContain('tags?: ("a" | "b" | (string & {}))[];');
   });
 
+  it("emits input.requireFields as an open string union while keeping other input enums closed", async () => {
+    const files = await emitRelative(
+      ir([
+        sku({
+          slug: "twitter.profile",
+          operationId: "twitter_profile",
+          inputTypeName: "TwitterProfileInput",
+          outputTypeName: "TwitterProfileData",
+          input: obj(
+            {
+              sort: str({ enum: ["recent", "top"] }),
+              requireFields: arr(str({ enum: ["bio", "verified"] })),
+            },
+            [],
+          ),
+        }),
+      ]),
+    );
+    const platform = files["platforms/twitter.ts"]!;
+    expect(platform).toContain('sort?: "recent" | "top";');
+    expect(platform).toContain(
+      'requireFields?: ("bio" | "verified" | (string & {}))[];',
+    );
+  });
+
   it("splits shared input/output item interfaces when an enum makes output open", async () => {
     const contactWithEnum = () =>
       obj({ status: str({ enum: ["active", "paused"] }) }, ["status"]);

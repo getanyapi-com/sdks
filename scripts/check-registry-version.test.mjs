@@ -184,18 +184,48 @@ test("release workflow reaches terminal proof after skipped publishes", async ()
   );
 });
 
-test("the PyPI smoke install retries on the same policy as the registry wait", async () => {
+test("the npm and PyPI smoke installs retry on the same policy as the registry wait", async () => {
   const workflow = await readFile(
     new URL("../.github/workflows/release.yml", import.meta.url),
     "utf8",
+  );
+  const npmSmokeJob = workflow.slice(
+    workflow.indexOf("  npm-smoke:"),
+    workflow.indexOf("  pypi-smoke:"),
   );
   const pypiSmokeJob = workflow.slice(
     workflow.indexOf("  pypi-smoke:"),
     workflow.indexOf("  github-release:"),
   );
-  match(pypiSmokeJob, new RegExp(`DEADLINE_S: ${DEADLINE_MS / 1000}\n`));
-  match(pypiSmokeJob, new RegExp(`INTERVAL_S: ${INTERVAL_MS / 1000}\n`));
+  const deadlineRe = new RegExp(`DEADLINE_S: ${DEADLINE_MS / 1000}\n`);
+  const intervalRe = new RegExp(`INTERVAL_S: ${INTERVAL_MS / 1000}\n`);
+
+  match(npmSmokeJob, deadlineRe);
+  match(npmSmokeJob, intervalRe);
+  match(npmSmokeJob, /until npm install --prefer-online "@getanyapi\/sdk@\$VERSION"; do/);
+
+  match(pypiSmokeJob, deadlineRe);
+  match(pypiSmokeJob, intervalRe);
   match(pypiSmokeJob, /until "\$smoke_dir\/venv\/bin\/python" -m pip install --no-cache-dir "getanyapi==\$VERSION"; do/);
+});
+
+test("regen defers doc-only patch refreshes on repository_dispatch to nightly schedule", async () => {
+  const workflow = await readFile(
+    new URL("../.github/workflows/regen.yml", import.meta.url),
+    "utf8",
+  );
+  match(
+    workflow,
+    /if: github\.event_name == 'repository_dispatch' && steps\.classify\.outputs\.bump == 'patch'/,
+  );
+  const releaseSteps = workflow.slice(
+    workflow.indexOf("test gate on the regenerated tree"),
+    workflow.indexOf("open or update the blocked-regen issue"),
+  );
+  const matches = releaseSteps.match(
+    /if: steps\.classify\.outputs\.bump == 'minor' \|\| \(steps\.classify\.outputs\.bump == 'patch' && github\.event_name != 'repository_dispatch'\)/g,
+  );
+  equal(matches?.length, 4);
 });
 
 test("rejects unknown CLI options before querying a registry", async () => {

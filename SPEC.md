@@ -200,10 +200,12 @@ normalized, so they never re-parse raw JSON Schema.
    is never modeled as a field; it drives the discriminated union in the runtime.
 2. **Enums** map to `SchemaNode.enum` (a string array, order preserved). Input enums stay
    closed literal unions (TS `"a" | "b"`, Python `Literal["a", "b"]`) to catch caller mistakes
-   before billing. Output enums emit open unions (TS `"a" | "b" | (string & {})`, Python
-   `Literal["a", "b"] | str`) so new gateway values never break pinned SDKs while keeping IDE
-   autocomplete (same pattern as `NotFoundReason`). Enums only ever appear on `string` nodes in
-   this catalog; if a non-string enum appears, keep the values verbatim.
+   before billing, except `input.requireFields` (which is lane-derived on the gateway and shifts
+   as lanes change). Output enums and `input.requireFields` emit open unions (TS
+   `"a" | "b" | (string & {})`, Python `Literal["a", "b"] | str`) so new or shifting gateway
+   values never break pinned SDKs while keeping IDE autocomplete (same pattern as
+   `NotFoundReason`). Enums only ever appear on `string` nodes in this catalog; if a non-string
+   enum appears, keep the values verbatim.
 3. **Defaults** map to `SchemaNode.default` (verbatim value, or `null` when absent). A
    property WITH a default is treated as optional in the input type regardless of the
    `required` array (the server fills it). A property in `required` and WITHOUT a default

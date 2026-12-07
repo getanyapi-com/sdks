@@ -94,6 +94,7 @@ export interface BraveSearchInput {
     | "relatedSearches"
     | "source"
     | "videos"
+    | (string & {})
   )[];
   /**
    * How strictly adult content is filtered out of the results: off applies no filter, moderate (the default) applies the search engine's standard filter, and strict filters the most. A stricter level can return fewer results. A source that cannot apply the level you ask for is skipped.
