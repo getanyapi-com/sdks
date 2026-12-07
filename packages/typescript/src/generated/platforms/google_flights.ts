@@ -357,7 +357,7 @@ export class GoogleFlightsNamespace {
    * Get the Google Flights price calendar for a route: the lowest fare for every departure date across a window of up to 120 days, one way or as a round trip of a fixed length, with the return date of each round trip, a flag on every date within 5% of the cheapest, and the cheapest date of the window, as normalized JSON. Choose cabin class, adults and currency. Prices are the total for all passengers; dates with no fare are left out.
    *
    * @example
-   * const res = await client.googleFlights.calendar({ departureDateFrom: "2027-01-05", departureDateTo: "2027-02-03", destination: "LHR", origin: "JFK" });
+   * const res = await client.googleFlights.calendar({ departureDateFrom: "2027-01-06", departureDateTo: "2027-02-04", destination: "LHR", origin: "JFK" });
    */
   calendar(
     input: GoogleFlightsCalendarInput,
@@ -372,7 +372,7 @@ export class GoogleFlightsNamespace {
    * Search Google Flights between two airports on a date and get about 20 itineraries: price, airline, stops, total duration, CO2 emissions against the typical figure for the route, and every leg's airline code, flight number, airports, local departure and arrival times and duration, as normalized JSON. Filter by cabin class, stops, airlines and maximum price. One-way searches return the total fare for all passengers. With a returnDate, each result is an outbound option priced at the cheapest round trip that starts with it (priceType round_trip_starting); the return flights are not included.
    *
    * @example
-   * const res = await client.googleFlights.search({ departureDate: "2027-01-05", destination: "LHR", origin: "JFK" });
+   * const res = await client.googleFlights.search({ departureDate: "2027-01-06", destination: "LHR", origin: "JFK" });
    */
   search(
     input: GoogleFlightsSearchInput,
