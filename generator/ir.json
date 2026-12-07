@@ -40309,7 +40309,9 @@
             "items": {
               "kind": "string",
               "enum": [
+                "authorImage",
                 "authorVerified",
+                "durationSeconds",
                 "feedbackId",
                 "reactions",
                 "sharedPostText",
