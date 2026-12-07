@@ -8813,6 +8813,39 @@
     "items": 1,
     "replayed": false
   },
+  "twitter.account_status": {
+    "output": {
+      "found": true,
+      "data": {
+        "username": "sample",
+        "status": "active",
+        "_extra": "passthrough"
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "twitter.affiliates": {
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "id": "sample",
+            "username": "sample",
+            "name": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
   "twitter.article": {
     "output": {
       "found": true,
@@ -8858,6 +8891,77 @@
     "items": 1,
     "replayed": false
   },
+  "twitter.community_media": {
+    "output": {
+      "found": true,
+      "data": {
+        "tweets": [
+          {
+            "id": "sample",
+            "url": "sample",
+            "text": "sample",
+            "createdUtc": 1.5,
+            "authorHandle": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "twitter.community_members": {
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "username": "sample",
+            "name": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "twitter.community_moderators": {
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "username": "sample",
+            "name": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "twitter.community_notes": {
+    "output": {
+      "found": true,
+      "data": {
+        "postId": "sample",
+        "hasNote": true,
+        "_extra": "passthrough"
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
   "twitter.community_tweets": {
     "output": {
       "found": true,
@@ -8875,6 +8979,37 @@
             "_extra": "passthrough"
           }
         ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "twitter.follow_relationship": {
+    "output": {
+      "found": true,
+      "data": {
+        "sourceUsername": "sample",
+        "targetUsername": "sample",
+        "sourceFollowsTarget": true,
+        "targetFollowsSource": true,
+        "_extra": "passthrough"
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "twitter.follower_ids": {
+    "output": {
+      "found": true,
+      "data": {
+        "ids": [
+          "sample"
+        ],
+        "_extra": "passthrough"
       }
     },
     "provider": "AnyAPI",
@@ -8926,6 +9061,212 @@
     "items": 1,
     "replayed": false
   },
+  "twitter.following_ids": {
+    "output": {
+      "found": true,
+      "data": {
+        "ids": [
+          "sample"
+        ],
+        "_extra": "passthrough"
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "twitter.hashflags": {
+    "output": {
+      "found": true,
+      "data": {
+        "hashflags": [
+          {
+            "hashtag": "sample",
+            "image": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "twitter.hidden_replies": {
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "id": "sample",
+            "url": "sample",
+            "text": "sample",
+            "createdUtc": 1.5,
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "twitter.highlights": {
+    "output": {
+      "found": true,
+      "data": {
+        "tweets": [
+          {
+            "id": "sample",
+            "url": "https://example.com/x",
+            "text": "sample",
+            "createdUtc": 1.5,
+            "_extra": "passthrough"
+          }
+        ],
+        "nextCursor": "sample"
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "twitter.job": {
+    "output": {
+      "found": true,
+      "data": {
+        "id": "sample",
+        "url": "sample",
+        "title": "sample",
+        "_extra": "passthrough"
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "twitter.list": {
+    "output": {
+      "found": true,
+      "data": {
+        "id": "sample",
+        "name": "sample",
+        "_extra": "passthrough"
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "twitter.list_followers": {
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "username": "sample",
+            "name": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "twitter.list_members": {
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "username": "sample",
+            "name": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "twitter.list_tweets": {
+    "output": {
+      "found": true,
+      "data": {
+        "tweets": [
+          {
+            "id": "sample",
+            "url": "sample",
+            "text": "sample",
+            "createdUtc": 1.5,
+            "authorHandle": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "twitter.live_status": {
+    "output": {
+      "found": true,
+      "data": {
+        "username": "sample",
+        "live": true,
+        "_extra": "passthrough"
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "twitter.place": {
+    "output": {
+      "found": true,
+      "data": {
+        "id": "sample",
+        "name": "sample",
+        "_extra": "passthrough"
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "twitter.places": {
+    "output": {
+      "found": true,
+      "data": {
+        "places": [
+          {
+            "id": "sample",
+            "name": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
   "twitter.profile": {
     "output": {
       "found": true,
@@ -8947,6 +9288,40 @@
     "items": 1,
     "replayed": false
   },
+  "twitter.profile_about": {
+    "output": {
+      "found": true,
+      "data": {
+        "id": "sample",
+        "handle": "sample",
+        "_extra": "passthrough"
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "twitter.quotes": {
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "id": "sample",
+            "url": "sample",
+            "text": "sample",
+            "createdUtc": 1.5,
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
   "twitter.replies": {
     "output": {
       "found": true,
@@ -8957,6 +9332,25 @@
             "url": "sample",
             "text": "sample",
             "createdUtc": 1.5,
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "twitter.retweeters": {
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "username": "sample",
+            "name": "sample",
+            "id": "sample",
             "_extra": "passthrough"
           }
         ]
@@ -9009,6 +9403,24 @@
     "items": 1,
     "replayed": false
   },
+  "twitter.search_lists": {
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "id": "sample",
+            "name": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
   "twitter.search_users": {
     "output": {
       "found": true,
@@ -9031,6 +9443,39 @@
           }
         ],
         "nextCursor": "sample"
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "twitter.similar_accounts": {
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "username": "sample",
+            "name": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "twitter.space": {
+    "output": {
+      "found": true,
+      "data": {
+        "id": "sample",
+        "url": "sample",
+        "state": "sample",
+        "_extra": "passthrough"
       }
     },
     "provider": "AnyAPI",
@@ -9061,6 +9506,24 @@
             "authorId": "sample",
             "authorHandle": "sample",
             "authorName": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "twitter.trend_locations": {
+    "output": {
+      "found": true,
+      "data": {
+        "locations": [
+          {
+            "id": "sample",
+            "name": "sample",
             "_extra": "passthrough"
           }
         ]
@@ -9128,6 +9591,66 @@
     "items": 1,
     "replayed": false
   },
+  "twitter.user_articles": {
+    "output": {
+      "found": true,
+      "data": {
+        "tweets": [
+          {
+            "id": "sample",
+            "url": "https://example.com/x",
+            "text": "sample",
+            "createdUtc": 1.5,
+            "_extra": "passthrough"
+          }
+        ],
+        "nextCursor": "sample"
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "twitter.user_lists": {
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "id": "sample",
+            "name": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "twitter.user_media": {
+    "output": {
+      "found": true,
+      "data": {
+        "tweets": [
+          {
+            "id": "sample",
+            "url": "https://example.com/x",
+            "text": "sample",
+            "createdUtc": 1.5,
+            "_extra": "passthrough"
+          }
+        ],
+        "nextCursor": "sample"
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
   "twitter.user_posts": {
     "output": {
       "found": true,
@@ -9148,6 +9671,66 @@
           }
         ],
         "nextCursor": "sample"
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "twitter.user_replies": {
+    "output": {
+      "found": true,
+      "data": {
+        "tweets": [
+          {
+            "id": "sample",
+            "url": "https://example.com/x",
+            "text": "sample",
+            "createdUtc": 1.5,
+            "_extra": "passthrough"
+          }
+        ],
+        "nextCursor": "sample"
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "twitter.user_reposts": {
+    "output": {
+      "found": true,
+      "data": {
+        "tweets": [
+          {
+            "id": "sample",
+            "url": "https://example.com/x",
+            "text": "sample",
+            "createdUtc": 1.5,
+            "_extra": "passthrough"
+          }
+        ],
+        "nextCursor": "sample"
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "twitter.user_subscriptions": {
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "username": "sample",
+            "name": "sample",
+            "_extra": "passthrough"
+          }
+        ]
       }
     },
     "provider": "AnyAPI",

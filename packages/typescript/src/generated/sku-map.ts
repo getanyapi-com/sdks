@@ -1045,36 +1045,102 @@ import type {
   TruthsocialUserPostsInput,
 } from "./platforms/truthsocial.js";
 import type {
+  TwitterAccountStatusData,
+  TwitterAccountStatusInput,
+  TwitterAffiliatesData,
+  TwitterAffiliatesInput,
   TwitterArticleData,
   TwitterArticleInput,
   TwitterCommunityData,
   TwitterCommunityInput,
+  TwitterCommunityMediaData,
+  TwitterCommunityMediaInput,
+  TwitterCommunityMembersData,
+  TwitterCommunityMembersInput,
+  TwitterCommunityModeratorsData,
+  TwitterCommunityModeratorsInput,
+  TwitterCommunityNotesData,
+  TwitterCommunityNotesInput,
   TwitterCommunityTweetsData,
   TwitterCommunityTweetsInput,
+  TwitterFollowRelationshipData,
+  TwitterFollowRelationshipInput,
+  TwitterFollowerIdsData,
+  TwitterFollowerIdsInput,
   TwitterFollowersData,
   TwitterFollowersInput,
   TwitterFollowingData,
+  TwitterFollowingIdsData,
+  TwitterFollowingIdsInput,
   TwitterFollowingInput,
+  TwitterHashflagsData,
+  TwitterHashflagsInput,
+  TwitterHiddenRepliesData,
+  TwitterHiddenRepliesInput,
+  TwitterHighlightsData,
+  TwitterHighlightsInput,
+  TwitterJobData,
+  TwitterJobInput,
+  TwitterListData,
+  TwitterListFollowersData,
+  TwitterListFollowersInput,
+  TwitterListInput,
+  TwitterListMembersData,
+  TwitterListMembersInput,
+  TwitterListTweetsData,
+  TwitterListTweetsInput,
+  TwitterLiveStatusData,
+  TwitterLiveStatusInput,
+  TwitterPlaceData,
+  TwitterPlaceInput,
+  TwitterPlacesData,
+  TwitterPlacesInput,
+  TwitterProfileAboutData,
+  TwitterProfileAboutInput,
   TwitterProfileData,
   TwitterProfileInput,
+  TwitterQuotesData,
+  TwitterQuotesInput,
   TwitterRepliesData,
   TwitterRepliesInput,
+  TwitterRetweetersData,
+  TwitterRetweetersInput,
   TwitterSearchCommunitiesData,
   TwitterSearchCommunitiesInput,
   TwitterSearchData,
   TwitterSearchInput,
+  TwitterSearchListsData,
+  TwitterSearchListsInput,
   TwitterSearchUsersData,
   TwitterSearchUsersInput,
+  TwitterSimilarAccountsData,
+  TwitterSimilarAccountsInput,
+  TwitterSpaceData,
+  TwitterSpaceInput,
   TwitterThreadData,
   TwitterThreadInput,
+  TwitterTrendLocationsData,
+  TwitterTrendLocationsInput,
   TwitterTrendsData,
   TwitterTrendsInput,
   TwitterTweetData,
   TwitterTweetInput,
   TwitterTweetTranscriptData,
   TwitterTweetTranscriptInput,
+  TwitterUserArticlesData,
+  TwitterUserArticlesInput,
+  TwitterUserListsData,
+  TwitterUserListsInput,
+  TwitterUserMediaData,
+  TwitterUserMediaInput,
   TwitterUserPostsData,
   TwitterUserPostsInput,
+  TwitterUserRepliesData,
+  TwitterUserRepliesInput,
+  TwitterUserRepostsData,
+  TwitterUserRepostsInput,
+  TwitterUserSubscriptionsData,
+  TwitterUserSubscriptionsInput,
   TwitterUserTweetsData,
   TwitterUserTweetsInput,
 } from "./platforms/twitter.js";
@@ -3421,6 +3487,16 @@ export interface SkuMap {
     data: TruthsocialUserPostsData;
     result: RunResult<TruthsocialUserPostsData>;
   };
+  "twitter.account_status": {
+    input: TwitterAccountStatusInput;
+    data: TwitterAccountStatusData;
+    result: RunResult<TwitterAccountStatusData>;
+  };
+  "twitter.affiliates": {
+    input: TwitterAffiliatesInput;
+    data: TwitterAffiliatesData;
+    result: RunResult<TwitterAffiliatesData>;
+  };
   "twitter.article": {
     input: TwitterArticleInput;
     data: TwitterArticleData;
@@ -3431,10 +3507,40 @@ export interface SkuMap {
     data: TwitterCommunityData;
     result: RunResult<TwitterCommunityData>;
   };
+  "twitter.community_media": {
+    input: TwitterCommunityMediaInput;
+    data: TwitterCommunityMediaData;
+    result: RunResult<TwitterCommunityMediaData>;
+  };
+  "twitter.community_members": {
+    input: TwitterCommunityMembersInput;
+    data: TwitterCommunityMembersData;
+    result: RunResult<TwitterCommunityMembersData>;
+  };
+  "twitter.community_moderators": {
+    input: TwitterCommunityModeratorsInput;
+    data: TwitterCommunityModeratorsData;
+    result: RunResult<TwitterCommunityModeratorsData>;
+  };
+  "twitter.community_notes": {
+    input: TwitterCommunityNotesInput;
+    data: TwitterCommunityNotesData;
+    result: RunResult<TwitterCommunityNotesData>;
+  };
   "twitter.community_tweets": {
     input: TwitterCommunityTweetsInput;
     data: TwitterCommunityTweetsData;
     result: RunResult<TwitterCommunityTweetsData>;
+  };
+  "twitter.follow_relationship": {
+    input: TwitterFollowRelationshipInput;
+    data: TwitterFollowRelationshipData;
+    result: RunResult<TwitterFollowRelationshipData>;
+  };
+  "twitter.follower_ids": {
+    input: TwitterFollowerIdsInput;
+    data: TwitterFollowerIdsData;
+    result: RunResult<TwitterFollowerIdsData>;
   };
   "twitter.followers": {
     input: TwitterFollowersInput;
@@ -3446,15 +3552,90 @@ export interface SkuMap {
     data: TwitterFollowingData;
     result: RunResult<TwitterFollowingData>;
   };
+  "twitter.following_ids": {
+    input: TwitterFollowingIdsInput;
+    data: TwitterFollowingIdsData;
+    result: RunResult<TwitterFollowingIdsData>;
+  };
+  "twitter.hashflags": {
+    input: TwitterHashflagsInput;
+    data: TwitterHashflagsData;
+    result: RunResult<TwitterHashflagsData>;
+  };
+  "twitter.hidden_replies": {
+    input: TwitterHiddenRepliesInput;
+    data: TwitterHiddenRepliesData;
+    result: RunResult<TwitterHiddenRepliesData>;
+  };
+  "twitter.highlights": {
+    input: TwitterHighlightsInput;
+    data: TwitterHighlightsData;
+    result: RunResult<TwitterHighlightsData>;
+  };
+  "twitter.job": {
+    input: TwitterJobInput;
+    data: TwitterJobData;
+    result: RunResult<TwitterJobData>;
+  };
+  "twitter.list": {
+    input: TwitterListInput;
+    data: TwitterListData;
+    result: RunResult<TwitterListData>;
+  };
+  "twitter.list_followers": {
+    input: TwitterListFollowersInput;
+    data: TwitterListFollowersData;
+    result: RunResult<TwitterListFollowersData>;
+  };
+  "twitter.list_members": {
+    input: TwitterListMembersInput;
+    data: TwitterListMembersData;
+    result: RunResult<TwitterListMembersData>;
+  };
+  "twitter.list_tweets": {
+    input: TwitterListTweetsInput;
+    data: TwitterListTweetsData;
+    result: RunResult<TwitterListTweetsData>;
+  };
+  "twitter.live_status": {
+    input: TwitterLiveStatusInput;
+    data: TwitterLiveStatusData;
+    result: RunResult<TwitterLiveStatusData>;
+  };
+  "twitter.place": {
+    input: TwitterPlaceInput;
+    data: TwitterPlaceData;
+    result: RunResult<TwitterPlaceData>;
+  };
+  "twitter.places": {
+    input: TwitterPlacesInput;
+    data: TwitterPlacesData;
+    result: RunResult<TwitterPlacesData>;
+  };
   "twitter.profile": {
     input: TwitterProfileInput;
     data: TwitterProfileData;
     result: RunResult<TwitterProfileData>;
   };
+  "twitter.profile_about": {
+    input: TwitterProfileAboutInput;
+    data: TwitterProfileAboutData;
+    result: RunResult<TwitterProfileAboutData>;
+  };
+  "twitter.quotes": {
+    input: TwitterQuotesInput;
+    data: TwitterQuotesData;
+    result: RunResult<TwitterQuotesData>;
+  };
   "twitter.replies": {
     input: TwitterRepliesInput;
     data: TwitterRepliesData;
     result: RunResult<TwitterRepliesData>;
+  };
+  "twitter.retweeters": {
+    input: TwitterRetweetersInput;
+    data: TwitterRetweetersData;
+    result: RunResult<TwitterRetweetersData>;
   };
   "twitter.search": {
     input: TwitterSearchInput;
@@ -3466,15 +3647,35 @@ export interface SkuMap {
     data: TwitterSearchCommunitiesData;
     result: RunResult<TwitterSearchCommunitiesData>;
   };
+  "twitter.search_lists": {
+    input: TwitterSearchListsInput;
+    data: TwitterSearchListsData;
+    result: RunResult<TwitterSearchListsData>;
+  };
   "twitter.search_users": {
     input: TwitterSearchUsersInput;
     data: TwitterSearchUsersData;
     result: RunResult<TwitterSearchUsersData>;
   };
+  "twitter.similar_accounts": {
+    input: TwitterSimilarAccountsInput;
+    data: TwitterSimilarAccountsData;
+    result: RunResult<TwitterSimilarAccountsData>;
+  };
+  "twitter.space": {
+    input: TwitterSpaceInput;
+    data: TwitterSpaceData;
+    result: RunResult<TwitterSpaceData>;
+  };
   "twitter.thread": {
     input: TwitterThreadInput;
     data: TwitterThreadData;
     result: RunResult<TwitterThreadData>;
+  };
+  "twitter.trend_locations": {
+    input: TwitterTrendLocationsInput;
+    data: TwitterTrendLocationsData;
+    result: RunResult<TwitterTrendLocationsData>;
   };
   "twitter.trends": {
     input: TwitterTrendsInput;
@@ -3491,10 +3692,40 @@ export interface SkuMap {
     data: TwitterTweetTranscriptData;
     result: RunResult<TwitterTweetTranscriptData>;
   };
+  "twitter.user_articles": {
+    input: TwitterUserArticlesInput;
+    data: TwitterUserArticlesData;
+    result: RunResult<TwitterUserArticlesData>;
+  };
+  "twitter.user_lists": {
+    input: TwitterUserListsInput;
+    data: TwitterUserListsData;
+    result: RunResult<TwitterUserListsData>;
+  };
+  "twitter.user_media": {
+    input: TwitterUserMediaInput;
+    data: TwitterUserMediaData;
+    result: RunResult<TwitterUserMediaData>;
+  };
   "twitter.user_posts": {
     input: TwitterUserPostsInput;
     data: TwitterUserPostsData;
     result: RunResult<TwitterUserPostsData>;
+  };
+  "twitter.user_replies": {
+    input: TwitterUserRepliesInput;
+    data: TwitterUserRepliesData;
+    result: RunResult<TwitterUserRepliesData>;
+  };
+  "twitter.user_reposts": {
+    input: TwitterUserRepostsInput;
+    data: TwitterUserRepostsData;
+    result: RunResult<TwitterUserRepostsData>;
+  };
+  "twitter.user_subscriptions": {
+    input: TwitterUserSubscriptionsInput;
+    data: TwitterUserSubscriptionsData;
+    result: RunResult<TwitterUserSubscriptionsData>;
   };
   "twitter.user_tweets": {
     input: TwitterUserTweetsInput;
