@@ -8,6 +8,7 @@ from typing import Literal, TYPE_CHECKING
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import NotRequired, TypedDict, Unpack
 
+from .._hydrate import parse_run_result
 from ..types import RequestOptions, RunResult
 
 if TYPE_CHECKING:
@@ -198,7 +199,7 @@ class GlassdoorNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "glassdoor.jobs", dict(input), options
         )
-        return RunResult[GlassdoorJobsData].model_validate(raw)
+        return parse_run_result(raw, GlassdoorJobsData)
 
 
 class AsyncGlassdoorNamespace:
@@ -225,4 +226,4 @@ class AsyncGlassdoorNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "glassdoor.jobs", dict(input), options
         )
-        return RunResult[GlassdoorJobsData].model_validate(raw)
+        return parse_run_result(raw, GlassdoorJobsData)

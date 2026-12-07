@@ -8,6 +8,7 @@ from typing import Literal, TYPE_CHECKING
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import NotRequired, Required, TypedDict, Unpack
 
+from .._hydrate import parse_run_result
 from ..types import RequestOptions, RunResult
 
 if TYPE_CHECKING:
@@ -267,7 +268,7 @@ class BingNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "bing.copilot", dict(input), options
         )
-        return RunResult[BingCopilotData].model_validate(raw)
+        return parse_run_result(raw, BingCopilotData)
 
     def search(
         self, *, options: RequestOptions | None = None, **input: Unpack[BingSearchInput]
@@ -285,7 +286,7 @@ class BingNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "bing.search", dict(input), options
         )
-        return RunResult[BingSearchData].model_validate(raw)
+        return parse_run_result(raw, BingSearchData)
 
 
 class AsyncBingNamespace:
@@ -312,7 +313,7 @@ class AsyncBingNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "bing.copilot", dict(input), options
         )
-        return RunResult[BingCopilotData].model_validate(raw)
+        return parse_run_result(raw, BingCopilotData)
 
     async def search(
         self, *, options: RequestOptions | None = None, **input: Unpack[BingSearchInput]
@@ -330,4 +331,4 @@ class AsyncBingNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "bing.search", dict(input), options
         )
-        return RunResult[BingSearchData].model_validate(raw)
+        return parse_run_result(raw, BingSearchData)

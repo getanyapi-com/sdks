@@ -8,6 +8,7 @@ from typing import Literal, TYPE_CHECKING
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import NotRequired, Required, TypedDict, Unpack
 
+from .._hydrate import parse_run_result
 from ..types import RequestOptions, RunResult
 from .._pagination import (
     AsyncPaginator,
@@ -507,7 +508,7 @@ class AppstoreNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "appstore.app", dict(input), options
         )
-        return RunResult[AppstoreAppData].model_validate(raw)
+        return parse_run_result(raw, AppstoreAppData)
 
     def reviews(
         self,
@@ -526,7 +527,7 @@ class AppstoreNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "appstore.reviews", dict(input), options
         )
-        return RunResult[AppstoreReviewsData].model_validate(raw)
+        return parse_run_result(raw, AppstoreReviewsData)
 
     def iter_reviews(
         self,
@@ -569,7 +570,7 @@ class AppstoreNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "appstore.search", dict(input), options
         )
-        return RunResult[AppstoreSearchData].model_validate(raw)
+        return parse_run_result(raw, AppstoreSearchData)
 
 
 class AsyncAppstoreNamespace:
@@ -596,7 +597,7 @@ class AsyncAppstoreNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "appstore.app", dict(input), options
         )
-        return RunResult[AppstoreAppData].model_validate(raw)
+        return parse_run_result(raw, AppstoreAppData)
 
     async def reviews(
         self,
@@ -615,7 +616,7 @@ class AsyncAppstoreNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "appstore.reviews", dict(input), options
         )
-        return RunResult[AppstoreReviewsData].model_validate(raw)
+        return parse_run_result(raw, AppstoreReviewsData)
 
     def iter_reviews(
         self,
@@ -658,4 +659,4 @@ class AsyncAppstoreNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "appstore.search", dict(input), options
         )
-        return RunResult[AppstoreSearchData].model_validate(raw)
+        return parse_run_result(raw, AppstoreSearchData)

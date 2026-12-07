@@ -8,6 +8,7 @@ from typing import Literal, TYPE_CHECKING
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import NotRequired, Required, TypedDict, Unpack
 
+from .._hydrate import parse_run_result
 from ..types import RequestOptions, RunResult
 from .._pagination import (
     AsyncPaginator,
@@ -281,7 +282,7 @@ class WechatNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "wechat.account_articles", dict(input), options
         )
-        return RunResult[WechatAccountArticlesData].model_validate(raw)
+        return parse_run_result(raw, WechatAccountArticlesData)
 
     def iter_account_articles(
         self,
@@ -324,7 +325,7 @@ class WechatNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "wechat.article", dict(input), options
         )
-        return RunResult[WechatArticleData].model_validate(raw)
+        return parse_run_result(raw, WechatArticleData)
 
     def article_stats(
         self,
@@ -343,7 +344,7 @@ class WechatNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "wechat.article_stats", dict(input), options
         )
-        return RunResult[WechatArticleStatsData].model_validate(raw)
+        return parse_run_result(raw, WechatArticleStatsData)
 
     def search(
         self,
@@ -363,7 +364,7 @@ class WechatNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "wechat.search", dict(input), options
         )
-        return RunResult[WechatSearchData].model_validate(raw)
+        return parse_run_result(raw, WechatSearchData)
 
     def iter_search(
         self,
@@ -412,7 +413,7 @@ class AsyncWechatNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "wechat.account_articles", dict(input), options
         )
-        return RunResult[WechatAccountArticlesData].model_validate(raw)
+        return parse_run_result(raw, WechatAccountArticlesData)
 
     def iter_account_articles(
         self,
@@ -455,7 +456,7 @@ class AsyncWechatNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "wechat.article", dict(input), options
         )
-        return RunResult[WechatArticleData].model_validate(raw)
+        return parse_run_result(raw, WechatArticleData)
 
     async def article_stats(
         self,
@@ -474,7 +475,7 @@ class AsyncWechatNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "wechat.article_stats", dict(input), options
         )
-        return RunResult[WechatArticleStatsData].model_validate(raw)
+        return parse_run_result(raw, WechatArticleStatsData)
 
     async def search(
         self,
@@ -494,7 +495,7 @@ class AsyncWechatNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "wechat.search", dict(input), options
         )
-        return RunResult[WechatSearchData].model_validate(raw)
+        return parse_run_result(raw, WechatSearchData)
 
     def iter_search(
         self,

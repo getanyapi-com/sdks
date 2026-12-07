@@ -8,6 +8,7 @@ from typing import Literal, TYPE_CHECKING
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import NotRequired, Required, TypedDict, Unpack
 
+from .._hydrate import parse_run_result
 from ..types import RequestOptions, RunResult
 from .._pagination import (
     AsyncPaginator,
@@ -613,7 +614,7 @@ class YoutubeChannelShortsData(BaseModel):
 class YoutubeChannelShortsShort(BaseModel):
     model_config = ConfigDict(extra="allow", populate_by_name=True)
 
-    content_type: Literal["short"] = Field(
+    content_type: Literal["short"] | str = Field(
         alias="contentType",
         description="Explicit normalized provenance that this item came from a dedicated Shorts feed.",
     )
@@ -1368,7 +1369,7 @@ class YoutubeNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "youtube.channel", dict(input), options
         )
-        return RunResult[YoutubeChannelData].model_validate(raw)
+        return parse_run_result(raw, YoutubeChannelData)
 
     def channel_community_posts(
         self,
@@ -1387,7 +1388,7 @@ class YoutubeNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "youtube.channel_community_posts", dict(input), options
         )
-        return RunResult[YoutubeChannelCommunityPostsData].model_validate(raw)
+        return parse_run_result(raw, YoutubeChannelCommunityPostsData)
 
     def iter_channel_community_posts(
         self,
@@ -1441,7 +1442,7 @@ class YoutubeNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "youtube.channel_contact", dict(input), options
         )
-        return RunResult[YoutubeChannelContactData].model_validate(raw)
+        return parse_run_result(raw, YoutubeChannelContactData)
 
     def channel_lives(
         self,
@@ -1460,7 +1461,7 @@ class YoutubeNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "youtube.channel_lives", dict(input), options
         )
-        return RunResult[YoutubeChannelLivesData].model_validate(raw)
+        return parse_run_result(raw, YoutubeChannelLivesData)
 
     def iter_channel_lives(
         self,
@@ -1502,7 +1503,7 @@ class YoutubeNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "youtube.channel_playlists", dict(input), options
         )
-        return RunResult[YoutubeChannelPlaylistsData].model_validate(raw)
+        return parse_run_result(raw, YoutubeChannelPlaylistsData)
 
     def iter_channel_playlists(
         self,
@@ -1546,7 +1547,7 @@ class YoutubeNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "youtube.channel_public_email", dict(input), options
         )
-        return RunResult[YoutubeChannelPublicEmailData].model_validate(raw)
+        return parse_run_result(raw, YoutubeChannelPublicEmailData)
 
     def channel_shorts(
         self,
@@ -1565,7 +1566,7 @@ class YoutubeNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "youtube.channel_shorts", dict(input), options
         )
-        return RunResult[YoutubeChannelShortsData].model_validate(raw)
+        return parse_run_result(raw, YoutubeChannelShortsData)
 
     def iter_channel_shorts(
         self,
@@ -1609,7 +1610,7 @@ class YoutubeNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "youtube.channel_videos", dict(input), options
         )
-        return RunResult[YoutubeChannelVideosData].model_validate(raw)
+        return parse_run_result(raw, YoutubeChannelVideosData)
 
     def iter_channel_videos(
         self,
@@ -1651,7 +1652,7 @@ class YoutubeNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "youtube.comment_replies", dict(input), options
         )
-        return RunResult[YoutubeCommentRepliesData].model_validate(raw)
+        return parse_run_result(raw, YoutubeCommentRepliesData)
 
     def community_post(
         self,
@@ -1670,7 +1671,7 @@ class YoutubeNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "youtube.community_post", dict(input), options
         )
-        return RunResult[YoutubeCommunityPostData].model_validate(raw)
+        return parse_run_result(raw, YoutubeCommunityPostData)
 
     def playlist(
         self,
@@ -1689,7 +1690,7 @@ class YoutubeNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "youtube.playlist", dict(input), options
         )
-        return RunResult[YoutubePlaylistData].model_validate(raw)
+        return parse_run_result(raw, YoutubePlaylistData)
 
     def iter_playlist(
         self,
@@ -1731,7 +1732,7 @@ class YoutubeNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "youtube.search", dict(input), options
         )
-        return RunResult[YoutubeSearchData].model_validate(raw)
+        return parse_run_result(raw, YoutubeSearchData)
 
     def iter_search(
         self,
@@ -1773,7 +1774,7 @@ class YoutubeNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "youtube.search_hashtag", dict(input), options
         )
-        return RunResult[YoutubeSearchHashtagData].model_validate(raw)
+        return parse_run_result(raw, YoutubeSearchHashtagData)
 
     def iter_search_hashtag(
         self,
@@ -1815,7 +1816,7 @@ class YoutubeNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "youtube.search_shorts", dict(input), options
         )
-        return RunResult[YoutubeSearchShortsData].model_validate(raw)
+        return parse_run_result(raw, YoutubeSearchShortsData)
 
     def iter_search_shorts(
         self,
@@ -1857,7 +1858,7 @@ class YoutubeNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "youtube.trending_shorts", dict(input), options
         )
-        return RunResult[YoutubeTrendingShortsData].model_validate(raw)
+        return parse_run_result(raw, YoutubeTrendingShortsData)
 
     def video(
         self,
@@ -1876,7 +1877,7 @@ class YoutubeNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "youtube.video", dict(input), options
         )
-        return RunResult[YoutubeVideoData].model_validate(raw)
+        return parse_run_result(raw, YoutubeVideoData)
 
     def video_comments(
         self,
@@ -1895,7 +1896,7 @@ class YoutubeNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "youtube.video_comments", dict(input), options
         )
-        return RunResult[YoutubeVideoCommentsData].model_validate(raw)
+        return parse_run_result(raw, YoutubeVideoCommentsData)
 
     def iter_video_comments(
         self,
@@ -1937,7 +1938,7 @@ class YoutubeNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "youtube.video_sponsors", dict(input), options
         )
-        return RunResult[YoutubeVideoSponsorsData].model_validate(raw)
+        return parse_run_result(raw, YoutubeVideoSponsorsData)
 
     def video_transcript(
         self,
@@ -1956,7 +1957,7 @@ class YoutubeNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "youtube.video_transcript", dict(input), options
         )
-        return RunResult[YoutubeVideoTranscriptData].model_validate(raw)
+        return parse_run_result(raw, YoutubeVideoTranscriptData)
 
     def video_transcript_full(
         self,
@@ -1975,7 +1976,7 @@ class YoutubeNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "youtube.video_transcript_full", dict(input), options
         )
-        return RunResult[YoutubeVideoTranscriptFullData].model_validate(raw)
+        return parse_run_result(raw, YoutubeVideoTranscriptFullData)
 
 
 class AsyncYoutubeNamespace:
@@ -2001,7 +2002,7 @@ class AsyncYoutubeNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "youtube.channel", dict(input), options
         )
-        return RunResult[YoutubeChannelData].model_validate(raw)
+        return parse_run_result(raw, YoutubeChannelData)
 
     async def channel_community_posts(
         self,
@@ -2020,7 +2021,7 @@ class AsyncYoutubeNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "youtube.channel_community_posts", dict(input), options
         )
-        return RunResult[YoutubeChannelCommunityPostsData].model_validate(raw)
+        return parse_run_result(raw, YoutubeChannelCommunityPostsData)
 
     def iter_channel_community_posts(
         self,
@@ -2076,7 +2077,7 @@ class AsyncYoutubeNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "youtube.channel_contact", dict(input), options
         )
-        return RunResult[YoutubeChannelContactData].model_validate(raw)
+        return parse_run_result(raw, YoutubeChannelContactData)
 
     async def channel_lives(
         self,
@@ -2095,7 +2096,7 @@ class AsyncYoutubeNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "youtube.channel_lives", dict(input), options
         )
-        return RunResult[YoutubeChannelLivesData].model_validate(raw)
+        return parse_run_result(raw, YoutubeChannelLivesData)
 
     def iter_channel_lives(
         self,
@@ -2137,7 +2138,7 @@ class AsyncYoutubeNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "youtube.channel_playlists", dict(input), options
         )
-        return RunResult[YoutubeChannelPlaylistsData].model_validate(raw)
+        return parse_run_result(raw, YoutubeChannelPlaylistsData)
 
     def iter_channel_playlists(
         self,
@@ -2181,7 +2182,7 @@ class AsyncYoutubeNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "youtube.channel_public_email", dict(input), options
         )
-        return RunResult[YoutubeChannelPublicEmailData].model_validate(raw)
+        return parse_run_result(raw, YoutubeChannelPublicEmailData)
 
     async def channel_shorts(
         self,
@@ -2200,7 +2201,7 @@ class AsyncYoutubeNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "youtube.channel_shorts", dict(input), options
         )
-        return RunResult[YoutubeChannelShortsData].model_validate(raw)
+        return parse_run_result(raw, YoutubeChannelShortsData)
 
     def iter_channel_shorts(
         self,
@@ -2244,7 +2245,7 @@ class AsyncYoutubeNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "youtube.channel_videos", dict(input), options
         )
-        return RunResult[YoutubeChannelVideosData].model_validate(raw)
+        return parse_run_result(raw, YoutubeChannelVideosData)
 
     def iter_channel_videos(
         self,
@@ -2286,7 +2287,7 @@ class AsyncYoutubeNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "youtube.comment_replies", dict(input), options
         )
-        return RunResult[YoutubeCommentRepliesData].model_validate(raw)
+        return parse_run_result(raw, YoutubeCommentRepliesData)
 
     async def community_post(
         self,
@@ -2305,7 +2306,7 @@ class AsyncYoutubeNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "youtube.community_post", dict(input), options
         )
-        return RunResult[YoutubeCommunityPostData].model_validate(raw)
+        return parse_run_result(raw, YoutubeCommunityPostData)
 
     async def playlist(
         self,
@@ -2324,7 +2325,7 @@ class AsyncYoutubeNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "youtube.playlist", dict(input), options
         )
-        return RunResult[YoutubePlaylistData].model_validate(raw)
+        return parse_run_result(raw, YoutubePlaylistData)
 
     def iter_playlist(
         self,
@@ -2366,7 +2367,7 @@ class AsyncYoutubeNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "youtube.search", dict(input), options
         )
-        return RunResult[YoutubeSearchData].model_validate(raw)
+        return parse_run_result(raw, YoutubeSearchData)
 
     def iter_search(
         self,
@@ -2408,7 +2409,7 @@ class AsyncYoutubeNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "youtube.search_hashtag", dict(input), options
         )
-        return RunResult[YoutubeSearchHashtagData].model_validate(raw)
+        return parse_run_result(raw, YoutubeSearchHashtagData)
 
     def iter_search_hashtag(
         self,
@@ -2450,7 +2451,7 @@ class AsyncYoutubeNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "youtube.search_shorts", dict(input), options
         )
-        return RunResult[YoutubeSearchShortsData].model_validate(raw)
+        return parse_run_result(raw, YoutubeSearchShortsData)
 
     def iter_search_shorts(
         self,
@@ -2492,7 +2493,7 @@ class AsyncYoutubeNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "youtube.trending_shorts", dict(input), options
         )
-        return RunResult[YoutubeTrendingShortsData].model_validate(raw)
+        return parse_run_result(raw, YoutubeTrendingShortsData)
 
     async def video(
         self,
@@ -2511,7 +2512,7 @@ class AsyncYoutubeNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "youtube.video", dict(input), options
         )
-        return RunResult[YoutubeVideoData].model_validate(raw)
+        return parse_run_result(raw, YoutubeVideoData)
 
     async def video_comments(
         self,
@@ -2530,7 +2531,7 @@ class AsyncYoutubeNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "youtube.video_comments", dict(input), options
         )
-        return RunResult[YoutubeVideoCommentsData].model_validate(raw)
+        return parse_run_result(raw, YoutubeVideoCommentsData)
 
     def iter_video_comments(
         self,
@@ -2572,7 +2573,7 @@ class AsyncYoutubeNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "youtube.video_sponsors", dict(input), options
         )
-        return RunResult[YoutubeVideoSponsorsData].model_validate(raw)
+        return parse_run_result(raw, YoutubeVideoSponsorsData)
 
     async def video_transcript(
         self,
@@ -2591,7 +2592,7 @@ class AsyncYoutubeNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "youtube.video_transcript", dict(input), options
         )
-        return RunResult[YoutubeVideoTranscriptData].model_validate(raw)
+        return parse_run_result(raw, YoutubeVideoTranscriptData)
 
     async def video_transcript_full(
         self,
@@ -2610,4 +2611,4 @@ class AsyncYoutubeNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "youtube.video_transcript_full", dict(input), options
         )
-        return RunResult[YoutubeVideoTranscriptFullData].model_validate(raw)
+        return parse_run_result(raw, YoutubeVideoTranscriptFullData)

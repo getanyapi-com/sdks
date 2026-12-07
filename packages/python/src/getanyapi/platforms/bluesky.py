@@ -8,6 +8,7 @@ from typing import Literal, TYPE_CHECKING
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import NotRequired, Required, TypedDict, Unpack
 
+from .._hydrate import parse_run_result
 from ..types import RequestOptions, RunResult
 from .._pagination import (
     AsyncPaginator,
@@ -201,7 +202,7 @@ class BlueskyNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "bluesky.post", dict(input), options
         )
-        return RunResult[BlueskyPostData].model_validate(raw)
+        return parse_run_result(raw, BlueskyPostData)
 
     def profile(
         self,
@@ -220,7 +221,7 @@ class BlueskyNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "bluesky.profile", dict(input), options
         )
-        return RunResult[BlueskyProfileData].model_validate(raw)
+        return parse_run_result(raw, BlueskyProfileData)
 
     def user_posts(
         self,
@@ -239,7 +240,7 @@ class BlueskyNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "bluesky.user_posts", dict(input), options
         )
-        return RunResult[BlueskyUserPostsData].model_validate(raw)
+        return parse_run_result(raw, BlueskyUserPostsData)
 
     def iter_user_posts(
         self,
@@ -288,7 +289,7 @@ class AsyncBlueskyNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "bluesky.post", dict(input), options
         )
-        return RunResult[BlueskyPostData].model_validate(raw)
+        return parse_run_result(raw, BlueskyPostData)
 
     async def profile(
         self,
@@ -307,7 +308,7 @@ class AsyncBlueskyNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "bluesky.profile", dict(input), options
         )
-        return RunResult[BlueskyProfileData].model_validate(raw)
+        return parse_run_result(raw, BlueskyProfileData)
 
     async def user_posts(
         self,
@@ -326,7 +327,7 @@ class AsyncBlueskyNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "bluesky.user_posts", dict(input), options
         )
-        return RunResult[BlueskyUserPostsData].model_validate(raw)
+        return parse_run_result(raw, BlueskyUserPostsData)
 
     def iter_user_posts(
         self,

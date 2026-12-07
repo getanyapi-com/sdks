@@ -1507,7 +1507,7 @@ export interface GoogleTrendsRegionsData {
    * What each value means. index (one term): the place's search interest on a 0-100 scale, where 100 is the place where the term is most popular as a fraction of all its searches. share (several terms): the percentage of the place's searches for these terms that each term took, so a place's values add up to about 100.
    * One of: index, share.
    */
-  valueType: "index" | "share";
+  valueType: "index" | "share" | (string & {});
 }
 
 /**

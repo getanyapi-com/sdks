@@ -142,7 +142,7 @@ export interface GoogleFlightsCalendarData {
    * one_way, or round_trip when a trip length was given.
    * One of: one_way, round_trip.
    */
-  tripType: "one_way" | "round_trip";
+  tripType: "one_way" | "round_trip" | (string & {});
 }
 
 /**
@@ -276,7 +276,7 @@ export interface GoogleFlightsSearchItinerarie {
    * total: the one-way fare for all passengers. round_trip_starting: the cheapest round-trip fare that starts with this outbound option; the return flights are not included.
    * One of: total, round_trip_starting.
    */
-  priceType: "total" | "round_trip_starting";
+  priceType: "total" | "round_trip_starting" | (string & {});
   /**
    * Number of stops (0 for nonstop); on a round trip, of the outbound journey. Populated whenever the provider has data for the entity.
    * Present whenever the upstream returns this record.

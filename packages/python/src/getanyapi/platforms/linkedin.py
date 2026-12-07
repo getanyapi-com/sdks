@@ -8,6 +8,7 @@ from typing import Any, Literal, TYPE_CHECKING
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import NotRequired, Required, TypedDict, Unpack
 
+from .._hydrate import parse_run_result
 from ..types import RequestOptions, RunResult
 from .._pagination import (
     AsyncPaginator,
@@ -5890,7 +5891,7 @@ class LinkedinSearchPostsFullAuthor(BaseModel):
         alias="publicIdentifier",
         description='LinkedIn public identifier (vanity slug) for the author, for example "williamhgates". Stable across lanes, unlike the raw id.',
     )
-    type_: Literal["person", "company", "showcase"] | None = Field(
+    type_: Literal["person", "company", "showcase"] | str | None = Field(
         default=None,
         alias="type",
         description="Kind of LinkedIn entity that authored the post, derived from the author URL.",
@@ -6299,7 +6300,7 @@ class LinkedinNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.ad", dict(input), options
         )
-        return RunResult[LinkedinAdData].model_validate(raw)
+        return parse_run_result(raw, LinkedinAdData)
 
     def ads(
         self,
@@ -6318,7 +6319,7 @@ class LinkedinNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.ads", dict(input), options
         )
-        return RunResult[LinkedinAdsData].model_validate(raw)
+        return parse_run_result(raw, LinkedinAdsData)
 
     def ads_search(
         self,
@@ -6338,7 +6339,7 @@ class LinkedinNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.ads_search", dict(input), options
         )
-        return RunResult[LinkedinAdsSearchData].model_validate(raw)
+        return parse_run_result(raw, LinkedinAdsSearchData)
 
     def iter_ads_search(
         self,
@@ -6380,7 +6381,7 @@ class LinkedinNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.article", dict(input), options
         )
-        return RunResult[LinkedinArticleData].model_validate(raw)
+        return parse_run_result(raw, LinkedinArticleData)
 
     def comment_reactions(
         self,
@@ -6399,7 +6400,7 @@ class LinkedinNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.comment_reactions", dict(input), options
         )
-        return RunResult[LinkedinCommentReactionsData].model_validate(raw)
+        return parse_run_result(raw, LinkedinCommentReactionsData)
 
     def comment_replies(
         self,
@@ -6418,7 +6419,7 @@ class LinkedinNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.comment_replies", dict(input), options
         )
-        return RunResult[LinkedinCommentRepliesData].model_validate(raw)
+        return parse_run_result(raw, LinkedinCommentRepliesData)
 
     def company(
         self,
@@ -6437,7 +6438,7 @@ class LinkedinNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.company", dict(input), options
         )
-        return RunResult[LinkedinCompanyData].model_validate(raw)
+        return parse_run_result(raw, LinkedinCompanyData)
 
     def company_employees(
         self,
@@ -6456,7 +6457,7 @@ class LinkedinNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.company_employees", dict(input), options
         )
-        return RunResult[LinkedinCompanyEmployeesData].model_validate(raw)
+        return parse_run_result(raw, LinkedinCompanyEmployeesData)
 
     def company_posts(
         self,
@@ -6476,7 +6477,7 @@ class LinkedinNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.company_posts", dict(input), options
         )
-        return RunResult[LinkedinCompanyPostsData].model_validate(raw)
+        return parse_run_result(raw, LinkedinCompanyPostsData)
 
     def company_posts_thin(
         self,
@@ -6495,7 +6496,7 @@ class LinkedinNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.company_posts_thin", dict(input), options
         )
-        return RunResult[LinkedinCompanyPostsThinData].model_validate(raw)
+        return parse_run_result(raw, LinkedinCompanyPostsThinData)
 
     def company_thin(
         self,
@@ -6515,7 +6516,7 @@ class LinkedinNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.company_thin", dict(input), options
         )
-        return RunResult[LinkedinCompanyThinData].model_validate(raw)
+        return parse_run_result(raw, LinkedinCompanyThinData)
 
     def email(
         self,
@@ -6535,7 +6536,7 @@ class LinkedinNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.email", dict(input), options
         )
-        return RunResult[LinkedinEmailData].model_validate(raw)
+        return parse_run_result(raw, LinkedinEmailData)
 
     def group(
         self,
@@ -6555,7 +6556,7 @@ class LinkedinNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.group", dict(input), options
         )
-        return RunResult[LinkedinGroupData].model_validate(raw)
+        return parse_run_result(raw, LinkedinGroupData)
 
     def group_posts(
         self,
@@ -6576,7 +6577,7 @@ class LinkedinNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.group_posts", dict(input), options
         )
-        return RunResult[LinkedinGroupPostsData].model_validate(raw)
+        return parse_run_result(raw, LinkedinGroupPostsData)
 
     def job(
         self,
@@ -6598,7 +6599,7 @@ class LinkedinNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.job", dict(input), options
         )
-        return RunResult[LinkedinJobData].model_validate(raw)
+        return parse_run_result(raw, LinkedinJobData)
 
     def jobs(
         self,
@@ -6618,7 +6619,7 @@ class LinkedinNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.jobs", dict(input), options
         )
-        return RunResult[LinkedinJobsData].model_validate(raw)
+        return parse_run_result(raw, LinkedinJobsData)
 
     def iter_jobs(
         self,
@@ -6660,7 +6661,7 @@ class LinkedinNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.jobs_thin", dict(input), options
         )
-        return RunResult[LinkedinJobsThinData].model_validate(raw)
+        return parse_run_result(raw, LinkedinJobsThinData)
 
     def iter_jobs_thin(
         self,
@@ -6702,7 +6703,7 @@ class LinkedinNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.post", dict(input), options
         )
-        return RunResult[LinkedinPostData].model_validate(raw)
+        return parse_run_result(raw, LinkedinPostData)
 
     def post_comments(
         self,
@@ -6721,7 +6722,7 @@ class LinkedinNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.post_comments", dict(input), options
         )
-        return RunResult[LinkedinPostCommentsData].model_validate(raw)
+        return parse_run_result(raw, LinkedinPostCommentsData)
 
     def post_reactions(
         self,
@@ -6740,7 +6741,7 @@ class LinkedinNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.post_reactions", dict(input), options
         )
-        return RunResult[LinkedinPostReactionsData].model_validate(raw)
+        return parse_run_result(raw, LinkedinPostReactionsData)
 
     def post_transcript(
         self,
@@ -6758,7 +6759,7 @@ class LinkedinNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.post_transcript", dict(input), options
         )
-        return RunResult[LinkedinPostTranscriptData].model_validate(raw)
+        return parse_run_result(raw, LinkedinPostTranscriptData)
 
     def profile(
         self,
@@ -6777,7 +6778,7 @@ class LinkedinNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.profile", dict(input), options
         )
-        return RunResult[LinkedinProfileData].model_validate(raw)
+        return parse_run_result(raw, LinkedinProfileData)
 
     def profile_comments(
         self,
@@ -6797,7 +6798,7 @@ class LinkedinNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.profile_comments", dict(input), options
         )
-        return RunResult[LinkedinProfileCommentsData].model_validate(raw)
+        return parse_run_result(raw, LinkedinProfileCommentsData)
 
     def profile_posts_full(
         self,
@@ -6816,7 +6817,7 @@ class LinkedinNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.profile_posts_full", dict(input), options
         )
-        return RunResult[LinkedinProfilePostsFullData].model_validate(raw)
+        return parse_run_result(raw, LinkedinProfilePostsFullData)
 
     def iter_profile_posts_full(
         self,
@@ -6858,7 +6859,7 @@ class LinkedinNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.profile_posts_thin", dict(input), options
         )
-        return RunResult[LinkedinProfilePostsThinData].model_validate(raw)
+        return parse_run_result(raw, LinkedinProfilePostsThinData)
 
     def iter_profile_posts_thin(
         self,
@@ -6900,7 +6901,7 @@ class LinkedinNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.profile_reactions", dict(input), options
         )
-        return RunResult[LinkedinProfileReactionsData].model_validate(raw)
+        return parse_run_result(raw, LinkedinProfileReactionsData)
 
     def profile_thin(
         self,
@@ -6926,7 +6927,7 @@ class LinkedinNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.profile_thin", dict(input), options
         )
-        return RunResult[LinkedinProfileThinData].model_validate(raw)
+        return parse_run_result(raw, LinkedinProfileThinData)
 
     def search_accounts(
         self,
@@ -6951,7 +6952,7 @@ class LinkedinNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.search_accounts", dict(input), options
         )
-        return RunResult[LinkedinSearchAccountsData].model_validate(raw)
+        return parse_run_result(raw, LinkedinSearchAccountsData)
 
     def search_companies(
         self,
@@ -6970,7 +6971,7 @@ class LinkedinNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.search_companies", dict(input), options
         )
-        return RunResult[LinkedinSearchCompaniesData].model_validate(raw)
+        return parse_run_result(raw, LinkedinSearchCompaniesData)
 
     def search_groups(
         self,
@@ -6989,7 +6990,7 @@ class LinkedinNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.search_groups", dict(input), options
         )
-        return RunResult[LinkedinSearchGroupsData].model_validate(raw)
+        return parse_run_result(raw, LinkedinSearchGroupsData)
 
     def search_leads(
         self,
@@ -7014,7 +7015,7 @@ class LinkedinNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.search_leads", dict(input), options
         )
-        return RunResult[LinkedinSearchLeadsData].model_validate(raw)
+        return parse_run_result(raw, LinkedinSearchLeadsData)
 
     def search_posts(
         self,
@@ -7034,7 +7035,7 @@ class LinkedinNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.search_posts", dict(input), options
         )
-        return RunResult[LinkedinSearchPostsData].model_validate(raw)
+        return parse_run_result(raw, LinkedinSearchPostsData)
 
     def iter_search_posts(
         self,
@@ -7076,7 +7077,7 @@ class LinkedinNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.search_posts_full", dict(input), options
         )
-        return RunResult[LinkedinSearchPostsFullData].model_validate(raw)
+        return parse_run_result(raw, LinkedinSearchPostsFullData)
 
     def search_profiles(
         self,
@@ -7099,7 +7100,7 @@ class LinkedinNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.search_profiles", dict(input), options
         )
-        return RunResult[LinkedinSearchProfilesData].model_validate(raw)
+        return parse_run_result(raw, LinkedinSearchProfilesData)
 
     def search_profiles_email(
         self,
@@ -7130,7 +7131,7 @@ class LinkedinNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.search_profiles_email", dict(input), options
         )
-        return RunResult[LinkedinSearchProfilesEmailData].model_validate(raw)
+        return parse_run_result(raw, LinkedinSearchProfilesEmailData)
 
     def search_profiles_thin(
         self,
@@ -7150,7 +7151,7 @@ class LinkedinNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.search_profiles_thin", dict(input), options
         )
-        return RunResult[LinkedinSearchProfilesThinData].model_validate(raw)
+        return parse_run_result(raw, LinkedinSearchProfilesThinData)
 
     def iter_search_profiles_thin(
         self,
@@ -7195,7 +7196,7 @@ class LinkedinNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.search_services", dict(input), options
         )
-        return RunResult[LinkedinSearchServicesData].model_validate(raw)
+        return parse_run_result(raw, LinkedinSearchServicesData)
 
 
 class AsyncLinkedinNamespace:
@@ -7219,7 +7220,7 @@ class AsyncLinkedinNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.ad", dict(input), options
         )
-        return RunResult[LinkedinAdData].model_validate(raw)
+        return parse_run_result(raw, LinkedinAdData)
 
     async def ads(
         self,
@@ -7238,7 +7239,7 @@ class AsyncLinkedinNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.ads", dict(input), options
         )
-        return RunResult[LinkedinAdsData].model_validate(raw)
+        return parse_run_result(raw, LinkedinAdsData)
 
     async def ads_search(
         self,
@@ -7258,7 +7259,7 @@ class AsyncLinkedinNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.ads_search", dict(input), options
         )
-        return RunResult[LinkedinAdsSearchData].model_validate(raw)
+        return parse_run_result(raw, LinkedinAdsSearchData)
 
     def iter_ads_search(
         self,
@@ -7300,7 +7301,7 @@ class AsyncLinkedinNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.article", dict(input), options
         )
-        return RunResult[LinkedinArticleData].model_validate(raw)
+        return parse_run_result(raw, LinkedinArticleData)
 
     async def comment_reactions(
         self,
@@ -7319,7 +7320,7 @@ class AsyncLinkedinNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.comment_reactions", dict(input), options
         )
-        return RunResult[LinkedinCommentReactionsData].model_validate(raw)
+        return parse_run_result(raw, LinkedinCommentReactionsData)
 
     async def comment_replies(
         self,
@@ -7338,7 +7339,7 @@ class AsyncLinkedinNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.comment_replies", dict(input), options
         )
-        return RunResult[LinkedinCommentRepliesData].model_validate(raw)
+        return parse_run_result(raw, LinkedinCommentRepliesData)
 
     async def company(
         self,
@@ -7357,7 +7358,7 @@ class AsyncLinkedinNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.company", dict(input), options
         )
-        return RunResult[LinkedinCompanyData].model_validate(raw)
+        return parse_run_result(raw, LinkedinCompanyData)
 
     async def company_employees(
         self,
@@ -7376,7 +7377,7 @@ class AsyncLinkedinNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.company_employees", dict(input), options
         )
-        return RunResult[LinkedinCompanyEmployeesData].model_validate(raw)
+        return parse_run_result(raw, LinkedinCompanyEmployeesData)
 
     async def company_posts(
         self,
@@ -7396,7 +7397,7 @@ class AsyncLinkedinNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.company_posts", dict(input), options
         )
-        return RunResult[LinkedinCompanyPostsData].model_validate(raw)
+        return parse_run_result(raw, LinkedinCompanyPostsData)
 
     async def company_posts_thin(
         self,
@@ -7415,7 +7416,7 @@ class AsyncLinkedinNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.company_posts_thin", dict(input), options
         )
-        return RunResult[LinkedinCompanyPostsThinData].model_validate(raw)
+        return parse_run_result(raw, LinkedinCompanyPostsThinData)
 
     async def company_thin(
         self,
@@ -7435,7 +7436,7 @@ class AsyncLinkedinNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.company_thin", dict(input), options
         )
-        return RunResult[LinkedinCompanyThinData].model_validate(raw)
+        return parse_run_result(raw, LinkedinCompanyThinData)
 
     async def email(
         self,
@@ -7455,7 +7456,7 @@ class AsyncLinkedinNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.email", dict(input), options
         )
-        return RunResult[LinkedinEmailData].model_validate(raw)
+        return parse_run_result(raw, LinkedinEmailData)
 
     async def group(
         self,
@@ -7475,7 +7476,7 @@ class AsyncLinkedinNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.group", dict(input), options
         )
-        return RunResult[LinkedinGroupData].model_validate(raw)
+        return parse_run_result(raw, LinkedinGroupData)
 
     async def group_posts(
         self,
@@ -7496,7 +7497,7 @@ class AsyncLinkedinNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.group_posts", dict(input), options
         )
-        return RunResult[LinkedinGroupPostsData].model_validate(raw)
+        return parse_run_result(raw, LinkedinGroupPostsData)
 
     async def job(
         self,
@@ -7518,7 +7519,7 @@ class AsyncLinkedinNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.job", dict(input), options
         )
-        return RunResult[LinkedinJobData].model_validate(raw)
+        return parse_run_result(raw, LinkedinJobData)
 
     async def jobs(
         self,
@@ -7538,7 +7539,7 @@ class AsyncLinkedinNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.jobs", dict(input), options
         )
-        return RunResult[LinkedinJobsData].model_validate(raw)
+        return parse_run_result(raw, LinkedinJobsData)
 
     def iter_jobs(
         self,
@@ -7580,7 +7581,7 @@ class AsyncLinkedinNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.jobs_thin", dict(input), options
         )
-        return RunResult[LinkedinJobsThinData].model_validate(raw)
+        return parse_run_result(raw, LinkedinJobsThinData)
 
     def iter_jobs_thin(
         self,
@@ -7622,7 +7623,7 @@ class AsyncLinkedinNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.post", dict(input), options
         )
-        return RunResult[LinkedinPostData].model_validate(raw)
+        return parse_run_result(raw, LinkedinPostData)
 
     async def post_comments(
         self,
@@ -7641,7 +7642,7 @@ class AsyncLinkedinNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.post_comments", dict(input), options
         )
-        return RunResult[LinkedinPostCommentsData].model_validate(raw)
+        return parse_run_result(raw, LinkedinPostCommentsData)
 
     async def post_reactions(
         self,
@@ -7660,7 +7661,7 @@ class AsyncLinkedinNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.post_reactions", dict(input), options
         )
-        return RunResult[LinkedinPostReactionsData].model_validate(raw)
+        return parse_run_result(raw, LinkedinPostReactionsData)
 
     async def post_transcript(
         self,
@@ -7678,7 +7679,7 @@ class AsyncLinkedinNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.post_transcript", dict(input), options
         )
-        return RunResult[LinkedinPostTranscriptData].model_validate(raw)
+        return parse_run_result(raw, LinkedinPostTranscriptData)
 
     async def profile(
         self,
@@ -7697,7 +7698,7 @@ class AsyncLinkedinNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.profile", dict(input), options
         )
-        return RunResult[LinkedinProfileData].model_validate(raw)
+        return parse_run_result(raw, LinkedinProfileData)
 
     async def profile_comments(
         self,
@@ -7717,7 +7718,7 @@ class AsyncLinkedinNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.profile_comments", dict(input), options
         )
-        return RunResult[LinkedinProfileCommentsData].model_validate(raw)
+        return parse_run_result(raw, LinkedinProfileCommentsData)
 
     async def profile_posts_full(
         self,
@@ -7736,7 +7737,7 @@ class AsyncLinkedinNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.profile_posts_full", dict(input), options
         )
-        return RunResult[LinkedinProfilePostsFullData].model_validate(raw)
+        return parse_run_result(raw, LinkedinProfilePostsFullData)
 
     def iter_profile_posts_full(
         self,
@@ -7778,7 +7779,7 @@ class AsyncLinkedinNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.profile_posts_thin", dict(input), options
         )
-        return RunResult[LinkedinProfilePostsThinData].model_validate(raw)
+        return parse_run_result(raw, LinkedinProfilePostsThinData)
 
     def iter_profile_posts_thin(
         self,
@@ -7820,7 +7821,7 @@ class AsyncLinkedinNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.profile_reactions", dict(input), options
         )
-        return RunResult[LinkedinProfileReactionsData].model_validate(raw)
+        return parse_run_result(raw, LinkedinProfileReactionsData)
 
     async def profile_thin(
         self,
@@ -7846,7 +7847,7 @@ class AsyncLinkedinNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.profile_thin", dict(input), options
         )
-        return RunResult[LinkedinProfileThinData].model_validate(raw)
+        return parse_run_result(raw, LinkedinProfileThinData)
 
     async def search_accounts(
         self,
@@ -7871,7 +7872,7 @@ class AsyncLinkedinNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.search_accounts", dict(input), options
         )
-        return RunResult[LinkedinSearchAccountsData].model_validate(raw)
+        return parse_run_result(raw, LinkedinSearchAccountsData)
 
     async def search_companies(
         self,
@@ -7890,7 +7891,7 @@ class AsyncLinkedinNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.search_companies", dict(input), options
         )
-        return RunResult[LinkedinSearchCompaniesData].model_validate(raw)
+        return parse_run_result(raw, LinkedinSearchCompaniesData)
 
     async def search_groups(
         self,
@@ -7909,7 +7910,7 @@ class AsyncLinkedinNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.search_groups", dict(input), options
         )
-        return RunResult[LinkedinSearchGroupsData].model_validate(raw)
+        return parse_run_result(raw, LinkedinSearchGroupsData)
 
     async def search_leads(
         self,
@@ -7934,7 +7935,7 @@ class AsyncLinkedinNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.search_leads", dict(input), options
         )
-        return RunResult[LinkedinSearchLeadsData].model_validate(raw)
+        return parse_run_result(raw, LinkedinSearchLeadsData)
 
     async def search_posts(
         self,
@@ -7954,7 +7955,7 @@ class AsyncLinkedinNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.search_posts", dict(input), options
         )
-        return RunResult[LinkedinSearchPostsData].model_validate(raw)
+        return parse_run_result(raw, LinkedinSearchPostsData)
 
     def iter_search_posts(
         self,
@@ -7996,7 +7997,7 @@ class AsyncLinkedinNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.search_posts_full", dict(input), options
         )
-        return RunResult[LinkedinSearchPostsFullData].model_validate(raw)
+        return parse_run_result(raw, LinkedinSearchPostsFullData)
 
     async def search_profiles(
         self,
@@ -8019,7 +8020,7 @@ class AsyncLinkedinNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.search_profiles", dict(input), options
         )
-        return RunResult[LinkedinSearchProfilesData].model_validate(raw)
+        return parse_run_result(raw, LinkedinSearchProfilesData)
 
     async def search_profiles_email(
         self,
@@ -8050,7 +8051,7 @@ class AsyncLinkedinNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.search_profiles_email", dict(input), options
         )
-        return RunResult[LinkedinSearchProfilesEmailData].model_validate(raw)
+        return parse_run_result(raw, LinkedinSearchProfilesEmailData)
 
     async def search_profiles_thin(
         self,
@@ -8070,7 +8071,7 @@ class AsyncLinkedinNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.search_profiles_thin", dict(input), options
         )
-        return RunResult[LinkedinSearchProfilesThinData].model_validate(raw)
+        return parse_run_result(raw, LinkedinSearchProfilesThinData)
 
     def iter_search_profiles_thin(
         self,
@@ -8115,4 +8116,4 @@ class AsyncLinkedinNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "linkedin.search_services", dict(input), options
         )
-        return RunResult[LinkedinSearchServicesData].model_validate(raw)
+        return parse_run_result(raw, LinkedinSearchServicesData)

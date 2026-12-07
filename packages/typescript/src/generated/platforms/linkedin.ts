@@ -6472,7 +6472,7 @@ export interface LinkedinSearchPostsFullPost {
      * Kind of LinkedIn entity that authored the post, derived from the author URL.
      * One of: person, company, showcase.
      */
-    type?: "person" | "company" | "showcase";
+    type?: "person" | "company" | "showcase" | (string & {});
   };
   /**
    * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Populated whenever the provider has data for the entity.

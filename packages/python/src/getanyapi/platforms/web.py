@@ -8,6 +8,7 @@ from typing import Any, Literal, TYPE_CHECKING
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import NotRequired, Required, TypedDict, Unpack
 
+from .._hydrate import parse_run_result
 from ..types import RequestOptions, RunResult
 
 if TYPE_CHECKING:
@@ -137,7 +138,7 @@ class WebCrawlData(BaseModel):
 class WebCrawlIssue(BaseModel):
     model_config = ConfigDict(extra="allow", populate_by_name=True)
 
-    outcome: Literal["failed", "robots_disallowed", "skipped"] = Field(
+    outcome: Literal["failed", "robots_disallowed", "skipped"] | str = Field(
         description="failed: the page could not be fetched or answered with an HTTP error. robots_disallowed: the site's robots.txt does not allow crawling it. skipped: the crawl did not fetch it, for example because it is outside the crawled site."
     )
     status_code: int | None = Field(
@@ -339,7 +340,7 @@ class WebNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "web.crawl", dict(input), options
         )
-        return RunResult[WebCrawlData].model_validate(raw)
+        return parse_run_result(raw, WebCrawlData)
 
     def map(
         self, *, options: RequestOptions | None = None, **input: Unpack[WebMapInput]
@@ -355,7 +356,7 @@ class WebNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "web.map", dict(input), options
         )
-        return RunResult[WebMapData].model_validate(raw)
+        return parse_run_result(raw, WebMapData)
 
     def scrape(
         self, *, options: RequestOptions | None = None, **input: Unpack[WebScrapeInput]
@@ -371,7 +372,7 @@ class WebNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "web.scrape", dict(input), options
         )
-        return RunResult[WebScrapeData].model_validate(raw)
+        return parse_run_result(raw, WebScrapeData)
 
     def screenshot(
         self,
@@ -389,7 +390,7 @@ class WebNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "web.screenshot", dict(input), options
         )
-        return RunResult[WebScreenshotData].model_validate(raw)
+        return parse_run_result(raw, WebScreenshotData)
 
 
 class AsyncWebNamespace:
@@ -415,7 +416,7 @@ class AsyncWebNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "web.crawl", dict(input), options
         )
-        return RunResult[WebCrawlData].model_validate(raw)
+        return parse_run_result(raw, WebCrawlData)
 
     async def map(
         self, *, options: RequestOptions | None = None, **input: Unpack[WebMapInput]
@@ -431,7 +432,7 @@ class AsyncWebNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "web.map", dict(input), options
         )
-        return RunResult[WebMapData].model_validate(raw)
+        return parse_run_result(raw, WebMapData)
 
     async def scrape(
         self, *, options: RequestOptions | None = None, **input: Unpack[WebScrapeInput]
@@ -447,7 +448,7 @@ class AsyncWebNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "web.scrape", dict(input), options
         )
-        return RunResult[WebScrapeData].model_validate(raw)
+        return parse_run_result(raw, WebScrapeData)
 
     async def screenshot(
         self,
@@ -465,4 +466,4 @@ class AsyncWebNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "web.screenshot", dict(input), options
         )
-        return RunResult[WebScreenshotData].model_validate(raw)
+        return parse_run_result(raw, WebScreenshotData)

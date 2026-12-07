@@ -8,6 +8,7 @@ from typing import Literal, TYPE_CHECKING
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import NotRequired, Required, TypedDict, Unpack
 
+from .._hydrate import parse_run_result
 from ..types import RequestOptions, RunResult
 
 if TYPE_CHECKING:
@@ -194,7 +195,7 @@ class IndeedNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "indeed.jobs", dict(input), options
         )
-        return RunResult[IndeedJobsData].model_validate(raw)
+        return parse_run_result(raw, IndeedJobsData)
 
 
 class AsyncIndeedNamespace:
@@ -217,4 +218,4 @@ class AsyncIndeedNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "indeed.jobs", dict(input), options
         )
-        return RunResult[IndeedJobsData].model_validate(raw)
+        return parse_run_result(raw, IndeedJobsData)

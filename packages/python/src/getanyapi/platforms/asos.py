@@ -8,6 +8,7 @@ from typing import Literal, TYPE_CHECKING
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import NotRequired, Required, TypedDict, Unpack
 
+from .._hydrate import parse_run_result
 from ..types import RequestOptions, RunResult
 
 if TYPE_CHECKING:
@@ -286,7 +287,7 @@ class AsosNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "asos.product", dict(input), options
         )
-        return RunResult[AsosProductData].model_validate(raw)
+        return parse_run_result(raw, AsosProductData)
 
     def search(
         self, *, options: RequestOptions | None = None, **input: Unpack[AsosSearchInput]
@@ -303,7 +304,7 @@ class AsosNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "asos.search", dict(input), options
         )
-        return RunResult[AsosSearchData].model_validate(raw)
+        return parse_run_result(raw, AsosSearchData)
 
 
 class AsyncAsosNamespace:
@@ -330,7 +331,7 @@ class AsyncAsosNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "asos.product", dict(input), options
         )
-        return RunResult[AsosProductData].model_validate(raw)
+        return parse_run_result(raw, AsosProductData)
 
     async def search(
         self, *, options: RequestOptions | None = None, **input: Unpack[AsosSearchInput]
@@ -347,4 +348,4 @@ class AsyncAsosNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "asos.search", dict(input), options
         )
-        return RunResult[AsosSearchData].model_validate(raw)
+        return parse_run_result(raw, AsosSearchData)

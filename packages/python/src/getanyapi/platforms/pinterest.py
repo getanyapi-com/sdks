@@ -8,6 +8,7 @@ from typing import Literal, TYPE_CHECKING
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import NotRequired, Required, TypedDict, Unpack
 
+from .._hydrate import parse_run_result
 from ..types import RequestOptions, RunResult
 from .._pagination import (
     AsyncPaginator,
@@ -221,7 +222,7 @@ class PinterestNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "pinterest.pin", dict(input), options
         )
-        return RunResult[PinterestPinData].model_validate(raw)
+        return parse_run_result(raw, PinterestPinData)
 
     def search(
         self,
@@ -240,7 +241,7 @@ class PinterestNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "pinterest.search", dict(input), options
         )
-        return RunResult[PinterestSearchData].model_validate(raw)
+        return parse_run_result(raw, PinterestSearchData)
 
     def iter_search(
         self,
@@ -291,7 +292,7 @@ class AsyncPinterestNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "pinterest.pin", dict(input), options
         )
-        return RunResult[PinterestPinData].model_validate(raw)
+        return parse_run_result(raw, PinterestPinData)
 
     async def search(
         self,
@@ -310,7 +311,7 @@ class AsyncPinterestNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "pinterest.search", dict(input), options
         )
-        return RunResult[PinterestSearchData].model_validate(raw)
+        return parse_run_result(raw, PinterestSearchData)
 
     def iter_search(
         self,

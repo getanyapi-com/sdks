@@ -59,7 +59,7 @@ export interface WebCrawlIssue {
    * failed: the page could not be fetched or answered with an HTTP error. robots_disallowed: the site's robots.txt does not allow crawling it. skipped: the crawl did not fetch it, for example because it is outside the crawled site.
    * One of: failed, robots_disallowed, skipped.
    */
-  outcome: "failed" | "robots_disallowed" | "skipped";
+  outcome: "failed" | "robots_disallowed" | "skipped" | (string & {});
   /**
    * The HTTP status code the page answered with, or null when unknown.
    */

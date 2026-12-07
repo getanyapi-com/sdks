@@ -8,6 +8,7 @@ from typing import Literal, TYPE_CHECKING
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import NotRequired, Required, TypedDict, Unpack
 
+from .._hydrate import parse_run_result
 from ..types import RequestOptions, RunResult
 
 if TYPE_CHECKING:
@@ -1020,7 +1021,7 @@ class AmazonNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "amazon.asins", dict(input), options
         )
-        return RunResult[AmazonAsinsData].model_validate(raw)
+        return parse_run_result(raw, AmazonAsinsData)
 
     def bestsellers(
         self,
@@ -1039,7 +1040,7 @@ class AmazonNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "amazon.bestsellers", dict(input), options
         )
-        return RunResult[AmazonBestsellersData].model_validate(raw)
+        return parse_run_result(raw, AmazonBestsellersData)
 
     def deals(
         self,
@@ -1059,7 +1060,7 @@ class AmazonNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "amazon.deals", dict(input), options
         )
-        return RunResult[AmazonDealsData].model_validate(raw)
+        return parse_run_result(raw, AmazonDealsData)
 
     def offers(
         self,
@@ -1080,7 +1081,7 @@ class AmazonNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "amazon.offers", dict(input), options
         )
-        return RunResult[AmazonOffersData].model_validate(raw)
+        return parse_run_result(raw, AmazonOffersData)
 
     def product(
         self,
@@ -1099,7 +1100,7 @@ class AmazonNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "amazon.product", dict(input), options
         )
-        return RunResult[AmazonProductData].model_validate(raw)
+        return parse_run_result(raw, AmazonProductData)
 
     def reviews(
         self,
@@ -1118,7 +1119,7 @@ class AmazonNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "amazon.reviews", dict(input), options
         )
-        return RunResult[AmazonReviewsData].model_validate(raw)
+        return parse_run_result(raw, AmazonReviewsData)
 
     def search(
         self,
@@ -1137,7 +1138,7 @@ class AmazonNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "amazon.search", dict(input), options
         )
-        return RunResult[AmazonSearchData].model_validate(raw)
+        return parse_run_result(raw, AmazonSearchData)
 
     def seller(
         self,
@@ -1158,7 +1159,7 @@ class AmazonNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "amazon.seller", dict(input), options
         )
-        return RunResult[AmazonSellerData].model_validate(raw)
+        return parse_run_result(raw, AmazonSellerData)
 
     def seller_products(
         self,
@@ -1179,7 +1180,7 @@ class AmazonNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "amazon.seller_products", dict(input), options
         )
-        return RunResult[AmazonSellerProductsData].model_validate(raw)
+        return parse_run_result(raw, AmazonSellerProductsData)
 
 
 class AsyncAmazonNamespace:
@@ -1205,7 +1206,7 @@ class AsyncAmazonNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "amazon.asins", dict(input), options
         )
-        return RunResult[AmazonAsinsData].model_validate(raw)
+        return parse_run_result(raw, AmazonAsinsData)
 
     async def bestsellers(
         self,
@@ -1224,7 +1225,7 @@ class AsyncAmazonNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "amazon.bestsellers", dict(input), options
         )
-        return RunResult[AmazonBestsellersData].model_validate(raw)
+        return parse_run_result(raw, AmazonBestsellersData)
 
     async def deals(
         self,
@@ -1244,7 +1245,7 @@ class AsyncAmazonNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "amazon.deals", dict(input), options
         )
-        return RunResult[AmazonDealsData].model_validate(raw)
+        return parse_run_result(raw, AmazonDealsData)
 
     async def offers(
         self,
@@ -1265,7 +1266,7 @@ class AsyncAmazonNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "amazon.offers", dict(input), options
         )
-        return RunResult[AmazonOffersData].model_validate(raw)
+        return parse_run_result(raw, AmazonOffersData)
 
     async def product(
         self,
@@ -1284,7 +1285,7 @@ class AsyncAmazonNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "amazon.product", dict(input), options
         )
-        return RunResult[AmazonProductData].model_validate(raw)
+        return parse_run_result(raw, AmazonProductData)
 
     async def reviews(
         self,
@@ -1303,7 +1304,7 @@ class AsyncAmazonNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "amazon.reviews", dict(input), options
         )
-        return RunResult[AmazonReviewsData].model_validate(raw)
+        return parse_run_result(raw, AmazonReviewsData)
 
     async def search(
         self,
@@ -1322,7 +1323,7 @@ class AsyncAmazonNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "amazon.search", dict(input), options
         )
-        return RunResult[AmazonSearchData].model_validate(raw)
+        return parse_run_result(raw, AmazonSearchData)
 
     async def seller(
         self,
@@ -1343,7 +1344,7 @@ class AsyncAmazonNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "amazon.seller", dict(input), options
         )
-        return RunResult[AmazonSellerData].model_validate(raw)
+        return parse_run_result(raw, AmazonSellerData)
 
     async def seller_products(
         self,
@@ -1364,4 +1365,4 @@ class AsyncAmazonNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "amazon.seller_products", dict(input), options
         )
-        return RunResult[AmazonSellerProductsData].model_validate(raw)
+        return parse_run_result(raw, AmazonSellerProductsData)

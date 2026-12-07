@@ -8,6 +8,7 @@ from typing import Literal, TYPE_CHECKING
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import NotRequired, Required, TypedDict, Unpack
 
+from .._hydrate import parse_run_result
 from ..types import RequestOptions, RunResult
 from .._pagination import (
     AsyncPaginator,
@@ -1175,7 +1176,7 @@ class GithubNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "github.issue_comments", dict(input), options
         )
-        return RunResult[GithubIssueCommentsData].model_validate(raw)
+        return parse_run_result(raw, GithubIssueCommentsData)
 
     def iter_issue_comments(
         self,
@@ -1217,7 +1218,7 @@ class GithubNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "github.repository", dict(input), options
         )
-        return RunResult[GithubRepositoryData].model_validate(raw)
+        return parse_run_result(raw, GithubRepositoryData)
 
     def repository_contributors(
         self,
@@ -1238,7 +1239,7 @@ class GithubNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "github.repository_contributors", dict(input), options
         )
-        return RunResult[GithubRepositoryContributorsData].model_validate(raw)
+        return parse_run_result(raw, GithubRepositoryContributorsData)
 
     def repository_forks(
         self,
@@ -1258,7 +1259,7 @@ class GithubNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "github.repository_forks", dict(input), options
         )
-        return RunResult[GithubRepositoryForksData].model_validate(raw)
+        return parse_run_result(raw, GithubRepositoryForksData)
 
     def repository_issues(
         self,
@@ -1278,7 +1279,7 @@ class GithubNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "github.repository_issues", dict(input), options
         )
-        return RunResult[GithubRepositoryIssuesData].model_validate(raw)
+        return parse_run_result(raw, GithubRepositoryIssuesData)
 
     def repository_readme(
         self,
@@ -1298,7 +1299,7 @@ class GithubNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "github.repository_readme", dict(input), options
         )
-        return RunResult[GithubRepositoryReadmeData].model_validate(raw)
+        return parse_run_result(raw, GithubRepositoryReadmeData)
 
     def search_issues(
         self,
@@ -1319,7 +1320,7 @@ class GithubNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "github.search_issues", dict(input), options
         )
-        return RunResult[GithubSearchIssuesData].model_validate(raw)
+        return parse_run_result(raw, GithubSearchIssuesData)
 
     def trending_developers(
         self,
@@ -1339,7 +1340,7 @@ class GithubNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "github.trending_developers", dict(input), options
         )
-        return RunResult[GithubTrendingDevelopersData].model_validate(raw)
+        return parse_run_result(raw, GithubTrendingDevelopersData)
 
     def trending_repositories(
         self,
@@ -1358,7 +1359,7 @@ class GithubNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "github.trending_repositories", dict(input), options
         )
-        return RunResult[GithubTrendingRepositoriesData].model_validate(raw)
+        return parse_run_result(raw, GithubTrendingRepositoriesData)
 
     def user(
         self, *, options: RequestOptions | None = None, **input: Unpack[GithubUserInput]
@@ -1374,7 +1375,7 @@ class GithubNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "github.user", dict(input), options
         )
-        return RunResult[GithubUserData].model_validate(raw)
+        return parse_run_result(raw, GithubUserData)
 
     def user_activity(
         self,
@@ -1394,7 +1395,7 @@ class GithubNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "github.user_activity", dict(input), options
         )
-        return RunResult[GithubUserActivityData].model_validate(raw)
+        return parse_run_result(raw, GithubUserActivityData)
 
     def iter_user_activity(
         self,
@@ -1436,7 +1437,7 @@ class GithubNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "github.user_contributions", dict(input), options
         )
-        return RunResult[GithubUserContributionsData].model_validate(raw)
+        return parse_run_result(raw, GithubUserContributionsData)
 
     def user_followers(
         self,
@@ -1455,7 +1456,7 @@ class GithubNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "github.user_followers", dict(input), options
         )
-        return RunResult[GithubUserFollowersData].model_validate(raw)
+        return parse_run_result(raw, GithubUserFollowersData)
 
     def iter_user_followers(
         self,
@@ -1497,7 +1498,7 @@ class GithubNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "github.user_following", dict(input), options
         )
-        return RunResult[GithubUserFollowingData].model_validate(raw)
+        return parse_run_result(raw, GithubUserFollowingData)
 
     def iter_user_following(
         self,
@@ -1539,7 +1540,7 @@ class GithubNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "github.user_pull_requests", dict(input), options
         )
-        return RunResult[GithubUserPullRequestsData].model_validate(raw)
+        return parse_run_result(raw, GithubUserPullRequestsData)
 
     def iter_user_pull_requests(
         self,
@@ -1581,7 +1582,7 @@ class GithubNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "github.user_repositories", dict(input), options
         )
-        return RunResult[GithubUserRepositoriesData].model_validate(raw)
+        return parse_run_result(raw, GithubUserRepositoriesData)
 
     def iter_user_repositories(
         self,
@@ -1631,7 +1632,7 @@ class AsyncGithubNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "github.issue_comments", dict(input), options
         )
-        return RunResult[GithubIssueCommentsData].model_validate(raw)
+        return parse_run_result(raw, GithubIssueCommentsData)
 
     def iter_issue_comments(
         self,
@@ -1673,7 +1674,7 @@ class AsyncGithubNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "github.repository", dict(input), options
         )
-        return RunResult[GithubRepositoryData].model_validate(raw)
+        return parse_run_result(raw, GithubRepositoryData)
 
     async def repository_contributors(
         self,
@@ -1694,7 +1695,7 @@ class AsyncGithubNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "github.repository_contributors", dict(input), options
         )
-        return RunResult[GithubRepositoryContributorsData].model_validate(raw)
+        return parse_run_result(raw, GithubRepositoryContributorsData)
 
     async def repository_forks(
         self,
@@ -1714,7 +1715,7 @@ class AsyncGithubNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "github.repository_forks", dict(input), options
         )
-        return RunResult[GithubRepositoryForksData].model_validate(raw)
+        return parse_run_result(raw, GithubRepositoryForksData)
 
     async def repository_issues(
         self,
@@ -1734,7 +1735,7 @@ class AsyncGithubNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "github.repository_issues", dict(input), options
         )
-        return RunResult[GithubRepositoryIssuesData].model_validate(raw)
+        return parse_run_result(raw, GithubRepositoryIssuesData)
 
     async def repository_readme(
         self,
@@ -1754,7 +1755,7 @@ class AsyncGithubNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "github.repository_readme", dict(input), options
         )
-        return RunResult[GithubRepositoryReadmeData].model_validate(raw)
+        return parse_run_result(raw, GithubRepositoryReadmeData)
 
     async def search_issues(
         self,
@@ -1775,7 +1776,7 @@ class AsyncGithubNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "github.search_issues", dict(input), options
         )
-        return RunResult[GithubSearchIssuesData].model_validate(raw)
+        return parse_run_result(raw, GithubSearchIssuesData)
 
     async def trending_developers(
         self,
@@ -1795,7 +1796,7 @@ class AsyncGithubNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "github.trending_developers", dict(input), options
         )
-        return RunResult[GithubTrendingDevelopersData].model_validate(raw)
+        return parse_run_result(raw, GithubTrendingDevelopersData)
 
     async def trending_repositories(
         self,
@@ -1814,7 +1815,7 @@ class AsyncGithubNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "github.trending_repositories", dict(input), options
         )
-        return RunResult[GithubTrendingRepositoriesData].model_validate(raw)
+        return parse_run_result(raw, GithubTrendingRepositoriesData)
 
     async def user(
         self, *, options: RequestOptions | None = None, **input: Unpack[GithubUserInput]
@@ -1830,7 +1831,7 @@ class AsyncGithubNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "github.user", dict(input), options
         )
-        return RunResult[GithubUserData].model_validate(raw)
+        return parse_run_result(raw, GithubUserData)
 
     async def user_activity(
         self,
@@ -1850,7 +1851,7 @@ class AsyncGithubNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "github.user_activity", dict(input), options
         )
-        return RunResult[GithubUserActivityData].model_validate(raw)
+        return parse_run_result(raw, GithubUserActivityData)
 
     def iter_user_activity(
         self,
@@ -1892,7 +1893,7 @@ class AsyncGithubNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "github.user_contributions", dict(input), options
         )
-        return RunResult[GithubUserContributionsData].model_validate(raw)
+        return parse_run_result(raw, GithubUserContributionsData)
 
     async def user_followers(
         self,
@@ -1911,7 +1912,7 @@ class AsyncGithubNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "github.user_followers", dict(input), options
         )
-        return RunResult[GithubUserFollowersData].model_validate(raw)
+        return parse_run_result(raw, GithubUserFollowersData)
 
     def iter_user_followers(
         self,
@@ -1953,7 +1954,7 @@ class AsyncGithubNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "github.user_following", dict(input), options
         )
-        return RunResult[GithubUserFollowingData].model_validate(raw)
+        return parse_run_result(raw, GithubUserFollowingData)
 
     def iter_user_following(
         self,
@@ -1995,7 +1996,7 @@ class AsyncGithubNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "github.user_pull_requests", dict(input), options
         )
-        return RunResult[GithubUserPullRequestsData].model_validate(raw)
+        return parse_run_result(raw, GithubUserPullRequestsData)
 
     def iter_user_pull_requests(
         self,
@@ -2037,7 +2038,7 @@ class AsyncGithubNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "github.user_repositories", dict(input), options
         )
-        return RunResult[GithubUserRepositoriesData].model_validate(raw)
+        return parse_run_result(raw, GithubUserRepositoriesData)
 
     def iter_user_repositories(
         self,

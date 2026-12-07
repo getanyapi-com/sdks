@@ -8,6 +8,7 @@ from typing import Literal, TYPE_CHECKING
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import NotRequired, Required, TypedDict, Unpack
 
+from .._hydrate import parse_run_result
 from ..types import RequestOptions, RunResult
 from .._pagination import (
     AsyncPaginator,
@@ -347,7 +348,7 @@ class ThreadsNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "threads.post", dict(input), options
         )
-        return RunResult[ThreadsPostData].model_validate(raw)
+        return parse_run_result(raw, ThreadsPostData)
 
     def profile(
         self,
@@ -366,7 +367,7 @@ class ThreadsNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "threads.profile", dict(input), options
         )
-        return RunResult[ThreadsProfileData].model_validate(raw)
+        return parse_run_result(raw, ThreadsProfileData)
 
     def search(
         self,
@@ -385,7 +386,7 @@ class ThreadsNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "threads.search", dict(input), options
         )
-        return RunResult[ThreadsSearchData].model_validate(raw)
+        return parse_run_result(raw, ThreadsSearchData)
 
     def iter_search(
         self,
@@ -427,7 +428,7 @@ class ThreadsNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "threads.search_users", dict(input), options
         )
-        return RunResult[ThreadsSearchUsersData].model_validate(raw)
+        return parse_run_result(raw, ThreadsSearchUsersData)
 
     def user_posts(
         self,
@@ -448,7 +449,7 @@ class ThreadsNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "threads.user_posts", dict(input), options
         )
-        return RunResult[ThreadsUserPostsData].model_validate(raw)
+        return parse_run_result(raw, ThreadsUserPostsData)
 
     def iter_user_posts(
         self,
@@ -497,7 +498,7 @@ class AsyncThreadsNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "threads.post", dict(input), options
         )
-        return RunResult[ThreadsPostData].model_validate(raw)
+        return parse_run_result(raw, ThreadsPostData)
 
     async def profile(
         self,
@@ -516,7 +517,7 @@ class AsyncThreadsNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "threads.profile", dict(input), options
         )
-        return RunResult[ThreadsProfileData].model_validate(raw)
+        return parse_run_result(raw, ThreadsProfileData)
 
     async def search(
         self,
@@ -535,7 +536,7 @@ class AsyncThreadsNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "threads.search", dict(input), options
         )
-        return RunResult[ThreadsSearchData].model_validate(raw)
+        return parse_run_result(raw, ThreadsSearchData)
 
     def iter_search(
         self,
@@ -577,7 +578,7 @@ class AsyncThreadsNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "threads.search_users", dict(input), options
         )
-        return RunResult[ThreadsSearchUsersData].model_validate(raw)
+        return parse_run_result(raw, ThreadsSearchUsersData)
 
     async def user_posts(
         self,
@@ -598,7 +599,7 @@ class AsyncThreadsNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "threads.user_posts", dict(input), options
         )
-        return RunResult[ThreadsUserPostsData].model_validate(raw)
+        return parse_run_result(raw, ThreadsUserPostsData)
 
     def iter_user_posts(
         self,

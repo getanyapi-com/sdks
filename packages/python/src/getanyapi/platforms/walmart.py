@@ -8,6 +8,7 @@ from typing import Literal, TYPE_CHECKING
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import NotRequired, Required, TypedDict, Unpack
 
+from .._hydrate import parse_run_result
 from ..types import RequestOptions, RunResult
 
 if TYPE_CHECKING:
@@ -374,7 +375,7 @@ class WalmartNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "walmart.product", dict(input), options
         )
-        return RunResult[WalmartProductData].model_validate(raw)
+        return parse_run_result(raw, WalmartProductData)
 
     def reviews(
         self,
@@ -395,7 +396,7 @@ class WalmartNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "walmart.reviews", dict(input), options
         )
-        return RunResult[WalmartReviewsData].model_validate(raw)
+        return parse_run_result(raw, WalmartReviewsData)
 
     def search(
         self,
@@ -415,7 +416,7 @@ class WalmartNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "walmart.search", dict(input), options
         )
-        return RunResult[WalmartSearchData].model_validate(raw)
+        return parse_run_result(raw, WalmartSearchData)
 
 
 class AsyncWalmartNamespace:
@@ -441,7 +442,7 @@ class AsyncWalmartNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "walmart.product", dict(input), options
         )
-        return RunResult[WalmartProductData].model_validate(raw)
+        return parse_run_result(raw, WalmartProductData)
 
     async def reviews(
         self,
@@ -462,7 +463,7 @@ class AsyncWalmartNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "walmart.reviews", dict(input), options
         )
-        return RunResult[WalmartReviewsData].model_validate(raw)
+        return parse_run_result(raw, WalmartReviewsData)
 
     async def search(
         self,
@@ -482,4 +483,4 @@ class AsyncWalmartNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "walmart.search", dict(input), options
         )
-        return RunResult[WalmartSearchData].model_validate(raw)
+        return parse_run_result(raw, WalmartSearchData)

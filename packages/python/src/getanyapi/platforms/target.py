@@ -8,6 +8,7 @@ from typing import Literal, TYPE_CHECKING
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import NotRequired, Required, TypedDict, Unpack
 
+from .._hydrate import parse_run_result
 from ..types import RequestOptions, RunResult
 
 if TYPE_CHECKING:
@@ -459,7 +460,7 @@ class TargetNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "target.product", dict(input), options
         )
-        return RunResult[TargetProductData].model_validate(raw)
+        return parse_run_result(raw, TargetProductData)
 
     def reviews(
         self,
@@ -479,7 +480,7 @@ class TargetNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "target.reviews", dict(input), options
         )
-        return RunResult[TargetReviewsData].model_validate(raw)
+        return parse_run_result(raw, TargetReviewsData)
 
     def search(
         self,
@@ -499,7 +500,7 @@ class TargetNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "target.search", dict(input), options
         )
-        return RunResult[TargetSearchData].model_validate(raw)
+        return parse_run_result(raw, TargetSearchData)
 
 
 class AsyncTargetNamespace:
@@ -525,7 +526,7 @@ class AsyncTargetNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "target.product", dict(input), options
         )
-        return RunResult[TargetProductData].model_validate(raw)
+        return parse_run_result(raw, TargetProductData)
 
     async def reviews(
         self,
@@ -545,7 +546,7 @@ class AsyncTargetNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "target.reviews", dict(input), options
         )
-        return RunResult[TargetReviewsData].model_validate(raw)
+        return parse_run_result(raw, TargetReviewsData)
 
     async def search(
         self,
@@ -565,4 +566,4 @@ class AsyncTargetNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "target.search", dict(input), options
         )
-        return RunResult[TargetSearchData].model_validate(raw)
+        return parse_run_result(raw, TargetSearchData)

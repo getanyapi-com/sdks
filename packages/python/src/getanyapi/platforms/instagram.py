@@ -8,6 +8,7 @@ from typing import Literal, TYPE_CHECKING
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import NotRequired, Required, TypedDict, Unpack
 
+from .._hydrate import parse_run_result
 from ..types import RequestOptions, RunResult
 from .._pagination import (
     AsyncPaginator,
@@ -2614,9 +2615,11 @@ class InstagramReelTranscriptItem(BaseModel):
         default=None,
         description="The reel's short code, the part of its instagram.com URL after /reel/. Empty when the request supplied a CDN media URL.",
     )
-    source: Literal["audio_asr", "no_audio", "transcript_unavailable"] | None = Field(
-        default=None,
-        description='Why the transcript reads the way it does. "audio_asr" means the words come from speech recognition over the reel\'s audio; a reel with only music in it transcribes to an empty text this way, and its audio time is charged. "no_audio" means there was nothing to listen to: the video has no audio track, or the post is a photo with no video. The transcript is empty because that is the answer, and only the request price is charged, with no audio time. "transcript_unavailable" means recognition did not complete for this reel, so the transcript is empty for that reason rather than because the reel has no speech in it; the rest of the record is still what we resolved, and no audio time is charged.',
+    source: Literal["audio_asr", "no_audio", "transcript_unavailable"] | str | None = (
+        Field(
+            default=None,
+            description='Why the transcript reads the way it does. "audio_asr" means the words come from speech recognition over the reel\'s audio; a reel with only music in it transcribes to an empty text this way, and its audio time is charged. "no_audio" means there was nothing to listen to: the video has no audio track, or the post is a photo with no video. The transcript is empty because that is the answer, and only the request price is charged, with no audio time. "transcript_unavailable" means recognition did not complete for this reel, so the transcript is empty for that reason rather than because the reel has no speech in it; the rest of the record is still what we resolved, and no audio time is charged.',
+        )
     )
     text: str = Field(
         description="The full speech transcript. Empty when the reel has no detectable spoken audio, or when the post is a photo with no video to transcribe. Populated whenever the provider has data for the entity."
@@ -2859,7 +2862,7 @@ class InstagramSearchAudioItem(BaseModel):
     id: str = Field(
         description="Audio id. Pass it as audioId to instagram.audio_reels to list the reels using this audio. Populated whenever the provider has data for the entity."
     )
-    kind: Literal["track", "original sound"] = Field(
+    kind: Literal["track", "original sound"] | str = Field(
         description='"track" for licensed music, "original sound" for audio a creator recorded. Populated whenever the provider has data for the entity.'
     )
     title: str | None = Field(
@@ -3453,7 +3456,7 @@ class InstagramStoryData(BaseModel):
         default=None,
         description="Web links placed on the story. Empty when it carries none.",
     )
-    media_type: Literal["image", "video"] | None = Field(
+    media_type: Literal["image", "video"] | str | None = Field(
         default=None,
         alias="mediaType",
         description="Whether the story is an image or a video. Populated whenever the provider has data for the entity. Present whenever the upstream returns this record.",
@@ -4696,7 +4699,7 @@ class InstagramNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.account_about", dict(input), options
         )
-        return RunResult[InstagramAccountAboutData].model_validate(raw)
+        return parse_run_result(raw, InstagramAccountAboutData)
 
     def audio_reels(
         self,
@@ -4714,7 +4717,7 @@ class InstagramNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.audio_reels", dict(input), options
         )
-        return RunResult[InstagramAudioReelsData].model_validate(raw)
+        return parse_run_result(raw, InstagramAudioReelsData)
 
     def iter_audio_reels(
         self,
@@ -4756,7 +4759,7 @@ class InstagramNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.basic_profile", dict(input), options
         )
-        return RunResult[InstagramBasicProfileData].model_validate(raw)
+        return parse_run_result(raw, InstagramBasicProfileData)
 
     def comment_likers(
         self,
@@ -4776,7 +4779,7 @@ class InstagramNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.comment_likers", dict(input), options
         )
-        return RunResult[InstagramCommentLikersData].model_validate(raw)
+        return parse_run_result(raw, InstagramCommentLikersData)
 
     def iter_comment_likers(
         self,
@@ -4818,7 +4821,7 @@ class InstagramNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.comment_replies", dict(input), options
         )
-        return RunResult[InstagramCommentRepliesData].model_validate(raw)
+        return parse_run_result(raw, InstagramCommentRepliesData)
 
     def iter_comment_replies(
         self,
@@ -4859,7 +4862,7 @@ class InstagramNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.embed", dict(input), options
         )
-        return RunResult[InstagramEmbedData].model_validate(raw)
+        return parse_run_result(raw, InstagramEmbedData)
 
     def find_hashtags(
         self,
@@ -4879,7 +4882,7 @@ class InstagramNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.find_hashtags", dict(input), options
         )
-        return RunResult[InstagramFindHashtagsData].model_validate(raw)
+        return parse_run_result(raw, InstagramFindHashtagsData)
 
     def followers(
         self,
@@ -4900,7 +4903,7 @@ class InstagramNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.followers", dict(input), options
         )
-        return RunResult[InstagramFollowersData].model_validate(raw)
+        return parse_run_result(raw, InstagramFollowersData)
 
     def iter_followers(
         self,
@@ -4943,7 +4946,7 @@ class InstagramNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.following", dict(input), options
         )
-        return RunResult[InstagramFollowingData].model_validate(raw)
+        return parse_run_result(raw, InstagramFollowingData)
 
     def iter_following(
         self,
@@ -4984,7 +4987,7 @@ class InstagramNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.hashtag_analytics", dict(input), options
         )
-        return RunResult[InstagramHashtagAnalyticsData].model_validate(raw)
+        return parse_run_result(raw, InstagramHashtagAnalyticsData)
 
     def hashtag_recent_posts(
         self,
@@ -5008,7 +5011,7 @@ class InstagramNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.hashtag_recent_posts", dict(input), options
         )
-        return RunResult[InstagramHashtagRecentPostsData].model_validate(raw)
+        return parse_run_result(raw, InstagramHashtagRecentPostsData)
 
     def iter_hashtag_recent_posts(
         self,
@@ -5054,7 +5057,7 @@ class InstagramNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.hashtag_top_posts", dict(input), options
         )
-        return RunResult[InstagramHashtagTopPostsData].model_validate(raw)
+        return parse_run_result(raw, InstagramHashtagTopPostsData)
 
     def iter_hashtag_top_posts(
         self,
@@ -5096,7 +5099,7 @@ class InstagramNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.highlight_detail", dict(input), options
         )
-        return RunResult[InstagramHighlightDetailData].model_validate(raw)
+        return parse_run_result(raw, InstagramHighlightDetailData)
 
     def location_details(
         self,
@@ -5116,7 +5119,7 @@ class InstagramNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.location_details", dict(input), options
         )
-        return RunResult[InstagramLocationDetailsData].model_validate(raw)
+        return parse_run_result(raw, InstagramLocationDetailsData)
 
     def location_posts(
         self,
@@ -5135,7 +5138,7 @@ class InstagramNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.location_posts", dict(input), options
         )
-        return RunResult[InstagramLocationPostsData].model_validate(raw)
+        return parse_run_result(raw, InstagramLocationPostsData)
 
     def iter_location_posts(
         self,
@@ -5176,7 +5179,7 @@ class InstagramNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.media_transcript", dict(input), options
         )
-        return RunResult[InstagramMediaTranscriptData].model_validate(raw)
+        return parse_run_result(raw, InstagramMediaTranscriptData)
 
     def post(
         self,
@@ -5198,7 +5201,7 @@ class InstagramNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.post", dict(input), options
         )
-        return RunResult[InstagramPostData].model_validate(raw)
+        return parse_run_result(raw, InstagramPostData)
 
     def post_comments(
         self,
@@ -5217,7 +5220,7 @@ class InstagramNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.post_comments", dict(input), options
         )
-        return RunResult[InstagramPostCommentsData].model_validate(raw)
+        return parse_run_result(raw, InstagramPostCommentsData)
 
     def iter_post_comments(
         self,
@@ -5259,7 +5262,7 @@ class InstagramNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.post_likers", dict(input), options
         )
-        return RunResult[InstagramPostLikersData].model_validate(raw)
+        return parse_run_result(raw, InstagramPostLikersData)
 
     def profile(
         self,
@@ -5278,7 +5281,7 @@ class InstagramNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.profile", dict(input), options
         )
-        return RunResult[InstagramProfileData].model_validate(raw)
+        return parse_run_result(raw, InstagramProfileData)
 
     def profile_contact(
         self,
@@ -5298,7 +5301,7 @@ class InstagramNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.profile_contact", dict(input), options
         )
-        return RunResult[InstagramProfileContactData].model_validate(raw)
+        return parse_run_result(raw, InstagramProfileContactData)
 
     def reel_transcript(
         self,
@@ -5325,7 +5328,7 @@ class InstagramNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.reel_transcript", dict(input), options
         )
-        return RunResult[InstagramReelTranscriptData].model_validate(raw)
+        return parse_run_result(raw, InstagramReelTranscriptData)
 
     def reels_search(
         self,
@@ -5345,7 +5348,7 @@ class InstagramNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.reels_search", dict(input), options
         )
-        return RunResult[InstagramReelsSearchData].model_validate(raw)
+        return parse_run_result(raw, InstagramReelsSearchData)
 
     def iter_reels_search(
         self,
@@ -5387,7 +5390,7 @@ class InstagramNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.search", dict(input), options
         )
-        return RunResult[InstagramSearchData].model_validate(raw)
+        return parse_run_result(raw, InstagramSearchData)
 
     def search_audio(
         self,
@@ -5407,7 +5410,7 @@ class InstagramNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.search_audio", dict(input), options
         )
-        return RunResult[InstagramSearchAudioData].model_validate(raw)
+        return parse_run_result(raw, InstagramSearchAudioData)
 
     def search_followers(
         self,
@@ -5430,7 +5433,7 @@ class InstagramNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.search_followers", dict(input), options
         )
-        return RunResult[InstagramSearchFollowersData].model_validate(raw)
+        return parse_run_result(raw, InstagramSearchFollowersData)
 
     def search_following(
         self,
@@ -5451,7 +5454,7 @@ class InstagramNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.search_following", dict(input), options
         )
-        return RunResult[InstagramSearchFollowingData].model_validate(raw)
+        return parse_run_result(raw, InstagramSearchFollowingData)
 
     def search_hashtag(
         self,
@@ -5475,7 +5478,7 @@ class InstagramNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.search_hashtag", dict(input), options
         )
-        return RunResult[InstagramSearchHashtagData].model_validate(raw)
+        return parse_run_result(raw, InstagramSearchHashtagData)
 
     def iter_search_hashtag(
         self,
@@ -5517,7 +5520,7 @@ class InstagramNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.search_locations", dict(input), options
         )
-        return RunResult[InstagramSearchLocationsData].model_validate(raw)
+        return parse_run_result(raw, InstagramSearchLocationsData)
 
     def search_profiles(
         self,
@@ -5535,7 +5538,7 @@ class InstagramNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.search_profiles", dict(input), options
         )
-        return RunResult[InstagramSearchProfilesData].model_validate(raw)
+        return parse_run_result(raw, InstagramSearchProfilesData)
 
     def iter_search_profiles(
         self,
@@ -5578,7 +5581,7 @@ class InstagramNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.search_profiles_contact", dict(input), options
         )
-        return RunResult[InstagramSearchProfilesContactData].model_validate(raw)
+        return parse_run_result(raw, InstagramSearchProfilesContactData)
 
     def iter_search_profiles_contact(
         self,
@@ -5625,7 +5628,7 @@ class InstagramNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.similar_profiles", dict(input), options
         )
-        return RunResult[InstagramSimilarProfilesData].model_validate(raw)
+        return parse_run_result(raw, InstagramSimilarProfilesData)
 
     def stories_full(
         self,
@@ -5644,7 +5647,7 @@ class InstagramNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.stories_full", dict(input), options
         )
-        return RunResult[InstagramStoriesFullData].model_validate(raw)
+        return parse_run_result(raw, InstagramStoriesFullData)
 
     def stories_thin(
         self,
@@ -5664,7 +5667,7 @@ class InstagramNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.stories_thin", dict(input), options
         )
-        return RunResult[InstagramStoriesThinData].model_validate(raw)
+        return parse_run_result(raw, InstagramStoriesThinData)
 
     def story(
         self,
@@ -5683,7 +5686,7 @@ class InstagramNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.story", dict(input), options
         )
-        return RunResult[InstagramStoryData].model_validate(raw)
+        return parse_run_result(raw, InstagramStoryData)
 
     def suggested_profiles(
         self,
@@ -5705,7 +5708,7 @@ class InstagramNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.suggested_profiles", dict(input), options
         )
-        return RunResult[InstagramSuggestedProfilesData].model_validate(raw)
+        return parse_run_result(raw, InstagramSuggestedProfilesData)
 
     def tagged_posts(
         self,
@@ -5724,7 +5727,7 @@ class InstagramNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.tagged_posts", dict(input), options
         )
-        return RunResult[InstagramTaggedPostsData].model_validate(raw)
+        return parse_run_result(raw, InstagramTaggedPostsData)
 
     def iter_tagged_posts(
         self,
@@ -5766,7 +5769,7 @@ class InstagramNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.trending_reels", dict(input), options
         )
-        return RunResult[InstagramTrendingReelsData].model_validate(raw)
+        return parse_run_result(raw, InstagramTrendingReelsData)
 
     def user_highlights(
         self,
@@ -5784,7 +5787,7 @@ class InstagramNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.user_highlights", dict(input), options
         )
-        return RunResult[InstagramUserHighlightsData].model_validate(raw)
+        return parse_run_result(raw, InstagramUserHighlightsData)
 
     def user_posts(
         self,
@@ -5803,7 +5806,7 @@ class InstagramNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.user_posts", dict(input), options
         )
-        return RunResult[InstagramUserPostsData].model_validate(raw)
+        return parse_run_result(raw, InstagramUserPostsData)
 
     def iter_user_posts(
         self,
@@ -5845,7 +5848,7 @@ class InstagramNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.user_reels", dict(input), options
         )
-        return RunResult[InstagramUserReelsData].model_validate(raw)
+        return parse_run_result(raw, InstagramUserReelsData)
 
     def iter_user_reels(
         self,
@@ -5890,7 +5893,7 @@ class InstagramNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.user_reels_logged_in", dict(input), options
         )
-        return RunResult[InstagramUserReelsLoggedInData].model_validate(raw)
+        return parse_run_result(raw, InstagramUserReelsLoggedInData)
 
     def iter_user_reels_logged_in(
         self,
@@ -5932,7 +5935,7 @@ class InstagramNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.user_reposts", dict(input), options
         )
-        return RunResult[InstagramUserRepostsData].model_validate(raw)
+        return parse_run_result(raw, InstagramUserRepostsData)
 
     def iter_user_reposts(
         self,
@@ -5975,7 +5978,7 @@ class InstagramNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.web_reels_search", dict(input), options
         )
-        return RunResult[InstagramWebReelsSearchData].model_validate(raw)
+        return parse_run_result(raw, InstagramWebReelsSearchData)
 
 
 class AsyncInstagramNamespace:
@@ -6002,7 +6005,7 @@ class AsyncInstagramNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.account_about", dict(input), options
         )
-        return RunResult[InstagramAccountAboutData].model_validate(raw)
+        return parse_run_result(raw, InstagramAccountAboutData)
 
     async def audio_reels(
         self,
@@ -6020,7 +6023,7 @@ class AsyncInstagramNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.audio_reels", dict(input), options
         )
-        return RunResult[InstagramAudioReelsData].model_validate(raw)
+        return parse_run_result(raw, InstagramAudioReelsData)
 
     def iter_audio_reels(
         self,
@@ -6062,7 +6065,7 @@ class AsyncInstagramNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.basic_profile", dict(input), options
         )
-        return RunResult[InstagramBasicProfileData].model_validate(raw)
+        return parse_run_result(raw, InstagramBasicProfileData)
 
     async def comment_likers(
         self,
@@ -6082,7 +6085,7 @@ class AsyncInstagramNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.comment_likers", dict(input), options
         )
-        return RunResult[InstagramCommentLikersData].model_validate(raw)
+        return parse_run_result(raw, InstagramCommentLikersData)
 
     def iter_comment_likers(
         self,
@@ -6124,7 +6127,7 @@ class AsyncInstagramNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.comment_replies", dict(input), options
         )
-        return RunResult[InstagramCommentRepliesData].model_validate(raw)
+        return parse_run_result(raw, InstagramCommentRepliesData)
 
     def iter_comment_replies(
         self,
@@ -6165,7 +6168,7 @@ class AsyncInstagramNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.embed", dict(input), options
         )
-        return RunResult[InstagramEmbedData].model_validate(raw)
+        return parse_run_result(raw, InstagramEmbedData)
 
     async def find_hashtags(
         self,
@@ -6185,7 +6188,7 @@ class AsyncInstagramNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.find_hashtags", dict(input), options
         )
-        return RunResult[InstagramFindHashtagsData].model_validate(raw)
+        return parse_run_result(raw, InstagramFindHashtagsData)
 
     async def followers(
         self,
@@ -6206,7 +6209,7 @@ class AsyncInstagramNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.followers", dict(input), options
         )
-        return RunResult[InstagramFollowersData].model_validate(raw)
+        return parse_run_result(raw, InstagramFollowersData)
 
     def iter_followers(
         self,
@@ -6249,7 +6252,7 @@ class AsyncInstagramNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.following", dict(input), options
         )
-        return RunResult[InstagramFollowingData].model_validate(raw)
+        return parse_run_result(raw, InstagramFollowingData)
 
     def iter_following(
         self,
@@ -6290,7 +6293,7 @@ class AsyncInstagramNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.hashtag_analytics", dict(input), options
         )
-        return RunResult[InstagramHashtagAnalyticsData].model_validate(raw)
+        return parse_run_result(raw, InstagramHashtagAnalyticsData)
 
     async def hashtag_recent_posts(
         self,
@@ -6314,7 +6317,7 @@ class AsyncInstagramNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.hashtag_recent_posts", dict(input), options
         )
-        return RunResult[InstagramHashtagRecentPostsData].model_validate(raw)
+        return parse_run_result(raw, InstagramHashtagRecentPostsData)
 
     def iter_hashtag_recent_posts(
         self,
@@ -6362,7 +6365,7 @@ class AsyncInstagramNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.hashtag_top_posts", dict(input), options
         )
-        return RunResult[InstagramHashtagTopPostsData].model_validate(raw)
+        return parse_run_result(raw, InstagramHashtagTopPostsData)
 
     def iter_hashtag_top_posts(
         self,
@@ -6404,7 +6407,7 @@ class AsyncInstagramNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.highlight_detail", dict(input), options
         )
-        return RunResult[InstagramHighlightDetailData].model_validate(raw)
+        return parse_run_result(raw, InstagramHighlightDetailData)
 
     async def location_details(
         self,
@@ -6424,7 +6427,7 @@ class AsyncInstagramNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.location_details", dict(input), options
         )
-        return RunResult[InstagramLocationDetailsData].model_validate(raw)
+        return parse_run_result(raw, InstagramLocationDetailsData)
 
     async def location_posts(
         self,
@@ -6443,7 +6446,7 @@ class AsyncInstagramNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.location_posts", dict(input), options
         )
-        return RunResult[InstagramLocationPostsData].model_validate(raw)
+        return parse_run_result(raw, InstagramLocationPostsData)
 
     def iter_location_posts(
         self,
@@ -6484,7 +6487,7 @@ class AsyncInstagramNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.media_transcript", dict(input), options
         )
-        return RunResult[InstagramMediaTranscriptData].model_validate(raw)
+        return parse_run_result(raw, InstagramMediaTranscriptData)
 
     async def post(
         self,
@@ -6506,7 +6509,7 @@ class AsyncInstagramNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.post", dict(input), options
         )
-        return RunResult[InstagramPostData].model_validate(raw)
+        return parse_run_result(raw, InstagramPostData)
 
     async def post_comments(
         self,
@@ -6525,7 +6528,7 @@ class AsyncInstagramNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.post_comments", dict(input), options
         )
-        return RunResult[InstagramPostCommentsData].model_validate(raw)
+        return parse_run_result(raw, InstagramPostCommentsData)
 
     def iter_post_comments(
         self,
@@ -6567,7 +6570,7 @@ class AsyncInstagramNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.post_likers", dict(input), options
         )
-        return RunResult[InstagramPostLikersData].model_validate(raw)
+        return parse_run_result(raw, InstagramPostLikersData)
 
     async def profile(
         self,
@@ -6586,7 +6589,7 @@ class AsyncInstagramNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.profile", dict(input), options
         )
-        return RunResult[InstagramProfileData].model_validate(raw)
+        return parse_run_result(raw, InstagramProfileData)
 
     async def profile_contact(
         self,
@@ -6606,7 +6609,7 @@ class AsyncInstagramNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.profile_contact", dict(input), options
         )
-        return RunResult[InstagramProfileContactData].model_validate(raw)
+        return parse_run_result(raw, InstagramProfileContactData)
 
     async def reel_transcript(
         self,
@@ -6633,7 +6636,7 @@ class AsyncInstagramNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.reel_transcript", dict(input), options
         )
-        return RunResult[InstagramReelTranscriptData].model_validate(raw)
+        return parse_run_result(raw, InstagramReelTranscriptData)
 
     async def reels_search(
         self,
@@ -6653,7 +6656,7 @@ class AsyncInstagramNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.reels_search", dict(input), options
         )
-        return RunResult[InstagramReelsSearchData].model_validate(raw)
+        return parse_run_result(raw, InstagramReelsSearchData)
 
     def iter_reels_search(
         self,
@@ -6695,7 +6698,7 @@ class AsyncInstagramNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.search", dict(input), options
         )
-        return RunResult[InstagramSearchData].model_validate(raw)
+        return parse_run_result(raw, InstagramSearchData)
 
     async def search_audio(
         self,
@@ -6715,7 +6718,7 @@ class AsyncInstagramNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.search_audio", dict(input), options
         )
-        return RunResult[InstagramSearchAudioData].model_validate(raw)
+        return parse_run_result(raw, InstagramSearchAudioData)
 
     async def search_followers(
         self,
@@ -6738,7 +6741,7 @@ class AsyncInstagramNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.search_followers", dict(input), options
         )
-        return RunResult[InstagramSearchFollowersData].model_validate(raw)
+        return parse_run_result(raw, InstagramSearchFollowersData)
 
     async def search_following(
         self,
@@ -6759,7 +6762,7 @@ class AsyncInstagramNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.search_following", dict(input), options
         )
-        return RunResult[InstagramSearchFollowingData].model_validate(raw)
+        return parse_run_result(raw, InstagramSearchFollowingData)
 
     async def search_hashtag(
         self,
@@ -6783,7 +6786,7 @@ class AsyncInstagramNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.search_hashtag", dict(input), options
         )
-        return RunResult[InstagramSearchHashtagData].model_validate(raw)
+        return parse_run_result(raw, InstagramSearchHashtagData)
 
     def iter_search_hashtag(
         self,
@@ -6825,7 +6828,7 @@ class AsyncInstagramNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.search_locations", dict(input), options
         )
-        return RunResult[InstagramSearchLocationsData].model_validate(raw)
+        return parse_run_result(raw, InstagramSearchLocationsData)
 
     async def search_profiles(
         self,
@@ -6843,7 +6846,7 @@ class AsyncInstagramNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.search_profiles", dict(input), options
         )
-        return RunResult[InstagramSearchProfilesData].model_validate(raw)
+        return parse_run_result(raw, InstagramSearchProfilesData)
 
     def iter_search_profiles(
         self,
@@ -6886,7 +6889,7 @@ class AsyncInstagramNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.search_profiles_contact", dict(input), options
         )
-        return RunResult[InstagramSearchProfilesContactData].model_validate(raw)
+        return parse_run_result(raw, InstagramSearchProfilesContactData)
 
     def iter_search_profiles_contact(
         self,
@@ -6933,7 +6936,7 @@ class AsyncInstagramNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.similar_profiles", dict(input), options
         )
-        return RunResult[InstagramSimilarProfilesData].model_validate(raw)
+        return parse_run_result(raw, InstagramSimilarProfilesData)
 
     async def stories_full(
         self,
@@ -6952,7 +6955,7 @@ class AsyncInstagramNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.stories_full", dict(input), options
         )
-        return RunResult[InstagramStoriesFullData].model_validate(raw)
+        return parse_run_result(raw, InstagramStoriesFullData)
 
     async def stories_thin(
         self,
@@ -6972,7 +6975,7 @@ class AsyncInstagramNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.stories_thin", dict(input), options
         )
-        return RunResult[InstagramStoriesThinData].model_validate(raw)
+        return parse_run_result(raw, InstagramStoriesThinData)
 
     async def story(
         self,
@@ -6991,7 +6994,7 @@ class AsyncInstagramNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.story", dict(input), options
         )
-        return RunResult[InstagramStoryData].model_validate(raw)
+        return parse_run_result(raw, InstagramStoryData)
 
     async def suggested_profiles(
         self,
@@ -7013,7 +7016,7 @@ class AsyncInstagramNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.suggested_profiles", dict(input), options
         )
-        return RunResult[InstagramSuggestedProfilesData].model_validate(raw)
+        return parse_run_result(raw, InstagramSuggestedProfilesData)
 
     async def tagged_posts(
         self,
@@ -7032,7 +7035,7 @@ class AsyncInstagramNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.tagged_posts", dict(input), options
         )
-        return RunResult[InstagramTaggedPostsData].model_validate(raw)
+        return parse_run_result(raw, InstagramTaggedPostsData)
 
     def iter_tagged_posts(
         self,
@@ -7074,7 +7077,7 @@ class AsyncInstagramNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.trending_reels", dict(input), options
         )
-        return RunResult[InstagramTrendingReelsData].model_validate(raw)
+        return parse_run_result(raw, InstagramTrendingReelsData)
 
     async def user_highlights(
         self,
@@ -7092,7 +7095,7 @@ class AsyncInstagramNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.user_highlights", dict(input), options
         )
-        return RunResult[InstagramUserHighlightsData].model_validate(raw)
+        return parse_run_result(raw, InstagramUserHighlightsData)
 
     async def user_posts(
         self,
@@ -7111,7 +7114,7 @@ class AsyncInstagramNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.user_posts", dict(input), options
         )
-        return RunResult[InstagramUserPostsData].model_validate(raw)
+        return parse_run_result(raw, InstagramUserPostsData)
 
     def iter_user_posts(
         self,
@@ -7153,7 +7156,7 @@ class AsyncInstagramNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.user_reels", dict(input), options
         )
-        return RunResult[InstagramUserReelsData].model_validate(raw)
+        return parse_run_result(raw, InstagramUserReelsData)
 
     def iter_user_reels(
         self,
@@ -7198,7 +7201,7 @@ class AsyncInstagramNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.user_reels_logged_in", dict(input), options
         )
-        return RunResult[InstagramUserReelsLoggedInData].model_validate(raw)
+        return parse_run_result(raw, InstagramUserReelsLoggedInData)
 
     def iter_user_reels_logged_in(
         self,
@@ -7240,7 +7243,7 @@ class AsyncInstagramNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.user_reposts", dict(input), options
         )
-        return RunResult[InstagramUserRepostsData].model_validate(raw)
+        return parse_run_result(raw, InstagramUserRepostsData)
 
     def iter_user_reposts(
         self,
@@ -7283,4 +7286,4 @@ class AsyncInstagramNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.web_reels_search", dict(input), options
         )
-        return RunResult[InstagramWebReelsSearchData].model_validate(raw)
+        return parse_run_result(raw, InstagramWebReelsSearchData)

@@ -86,6 +86,7 @@ export interface EmailVerificationAllegrowData {
     | "more_time_required"
     | "missing_email"
     | "null"
+    | (string & {})
     | null;
   /**
    * More specific validation result when available.

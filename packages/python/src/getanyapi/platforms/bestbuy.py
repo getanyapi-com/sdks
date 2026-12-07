@@ -8,6 +8,7 @@ from typing import Literal, TYPE_CHECKING
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import NotRequired, Required, TypedDict, Unpack
 
+from .._hydrate import parse_run_result
 from ..types import RequestOptions, RunResult
 
 if TYPE_CHECKING:
@@ -449,7 +450,7 @@ class BestbuyNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "bestbuy.product", dict(input), options
         )
-        return RunResult[BestbuyProductData].model_validate(raw)
+        return parse_run_result(raw, BestbuyProductData)
 
     def reviews(
         self,
@@ -469,7 +470,7 @@ class BestbuyNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "bestbuy.reviews", dict(input), options
         )
-        return RunResult[BestbuyReviewsData].model_validate(raw)
+        return parse_run_result(raw, BestbuyReviewsData)
 
     def search(
         self,
@@ -489,7 +490,7 @@ class BestbuyNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "bestbuy.search", dict(input), options
         )
-        return RunResult[BestbuySearchData].model_validate(raw)
+        return parse_run_result(raw, BestbuySearchData)
 
 
 class AsyncBestbuyNamespace:
@@ -515,7 +516,7 @@ class AsyncBestbuyNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "bestbuy.product", dict(input), options
         )
-        return RunResult[BestbuyProductData].model_validate(raw)
+        return parse_run_result(raw, BestbuyProductData)
 
     async def reviews(
         self,
@@ -535,7 +536,7 @@ class AsyncBestbuyNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "bestbuy.reviews", dict(input), options
         )
-        return RunResult[BestbuyReviewsData].model_validate(raw)
+        return parse_run_result(raw, BestbuyReviewsData)
 
     async def search(
         self,
@@ -555,4 +556,4 @@ class AsyncBestbuyNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "bestbuy.search", dict(input), options
         )
-        return RunResult[BestbuySearchData].model_validate(raw)
+        return parse_run_result(raw, BestbuySearchData)

@@ -8,6 +8,7 @@ from typing import Literal, TYPE_CHECKING
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import NotRequired, Required, TypedDict, Unpack
 
+from .._hydrate import parse_run_result
 from ..types import RequestOptions, RunResult
 from .._pagination import (
     AsyncPaginator,
@@ -3744,7 +3745,7 @@ class SeoNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "seo.backlink_anchors", dict(input), options
         )
-        return RunResult[SeoBacklinkAnchorsData].model_validate(raw)
+        return parse_run_result(raw, SeoBacklinkAnchorsData)
 
     def backlink_competitors(
         self,
@@ -3763,7 +3764,7 @@ class SeoNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "seo.backlink_competitors", dict(input), options
         )
-        return RunResult[SeoBacklinkCompetitorsData].model_validate(raw)
+        return parse_run_result(raw, SeoBacklinkCompetitorsData)
 
     def backlinks(
         self,
@@ -3783,7 +3784,7 @@ class SeoNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "seo.backlinks", dict(input), options
         )
-        return RunResult[SeoBacklinksData].model_validate(raw)
+        return parse_run_result(raw, SeoBacklinksData)
 
     def backlinks_summary(
         self,
@@ -3803,7 +3804,7 @@ class SeoNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "seo.backlinks_summary", dict(input), options
         )
-        return RunResult[SeoBacklinksSummaryData].model_validate(raw)
+        return parse_run_result(raw, SeoBacklinksSummaryData)
 
     def competitors_domain(
         self,
@@ -3822,7 +3823,7 @@ class SeoNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "seo.competitors_domain", dict(input), options
         )
-        return RunResult[SeoCompetitorsDomainData].model_validate(raw)
+        return parse_run_result(raw, SeoCompetitorsDomainData)
 
     def domain_intersection(
         self,
@@ -3841,7 +3842,7 @@ class SeoNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "seo.domain_intersection", dict(input), options
         )
-        return RunResult[SeoDomainIntersectionData].model_validate(raw)
+        return parse_run_result(raw, SeoDomainIntersectionData)
 
     def domain_pages(
         self,
@@ -3861,7 +3862,7 @@ class SeoNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "seo.domain_pages", dict(input), options
         )
-        return RunResult[SeoDomainPagesData].model_validate(raw)
+        return parse_run_result(raw, SeoDomainPagesData)
 
     def domain_rank_overview(
         self,
@@ -3880,7 +3881,7 @@ class SeoNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "seo.domain_rank_overview", dict(input), options
         )
-        return RunResult[SeoDomainRankOverviewData].model_validate(raw)
+        return parse_run_result(raw, SeoDomainRankOverviewData)
 
     def domain_technologies(
         self,
@@ -3899,7 +3900,7 @@ class SeoNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "seo.domain_technologies", dict(input), options
         )
-        return RunResult[SeoDomainTechnologiesData].model_validate(raw)
+        return parse_run_result(raw, SeoDomainTechnologiesData)
 
     def domains_by_technology(
         self,
@@ -3918,7 +3919,7 @@ class SeoNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "seo.domains_by_technology", dict(input), options
         )
-        return RunResult[SeoDomainsByTechnologyData].model_validate(raw)
+        return parse_run_result(raw, SeoDomainsByTechnologyData)
 
     def iter_domains_by_technology(
         self,
@@ -3960,7 +3961,7 @@ class SeoNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "seo.keyword_difficulty", dict(input), options
         )
-        return RunResult[SeoKeywordDifficultyData].model_validate(raw)
+        return parse_run_result(raw, SeoKeywordDifficultyData)
 
     def keyword_ideas(
         self,
@@ -3983,7 +3984,7 @@ class SeoNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "seo.keyword_ideas", dict(input), options
         )
-        return RunResult[SeoKeywordIdeasData].model_validate(raw)
+        return parse_run_result(raw, SeoKeywordIdeasData)
 
     def keyword_overview(
         self,
@@ -4002,7 +4003,7 @@ class SeoNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "seo.keyword_overview", dict(input), options
         )
-        return RunResult[SeoKeywordOverviewData].model_validate(raw)
+        return parse_run_result(raw, SeoKeywordOverviewData)
 
     def keyword_suggestions(
         self,
@@ -4021,7 +4022,7 @@ class SeoNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "seo.keyword_suggestions", dict(input), options
         )
-        return RunResult[SeoKeywordSuggestionsData].model_validate(raw)
+        return parse_run_result(raw, SeoKeywordSuggestionsData)
 
     def llm_mentions(
         self,
@@ -4042,7 +4043,7 @@ class SeoNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "seo.llm_mentions", dict(input), options
         )
-        return RunResult[SeoLlmMentionsData].model_validate(raw)
+        return parse_run_result(raw, SeoLlmMentionsData)
 
     def llm_top_brands(
         self,
@@ -4062,7 +4063,7 @@ class SeoNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "seo.llm_top_brands", dict(input), options
         )
-        return RunResult[SeoLlmTopBrandsData].model_validate(raw)
+        return parse_run_result(raw, SeoLlmTopBrandsData)
 
     def llm_top_domains(
         self,
@@ -4083,7 +4084,7 @@ class SeoNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "seo.llm_top_domains", dict(input), options
         )
-        return RunResult[SeoLlmTopDomainsData].model_validate(raw)
+        return parse_run_result(raw, SeoLlmTopDomainsData)
 
     def llm_top_pages(
         self,
@@ -4104,7 +4105,7 @@ class SeoNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "seo.llm_top_pages", dict(input), options
         )
-        return RunResult[SeoLlmTopPagesData].model_validate(raw)
+        return parse_run_result(raw, SeoLlmTopPagesData)
 
     def local_pack(
         self,
@@ -4126,7 +4127,7 @@ class SeoNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "seo.local_pack", dict(input), options
         )
-        return RunResult[SeoLocalPackData].model_validate(raw)
+        return parse_run_result(raw, SeoLocalPackData)
 
     def ranked_keywords(
         self,
@@ -4146,7 +4147,7 @@ class SeoNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "seo.ranked_keywords", dict(input), options
         )
-        return RunResult[SeoRankedKeywordsData].model_validate(raw)
+        return parse_run_result(raw, SeoRankedKeywordsData)
 
     def referring_domains(
         self,
@@ -4165,7 +4166,7 @@ class SeoNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "seo.referring_domains", dict(input), options
         )
-        return RunResult[SeoReferringDomainsData].model_validate(raw)
+        return parse_run_result(raw, SeoReferringDomainsData)
 
     def related_keywords(
         self,
@@ -4184,7 +4185,7 @@ class SeoNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "seo.related_keywords", dict(input), options
         )
-        return RunResult[SeoRelatedKeywordsData].model_validate(raw)
+        return parse_run_result(raw, SeoRelatedKeywordsData)
 
     def search_intent(
         self,
@@ -4202,7 +4203,7 @@ class SeoNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "seo.search_intent", dict(input), options
         )
-        return RunResult[SeoSearchIntentData].model_validate(raw)
+        return parse_run_result(raw, SeoSearchIntentData)
 
     def search_volume(
         self,
@@ -4221,7 +4222,7 @@ class SeoNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "seo.search_volume", dict(input), options
         )
-        return RunResult[SeoSearchVolumeData].model_validate(raw)
+        return parse_run_result(raw, SeoSearchVolumeData)
 
     def top_pages(
         self,
@@ -4241,7 +4242,7 @@ class SeoNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "seo.top_pages", dict(input), options
         )
-        return RunResult[SeoTopPagesData].model_validate(raw)
+        return parse_run_result(raw, SeoTopPagesData)
 
 
 class AsyncSeoNamespace:
@@ -4268,7 +4269,7 @@ class AsyncSeoNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "seo.backlink_anchors", dict(input), options
         )
-        return RunResult[SeoBacklinkAnchorsData].model_validate(raw)
+        return parse_run_result(raw, SeoBacklinkAnchorsData)
 
     async def backlink_competitors(
         self,
@@ -4287,7 +4288,7 @@ class AsyncSeoNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "seo.backlink_competitors", dict(input), options
         )
-        return RunResult[SeoBacklinkCompetitorsData].model_validate(raw)
+        return parse_run_result(raw, SeoBacklinkCompetitorsData)
 
     async def backlinks(
         self,
@@ -4307,7 +4308,7 @@ class AsyncSeoNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "seo.backlinks", dict(input), options
         )
-        return RunResult[SeoBacklinksData].model_validate(raw)
+        return parse_run_result(raw, SeoBacklinksData)
 
     async def backlinks_summary(
         self,
@@ -4327,7 +4328,7 @@ class AsyncSeoNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "seo.backlinks_summary", dict(input), options
         )
-        return RunResult[SeoBacklinksSummaryData].model_validate(raw)
+        return parse_run_result(raw, SeoBacklinksSummaryData)
 
     async def competitors_domain(
         self,
@@ -4346,7 +4347,7 @@ class AsyncSeoNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "seo.competitors_domain", dict(input), options
         )
-        return RunResult[SeoCompetitorsDomainData].model_validate(raw)
+        return parse_run_result(raw, SeoCompetitorsDomainData)
 
     async def domain_intersection(
         self,
@@ -4365,7 +4366,7 @@ class AsyncSeoNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "seo.domain_intersection", dict(input), options
         )
-        return RunResult[SeoDomainIntersectionData].model_validate(raw)
+        return parse_run_result(raw, SeoDomainIntersectionData)
 
     async def domain_pages(
         self,
@@ -4385,7 +4386,7 @@ class AsyncSeoNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "seo.domain_pages", dict(input), options
         )
-        return RunResult[SeoDomainPagesData].model_validate(raw)
+        return parse_run_result(raw, SeoDomainPagesData)
 
     async def domain_rank_overview(
         self,
@@ -4404,7 +4405,7 @@ class AsyncSeoNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "seo.domain_rank_overview", dict(input), options
         )
-        return RunResult[SeoDomainRankOverviewData].model_validate(raw)
+        return parse_run_result(raw, SeoDomainRankOverviewData)
 
     async def domain_technologies(
         self,
@@ -4423,7 +4424,7 @@ class AsyncSeoNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "seo.domain_technologies", dict(input), options
         )
-        return RunResult[SeoDomainTechnologiesData].model_validate(raw)
+        return parse_run_result(raw, SeoDomainTechnologiesData)
 
     async def domains_by_technology(
         self,
@@ -4442,7 +4443,7 @@ class AsyncSeoNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "seo.domains_by_technology", dict(input), options
         )
-        return RunResult[SeoDomainsByTechnologyData].model_validate(raw)
+        return parse_run_result(raw, SeoDomainsByTechnologyData)
 
     def iter_domains_by_technology(
         self,
@@ -4484,7 +4485,7 @@ class AsyncSeoNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "seo.keyword_difficulty", dict(input), options
         )
-        return RunResult[SeoKeywordDifficultyData].model_validate(raw)
+        return parse_run_result(raw, SeoKeywordDifficultyData)
 
     async def keyword_ideas(
         self,
@@ -4507,7 +4508,7 @@ class AsyncSeoNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "seo.keyword_ideas", dict(input), options
         )
-        return RunResult[SeoKeywordIdeasData].model_validate(raw)
+        return parse_run_result(raw, SeoKeywordIdeasData)
 
     async def keyword_overview(
         self,
@@ -4526,7 +4527,7 @@ class AsyncSeoNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "seo.keyword_overview", dict(input), options
         )
-        return RunResult[SeoKeywordOverviewData].model_validate(raw)
+        return parse_run_result(raw, SeoKeywordOverviewData)
 
     async def keyword_suggestions(
         self,
@@ -4545,7 +4546,7 @@ class AsyncSeoNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "seo.keyword_suggestions", dict(input), options
         )
-        return RunResult[SeoKeywordSuggestionsData].model_validate(raw)
+        return parse_run_result(raw, SeoKeywordSuggestionsData)
 
     async def llm_mentions(
         self,
@@ -4566,7 +4567,7 @@ class AsyncSeoNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "seo.llm_mentions", dict(input), options
         )
-        return RunResult[SeoLlmMentionsData].model_validate(raw)
+        return parse_run_result(raw, SeoLlmMentionsData)
 
     async def llm_top_brands(
         self,
@@ -4586,7 +4587,7 @@ class AsyncSeoNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "seo.llm_top_brands", dict(input), options
         )
-        return RunResult[SeoLlmTopBrandsData].model_validate(raw)
+        return parse_run_result(raw, SeoLlmTopBrandsData)
 
     async def llm_top_domains(
         self,
@@ -4607,7 +4608,7 @@ class AsyncSeoNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "seo.llm_top_domains", dict(input), options
         )
-        return RunResult[SeoLlmTopDomainsData].model_validate(raw)
+        return parse_run_result(raw, SeoLlmTopDomainsData)
 
     async def llm_top_pages(
         self,
@@ -4628,7 +4629,7 @@ class AsyncSeoNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "seo.llm_top_pages", dict(input), options
         )
-        return RunResult[SeoLlmTopPagesData].model_validate(raw)
+        return parse_run_result(raw, SeoLlmTopPagesData)
 
     async def local_pack(
         self,
@@ -4650,7 +4651,7 @@ class AsyncSeoNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "seo.local_pack", dict(input), options
         )
-        return RunResult[SeoLocalPackData].model_validate(raw)
+        return parse_run_result(raw, SeoLocalPackData)
 
     async def ranked_keywords(
         self,
@@ -4670,7 +4671,7 @@ class AsyncSeoNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "seo.ranked_keywords", dict(input), options
         )
-        return RunResult[SeoRankedKeywordsData].model_validate(raw)
+        return parse_run_result(raw, SeoRankedKeywordsData)
 
     async def referring_domains(
         self,
@@ -4689,7 +4690,7 @@ class AsyncSeoNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "seo.referring_domains", dict(input), options
         )
-        return RunResult[SeoReferringDomainsData].model_validate(raw)
+        return parse_run_result(raw, SeoReferringDomainsData)
 
     async def related_keywords(
         self,
@@ -4708,7 +4709,7 @@ class AsyncSeoNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "seo.related_keywords", dict(input), options
         )
-        return RunResult[SeoRelatedKeywordsData].model_validate(raw)
+        return parse_run_result(raw, SeoRelatedKeywordsData)
 
     async def search_intent(
         self,
@@ -4726,7 +4727,7 @@ class AsyncSeoNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "seo.search_intent", dict(input), options
         )
-        return RunResult[SeoSearchIntentData].model_validate(raw)
+        return parse_run_result(raw, SeoSearchIntentData)
 
     async def search_volume(
         self,
@@ -4745,7 +4746,7 @@ class AsyncSeoNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "seo.search_volume", dict(input), options
         )
-        return RunResult[SeoSearchVolumeData].model_validate(raw)
+        return parse_run_result(raw, SeoSearchVolumeData)
 
     async def top_pages(
         self,
@@ -4765,4 +4766,4 @@ class AsyncSeoNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "seo.top_pages", dict(input), options
         )
-        return RunResult[SeoTopPagesData].model_validate(raw)
+        return parse_run_result(raw, SeoTopPagesData)

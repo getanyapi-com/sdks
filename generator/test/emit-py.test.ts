@@ -112,19 +112,71 @@ describe("docstring prices", () => {
 });
 
 describe("Literal emission", () => {
-  it("string enums become Literal[...] in inputs", () => {
+  it("string enums stay closed Literal[...] in inputs and open Literal[...] | str in outputs", () => {
     const files = emitDeterministic(
       ir([
         sku({
           slug: "amazon.reviews",
           inputTypeName: "AmazonReviewsInput",
+          outputTypeName: "AmazonReviewsData",
           input: obj({ sort: str({ enum: ["helpful", "recent"] }) }, ["sort"]),
+          output: {
+            envelope: "found-data",
+            data: obj(
+              {
+                status: str({ enum: ["verified", "unverified"] }),
+                optionalStatus: str({ enum: ["open", "closed"] }),
+              },
+              ["status"],
+            ),
+          },
         }),
       ]),
     );
-    expect(files["platforms/amazon.py"]).toContain(
-      'Literal["helpful", "recent"]',
+    const f = files["platforms/amazon.py"]!;
+    expect(f).toContain('sort: Required[Literal["helpful", "recent"]]');
+    expect(f).toContain('status: Literal["verified", "unverified"] | str');
+    expect(f).toContain(
+      'optional_status: Literal["open", "closed"] | str | None',
     );
+  });
+
+  it("paginated scalar arrays emit scalar item type and item_model=None", () => {
+    const files = emitDeterministic(
+      ir([
+        sku({
+          slug: "twitter.follower_ids",
+          pyNamespace: "twitter",
+          pyMethod: "follower_ids",
+          pyIterMethod: "iter_follower_ids",
+          operationId: "twitter_follower_ids",
+          inputTypeName: "TwitterFollowerIdsInput",
+          outputTypeName: "TwitterFollowerIdsData",
+          input: obj({ username: str(), cursor: str() }, ["username"]),
+          output: {
+            envelope: "found-data",
+            data: obj(
+              {
+                ids: arr(str()),
+                nextCursor: str({ nullable: true }),
+              },
+              ["ids"],
+            ),
+          },
+          pagination: {
+            paginated: true,
+            itemsField: "ids",
+            cursorInputField: "cursor",
+            nextCursorField: "nextCursor",
+          },
+        }),
+      ]),
+    );
+    const f = files["platforms/twitter.py"]!;
+    expect(f).toContain("Paginator[str, TwitterFollowerIdsData]");
+    expect(f).toContain("item_model=None,");
+    expect(f).toContain("from .._hydrate import parse_run_result");
+    expect(f).toContain("return parse_run_result(raw, TwitterFollowerIdsData)");
   });
 });
 

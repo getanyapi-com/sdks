@@ -8,6 +8,7 @@ from typing import Literal, TYPE_CHECKING
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import NotRequired, Required, TypedDict, Unpack
 
+from .._hydrate import parse_run_result
 from ..types import RequestOptions, RunResult
 from .._pagination import (
     AsyncPaginator,
@@ -475,7 +476,7 @@ class WeiboNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "weibo.hot_search", dict(input), options
         )
-        return RunResult[WeiboHotSearchData].model_validate(raw)
+        return parse_run_result(raw, WeiboHotSearchData)
 
     def post(
         self, *, options: RequestOptions | None = None, **input: Unpack[WeiboPostInput]
@@ -490,7 +491,7 @@ class WeiboNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "weibo.post", dict(input), options
         )
-        return RunResult[WeiboPostData].model_validate(raw)
+        return parse_run_result(raw, WeiboPostData)
 
     def post_comments(
         self,
@@ -508,7 +509,7 @@ class WeiboNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "weibo.post_comments", dict(input), options
         )
-        return RunResult[WeiboPostCommentsData].model_validate(raw)
+        return parse_run_result(raw, WeiboPostCommentsData)
 
     def iter_post_comments(
         self,
@@ -550,7 +551,7 @@ class WeiboNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "weibo.profile", dict(input), options
         )
-        return RunResult[WeiboProfileData].model_validate(raw)
+        return parse_run_result(raw, WeiboProfileData)
 
     def search(
         self,
@@ -568,7 +569,7 @@ class WeiboNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "weibo.search", dict(input), options
         )
-        return RunResult[WeiboSearchData].model_validate(raw)
+        return parse_run_result(raw, WeiboSearchData)
 
     def user_posts(
         self,
@@ -587,7 +588,7 @@ class WeiboNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "weibo.user_posts", dict(input), options
         )
-        return RunResult[WeiboUserPostsData].model_validate(raw)
+        return parse_run_result(raw, WeiboUserPostsData)
 
     def iter_user_posts(
         self,
@@ -636,7 +637,7 @@ class AsyncWeiboNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "weibo.hot_search", dict(input), options
         )
-        return RunResult[WeiboHotSearchData].model_validate(raw)
+        return parse_run_result(raw, WeiboHotSearchData)
 
     async def post(
         self, *, options: RequestOptions | None = None, **input: Unpack[WeiboPostInput]
@@ -651,7 +652,7 @@ class AsyncWeiboNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "weibo.post", dict(input), options
         )
-        return RunResult[WeiboPostData].model_validate(raw)
+        return parse_run_result(raw, WeiboPostData)
 
     async def post_comments(
         self,
@@ -669,7 +670,7 @@ class AsyncWeiboNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "weibo.post_comments", dict(input), options
         )
-        return RunResult[WeiboPostCommentsData].model_validate(raw)
+        return parse_run_result(raw, WeiboPostCommentsData)
 
     def iter_post_comments(
         self,
@@ -711,7 +712,7 @@ class AsyncWeiboNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "weibo.profile", dict(input), options
         )
-        return RunResult[WeiboProfileData].model_validate(raw)
+        return parse_run_result(raw, WeiboProfileData)
 
     async def search(
         self,
@@ -729,7 +730,7 @@ class AsyncWeiboNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "weibo.search", dict(input), options
         )
-        return RunResult[WeiboSearchData].model_validate(raw)
+        return parse_run_result(raw, WeiboSearchData)
 
     async def user_posts(
         self,
@@ -748,7 +749,7 @@ class AsyncWeiboNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "weibo.user_posts", dict(input), options
         )
-        return RunResult[WeiboUserPostsData].model_validate(raw)
+        return parse_run_result(raw, WeiboUserPostsData)
 
     def iter_user_posts(
         self,

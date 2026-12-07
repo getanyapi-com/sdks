@@ -8,6 +8,7 @@ from typing import Any, Literal, TYPE_CHECKING
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import NotRequired, Required, TypedDict, Unpack
 
+from .._hydrate import parse_run_result
 from ..types import RequestOptions, RunResult
 from .._pagination import (
     AsyncPaginator,
@@ -2997,7 +2998,7 @@ class TiktokVideoAnalyticsData(BaseModel):
     id: str = Field(
         description="TikTok video ID. Populated whenever the provider has data for the entity."
     )
-    interval: Literal["hour", "day", "null"] | None = Field(
+    interval: Literal["hour", "day", "null"] | str | None = Field(
         description="Spacing of the timeline points: `hour` while the post is young, `day` after that. Null when TikTok publishes no timeline."
     )
     likes: int | None = Field(default=None, description="Lifetime number of likes.")
@@ -3275,7 +3276,7 @@ class TiktokVideoTranscriptFullData(BaseModel):
         default=None,
         description="Timed transcript segments in playback order, one per sentence, so a segment locates a specific line in the video rather than a whole speaker turn. Populated whenever the provider has data for the entity. Present whenever the upstream returns this record.",
     )
-    source: Literal["audio_asr", "no_audio", "transcript_unavailable"] = Field(
+    source: Literal["audio_asr", "no_audio", "transcript_unavailable"] | str = Field(
         description='How the text was produced. "audio_asr" means the words come from speech recognition over the video\'s audio, never from a caption track TikTok published - for TikTok\'s own captions, use tiktok.video_transcript. "transcript_unavailable" means recognition did not complete for this video, so the transcript is empty for that reason rather than because the video has no speech in it; the rest of the record is still what we resolved, and no audio time is charged. "no_audio" means there was nothing to listen to: the video has no audio track, or the post has no video. The transcript is empty because that is the answer, the rest of the record is still what we resolved, and only the request price is charged, with no audio time. Populated whenever the provider has data for the entity.'
     )
     thumbnail_url: str | None = Field(
@@ -3358,7 +3359,7 @@ class TiktokNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.ad_library_ad", dict(input), options
         )
-        return RunResult[TiktokAdLibraryAdData].model_validate(raw)
+        return parse_run_result(raw, TiktokAdLibraryAdData)
 
     def ad_library_search(
         self,
@@ -3377,7 +3378,7 @@ class TiktokNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.ad_library_search", dict(input), options
         )
-        return RunResult[TiktokAdLibrarySearchData].model_validate(raw)
+        return parse_run_result(raw, TiktokAdLibrarySearchData)
 
     def iter_ad_library_search(
         self,
@@ -3418,7 +3419,7 @@ class TiktokNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.ad_transparency_search", dict(input), options
         )
-        return RunResult[TiktokAdTransparencySearchData].model_validate(raw)
+        return parse_run_result(raw, TiktokAdTransparencySearchData)
 
     def iter_ad_transparency_search(
         self,
@@ -3460,7 +3461,7 @@ class TiktokNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.audience_demographics", dict(input), options
         )
-        return RunResult[TiktokAudienceDemographicsData].model_validate(raw)
+        return parse_run_result(raw, TiktokAudienceDemographicsData)
 
     def comment_replies(
         self,
@@ -3479,7 +3480,7 @@ class TiktokNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.comment_replies", dict(input), options
         )
-        return RunResult[TiktokCommentRepliesData].model_validate(raw)
+        return parse_run_result(raw, TiktokCommentRepliesData)
 
     def iter_comment_replies(
         self,
@@ -3521,7 +3522,7 @@ class TiktokNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.followers", dict(input), options
         )
-        return RunResult[TiktokFollowersData].model_validate(raw)
+        return parse_run_result(raw, TiktokFollowersData)
 
     def iter_followers(
         self,
@@ -3563,7 +3564,7 @@ class TiktokNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.following", dict(input), options
         )
-        return RunResult[TiktokFollowingData].model_validate(raw)
+        return parse_run_result(raw, TiktokFollowingData)
 
     def iter_following(
         self,
@@ -3605,7 +3606,7 @@ class TiktokNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.hashtag_videos", dict(input), options
         )
-        return RunResult[TiktokHashtagVideosData].model_validate(raw)
+        return parse_run_result(raw, TiktokHashtagVideosData)
 
     def iter_hashtag_videos(
         self,
@@ -3644,7 +3645,7 @@ class TiktokNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.live", dict(input), options
         )
-        return RunResult[TiktokLiveData].model_validate(raw)
+        return parse_run_result(raw, TiktokLiveData)
 
     def photos(
         self,
@@ -3665,7 +3666,7 @@ class TiktokNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.photos", dict(input), options
         )
-        return RunResult[TiktokPhotosData].model_validate(raw)
+        return parse_run_result(raw, TiktokPhotosData)
 
     def playlist_videos(
         self,
@@ -3684,7 +3685,7 @@ class TiktokNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.playlist_videos", dict(input), options
         )
-        return RunResult[TiktokPlaylistVideosData].model_validate(raw)
+        return parse_run_result(raw, TiktokPlaylistVideosData)
 
     def iter_playlist_videos(
         self,
@@ -3726,7 +3727,7 @@ class TiktokNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.profile", dict(input), options
         )
-        return RunResult[TiktokProfileData].model_validate(raw)
+        return parse_run_result(raw, TiktokProfileData)
 
     def profile_contact(
         self,
@@ -3747,7 +3748,7 @@ class TiktokNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.profile_contact", dict(input), options
         )
-        return RunResult[TiktokProfileContactData].model_validate(raw)
+        return parse_run_result(raw, TiktokProfileContactData)
 
     def profile_playlists(
         self,
@@ -3766,7 +3767,7 @@ class TiktokNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.profile_playlists", dict(input), options
         )
-        return RunResult[TiktokProfilePlaylistsData].model_validate(raw)
+        return parse_run_result(raw, TiktokProfilePlaylistsData)
 
     def iter_profile_playlists(
         self,
@@ -3807,7 +3808,7 @@ class TiktokNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.profile_region", dict(input), options
         )
-        return RunResult[TiktokProfileRegionData].model_validate(raw)
+        return parse_run_result(raw, TiktokProfileRegionData)
 
     def profile_reposts(
         self,
@@ -3826,7 +3827,7 @@ class TiktokNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.profile_reposts", dict(input), options
         )
-        return RunResult[TiktokProfileRepostsData].model_validate(raw)
+        return parse_run_result(raw, TiktokProfileRepostsData)
 
     def iter_profile_reposts(
         self,
@@ -3868,7 +3869,7 @@ class TiktokNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.profile_videos", dict(input), options
         )
-        return RunResult[TiktokProfileVideosData].model_validate(raw)
+        return parse_run_result(raw, TiktokProfileVideosData)
 
     def iter_profile_videos(
         self,
@@ -3910,7 +3911,7 @@ class TiktokNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.search_hashtag", dict(input), options
         )
-        return RunResult[TiktokSearchHashtagData].model_validate(raw)
+        return parse_run_result(raw, TiktokSearchHashtagData)
 
     def iter_search_hashtag(
         self,
@@ -3952,7 +3953,7 @@ class TiktokNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.search_keyword", dict(input), options
         )
-        return RunResult[TiktokSearchKeywordData].model_validate(raw)
+        return parse_run_result(raw, TiktokSearchKeywordData)
 
     def iter_search_keyword(
         self,
@@ -3995,7 +3996,7 @@ class TiktokNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.search_photos", dict(input), options
         )
-        return RunResult[TiktokSearchPhotosData].model_validate(raw)
+        return parse_run_result(raw, TiktokSearchPhotosData)
 
     def iter_search_photos(
         self,
@@ -4037,7 +4038,7 @@ class TiktokNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.search_suggestions", dict(input), options
         )
-        return RunResult[TiktokSearchSuggestionsData].model_validate(raw)
+        return parse_run_result(raw, TiktokSearchSuggestionsData)
 
     def search_top(
         self,
@@ -4056,7 +4057,7 @@ class TiktokNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.search_top", dict(input), options
         )
-        return RunResult[TiktokSearchTopData].model_validate(raw)
+        return parse_run_result(raw, TiktokSearchTopData)
 
     def iter_search_top(
         self,
@@ -4098,7 +4099,7 @@ class TiktokNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.search_users", dict(input), options
         )
-        return RunResult[TiktokSearchUsersData].model_validate(raw)
+        return parse_run_result(raw, TiktokSearchUsersData)
 
     def iter_search_users(
         self,
@@ -4137,7 +4138,7 @@ class TiktokNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.song", dict(input), options
         )
-        return RunResult[TiktokSongData].model_validate(raw)
+        return parse_run_result(raw, TiktokSongData)
 
     def song_videos(
         self,
@@ -4156,7 +4157,7 @@ class TiktokNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.song_videos", dict(input), options
         )
-        return RunResult[TiktokSongVideosData].model_validate(raw)
+        return parse_run_result(raw, TiktokSongVideosData)
 
     def iter_song_videos(
         self,
@@ -4198,7 +4199,7 @@ class TiktokNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.top_ads_search", dict(input), options
         )
-        return RunResult[TiktokTopAdsSearchData].model_validate(raw)
+        return parse_run_result(raw, TiktokTopAdsSearchData)
 
     def trending_feed(
         self,
@@ -4218,7 +4219,7 @@ class TiktokNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.trending_feed", dict(input), options
         )
-        return RunResult[TiktokTrendingFeedData].model_validate(raw)
+        return parse_run_result(raw, TiktokTrendingFeedData)
 
     def trending_hashtags(
         self,
@@ -4241,7 +4242,7 @@ class TiktokNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.trending_hashtags", dict(input), options
         )
-        return RunResult[TiktokTrendingHashtagsData].model_validate(raw)
+        return parse_run_result(raw, TiktokTrendingHashtagsData)
 
     def user_stories(
         self,
@@ -4261,7 +4262,7 @@ class TiktokNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.user_stories", dict(input), options
         )
-        return RunResult[TiktokUserStoriesData].model_validate(raw)
+        return parse_run_result(raw, TiktokUserStoriesData)
 
     def video(
         self,
@@ -4280,7 +4281,7 @@ class TiktokNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.video", dict(input), options
         )
-        return RunResult[TiktokVideoData].model_validate(raw)
+        return parse_run_result(raw, TiktokVideoData)
 
     def video_analytics(
         self,
@@ -4303,7 +4304,7 @@ class TiktokNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.video_analytics", dict(input), options
         )
-        return RunResult[TiktokVideoAnalyticsData].model_validate(raw)
+        return parse_run_result(raw, TiktokVideoAnalyticsData)
 
     def video_comments(
         self,
@@ -4322,7 +4323,7 @@ class TiktokNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.video_comments", dict(input), options
         )
-        return RunResult[TiktokVideoCommentsData].model_validate(raw)
+        return parse_run_result(raw, TiktokVideoCommentsData)
 
     def iter_video_comments(
         self,
@@ -4369,7 +4370,7 @@ class TiktokNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.video_download", dict(input), options
         )
-        return RunResult[TiktokVideoDownloadData].model_validate(raw)
+        return parse_run_result(raw, TiktokVideoDownloadData)
 
     def video_transcript(
         self,
@@ -4393,7 +4394,7 @@ class TiktokNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.video_transcript", dict(input), options
         )
-        return RunResult[TiktokVideoTranscriptData].model_validate(raw)
+        return parse_run_result(raw, TiktokVideoTranscriptData)
 
     def video_transcript_full(
         self,
@@ -4422,7 +4423,7 @@ class TiktokNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.video_transcript_full", dict(input), options
         )
-        return RunResult[TiktokVideoTranscriptFullData].model_validate(raw)
+        return parse_run_result(raw, TiktokVideoTranscriptFullData)
 
 
 class AsyncTiktokNamespace:
@@ -4448,7 +4449,7 @@ class AsyncTiktokNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.ad_library_ad", dict(input), options
         )
-        return RunResult[TiktokAdLibraryAdData].model_validate(raw)
+        return parse_run_result(raw, TiktokAdLibraryAdData)
 
     async def ad_library_search(
         self,
@@ -4467,7 +4468,7 @@ class AsyncTiktokNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.ad_library_search", dict(input), options
         )
-        return RunResult[TiktokAdLibrarySearchData].model_validate(raw)
+        return parse_run_result(raw, TiktokAdLibrarySearchData)
 
     def iter_ad_library_search(
         self,
@@ -4508,7 +4509,7 @@ class AsyncTiktokNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.ad_transparency_search", dict(input), options
         )
-        return RunResult[TiktokAdTransparencySearchData].model_validate(raw)
+        return parse_run_result(raw, TiktokAdTransparencySearchData)
 
     def iter_ad_transparency_search(
         self,
@@ -4550,7 +4551,7 @@ class AsyncTiktokNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.audience_demographics", dict(input), options
         )
-        return RunResult[TiktokAudienceDemographicsData].model_validate(raw)
+        return parse_run_result(raw, TiktokAudienceDemographicsData)
 
     async def comment_replies(
         self,
@@ -4569,7 +4570,7 @@ class AsyncTiktokNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.comment_replies", dict(input), options
         )
-        return RunResult[TiktokCommentRepliesData].model_validate(raw)
+        return parse_run_result(raw, TiktokCommentRepliesData)
 
     def iter_comment_replies(
         self,
@@ -4611,7 +4612,7 @@ class AsyncTiktokNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.followers", dict(input), options
         )
-        return RunResult[TiktokFollowersData].model_validate(raw)
+        return parse_run_result(raw, TiktokFollowersData)
 
     def iter_followers(
         self,
@@ -4653,7 +4654,7 @@ class AsyncTiktokNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.following", dict(input), options
         )
-        return RunResult[TiktokFollowingData].model_validate(raw)
+        return parse_run_result(raw, TiktokFollowingData)
 
     def iter_following(
         self,
@@ -4695,7 +4696,7 @@ class AsyncTiktokNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.hashtag_videos", dict(input), options
         )
-        return RunResult[TiktokHashtagVideosData].model_validate(raw)
+        return parse_run_result(raw, TiktokHashtagVideosData)
 
     def iter_hashtag_videos(
         self,
@@ -4734,7 +4735,7 @@ class AsyncTiktokNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.live", dict(input), options
         )
-        return RunResult[TiktokLiveData].model_validate(raw)
+        return parse_run_result(raw, TiktokLiveData)
 
     async def photos(
         self,
@@ -4755,7 +4756,7 @@ class AsyncTiktokNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.photos", dict(input), options
         )
-        return RunResult[TiktokPhotosData].model_validate(raw)
+        return parse_run_result(raw, TiktokPhotosData)
 
     async def playlist_videos(
         self,
@@ -4774,7 +4775,7 @@ class AsyncTiktokNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.playlist_videos", dict(input), options
         )
-        return RunResult[TiktokPlaylistVideosData].model_validate(raw)
+        return parse_run_result(raw, TiktokPlaylistVideosData)
 
     def iter_playlist_videos(
         self,
@@ -4816,7 +4817,7 @@ class AsyncTiktokNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.profile", dict(input), options
         )
-        return RunResult[TiktokProfileData].model_validate(raw)
+        return parse_run_result(raw, TiktokProfileData)
 
     async def profile_contact(
         self,
@@ -4837,7 +4838,7 @@ class AsyncTiktokNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.profile_contact", dict(input), options
         )
-        return RunResult[TiktokProfileContactData].model_validate(raw)
+        return parse_run_result(raw, TiktokProfileContactData)
 
     async def profile_playlists(
         self,
@@ -4856,7 +4857,7 @@ class AsyncTiktokNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.profile_playlists", dict(input), options
         )
-        return RunResult[TiktokProfilePlaylistsData].model_validate(raw)
+        return parse_run_result(raw, TiktokProfilePlaylistsData)
 
     def iter_profile_playlists(
         self,
@@ -4897,7 +4898,7 @@ class AsyncTiktokNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.profile_region", dict(input), options
         )
-        return RunResult[TiktokProfileRegionData].model_validate(raw)
+        return parse_run_result(raw, TiktokProfileRegionData)
 
     async def profile_reposts(
         self,
@@ -4916,7 +4917,7 @@ class AsyncTiktokNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.profile_reposts", dict(input), options
         )
-        return RunResult[TiktokProfileRepostsData].model_validate(raw)
+        return parse_run_result(raw, TiktokProfileRepostsData)
 
     def iter_profile_reposts(
         self,
@@ -4958,7 +4959,7 @@ class AsyncTiktokNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.profile_videos", dict(input), options
         )
-        return RunResult[TiktokProfileVideosData].model_validate(raw)
+        return parse_run_result(raw, TiktokProfileVideosData)
 
     def iter_profile_videos(
         self,
@@ -5000,7 +5001,7 @@ class AsyncTiktokNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.search_hashtag", dict(input), options
         )
-        return RunResult[TiktokSearchHashtagData].model_validate(raw)
+        return parse_run_result(raw, TiktokSearchHashtagData)
 
     def iter_search_hashtag(
         self,
@@ -5042,7 +5043,7 @@ class AsyncTiktokNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.search_keyword", dict(input), options
         )
-        return RunResult[TiktokSearchKeywordData].model_validate(raw)
+        return parse_run_result(raw, TiktokSearchKeywordData)
 
     def iter_search_keyword(
         self,
@@ -5085,7 +5086,7 @@ class AsyncTiktokNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.search_photos", dict(input), options
         )
-        return RunResult[TiktokSearchPhotosData].model_validate(raw)
+        return parse_run_result(raw, TiktokSearchPhotosData)
 
     def iter_search_photos(
         self,
@@ -5127,7 +5128,7 @@ class AsyncTiktokNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.search_suggestions", dict(input), options
         )
-        return RunResult[TiktokSearchSuggestionsData].model_validate(raw)
+        return parse_run_result(raw, TiktokSearchSuggestionsData)
 
     async def search_top(
         self,
@@ -5146,7 +5147,7 @@ class AsyncTiktokNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.search_top", dict(input), options
         )
-        return RunResult[TiktokSearchTopData].model_validate(raw)
+        return parse_run_result(raw, TiktokSearchTopData)
 
     def iter_search_top(
         self,
@@ -5188,7 +5189,7 @@ class AsyncTiktokNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.search_users", dict(input), options
         )
-        return RunResult[TiktokSearchUsersData].model_validate(raw)
+        return parse_run_result(raw, TiktokSearchUsersData)
 
     def iter_search_users(
         self,
@@ -5227,7 +5228,7 @@ class AsyncTiktokNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.song", dict(input), options
         )
-        return RunResult[TiktokSongData].model_validate(raw)
+        return parse_run_result(raw, TiktokSongData)
 
     async def song_videos(
         self,
@@ -5246,7 +5247,7 @@ class AsyncTiktokNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.song_videos", dict(input), options
         )
-        return RunResult[TiktokSongVideosData].model_validate(raw)
+        return parse_run_result(raw, TiktokSongVideosData)
 
     def iter_song_videos(
         self,
@@ -5288,7 +5289,7 @@ class AsyncTiktokNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.top_ads_search", dict(input), options
         )
-        return RunResult[TiktokTopAdsSearchData].model_validate(raw)
+        return parse_run_result(raw, TiktokTopAdsSearchData)
 
     async def trending_feed(
         self,
@@ -5308,7 +5309,7 @@ class AsyncTiktokNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.trending_feed", dict(input), options
         )
-        return RunResult[TiktokTrendingFeedData].model_validate(raw)
+        return parse_run_result(raw, TiktokTrendingFeedData)
 
     async def trending_hashtags(
         self,
@@ -5331,7 +5332,7 @@ class AsyncTiktokNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.trending_hashtags", dict(input), options
         )
-        return RunResult[TiktokTrendingHashtagsData].model_validate(raw)
+        return parse_run_result(raw, TiktokTrendingHashtagsData)
 
     async def user_stories(
         self,
@@ -5351,7 +5352,7 @@ class AsyncTiktokNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.user_stories", dict(input), options
         )
-        return RunResult[TiktokUserStoriesData].model_validate(raw)
+        return parse_run_result(raw, TiktokUserStoriesData)
 
     async def video(
         self,
@@ -5370,7 +5371,7 @@ class AsyncTiktokNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.video", dict(input), options
         )
-        return RunResult[TiktokVideoData].model_validate(raw)
+        return parse_run_result(raw, TiktokVideoData)
 
     async def video_analytics(
         self,
@@ -5393,7 +5394,7 @@ class AsyncTiktokNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.video_analytics", dict(input), options
         )
-        return RunResult[TiktokVideoAnalyticsData].model_validate(raw)
+        return parse_run_result(raw, TiktokVideoAnalyticsData)
 
     async def video_comments(
         self,
@@ -5412,7 +5413,7 @@ class AsyncTiktokNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.video_comments", dict(input), options
         )
-        return RunResult[TiktokVideoCommentsData].model_validate(raw)
+        return parse_run_result(raw, TiktokVideoCommentsData)
 
     def iter_video_comments(
         self,
@@ -5459,7 +5460,7 @@ class AsyncTiktokNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.video_download", dict(input), options
         )
-        return RunResult[TiktokVideoDownloadData].model_validate(raw)
+        return parse_run_result(raw, TiktokVideoDownloadData)
 
     async def video_transcript(
         self,
@@ -5483,7 +5484,7 @@ class AsyncTiktokNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.video_transcript", dict(input), options
         )
-        return RunResult[TiktokVideoTranscriptData].model_validate(raw)
+        return parse_run_result(raw, TiktokVideoTranscriptData)
 
     async def video_transcript_full(
         self,
@@ -5512,4 +5513,4 @@ class AsyncTiktokNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.video_transcript_full", dict(input), options
         )
-        return RunResult[TiktokVideoTranscriptFullData].model_validate(raw)
+        return parse_run_result(raw, TiktokVideoTranscriptFullData)

@@ -488,7 +488,7 @@ export interface YoutubeChannelShortsShort {
    * Explicit normalized provenance that this item came from a dedicated Shorts feed.
    * One of: short.
    */
-  contentType: "short";
+  contentType: "short" | (string & {});
   /**
    * UTC epoch timestamp in seconds when supplied by the upstream response.
    */

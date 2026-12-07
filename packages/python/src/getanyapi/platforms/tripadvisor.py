@@ -8,6 +8,7 @@ from typing import Literal, TYPE_CHECKING
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import NotRequired, Required, TypedDict, Unpack
 
+from .._hydrate import parse_run_result
 from ..types import RequestOptions, RunResult
 from .._pagination import (
     AsyncPaginator,
@@ -290,7 +291,7 @@ class TripadvisorNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "tripadvisor.reviews", dict(input), options
         )
-        return RunResult[TripadvisorReviewsData].model_validate(raw)
+        return parse_run_result(raw, TripadvisorReviewsData)
 
     def iter_reviews(
         self,
@@ -333,7 +334,7 @@ class TripadvisorNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "tripadvisor.search", dict(input), options
         )
-        return RunResult[TripadvisorSearchData].model_validate(raw)
+        return parse_run_result(raw, TripadvisorSearchData)
 
 
 class AsyncTripadvisorNamespace:
@@ -360,7 +361,7 @@ class AsyncTripadvisorNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "tripadvisor.reviews", dict(input), options
         )
-        return RunResult[TripadvisorReviewsData].model_validate(raw)
+        return parse_run_result(raw, TripadvisorReviewsData)
 
     def iter_reviews(
         self,
@@ -403,4 +404,4 @@ class AsyncTripadvisorNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "tripadvisor.search", dict(input), options
         )
-        return RunResult[TripadvisorSearchData].model_validate(raw)
+        return parse_run_result(raw, TripadvisorSearchData)
