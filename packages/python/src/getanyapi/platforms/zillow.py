@@ -8,6 +8,7 @@ from typing import Literal, TYPE_CHECKING
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import NotRequired, Required, TypedDict, Unpack
 
+from .._hydrate import parse_run_result
 from ..types import RequestOptions, RunResult
 
 if TYPE_CHECKING:
@@ -431,7 +432,7 @@ class ZillowNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "zillow.agent", dict(input), options
         )
-        return RunResult[ZillowAgentData].model_validate(raw)
+        return parse_run_result(raw, ZillowAgentData)
 
     def property(
         self,
@@ -450,7 +451,7 @@ class ZillowNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "zillow.property", dict(input), options
         )
-        return RunResult[ZillowPropertyData].model_validate(raw)
+        return parse_run_result(raw, ZillowPropertyData)
 
     def search(
         self,
@@ -472,7 +473,7 @@ class ZillowNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "zillow.search", dict(input), options
         )
-        return RunResult[ZillowSearchData].model_validate(raw)
+        return parse_run_result(raw, ZillowSearchData)
 
 
 class AsyncZillowNamespace:
@@ -498,7 +499,7 @@ class AsyncZillowNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "zillow.agent", dict(input), options
         )
-        return RunResult[ZillowAgentData].model_validate(raw)
+        return parse_run_result(raw, ZillowAgentData)
 
     async def property(
         self,
@@ -517,7 +518,7 @@ class AsyncZillowNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "zillow.property", dict(input), options
         )
-        return RunResult[ZillowPropertyData].model_validate(raw)
+        return parse_run_result(raw, ZillowPropertyData)
 
     async def search(
         self,
@@ -539,4 +540,4 @@ class AsyncZillowNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "zillow.search", dict(input), options
         )
-        return RunResult[ZillowSearchData].model_validate(raw)
+        return parse_run_result(raw, ZillowSearchData)

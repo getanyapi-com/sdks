@@ -8,6 +8,7 @@ from typing import Literal, TYPE_CHECKING
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import NotRequired, Required, TypedDict, Unpack
 
+from .._hydrate import parse_run_result
 from ..types import RequestOptions, RunResult
 
 if TYPE_CHECKING:
@@ -570,7 +571,7 @@ class AliexpressNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "aliexpress.product", dict(input), options
         )
-        return RunResult[AliexpressProductData].model_validate(raw)
+        return parse_run_result(raw, AliexpressProductData)
 
     def reviews(
         self,
@@ -591,7 +592,7 @@ class AliexpressNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "aliexpress.reviews", dict(input), options
         )
-        return RunResult[AliexpressReviewsData].model_validate(raw)
+        return parse_run_result(raw, AliexpressReviewsData)
 
     def search(
         self,
@@ -611,7 +612,7 @@ class AliexpressNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "aliexpress.search", dict(input), options
         )
-        return RunResult[AliexpressSearchData].model_validate(raw)
+        return parse_run_result(raw, AliexpressSearchData)
 
 
 class AsyncAliexpressNamespace:
@@ -638,7 +639,7 @@ class AsyncAliexpressNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "aliexpress.product", dict(input), options
         )
-        return RunResult[AliexpressProductData].model_validate(raw)
+        return parse_run_result(raw, AliexpressProductData)
 
     async def reviews(
         self,
@@ -659,7 +660,7 @@ class AsyncAliexpressNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "aliexpress.reviews", dict(input), options
         )
-        return RunResult[AliexpressReviewsData].model_validate(raw)
+        return parse_run_result(raw, AliexpressReviewsData)
 
     async def search(
         self,
@@ -679,4 +680,4 @@ class AsyncAliexpressNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "aliexpress.search", dict(input), options
         )
-        return RunResult[AliexpressSearchData].model_validate(raw)
+        return parse_run_result(raw, AliexpressSearchData)

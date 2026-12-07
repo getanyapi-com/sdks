@@ -8,6 +8,7 @@ from typing import Literal, TYPE_CHECKING
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import NotRequired, Required, TypedDict, Unpack
 
+from .._hydrate import parse_run_result
 from ..types import RequestOptions, RunResult
 
 if TYPE_CHECKING:
@@ -540,7 +541,7 @@ class PlaystoreNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "playstore.app", dict(input), options
         )
-        return RunResult[PlaystoreAppData].model_validate(raw)
+        return parse_run_result(raw, PlaystoreAppData)
 
     def reviews(
         self,
@@ -559,7 +560,7 @@ class PlaystoreNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "playstore.reviews", dict(input), options
         )
-        return RunResult[PlaystoreReviewsData].model_validate(raw)
+        return parse_run_result(raw, PlaystoreReviewsData)
 
     def search(
         self,
@@ -579,7 +580,7 @@ class PlaystoreNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "playstore.search", dict(input), options
         )
-        return RunResult[PlaystoreSearchData].model_validate(raw)
+        return parse_run_result(raw, PlaystoreSearchData)
 
 
 class AsyncPlaystoreNamespace:
@@ -606,7 +607,7 @@ class AsyncPlaystoreNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "playstore.app", dict(input), options
         )
-        return RunResult[PlaystoreAppData].model_validate(raw)
+        return parse_run_result(raw, PlaystoreAppData)
 
     async def reviews(
         self,
@@ -625,7 +626,7 @@ class AsyncPlaystoreNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "playstore.reviews", dict(input), options
         )
-        return RunResult[PlaystoreReviewsData].model_validate(raw)
+        return parse_run_result(raw, PlaystoreReviewsData)
 
     async def search(
         self,
@@ -645,4 +646,4 @@ class AsyncPlaystoreNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "playstore.search", dict(input), options
         )
-        return RunResult[PlaystoreSearchData].model_validate(raw)
+        return parse_run_result(raw, PlaystoreSearchData)

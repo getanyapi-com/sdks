@@ -8,6 +8,7 @@ from typing import Literal, TYPE_CHECKING
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import NotRequired, Required, TypedDict, Unpack
 
+from .._hydrate import parse_run_result
 from ..types import RequestOptions, RunResult
 
 if TYPE_CHECKING:
@@ -493,7 +494,7 @@ class VrboNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "vrbo.listing", dict(input), options
         )
-        return RunResult[VrboListingData].model_validate(raw)
+        return parse_run_result(raw, VrboListingData)
 
     def search(
         self, *, options: RequestOptions | None = None, **input: Unpack[VrboSearchInput]
@@ -513,7 +514,7 @@ class VrboNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "vrbo.search", dict(input), options
         )
-        return RunResult[VrboSearchData].model_validate(raw)
+        return parse_run_result(raw, VrboSearchData)
 
 
 class AsyncVrboNamespace:
@@ -544,7 +545,7 @@ class AsyncVrboNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "vrbo.listing", dict(input), options
         )
-        return RunResult[VrboListingData].model_validate(raw)
+        return parse_run_result(raw, VrboListingData)
 
     async def search(
         self, *, options: RequestOptions | None = None, **input: Unpack[VrboSearchInput]
@@ -564,4 +565,4 @@ class AsyncVrboNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "vrbo.search", dict(input), options
         )
-        return RunResult[VrboSearchData].model_validate(raw)
+        return parse_run_result(raw, VrboSearchData)

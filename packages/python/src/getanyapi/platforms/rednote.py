@@ -8,6 +8,7 @@ from typing import Literal, TYPE_CHECKING
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import NotRequired, Required, TypedDict, Unpack
 
+from .._hydrate import parse_run_result
 from ..types import RequestOptions, RunResult
 from .._pagination import (
     AsyncPaginator,
@@ -574,7 +575,7 @@ class RednoteNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "rednote.note", dict(input), options
         )
-        return RunResult[RednoteNoteData].model_validate(raw)
+        return parse_run_result(raw, RednoteNoteData)
 
     def note_comments(
         self,
@@ -593,7 +594,7 @@ class RednoteNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "rednote.note_comments", dict(input), options
         )
-        return RunResult[RednoteNoteCommentsData].model_validate(raw)
+        return parse_run_result(raw, RednoteNoteCommentsData)
 
     def iter_note_comments(
         self,
@@ -635,7 +636,7 @@ class RednoteNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "rednote.profile", dict(input), options
         )
-        return RunResult[RednoteProfileData].model_validate(raw)
+        return parse_run_result(raw, RednoteProfileData)
 
     def search(
         self,
@@ -654,7 +655,7 @@ class RednoteNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "rednote.search", dict(input), options
         )
-        return RunResult[RednoteSearchData].model_validate(raw)
+        return parse_run_result(raw, RednoteSearchData)
 
     def iter_search(
         self,
@@ -696,7 +697,7 @@ class RednoteNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "rednote.search_users", dict(input), options
         )
-        return RunResult[RednoteSearchUsersData].model_validate(raw)
+        return parse_run_result(raw, RednoteSearchUsersData)
 
     def iter_search_users(
         self,
@@ -738,7 +739,7 @@ class RednoteNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "rednote.user_notes", dict(input), options
         )
-        return RunResult[RednoteUserNotesData].model_validate(raw)
+        return parse_run_result(raw, RednoteUserNotesData)
 
     def iter_user_notes(
         self,
@@ -787,7 +788,7 @@ class AsyncRednoteNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "rednote.note", dict(input), options
         )
-        return RunResult[RednoteNoteData].model_validate(raw)
+        return parse_run_result(raw, RednoteNoteData)
 
     async def note_comments(
         self,
@@ -806,7 +807,7 @@ class AsyncRednoteNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "rednote.note_comments", dict(input), options
         )
-        return RunResult[RednoteNoteCommentsData].model_validate(raw)
+        return parse_run_result(raw, RednoteNoteCommentsData)
 
     def iter_note_comments(
         self,
@@ -848,7 +849,7 @@ class AsyncRednoteNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "rednote.profile", dict(input), options
         )
-        return RunResult[RednoteProfileData].model_validate(raw)
+        return parse_run_result(raw, RednoteProfileData)
 
     async def search(
         self,
@@ -867,7 +868,7 @@ class AsyncRednoteNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "rednote.search", dict(input), options
         )
-        return RunResult[RednoteSearchData].model_validate(raw)
+        return parse_run_result(raw, RednoteSearchData)
 
     def iter_search(
         self,
@@ -909,7 +910,7 @@ class AsyncRednoteNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "rednote.search_users", dict(input), options
         )
-        return RunResult[RednoteSearchUsersData].model_validate(raw)
+        return parse_run_result(raw, RednoteSearchUsersData)
 
     def iter_search_users(
         self,
@@ -951,7 +952,7 @@ class AsyncRednoteNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "rednote.user_notes", dict(input), options
         )
-        return RunResult[RednoteUserNotesData].model_validate(raw)
+        return parse_run_result(raw, RednoteUserNotesData)
 
     def iter_user_notes(
         self,

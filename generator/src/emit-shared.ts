@@ -69,6 +69,16 @@ export function literalUnion(values: string[]): string {
 }
 
 /**
+ * An open TS literal union for OUTPUT enums: `"a" | "b" | (string & {})`. Preserves IDE
+ * autocomplete for known values while admitting any new string the gateway adds later
+ * (same pattern as `NotFoundReason` in core/types.ts).
+ */
+export function openLiteralUnion(values: string[]): string {
+  if (values.length === 0) return "string";
+  return `${literalUnion(values)} | (string & {})`;
+}
+
+/**
  * Whether a TS object key needs quoting. Bare identifiers ([A-Za-z_$][A-Za-z0-9_$]*) stay
  * unquoted; anything else (dots, hyphens, leading digit) is double-quoted. Slugs contain a
  * dot so they are always quoted; input property names in this catalog are bare identifiers.
@@ -142,11 +152,13 @@ export function claimTypeName(
   claims: TypeNameClaims,
   base: string,
   node: object,
+  variant?: string,
 ): { name: string; fresh: boolean } {
   // A doc description is a string; a property NAMED "description" is a node and is kept.
-  const shape = JSON.stringify({ ...node, nullable: undefined }, (k, v) =>
+  const baseShape = JSON.stringify({ ...node, nullable: undefined }, (k, v) =>
     k === "description" && typeof v === "string" ? undefined : v,
   );
+  const shape = variant ? `${variant}:${baseShape}` : baseShape;
   for (let n = 1; ; n++) {
     const name = n === 1 ? base : `${base}${n}`;
     const owner = claims.get(name);

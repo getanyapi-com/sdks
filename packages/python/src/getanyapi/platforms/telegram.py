@@ -8,6 +8,7 @@ from typing import Literal, TYPE_CHECKING
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import NotRequired, Required, TypedDict, Unpack
 
+from .._hydrate import parse_run_result
 from ..types import RequestOptions, RunResult
 from .._pagination import (
     AsyncPaginator,
@@ -395,7 +396,7 @@ class TelegramNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "telegram.channel", dict(input), options
         )
-        return RunResult[TelegramChannelData].model_validate(raw)
+        return parse_run_result(raw, TelegramChannelData)
 
     def channel_posts(
         self,
@@ -415,7 +416,7 @@ class TelegramNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "telegram.channel_posts", dict(input), options
         )
-        return RunResult[TelegramChannelPostsData].model_validate(raw)
+        return parse_run_result(raw, TelegramChannelPostsData)
 
     def iter_channel_posts(
         self,
@@ -457,7 +458,7 @@ class TelegramNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "telegram.post", dict(input), options
         )
-        return RunResult[TelegramPostData].model_validate(raw)
+        return parse_run_result(raw, TelegramPostData)
 
 
 class AsyncTelegramNamespace:
@@ -484,7 +485,7 @@ class AsyncTelegramNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "telegram.channel", dict(input), options
         )
-        return RunResult[TelegramChannelData].model_validate(raw)
+        return parse_run_result(raw, TelegramChannelData)
 
     async def channel_posts(
         self,
@@ -504,7 +505,7 @@ class AsyncTelegramNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "telegram.channel_posts", dict(input), options
         )
-        return RunResult[TelegramChannelPostsData].model_validate(raw)
+        return parse_run_result(raw, TelegramChannelPostsData)
 
     def iter_channel_posts(
         self,
@@ -546,4 +547,4 @@ class AsyncTelegramNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "telegram.post", dict(input), options
         )
-        return RunResult[TelegramPostData].model_validate(raw)
+        return parse_run_result(raw, TelegramPostData)

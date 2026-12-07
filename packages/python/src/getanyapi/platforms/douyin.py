@@ -8,6 +8,7 @@ from typing import Any, Literal, TYPE_CHECKING
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import NotRequired, Required, TypedDict, Unpack
 
+from .._hydrate import parse_run_result
 from ..types import RequestOptions, RunResult
 
 if TYPE_CHECKING:
@@ -946,7 +947,7 @@ class DouyinNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "douyin.audience_demographics", dict(input), options
         )
-        return RunResult[DouyinAudienceDemographicsData].model_validate(raw)
+        return parse_run_result(raw, DouyinAudienceDemographicsData)
 
     def comment_replies(
         self,
@@ -965,7 +966,7 @@ class DouyinNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "douyin.comment_replies", dict(input), options
         )
-        return RunResult[DouyinCommentRepliesData].model_validate(raw)
+        return parse_run_result(raw, DouyinCommentRepliesData)
 
     def hashtag_videos(
         self,
@@ -984,7 +985,7 @@ class DouyinNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "douyin.hashtag_videos", dict(input), options
         )
-        return RunResult[DouyinHashtagVideosData].model_validate(raw)
+        return parse_run_result(raw, DouyinHashtagVideosData)
 
     def profile(
         self,
@@ -1003,7 +1004,7 @@ class DouyinNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "douyin.profile", dict(input), options
         )
-        return RunResult[DouyinProfileData].model_validate(raw)
+        return parse_run_result(raw, DouyinProfileData)
 
     def search_users(
         self,
@@ -1022,7 +1023,7 @@ class DouyinNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "douyin.search_users", dict(input), options
         )
-        return RunResult[DouyinSearchUsersData].model_validate(raw)
+        return parse_run_result(raw, DouyinSearchUsersData)
 
     def search_videos(
         self,
@@ -1041,7 +1042,7 @@ class DouyinNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "douyin.search_videos", dict(input), options
         )
-        return RunResult[DouyinSearchVideosData].model_validate(raw)
+        return parse_run_result(raw, DouyinSearchVideosData)
 
     def trending_videos(
         self,
@@ -1060,7 +1061,7 @@ class DouyinNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "douyin.trending_videos", dict(input), options
         )
-        return RunResult[DouyinTrendingVideosData].model_validate(raw)
+        return parse_run_result(raw, DouyinTrendingVideosData)
 
     def user_posts(
         self,
@@ -1079,7 +1080,7 @@ class DouyinNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "douyin.user_posts", dict(input), options
         )
-        return RunResult[DouyinUserPostsData].model_validate(raw)
+        return parse_run_result(raw, DouyinUserPostsData)
 
     def video(
         self,
@@ -1098,7 +1099,7 @@ class DouyinNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "douyin.video", dict(input), options
         )
-        return RunResult[DouyinVideoData].model_validate(raw)
+        return parse_run_result(raw, DouyinVideoData)
 
     def video_comments(
         self,
@@ -1116,7 +1117,7 @@ class DouyinNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "douyin.video_comments", dict(input), options
         )
-        return RunResult[DouyinVideoCommentsData].model_validate(raw)
+        return parse_run_result(raw, DouyinVideoCommentsData)
 
 
 class AsyncDouyinNamespace:
@@ -1142,7 +1143,7 @@ class AsyncDouyinNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "douyin.audience_demographics", dict(input), options
         )
-        return RunResult[DouyinAudienceDemographicsData].model_validate(raw)
+        return parse_run_result(raw, DouyinAudienceDemographicsData)
 
     async def comment_replies(
         self,
@@ -1161,7 +1162,7 @@ class AsyncDouyinNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "douyin.comment_replies", dict(input), options
         )
-        return RunResult[DouyinCommentRepliesData].model_validate(raw)
+        return parse_run_result(raw, DouyinCommentRepliesData)
 
     async def hashtag_videos(
         self,
@@ -1180,7 +1181,7 @@ class AsyncDouyinNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "douyin.hashtag_videos", dict(input), options
         )
-        return RunResult[DouyinHashtagVideosData].model_validate(raw)
+        return parse_run_result(raw, DouyinHashtagVideosData)
 
     async def profile(
         self,
@@ -1199,7 +1200,7 @@ class AsyncDouyinNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "douyin.profile", dict(input), options
         )
-        return RunResult[DouyinProfileData].model_validate(raw)
+        return parse_run_result(raw, DouyinProfileData)
 
     async def search_users(
         self,
@@ -1218,7 +1219,7 @@ class AsyncDouyinNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "douyin.search_users", dict(input), options
         )
-        return RunResult[DouyinSearchUsersData].model_validate(raw)
+        return parse_run_result(raw, DouyinSearchUsersData)
 
     async def search_videos(
         self,
@@ -1237,7 +1238,7 @@ class AsyncDouyinNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "douyin.search_videos", dict(input), options
         )
-        return RunResult[DouyinSearchVideosData].model_validate(raw)
+        return parse_run_result(raw, DouyinSearchVideosData)
 
     async def trending_videos(
         self,
@@ -1256,7 +1257,7 @@ class AsyncDouyinNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "douyin.trending_videos", dict(input), options
         )
-        return RunResult[DouyinTrendingVideosData].model_validate(raw)
+        return parse_run_result(raw, DouyinTrendingVideosData)
 
     async def user_posts(
         self,
@@ -1275,7 +1276,7 @@ class AsyncDouyinNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "douyin.user_posts", dict(input), options
         )
-        return RunResult[DouyinUserPostsData].model_validate(raw)
+        return parse_run_result(raw, DouyinUserPostsData)
 
     async def video(
         self,
@@ -1294,7 +1295,7 @@ class AsyncDouyinNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "douyin.video", dict(input), options
         )
-        return RunResult[DouyinVideoData].model_validate(raw)
+        return parse_run_result(raw, DouyinVideoData)
 
     async def video_comments(
         self,
@@ -1312,4 +1313,4 @@ class AsyncDouyinNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "douyin.video_comments", dict(input), options
         )
-        return RunResult[DouyinVideoCommentsData].model_validate(raw)
+        return parse_run_result(raw, DouyinVideoCommentsData)

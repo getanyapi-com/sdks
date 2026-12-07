@@ -117,8 +117,8 @@ function emitPlatformModule(platform: string, skus: SkuEntry[]): string {
     // Emit the data model (root) plus any nested item models into ctx.models.
     emitDataModel(sku, ctx);
     outputRootModels.push(sku.outputTypeName);
-    syncMethods.push(emitMethod(sku, false));
-    asyncMethods.push(emitMethod(sku, true));
+    syncMethods.push(emitMethod(sku, false, ctx));
+    asyncMethods.push(emitMethod(sku, true, ctx));
   }
 
   const syncClass = platformClassName(platform, false);
@@ -185,8 +185,19 @@ function emitPlatformModule(platform: string, skus: SkuEntry[]): string {
   }
   parts.push("");
 
-  // RunResult / BareRunResult and RequestOptions live in ..types; the paginators/helpers
-  // in .._pagination (the real py-runtime layout). See SPEC.md sections 3.3, 3.5, 3.7.
+  // RunResult / BareRunResult and RequestOptions live in ..types; tolerant response
+  // hydration lives in .._hydrate; the paginators/helpers live in .._pagination.
+  const hydrateImports: string[] = [];
+  if (uses("parse_bare_run_result")) {
+    hydrateImports.push("parse_bare_run_result");
+  }
+  if (uses("parse_run_result")) {
+    hydrateImports.push("parse_run_result");
+  }
+  if (hydrateImports.length > 0) {
+    hydrateImports.sort();
+    parts.push(`from .._hydrate import ${hydrateImports.join(", ")}`);
+  }
   const typeImports = ["RequestOptions"];
   if (uses("BareRunResult")) typeImports.push("BareRunResult");
   if (uses("RunResult")) typeImports.push("RunResult");
@@ -509,8 +520,10 @@ function pyOutputType(
     case "string": {
       const en = node.enum;
       if (en && en.length > 0) {
+        // Output enums stay open (same pattern as NotFoundReason) so new gateway values
+        // never crash a pinned SDK while IDE autocomplete keeps the known choices.
         resolved = {
-          type: `Literal[${en.map((v) => pyStringLiteral(v)).join(", ")}]`,
+          type: `Literal[${en.map((v) => pyStringLiteral(v)).join(", ")}] | str`,
         };
         break;
       }
@@ -574,11 +587,12 @@ function itemModelName(prefix: string, propKey: string): string {
 // Generated methods (SPEC 3.4, 3.5)
 // --------------------------------------------------------------------------------------
 
-function emitMethod(sku: SkuEntry, async: boolean): string {
+function emitMethod(sku: SkuEntry, async: boolean, ctx: EmitCtx): string {
   const method = escapePyKeyword(sku.pyMethod);
   const kw = async ? "async def" : "def";
   // Sync namespaces call client._run_raw; async namespaces call client._arun_raw (SPEC N2).
-  // The raw seam returns the parsed JSON dict; we validate it ONCE into the typed model.
+  // The raw seam returns the parsed JSON dict; parse_run_result / parse_bare_run_result
+  // takes the fast model_validate path and falls back to tolerant hydration on wire drift.
   const runSeam = async
     ? "await self._client._arun_raw"
     : "self._client._run_raw";
@@ -586,6 +600,7 @@ function emitMethod(sku: SkuEntry, async: boolean): string {
   const ret = bare
     ? `BareRunResult[${sku.outputTypeName}]`
     : `RunResult[${sku.outputTypeName}]`;
+  const parser = bare ? "parse_bare_run_result" : "parse_run_result";
 
   const lines: string[] = [];
   lines.push(
@@ -599,28 +614,28 @@ function emitMethod(sku: SkuEntry, async: boolean): string {
   );
   lines.push(`            ${pyStringLiteral(sku.slug)}, dict(input), options`);
   lines.push(`        )`);
-  lines.push(`        return ${ret}.model_validate(raw)`);
+  lines.push(`        return ${parser}(raw, ${sku.outputTypeName})`);
 
   const parts = [lines.join("\n")];
 
   if (sku.pyIterMethod && sku.pagination.itemsField) {
-    parts.push(emitIterMethod(sku, async));
+    parts.push(emitIterMethod(sku, async, ctx));
   }
 
   return parts.join("\n\n");
 }
 
-function emitIterMethod(sku: SkuEntry, async: boolean): string {
+function emitIterMethod(sku: SkuEntry, async: boolean, ctx: EmitCtx): string {
   const iterName = escapePyKeyword(sku.pyIterMethod!);
   const kw = "def";
   const paginatorType = async ? "AsyncPaginator" : "Paginator";
   const helper = async ? "apaginate" : "paginate";
   const itemsField = sku.pagination.itemsField!;
-  const itemType = paginatorItemType(sku, itemsField);
+  const itemType = paginatorItemType(sku, itemsField, ctx);
   const bare = sku.output.envelope === "bare";
-  // The pydantic model class passed to the paginator for per-item validation (B3); None
-  // for a scalar item array (no model to validate into).
-  const itemModelArg = paginatorItemModel(sku, itemsField);
+  // The pydantic model class passed to the paginator for per-item hydration (B3); None
+  // for a scalar item array (no model to hydrate into).
+  const itemModelArg = paginatorItemModel(sku, itemsField, ctx);
 
   const lines: string[] = [];
   lines.push(
@@ -649,27 +664,45 @@ function emitIterMethod(sku: SkuEntry, async: boolean): string {
   return lines.join("\n");
 }
 
-/** The pydantic item type yielded by a paginator (the item model, else the scalar type). */
-function paginatorItemType(sku: SkuEntry, itemsField: string): string {
+/** The pydantic item type yielded by a paginator (the item model, else the output scalar type). */
+function paginatorItemType(
+  sku: SkuEntry,
+  itemsField: string,
+  ctx: EmitCtx,
+): string {
   const data = sku.output.data;
   if (!isObjectNode(data)) return "Any";
   const arr = data.properties?.[itemsField];
   if (!arr || !isArrayNode(arr)) return "Any";
+  const prefix = pascalCase(sku.operationId);
   if (isObjectNode(arr.items)) {
-    return itemModelName(pascalCase(sku.operationId), itemsField);
+    const name = claimTypeName(
+      ctx.modelNameClaims,
+      itemModelName(prefix, itemsField),
+      arr.items,
+    ).name;
+    return arr.items.nullable ? withNone(name) : name;
   }
-  // Scalar item array: the flattened item is the scalar type.
-  return pyInputType(arr.items);
+  // Scalar/non-object item array: use output typing so output enums stay open.
+  return pyOutputType(arr.items, prefix, itemsField, ctx, sku).type;
 }
 
 /** The item model class arg for the paginator: the model name, or None for scalar items. */
-function paginatorItemModel(sku: SkuEntry, itemsField: string): string {
+function paginatorItemModel(
+  sku: SkuEntry,
+  itemsField: string,
+  ctx: EmitCtx,
+): string {
   const data = sku.output.data;
   if (!isObjectNode(data)) return "None";
   const arr = data.properties?.[itemsField];
   if (!arr || !isArrayNode(arr)) return "None";
   if (isObjectNode(arr.items)) {
-    return itemModelName(pascalCase(sku.operationId), itemsField);
+    return claimTypeName(
+      ctx.modelNameClaims,
+      itemModelName(pascalCase(sku.operationId), itemsField),
+      arr.items,
+    ).name;
   }
   return "None";
 }

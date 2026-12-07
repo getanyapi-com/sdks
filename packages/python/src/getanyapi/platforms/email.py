@@ -8,6 +8,7 @@ from typing import Any, Literal, TYPE_CHECKING
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import NotRequired, Required, TypedDict, Unpack
 
+from .._hydrate import parse_run_result
 from ..types import RequestOptions, RunResult
 
 if TYPE_CHECKING:
@@ -127,7 +128,7 @@ class EmailNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "email.find", dict(input), options
         )
-        return RunResult[EmailFindData].model_validate(raw)
+        return parse_run_result(raw, EmailFindData)
 
     def verify(
         self,
@@ -146,7 +147,7 @@ class EmailNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "email.verify", dict(input), options
         )
-        return RunResult[EmailVerifyData].model_validate(raw)
+        return parse_run_result(raw, EmailVerifyData)
 
 
 class AsyncEmailNamespace:
@@ -168,7 +169,7 @@ class AsyncEmailNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "email.find", dict(input), options
         )
-        return RunResult[EmailFindData].model_validate(raw)
+        return parse_run_result(raw, EmailFindData)
 
     async def verify(
         self,
@@ -187,4 +188,4 @@ class AsyncEmailNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "email.verify", dict(input), options
         )
-        return RunResult[EmailVerifyData].model_validate(raw)
+        return parse_run_result(raw, EmailVerifyData)

@@ -30,6 +30,7 @@ from typing import Literal, TYPE_CHECKING
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import NotRequired, Required, TypedDict, Unpack
 
+from .._hydrate import parse_run_result
 from ..types import RequestOptions, RunResult
 
 if TYPE_CHECKING:
@@ -77,7 +78,7 @@ class AmazonNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "amazon.reviews", dict(input), options
         )
-        return RunResult[AmazonReviewsData].model_validate(raw)
+        return parse_run_result(raw, AmazonReviewsData)
 
 class AsyncAmazonNamespace:
     """Typed methods for this platform. Attached lazily to the client."""
@@ -98,7 +99,7 @@ class AsyncAmazonNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "amazon.reviews", dict(input), options
         )
-        return RunResult[AmazonReviewsData].model_validate(raw)
+        return parse_run_result(raw, AmazonReviewsData)
 ",
   "platforms/facebook.py": "# Generated - do not edit. Regenerate with: pnpm generate
 """Generated namespace module for the facebook platform."""
@@ -110,6 +111,7 @@ from typing import Literal, TYPE_CHECKING
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import NotRequired, Required, TypedDict, Unpack
 
+from .._hydrate import parse_run_result
 from ..types import RequestOptions, RunResult
 from .._pagination import (
     AsyncPaginator,
@@ -180,7 +182,7 @@ class FacebookNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.ads_search", dict(input), options
         )
-        return RunResult[FacebookAdsSearchData].model_validate(raw)
+        return parse_run_result(raw, FacebookAdsSearchData)
 
     def iter_ads_search(self, *, options: RequestOptions | None = None, **input: Unpack[FacebookAdsSearchInput]) -> Paginator[FacebookAdsSearchAd, FacebookAdsSearchData]:
         """Iterate Facebook Ads Search results, following pagination cursors.
@@ -218,7 +220,7 @@ class AsyncFacebookNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.ads_search", dict(input), options
         )
-        return RunResult[FacebookAdsSearchData].model_validate(raw)
+        return parse_run_result(raw, FacebookAdsSearchData)
 
     def iter_ads_search(self, *, options: RequestOptions | None = None, **input: Unpack[FacebookAdsSearchInput]) -> AsyncPaginator[FacebookAdsSearchAd, FacebookAdsSearchData]:
         """Iterate Facebook Ads Search results, following pagination cursors.
@@ -248,6 +250,7 @@ from typing import TYPE_CHECKING
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import Required, TypedDict, Unpack
 
+from .._hydrate import parse_run_result
 from ..types import RequestOptions, RunResult
 
 if TYPE_CHECKING:
@@ -291,7 +294,7 @@ class ThreadsNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "threads.profile", dict(input), options
         )
-        return RunResult[ThreadsProfileData].model_validate(raw)
+        return parse_run_result(raw, ThreadsProfileData)
 
 class AsyncThreadsNamespace:
     """Typed methods for this platform. Attached lazily to the client."""
@@ -311,7 +314,7 @@ class AsyncThreadsNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "threads.profile", dict(input), options
         )
-        return RunResult[ThreadsProfileData].model_validate(raw)
+        return parse_run_result(raw, ThreadsProfileData)
 ",
 }
 `;

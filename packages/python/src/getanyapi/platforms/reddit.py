@@ -8,6 +8,7 @@ from typing import Literal, TYPE_CHECKING
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import NotRequired, Required, TypedDict, Unpack
 
+from .._hydrate import parse_run_result
 from ..types import RequestOptions, RunResult
 from .._pagination import (
     AsyncPaginator,
@@ -1021,7 +1022,7 @@ class RedditNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "reddit.avatar", dict(input), options
         )
-        return RunResult[RedditAvatarData].model_validate(raw)
+        return parse_run_result(raw, RedditAvatarData)
 
     def post(
         self, *, options: RequestOptions | None = None, **input: Unpack[RedditPostInput]
@@ -1037,7 +1038,7 @@ class RedditNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "reddit.post", dict(input), options
         )
-        return RunResult[RedditPostData].model_validate(raw)
+        return parse_run_result(raw, RedditPostData)
 
     def post_comments(
         self,
@@ -1056,7 +1057,7 @@ class RedditNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "reddit.post_comments", dict(input), options
         )
-        return RunResult[RedditPostCommentsData].model_validate(raw)
+        return parse_run_result(raw, RedditPostCommentsData)
 
     def iter_post_comments(
         self,
@@ -1097,7 +1098,7 @@ class RedditNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "reddit.post_transcript", dict(input), options
         )
-        return RunResult[RedditPostTranscriptData].model_validate(raw)
+        return parse_run_result(raw, RedditPostTranscriptData)
 
     def profile(
         self,
@@ -1116,7 +1117,7 @@ class RedditNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "reddit.profile", dict(input), options
         )
-        return RunResult[RedditProfileData].model_validate(raw)
+        return parse_run_result(raw, RedditProfileData)
 
     def search(
         self,
@@ -1134,7 +1135,7 @@ class RedditNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "reddit.search", dict(input), options
         )
-        return RunResult[RedditSearchData].model_validate(raw)
+        return parse_run_result(raw, RedditSearchData)
 
     def iter_search(
         self,
@@ -1176,7 +1177,7 @@ class RedditNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "reddit.subreddit_details", dict(input), options
         )
-        return RunResult[RedditSubredditDetailsData].model_validate(raw)
+        return parse_run_result(raw, RedditSubredditDetailsData)
 
     def subreddit_posts(
         self,
@@ -1194,7 +1195,7 @@ class RedditNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "reddit.subreddit_posts", dict(input), options
         )
-        return RunResult[RedditSubredditPostsData].model_validate(raw)
+        return parse_run_result(raw, RedditSubredditPostsData)
 
     def iter_subreddit_posts(
         self,
@@ -1235,7 +1236,7 @@ class RedditNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "reddit.subreddit_search", dict(input), options
         )
-        return RunResult[RedditSubredditSearchData].model_validate(raw)
+        return parse_run_result(raw, RedditSubredditSearchData)
 
     def iter_subreddit_search(
         self,
@@ -1277,7 +1278,7 @@ class RedditNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "reddit.trending_posts", dict(input), options
         )
-        return RunResult[RedditTrendingPostsData].model_validate(raw)
+        return parse_run_result(raw, RedditTrendingPostsData)
 
     def user_comments(
         self,
@@ -1300,7 +1301,7 @@ class RedditNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "reddit.user_comments", dict(input), options
         )
-        return RunResult[RedditUserCommentsData].model_validate(raw)
+        return parse_run_result(raw, RedditUserCommentsData)
 
     def iter_user_comments(
         self,
@@ -1342,7 +1343,7 @@ class RedditNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "reddit.user_posts", dict(input), options
         )
-        return RunResult[RedditUserPostsData].model_validate(raw)
+        return parse_run_result(raw, RedditUserPostsData)
 
     def iter_user_posts(
         self,
@@ -1392,7 +1393,7 @@ class AsyncRedditNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "reddit.avatar", dict(input), options
         )
-        return RunResult[RedditAvatarData].model_validate(raw)
+        return parse_run_result(raw, RedditAvatarData)
 
     async def post(
         self, *, options: RequestOptions | None = None, **input: Unpack[RedditPostInput]
@@ -1408,7 +1409,7 @@ class AsyncRedditNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "reddit.post", dict(input), options
         )
-        return RunResult[RedditPostData].model_validate(raw)
+        return parse_run_result(raw, RedditPostData)
 
     async def post_comments(
         self,
@@ -1427,7 +1428,7 @@ class AsyncRedditNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "reddit.post_comments", dict(input), options
         )
-        return RunResult[RedditPostCommentsData].model_validate(raw)
+        return parse_run_result(raw, RedditPostCommentsData)
 
     def iter_post_comments(
         self,
@@ -1468,7 +1469,7 @@ class AsyncRedditNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "reddit.post_transcript", dict(input), options
         )
-        return RunResult[RedditPostTranscriptData].model_validate(raw)
+        return parse_run_result(raw, RedditPostTranscriptData)
 
     async def profile(
         self,
@@ -1487,7 +1488,7 @@ class AsyncRedditNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "reddit.profile", dict(input), options
         )
-        return RunResult[RedditProfileData].model_validate(raw)
+        return parse_run_result(raw, RedditProfileData)
 
     async def search(
         self,
@@ -1505,7 +1506,7 @@ class AsyncRedditNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "reddit.search", dict(input), options
         )
-        return RunResult[RedditSearchData].model_validate(raw)
+        return parse_run_result(raw, RedditSearchData)
 
     def iter_search(
         self,
@@ -1547,7 +1548,7 @@ class AsyncRedditNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "reddit.subreddit_details", dict(input), options
         )
-        return RunResult[RedditSubredditDetailsData].model_validate(raw)
+        return parse_run_result(raw, RedditSubredditDetailsData)
 
     async def subreddit_posts(
         self,
@@ -1565,7 +1566,7 @@ class AsyncRedditNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "reddit.subreddit_posts", dict(input), options
         )
-        return RunResult[RedditSubredditPostsData].model_validate(raw)
+        return parse_run_result(raw, RedditSubredditPostsData)
 
     def iter_subreddit_posts(
         self,
@@ -1606,7 +1607,7 @@ class AsyncRedditNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "reddit.subreddit_search", dict(input), options
         )
-        return RunResult[RedditSubredditSearchData].model_validate(raw)
+        return parse_run_result(raw, RedditSubredditSearchData)
 
     def iter_subreddit_search(
         self,
@@ -1648,7 +1649,7 @@ class AsyncRedditNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "reddit.trending_posts", dict(input), options
         )
-        return RunResult[RedditTrendingPostsData].model_validate(raw)
+        return parse_run_result(raw, RedditTrendingPostsData)
 
     async def user_comments(
         self,
@@ -1671,7 +1672,7 @@ class AsyncRedditNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "reddit.user_comments", dict(input), options
         )
-        return RunResult[RedditUserCommentsData].model_validate(raw)
+        return parse_run_result(raw, RedditUserCommentsData)
 
     def iter_user_comments(
         self,
@@ -1713,7 +1714,7 @@ class AsyncRedditNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "reddit.user_posts", dict(input), options
         )
-        return RunResult[RedditUserPostsData].model_validate(raw)
+        return parse_run_result(raw, RedditUserPostsData)
 
     def iter_user_posts(
         self,

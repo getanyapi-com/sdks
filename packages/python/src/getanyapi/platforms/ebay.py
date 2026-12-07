@@ -8,6 +8,7 @@ from typing import Literal, TYPE_CHECKING
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import NotRequired, Required, TypedDict, Unpack
 
+from .._hydrate import parse_run_result
 from ..types import RequestOptions, RunResult
 
 if TYPE_CHECKING:
@@ -800,7 +801,7 @@ class EbayNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "ebay.accepted_offers", dict(input), options
         )
-        return RunResult[EbayAcceptedOffersData].model_validate(raw)
+        return parse_run_result(raw, EbayAcceptedOffersData)
 
     def product(
         self,
@@ -820,7 +821,7 @@ class EbayNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "ebay.product", dict(input), options
         )
-        return RunResult[EbayProductData].model_validate(raw)
+        return parse_run_result(raw, EbayProductData)
 
     def product_full(
         self,
@@ -841,7 +842,7 @@ class EbayNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "ebay.product_full", dict(input), options
         )
-        return RunResult[EbayProductFullData].model_validate(raw)
+        return parse_run_result(raw, EbayProductFullData)
 
     def search(
         self, *, options: RequestOptions | None = None, **input: Unpack[EbaySearchInput]
@@ -858,7 +859,7 @@ class EbayNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "ebay.search", dict(input), options
         )
-        return RunResult[EbaySearchData].model_validate(raw)
+        return parse_run_result(raw, EbaySearchData)
 
     def sold_listings(
         self,
@@ -879,7 +880,7 @@ class EbayNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "ebay.sold_listings", dict(input), options
         )
-        return RunResult[EbaySoldListingsData].model_validate(raw)
+        return parse_run_result(raw, EbaySoldListingsData)
 
     def sold_listings_thin(
         self,
@@ -900,7 +901,7 @@ class EbayNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "ebay.sold_listings_thin", dict(input), options
         )
-        return RunResult[EbaySoldListingsThinData].model_validate(raw)
+        return parse_run_result(raw, EbaySoldListingsThinData)
 
 
 class AsyncEbayNamespace:
@@ -933,7 +934,7 @@ class AsyncEbayNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "ebay.accepted_offers", dict(input), options
         )
-        return RunResult[EbayAcceptedOffersData].model_validate(raw)
+        return parse_run_result(raw, EbayAcceptedOffersData)
 
     async def product(
         self,
@@ -953,7 +954,7 @@ class AsyncEbayNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "ebay.product", dict(input), options
         )
-        return RunResult[EbayProductData].model_validate(raw)
+        return parse_run_result(raw, EbayProductData)
 
     async def product_full(
         self,
@@ -974,7 +975,7 @@ class AsyncEbayNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "ebay.product_full", dict(input), options
         )
-        return RunResult[EbayProductFullData].model_validate(raw)
+        return parse_run_result(raw, EbayProductFullData)
 
     async def search(
         self, *, options: RequestOptions | None = None, **input: Unpack[EbaySearchInput]
@@ -991,7 +992,7 @@ class AsyncEbayNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "ebay.search", dict(input), options
         )
-        return RunResult[EbaySearchData].model_validate(raw)
+        return parse_run_result(raw, EbaySearchData)
 
     async def sold_listings(
         self,
@@ -1012,7 +1013,7 @@ class AsyncEbayNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "ebay.sold_listings", dict(input), options
         )
-        return RunResult[EbaySoldListingsData].model_validate(raw)
+        return parse_run_result(raw, EbaySoldListingsData)
 
     async def sold_listings_thin(
         self,
@@ -1033,4 +1034,4 @@ class AsyncEbayNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "ebay.sold_listings_thin", dict(input), options
         )
-        return RunResult[EbaySoldListingsThinData].model_validate(raw)
+        return parse_run_result(raw, EbaySoldListingsThinData)

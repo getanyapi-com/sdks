@@ -14,7 +14,15 @@ import {
 } from "../src/emit-shared.js";
 import { emitTypescript, namespaceClassName } from "../src/emit-ts.js";
 import type { IR, SkuEntry } from "../src/ir-types.js";
-import { ir, nullableFieldsSku, sameNameShapesSku } from "./factories.js";
+import {
+  arr,
+  ir,
+  nullableFieldsSku,
+  obj,
+  sameNameShapesSku,
+  sku,
+  str,
+} from "./factories.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 
@@ -134,10 +142,189 @@ describe("literalUnion + enum emission", () => {
     expect(literalUnion(["helpful", "recent"])).toBe('"helpful" | "recent"');
   });
 
-  it("emits enum properties as literal unions", async () => {
+  it("emits input enum properties as closed literal unions", async () => {
     const files = await emitRelative(loadSampleIr());
     expect(files["platforms/amazon.ts"]).toContain(
       'sort?: "helpful" | "recent";',
+    );
+  });
+
+  it("emits output enum properties as open literal unions so new gateway values stay compatible", async () => {
+    const files = await emitRelative(
+      ir([
+        {
+          slug: "status.check",
+          platform: "status",
+          action: "check",
+          operationId: "status_check",
+          name: "Status Check",
+          category: "",
+          description: "Check status.",
+          tsNamespace: "status",
+          tsMethod: "check",
+          tsIterMethod: null,
+          pyNamespace: "status",
+          pyMethod: "check",
+          pyIterMethod: null,
+          inputTypeName: "StatusCheckInput",
+          outputTypeName: "StatusCheckData",
+          example: null,
+          input: {
+            kind: "object",
+            properties: {
+              mode: { kind: "string", enum: ["fast", "deep"], default: null, format: null },
+            },
+            required: ["mode"],
+            open: false,
+          },
+          output: {
+            envelope: "found-data",
+            data: {
+              kind: "object",
+              properties: {
+                state: { kind: "string", enum: ["active", "paused"], default: null, format: null },
+                tags: {
+                  kind: "array",
+                  items: { kind: "string", enum: ["a", "b"], default: null, format: null },
+                  mustPopulate: false,
+                },
+              },
+              required: ["state"],
+              open: false,
+            },
+          },
+          pagination: {
+            paginated: false,
+            itemsField: null,
+            cursorInputField: null,
+            nextCursorField: null,
+          },
+        },
+      ]),
+    );
+    const platform = files["platforms/status.ts"]!;
+    expect(platform).toContain('mode: "fast" | "deep";');
+    expect(platform).toContain('state: "active" | "paused" | (string & {});');
+    expect(platform).toContain('tags?: ("a" | "b" | (string & {}))[];');
+  });
+
+  it("splits shared input/output item interfaces when an enum makes output open", async () => {
+    const contactWithEnum = () =>
+      obj({ status: str({ enum: ["active", "paused"] }) }, ["status"]);
+    const files = await emitRelative(
+      ir([
+        sku({
+          slug: "shared.contacts",
+          operationId: "shared_contacts",
+          name: "Shared Contacts",
+          description: "Input and output share an object-array shape with an enum.",
+          inputTypeName: "SharedContactsInput",
+          outputTypeName: "SharedContactsData",
+          input: obj({ contacts: arr(contactWithEnum()) }, ["contacts"]),
+          output: {
+            envelope: "found-data",
+            data: obj({ contacts: arr(contactWithEnum()) }, ["contacts"]),
+          },
+        }),
+      ]),
+    );
+    const platform = files["platforms/shared.ts"]!;
+    expect(platform).toContain("export interface SharedContactsContact {");
+    expect(platform).toContain("export interface SharedContactsContact2 {");
+    expect(platform).toContain('status: "active" | "paused";');
+    expect(platform).toContain('status: "active" | "paused" | (string & {});');
+    expect(platform).toContain("contacts: SharedContactsContact[];");
+    expect(platform).toContain("contacts: SharedContactsContact2[];");
+  });
+});
+
+describe("paginated scalar arrays (twitter.follower_ids regression)", () => {
+  it("emits Paginator<string, ...> instead of a nonexistent hoisted interface", async () => {
+    const files = await emitRelative(
+      ir([
+        {
+          slug: "twitter.follower_ids",
+          platform: "twitter",
+          action: "follower_ids",
+          operationId: "twitter_follower_ids",
+          name: "X / Twitter Follower IDs",
+          category: "social",
+          description: "Follower user IDs.",
+          tsNamespace: "twitter",
+          tsMethod: "followerIds",
+          tsIterMethod: "iterFollowerIds",
+          pyNamespace: "twitter",
+          pyMethod: "follower_ids",
+          pyIterMethod: "iter_follower_ids",
+          inputTypeName: "TwitterFollowerIdsInput",
+          outputTypeName: "TwitterFollowerIdsData",
+          example: { username: "jack" },
+          input: {
+            kind: "object",
+            properties: {
+              username: { kind: "string", enum: null, default: null, format: null },
+              cursor: { kind: "string", enum: null, default: null, format: null },
+            },
+            required: ["username"],
+            open: false,
+          },
+          output: {
+            envelope: "found-data",
+            data: {
+              kind: "object",
+              properties: {
+                ids: {
+                  kind: "array",
+                  items: { kind: "string", enum: null, default: null, format: null },
+                  mustPopulate: true,
+                },
+                nextCursor: {
+                  kind: "string",
+                  nullable: true,
+                  enum: null,
+                  default: null,
+                  format: null,
+                },
+              },
+              required: ["ids"],
+              open: false,
+            },
+          },
+          pagination: {
+            paginated: true,
+            itemsField: "ids",
+            cursorInputField: "cursor",
+            nextCursorField: "nextCursor",
+          },
+        },
+      ]),
+    );
+    const platform = files["platforms/twitter.ts"]!;
+    expect(platform).toContain("ids: string[];");
+    expect(platform).toContain(
+      "Paginator<string, RunResult<TwitterFollowerIdsData>>",
+    );
+    expect(platform).toContain(
+      "paginate<string, RunResult<TwitterFollowerIdsData>>",
+    );
+    expect(platform).not.toContain("TwitterFollowerIdsId");
+  });
+
+  it("uses the disambiguated item interface name when input claimed the base name", async () => {
+    const base = sameNameShapesSku();
+    const paginated = {
+      ...base,
+      tsIterMethod: "iterName",
+      pagination: {
+        paginated: true,
+        itemsField: "contacts",
+        cursorInputField: "cursor",
+        nextCursorField: "nextCursor",
+      },
+    };
+    const platform = (await emitRelative(ir([paginated])))["platforms/same.ts"]!;
+    expect(platform).toContain(
+      "Paginator<SameNameContact2, RunResult<SameNameData>>",
     );
   });
 });

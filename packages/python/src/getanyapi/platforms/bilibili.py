@@ -8,6 +8,7 @@ from typing import Literal, TYPE_CHECKING
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import NotRequired, Required, TypedDict, Unpack
 
+from .._hydrate import parse_run_result
 from ..types import RequestOptions, RunResult
 from .._pagination import (
     AsyncPaginator,
@@ -481,7 +482,7 @@ class BilibiliNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "bilibili.profile", dict(input), options
         )
-        return RunResult[BilibiliProfileData].model_validate(raw)
+        return parse_run_result(raw, BilibiliProfileData)
 
     def search(
         self,
@@ -501,7 +502,7 @@ class BilibiliNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "bilibili.search", dict(input), options
         )
-        return RunResult[BilibiliSearchData].model_validate(raw)
+        return parse_run_result(raw, BilibiliSearchData)
 
     def iter_search(
         self,
@@ -544,7 +545,7 @@ class BilibiliNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "bilibili.user_videos", dict(input), options
         )
-        return RunResult[BilibiliUserVideosData].model_validate(raw)
+        return parse_run_result(raw, BilibiliUserVideosData)
 
     def iter_user_videos(
         self,
@@ -587,7 +588,7 @@ class BilibiliNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "bilibili.video", dict(input), options
         )
-        return RunResult[BilibiliVideoData].model_validate(raw)
+        return parse_run_result(raw, BilibiliVideoData)
 
     def video_comments(
         self,
@@ -607,7 +608,7 @@ class BilibiliNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "bilibili.video_comments", dict(input), options
         )
-        return RunResult[BilibiliVideoCommentsData].model_validate(raw)
+        return parse_run_result(raw, BilibiliVideoCommentsData)
 
     def iter_video_comments(
         self,
@@ -656,7 +657,7 @@ class AsyncBilibiliNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "bilibili.profile", dict(input), options
         )
-        return RunResult[BilibiliProfileData].model_validate(raw)
+        return parse_run_result(raw, BilibiliProfileData)
 
     async def search(
         self,
@@ -676,7 +677,7 @@ class AsyncBilibiliNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "bilibili.search", dict(input), options
         )
-        return RunResult[BilibiliSearchData].model_validate(raw)
+        return parse_run_result(raw, BilibiliSearchData)
 
     def iter_search(
         self,
@@ -719,7 +720,7 @@ class AsyncBilibiliNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "bilibili.user_videos", dict(input), options
         )
-        return RunResult[BilibiliUserVideosData].model_validate(raw)
+        return parse_run_result(raw, BilibiliUserVideosData)
 
     def iter_user_videos(
         self,
@@ -762,7 +763,7 @@ class AsyncBilibiliNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "bilibili.video", dict(input), options
         )
-        return RunResult[BilibiliVideoData].model_validate(raw)
+        return parse_run_result(raw, BilibiliVideoData)
 
     async def video_comments(
         self,
@@ -782,7 +783,7 @@ class AsyncBilibiliNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "bilibili.video_comments", dict(input), options
         )
-        return RunResult[BilibiliVideoCommentsData].model_validate(raw)
+        return parse_run_result(raw, BilibiliVideoCommentsData)
 
     def iter_video_comments(
         self,

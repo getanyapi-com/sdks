@@ -8,6 +8,7 @@ from typing import Literal, TYPE_CHECKING
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import NotRequired, Required, TypedDict, Unpack
 
+from .._hydrate import parse_run_result
 from ..types import RequestOptions, RunResult
 from .._pagination import (
     AsyncPaginator,
@@ -1047,7 +1048,7 @@ class GoogleTrendsRegionsData(BaseModel):
     timeframe: str = Field(
         description="The window measured: the timeframe you sent, or 12m when you sent none."
     )
-    value_type: Literal["index", "share"] = Field(
+    value_type: Literal["index", "share"] | str = Field(
         alias="valueType",
         description="What each value means. index (one term): the place's search interest on a 0-100 scale, where 100 is the place where the term is most popular as a fraction of all its searches. share (several terms): the percentage of the place's searches for these terms that each term took, so a place's values add up to about 100.",
     )
@@ -1130,7 +1131,7 @@ class GoogleNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "google.ai_mode", dict(input), options
         )
-        return RunResult[GoogleAiModeData].model_validate(raw)
+        return parse_run_result(raw, GoogleAiModeData)
 
     def ai_overview(
         self,
@@ -1151,7 +1152,7 @@ class GoogleNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "google.ai_overview", dict(input), options
         )
-        return RunResult[GoogleAiOverviewData].model_validate(raw)
+        return parse_run_result(raw, GoogleAiOverviewData)
 
     def ai_overview_preview(
         self,
@@ -1173,7 +1174,7 @@ class GoogleNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "google.ai_overview_preview", dict(input), options
         )
-        return RunResult[GoogleAiOverviewPreviewData].model_validate(raw)
+        return parse_run_result(raw, GoogleAiOverviewPreviewData)
 
     def autocomplete(
         self,
@@ -1192,7 +1193,7 @@ class GoogleNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "google.autocomplete", dict(input), options
         )
-        return RunResult[GoogleAutocompleteData].model_validate(raw)
+        return parse_run_result(raw, GoogleAutocompleteData)
 
     def images(
         self,
@@ -1211,7 +1212,7 @@ class GoogleNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "google.images", dict(input), options
         )
-        return RunResult[GoogleImagesData].model_validate(raw)
+        return parse_run_result(raw, GoogleImagesData)
 
     def job(
         self, *, options: RequestOptions | None = None, **input: Unpack[GoogleJobInput]
@@ -1230,7 +1231,7 @@ class GoogleNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "google.job", dict(input), options
         )
-        return RunResult[GoogleJobData].model_validate(raw)
+        return parse_run_result(raw, GoogleJobData)
 
     def jobs(
         self, *, options: RequestOptions | None = None, **input: Unpack[GoogleJobsInput]
@@ -1251,7 +1252,7 @@ class GoogleNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "google.jobs", dict(input), options
         )
-        return RunResult[GoogleJobsData].model_validate(raw)
+        return parse_run_result(raw, GoogleJobsData)
 
     def iter_jobs(
         self, *, options: RequestOptions | None = None, **input: Unpack[GoogleJobsInput]
@@ -1286,7 +1287,7 @@ class GoogleNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "google.lens", dict(input), options
         )
-        return RunResult[GoogleLensData].model_validate(raw)
+        return parse_run_result(raw, GoogleLensData)
 
     def local_services(
         self,
@@ -1307,7 +1308,7 @@ class GoogleNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "google.local_services", dict(input), options
         )
-        return RunResult[GoogleLocalServicesData].model_validate(raw)
+        return parse_run_result(raw, GoogleLocalServicesData)
 
     def news(
         self, *, options: RequestOptions | None = None, **input: Unpack[GoogleNewsInput]
@@ -1323,7 +1324,7 @@ class GoogleNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "google.news", dict(input), options
         )
-        return RunResult[GoogleNewsData].model_validate(raw)
+        return parse_run_result(raw, GoogleNewsData)
 
     def patents(
         self,
@@ -1342,7 +1343,7 @@ class GoogleNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "google.patents", dict(input), options
         )
-        return RunResult[GooglePatentsData].model_validate(raw)
+        return parse_run_result(raw, GooglePatentsData)
 
     def resolve_links(
         self,
@@ -1366,7 +1367,7 @@ class GoogleNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "google.resolve_links", dict(input), options
         )
-        return RunResult[GoogleResolveLinksData].model_validate(raw)
+        return parse_run_result(raw, GoogleResolveLinksData)
 
     def scholar(
         self,
@@ -1385,7 +1386,7 @@ class GoogleNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "google.scholar", dict(input), options
         )
-        return RunResult[GoogleScholarData].model_validate(raw)
+        return parse_run_result(raw, GoogleScholarData)
 
     def search(
         self,
@@ -1404,7 +1405,7 @@ class GoogleNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "google.search", dict(input), options
         )
-        return RunResult[GoogleSearchData].model_validate(raw)
+        return parse_run_result(raw, GoogleSearchData)
 
     def iter_search(
         self,
@@ -1451,7 +1452,7 @@ class GoogleNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "google.search_100", dict(input), options
         )
-        return RunResult[GoogleSearch100Data].model_validate(raw)
+        return parse_run_result(raw, GoogleSearch100Data)
 
     def trends(
         self,
@@ -1475,7 +1476,7 @@ class GoogleNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "google.trends", dict(input), options
         )
-        return RunResult[GoogleTrendsData].model_validate(raw)
+        return parse_run_result(raw, GoogleTrendsData)
 
     def trends_regions(
         self,
@@ -1500,7 +1501,7 @@ class GoogleNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "google.trends_regions", dict(input), options
         )
-        return RunResult[GoogleTrendsRegionsData].model_validate(raw)
+        return parse_run_result(raw, GoogleTrendsRegionsData)
 
     def videos(
         self,
@@ -1519,7 +1520,7 @@ class GoogleNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "google.videos", dict(input), options
         )
-        return RunResult[GoogleVideosData].model_validate(raw)
+        return parse_run_result(raw, GoogleVideosData)
 
 
 class AsyncGoogleNamespace:
@@ -1546,7 +1547,7 @@ class AsyncGoogleNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "google.ai_mode", dict(input), options
         )
-        return RunResult[GoogleAiModeData].model_validate(raw)
+        return parse_run_result(raw, GoogleAiModeData)
 
     async def ai_overview(
         self,
@@ -1567,7 +1568,7 @@ class AsyncGoogleNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "google.ai_overview", dict(input), options
         )
-        return RunResult[GoogleAiOverviewData].model_validate(raw)
+        return parse_run_result(raw, GoogleAiOverviewData)
 
     async def ai_overview_preview(
         self,
@@ -1589,7 +1590,7 @@ class AsyncGoogleNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "google.ai_overview_preview", dict(input), options
         )
-        return RunResult[GoogleAiOverviewPreviewData].model_validate(raw)
+        return parse_run_result(raw, GoogleAiOverviewPreviewData)
 
     async def autocomplete(
         self,
@@ -1608,7 +1609,7 @@ class AsyncGoogleNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "google.autocomplete", dict(input), options
         )
-        return RunResult[GoogleAutocompleteData].model_validate(raw)
+        return parse_run_result(raw, GoogleAutocompleteData)
 
     async def images(
         self,
@@ -1627,7 +1628,7 @@ class AsyncGoogleNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "google.images", dict(input), options
         )
-        return RunResult[GoogleImagesData].model_validate(raw)
+        return parse_run_result(raw, GoogleImagesData)
 
     async def job(
         self, *, options: RequestOptions | None = None, **input: Unpack[GoogleJobInput]
@@ -1646,7 +1647,7 @@ class AsyncGoogleNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "google.job", dict(input), options
         )
-        return RunResult[GoogleJobData].model_validate(raw)
+        return parse_run_result(raw, GoogleJobData)
 
     async def jobs(
         self, *, options: RequestOptions | None = None, **input: Unpack[GoogleJobsInput]
@@ -1667,7 +1668,7 @@ class AsyncGoogleNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "google.jobs", dict(input), options
         )
-        return RunResult[GoogleJobsData].model_validate(raw)
+        return parse_run_result(raw, GoogleJobsData)
 
     def iter_jobs(
         self, *, options: RequestOptions | None = None, **input: Unpack[GoogleJobsInput]
@@ -1702,7 +1703,7 @@ class AsyncGoogleNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "google.lens", dict(input), options
         )
-        return RunResult[GoogleLensData].model_validate(raw)
+        return parse_run_result(raw, GoogleLensData)
 
     async def local_services(
         self,
@@ -1723,7 +1724,7 @@ class AsyncGoogleNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "google.local_services", dict(input), options
         )
-        return RunResult[GoogleLocalServicesData].model_validate(raw)
+        return parse_run_result(raw, GoogleLocalServicesData)
 
     async def news(
         self, *, options: RequestOptions | None = None, **input: Unpack[GoogleNewsInput]
@@ -1739,7 +1740,7 @@ class AsyncGoogleNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "google.news", dict(input), options
         )
-        return RunResult[GoogleNewsData].model_validate(raw)
+        return parse_run_result(raw, GoogleNewsData)
 
     async def patents(
         self,
@@ -1758,7 +1759,7 @@ class AsyncGoogleNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "google.patents", dict(input), options
         )
-        return RunResult[GooglePatentsData].model_validate(raw)
+        return parse_run_result(raw, GooglePatentsData)
 
     async def resolve_links(
         self,
@@ -1782,7 +1783,7 @@ class AsyncGoogleNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "google.resolve_links", dict(input), options
         )
-        return RunResult[GoogleResolveLinksData].model_validate(raw)
+        return parse_run_result(raw, GoogleResolveLinksData)
 
     async def scholar(
         self,
@@ -1801,7 +1802,7 @@ class AsyncGoogleNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "google.scholar", dict(input), options
         )
-        return RunResult[GoogleScholarData].model_validate(raw)
+        return parse_run_result(raw, GoogleScholarData)
 
     async def search(
         self,
@@ -1820,7 +1821,7 @@ class AsyncGoogleNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "google.search", dict(input), options
         )
-        return RunResult[GoogleSearchData].model_validate(raw)
+        return parse_run_result(raw, GoogleSearchData)
 
     def iter_search(
         self,
@@ -1867,7 +1868,7 @@ class AsyncGoogleNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "google.search_100", dict(input), options
         )
-        return RunResult[GoogleSearch100Data].model_validate(raw)
+        return parse_run_result(raw, GoogleSearch100Data)
 
     async def trends(
         self,
@@ -1891,7 +1892,7 @@ class AsyncGoogleNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "google.trends", dict(input), options
         )
-        return RunResult[GoogleTrendsData].model_validate(raw)
+        return parse_run_result(raw, GoogleTrendsData)
 
     async def trends_regions(
         self,
@@ -1916,7 +1917,7 @@ class AsyncGoogleNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "google.trends_regions", dict(input), options
         )
-        return RunResult[GoogleTrendsRegionsData].model_validate(raw)
+        return parse_run_result(raw, GoogleTrendsRegionsData)
 
     async def videos(
         self,
@@ -1935,4 +1936,4 @@ class AsyncGoogleNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "google.videos", dict(input), options
         )
-        return RunResult[GoogleVideosData].model_validate(raw)
+        return parse_run_result(raw, GoogleVideosData)

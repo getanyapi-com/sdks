@@ -230,7 +230,8 @@ export interface RealtorSearchItem {
     | "sold"
     | "pending"
     | "contingent"
-    | "coming_soon";
+    | "coming_soon"
+    | (string & {});
   /**
    * Number of storeys in the home.
    */

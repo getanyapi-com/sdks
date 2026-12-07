@@ -8,6 +8,7 @@ from typing import Any, Literal, TYPE_CHECKING
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import NotRequired, Required, TypedDict, Unpack
 
+from .._hydrate import parse_run_result
 from ..types import RequestOptions, RunResult
 from .._pagination import (
     AsyncPaginator,
@@ -693,7 +694,7 @@ class MapsNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "maps.contacts", dict(input), options
         )
-        return RunResult[MapsContactsData].model_validate(raw)
+        return parse_run_result(raw, MapsContactsData)
 
     def place(
         self, *, options: RequestOptions | None = None, **input: Unpack[MapsPlaceInput]
@@ -710,7 +711,7 @@ class MapsNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "maps.place", dict(input), options
         )
-        return RunResult[MapsPlaceData].model_validate(raw)
+        return parse_run_result(raw, MapsPlaceData)
 
     def reviews(
         self,
@@ -729,7 +730,7 @@ class MapsNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "maps.reviews", dict(input), options
         )
-        return RunResult[MapsReviewsData].model_validate(raw)
+        return parse_run_result(raw, MapsReviewsData)
 
     def search(
         self, *, options: RequestOptions | None = None, **input: Unpack[MapsSearchInput]
@@ -745,7 +746,7 @@ class MapsNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "maps.search", dict(input), options
         )
-        return RunResult[MapsSearchData].model_validate(raw)
+        return parse_run_result(raw, MapsSearchData)
 
     def search_nearby(
         self,
@@ -768,7 +769,7 @@ class MapsNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "maps.search_nearby", dict(input), options
         )
-        return RunResult[MapsSearchNearbyData].model_validate(raw)
+        return parse_run_result(raw, MapsSearchNearbyData)
 
     def iter_search_nearby(
         self,
@@ -818,7 +819,7 @@ class AsyncMapsNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "maps.contacts", dict(input), options
         )
-        return RunResult[MapsContactsData].model_validate(raw)
+        return parse_run_result(raw, MapsContactsData)
 
     async def place(
         self, *, options: RequestOptions | None = None, **input: Unpack[MapsPlaceInput]
@@ -835,7 +836,7 @@ class AsyncMapsNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "maps.place", dict(input), options
         )
-        return RunResult[MapsPlaceData].model_validate(raw)
+        return parse_run_result(raw, MapsPlaceData)
 
     async def reviews(
         self,
@@ -854,7 +855,7 @@ class AsyncMapsNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "maps.reviews", dict(input), options
         )
-        return RunResult[MapsReviewsData].model_validate(raw)
+        return parse_run_result(raw, MapsReviewsData)
 
     async def search(
         self, *, options: RequestOptions | None = None, **input: Unpack[MapsSearchInput]
@@ -870,7 +871,7 @@ class AsyncMapsNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "maps.search", dict(input), options
         )
-        return RunResult[MapsSearchData].model_validate(raw)
+        return parse_run_result(raw, MapsSearchData)
 
     async def search_nearby(
         self,
@@ -893,7 +894,7 @@ class AsyncMapsNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "maps.search_nearby", dict(input), options
         )
-        return RunResult[MapsSearchNearbyData].model_validate(raw)
+        return parse_run_result(raw, MapsSearchNearbyData)
 
     def iter_search_nearby(
         self,

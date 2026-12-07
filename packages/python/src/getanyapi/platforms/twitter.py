@@ -8,6 +8,7 @@ from typing import Literal, TYPE_CHECKING
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import NotRequired, Required, TypedDict, Unpack
 
+from .._hydrate import parse_run_result
 from ..types import RequestOptions, RunResult
 from .._pagination import (
     AsyncPaginator,
@@ -1484,7 +1485,7 @@ class TwitterNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "twitter.article", dict(input), options
         )
-        return RunResult[TwitterArticleData].model_validate(raw)
+        return parse_run_result(raw, TwitterArticleData)
 
     def community(
         self,
@@ -1503,7 +1504,7 @@ class TwitterNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "twitter.community", dict(input), options
         )
-        return RunResult[TwitterCommunityData].model_validate(raw)
+        return parse_run_result(raw, TwitterCommunityData)
 
     def community_tweets(
         self,
@@ -1522,7 +1523,7 @@ class TwitterNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "twitter.community_tweets", dict(input), options
         )
-        return RunResult[TwitterCommunityTweetsData].model_validate(raw)
+        return parse_run_result(raw, TwitterCommunityTweetsData)
 
     def followers(
         self,
@@ -1542,7 +1543,7 @@ class TwitterNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "twitter.followers", dict(input), options
         )
-        return RunResult[TwitterFollowersData].model_validate(raw)
+        return parse_run_result(raw, TwitterFollowersData)
 
     def iter_followers(
         self,
@@ -1585,7 +1586,7 @@ class TwitterNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "twitter.following", dict(input), options
         )
-        return RunResult[TwitterFollowingData].model_validate(raw)
+        return parse_run_result(raw, TwitterFollowingData)
 
     def iter_following(
         self,
@@ -1627,7 +1628,7 @@ class TwitterNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "twitter.profile", dict(input), options
         )
-        return RunResult[TwitterProfileData].model_validate(raw)
+        return parse_run_result(raw, TwitterProfileData)
 
     def replies(
         self,
@@ -1647,7 +1648,7 @@ class TwitterNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "twitter.replies", dict(input), options
         )
-        return RunResult[TwitterRepliesData].model_validate(raw)
+        return parse_run_result(raw, TwitterRepliesData)
 
     def iter_replies(
         self,
@@ -1691,7 +1692,7 @@ class TwitterNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "twitter.search", dict(input), options
         )
-        return RunResult[TwitterSearchData].model_validate(raw)
+        return parse_run_result(raw, TwitterSearchData)
 
     def iter_search(
         self,
@@ -1734,7 +1735,7 @@ class TwitterNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "twitter.search_communities", dict(input), options
         )
-        return RunResult[TwitterSearchCommunitiesData].model_validate(raw)
+        return parse_run_result(raw, TwitterSearchCommunitiesData)
 
     def iter_search_communities(
         self,
@@ -1778,7 +1779,7 @@ class TwitterNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "twitter.search_users", dict(input), options
         )
-        return RunResult[TwitterSearchUsersData].model_validate(raw)
+        return parse_run_result(raw, TwitterSearchUsersData)
 
     def iter_search_users(
         self,
@@ -1821,7 +1822,7 @@ class TwitterNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "twitter.thread", dict(input), options
         )
-        return RunResult[TwitterThreadData].model_validate(raw)
+        return parse_run_result(raw, TwitterThreadData)
 
     def trends(
         self,
@@ -1840,7 +1841,7 @@ class TwitterNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "twitter.trends", dict(input), options
         )
-        return RunResult[TwitterTrendsData].model_validate(raw)
+        return parse_run_result(raw, TwitterTrendsData)
 
     def tweet(
         self,
@@ -1859,7 +1860,7 @@ class TwitterNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "twitter.tweet", dict(input), options
         )
-        return RunResult[TwitterTweetData].model_validate(raw)
+        return parse_run_result(raw, TwitterTweetData)
 
     def tweet_transcript(
         self,
@@ -1877,7 +1878,7 @@ class TwitterNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "twitter.tweet_transcript", dict(input), options
         )
-        return RunResult[TwitterTweetTranscriptData].model_validate(raw)
+        return parse_run_result(raw, TwitterTweetTranscriptData)
 
     def user_posts(
         self,
@@ -1898,7 +1899,7 @@ class TwitterNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "twitter.user_posts", dict(input), options
         )
-        return RunResult[TwitterUserPostsData].model_validate(raw)
+        return parse_run_result(raw, TwitterUserPostsData)
 
     def iter_user_posts(
         self,
@@ -1941,7 +1942,7 @@ class TwitterNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "twitter.user_tweets", dict(input), options
         )
-        return RunResult[TwitterUserTweetsData].model_validate(raw)
+        return parse_run_result(raw, TwitterUserTweetsData)
 
     def iter_user_tweets(
         self,
@@ -1990,7 +1991,7 @@ class AsyncTwitterNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "twitter.article", dict(input), options
         )
-        return RunResult[TwitterArticleData].model_validate(raw)
+        return parse_run_result(raw, TwitterArticleData)
 
     async def community(
         self,
@@ -2009,7 +2010,7 @@ class AsyncTwitterNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "twitter.community", dict(input), options
         )
-        return RunResult[TwitterCommunityData].model_validate(raw)
+        return parse_run_result(raw, TwitterCommunityData)
 
     async def community_tweets(
         self,
@@ -2028,7 +2029,7 @@ class AsyncTwitterNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "twitter.community_tweets", dict(input), options
         )
-        return RunResult[TwitterCommunityTweetsData].model_validate(raw)
+        return parse_run_result(raw, TwitterCommunityTweetsData)
 
     async def followers(
         self,
@@ -2048,7 +2049,7 @@ class AsyncTwitterNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "twitter.followers", dict(input), options
         )
-        return RunResult[TwitterFollowersData].model_validate(raw)
+        return parse_run_result(raw, TwitterFollowersData)
 
     def iter_followers(
         self,
@@ -2091,7 +2092,7 @@ class AsyncTwitterNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "twitter.following", dict(input), options
         )
-        return RunResult[TwitterFollowingData].model_validate(raw)
+        return parse_run_result(raw, TwitterFollowingData)
 
     def iter_following(
         self,
@@ -2133,7 +2134,7 @@ class AsyncTwitterNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "twitter.profile", dict(input), options
         )
-        return RunResult[TwitterProfileData].model_validate(raw)
+        return parse_run_result(raw, TwitterProfileData)
 
     async def replies(
         self,
@@ -2153,7 +2154,7 @@ class AsyncTwitterNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "twitter.replies", dict(input), options
         )
-        return RunResult[TwitterRepliesData].model_validate(raw)
+        return parse_run_result(raw, TwitterRepliesData)
 
     def iter_replies(
         self,
@@ -2197,7 +2198,7 @@ class AsyncTwitterNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "twitter.search", dict(input), options
         )
-        return RunResult[TwitterSearchData].model_validate(raw)
+        return parse_run_result(raw, TwitterSearchData)
 
     def iter_search(
         self,
@@ -2240,7 +2241,7 @@ class AsyncTwitterNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "twitter.search_communities", dict(input), options
         )
-        return RunResult[TwitterSearchCommunitiesData].model_validate(raw)
+        return parse_run_result(raw, TwitterSearchCommunitiesData)
 
     def iter_search_communities(
         self,
@@ -2286,7 +2287,7 @@ class AsyncTwitterNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "twitter.search_users", dict(input), options
         )
-        return RunResult[TwitterSearchUsersData].model_validate(raw)
+        return parse_run_result(raw, TwitterSearchUsersData)
 
     def iter_search_users(
         self,
@@ -2329,7 +2330,7 @@ class AsyncTwitterNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "twitter.thread", dict(input), options
         )
-        return RunResult[TwitterThreadData].model_validate(raw)
+        return parse_run_result(raw, TwitterThreadData)
 
     async def trends(
         self,
@@ -2348,7 +2349,7 @@ class AsyncTwitterNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "twitter.trends", dict(input), options
         )
-        return RunResult[TwitterTrendsData].model_validate(raw)
+        return parse_run_result(raw, TwitterTrendsData)
 
     async def tweet(
         self,
@@ -2367,7 +2368,7 @@ class AsyncTwitterNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "twitter.tweet", dict(input), options
         )
-        return RunResult[TwitterTweetData].model_validate(raw)
+        return parse_run_result(raw, TwitterTweetData)
 
     async def tweet_transcript(
         self,
@@ -2385,7 +2386,7 @@ class AsyncTwitterNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "twitter.tweet_transcript", dict(input), options
         )
-        return RunResult[TwitterTweetTranscriptData].model_validate(raw)
+        return parse_run_result(raw, TwitterTweetTranscriptData)
 
     async def user_posts(
         self,
@@ -2406,7 +2407,7 @@ class AsyncTwitterNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "twitter.user_posts", dict(input), options
         )
-        return RunResult[TwitterUserPostsData].model_validate(raw)
+        return parse_run_result(raw, TwitterUserPostsData)
 
     def iter_user_posts(
         self,
@@ -2449,7 +2450,7 @@ class AsyncTwitterNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "twitter.user_tweets", dict(input), options
         )
-        return RunResult[TwitterUserTweetsData].model_validate(raw)
+        return parse_run_result(raw, TwitterUserTweetsData)
 
     def iter_user_tweets(
         self,

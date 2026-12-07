@@ -8,6 +8,7 @@ from typing import Literal, TYPE_CHECKING
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import NotRequired, Required, TypedDict, Unpack
 
+from .._hydrate import parse_run_result
 from ..types import RequestOptions, RunResult
 
 if TYPE_CHECKING:
@@ -201,7 +202,7 @@ class G2Namespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "g2.reviews", dict(input), options
         )
-        return RunResult[G2ReviewsData].model_validate(raw)
+        return parse_run_result(raw, G2ReviewsData)
 
 
 class AsyncG2Namespace:
@@ -225,4 +226,4 @@ class AsyncG2Namespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "g2.reviews", dict(input), options
         )
-        return RunResult[G2ReviewsData].model_validate(raw)
+        return parse_run_result(raw, G2ReviewsData)

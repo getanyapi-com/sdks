@@ -8,6 +8,7 @@ from typing import Literal, TYPE_CHECKING
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import NotRequired, Required, TypedDict, Unpack
 
+from .._hydrate import parse_run_result
 from ..types import RequestOptions, RunResult
 from .._pagination import (
     AsyncPaginator,
@@ -716,7 +717,7 @@ class TiktokShopNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok_shop.categories", dict(input), options
         )
-        return RunResult[TiktokShopCategoriesData].model_validate(raw)
+        return parse_run_result(raw, TiktokShopCategoriesData)
 
     def creator(
         self,
@@ -736,7 +737,7 @@ class TiktokShopNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok_shop.creator", dict(input), options
         )
-        return RunResult[TiktokShopCreatorData].model_validate(raw)
+        return parse_run_result(raw, TiktokShopCreatorData)
 
     def product(
         self,
@@ -755,7 +756,7 @@ class TiktokShopNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok_shop.product", dict(input), options
         )
-        return RunResult[TiktokShopProductData].model_validate(raw)
+        return parse_run_result(raw, TiktokShopProductData)
 
     def product_reviews(
         self,
@@ -774,7 +775,7 @@ class TiktokShopNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok_shop.product_reviews", dict(input), options
         )
-        return RunResult[TiktokShopProductReviewsData].model_validate(raw)
+        return parse_run_result(raw, TiktokShopProductReviewsData)
 
     def search(
         self,
@@ -793,7 +794,7 @@ class TiktokShopNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok_shop.search", dict(input), options
         )
-        return RunResult[TiktokShopSearchData].model_validate(raw)
+        return parse_run_result(raw, TiktokShopSearchData)
 
     def search_suggestions(
         self,
@@ -812,7 +813,7 @@ class TiktokShopNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok_shop.search_suggestions", dict(input), options
         )
-        return RunResult[TiktokShopSearchSuggestionsData].model_validate(raw)
+        return parse_run_result(raw, TiktokShopSearchSuggestionsData)
 
     def shop_products(
         self,
@@ -831,7 +832,7 @@ class TiktokShopNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok_shop.shop_products", dict(input), options
         )
-        return RunResult[TiktokShopShopProductsData].model_validate(raw)
+        return parse_run_result(raw, TiktokShopShopProductsData)
 
     def iter_shop_products(
         self,
@@ -873,7 +874,7 @@ class TiktokShopNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok_shop.user_showcase", dict(input), options
         )
-        return RunResult[TiktokShopUserShowcaseData].model_validate(raw)
+        return parse_run_result(raw, TiktokShopUserShowcaseData)
 
     def iter_user_showcase(
         self,
@@ -922,7 +923,7 @@ class AsyncTiktokShopNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok_shop.categories", dict(input), options
         )
-        return RunResult[TiktokShopCategoriesData].model_validate(raw)
+        return parse_run_result(raw, TiktokShopCategoriesData)
 
     async def creator(
         self,
@@ -942,7 +943,7 @@ class AsyncTiktokShopNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok_shop.creator", dict(input), options
         )
-        return RunResult[TiktokShopCreatorData].model_validate(raw)
+        return parse_run_result(raw, TiktokShopCreatorData)
 
     async def product(
         self,
@@ -961,7 +962,7 @@ class AsyncTiktokShopNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok_shop.product", dict(input), options
         )
-        return RunResult[TiktokShopProductData].model_validate(raw)
+        return parse_run_result(raw, TiktokShopProductData)
 
     async def product_reviews(
         self,
@@ -980,7 +981,7 @@ class AsyncTiktokShopNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok_shop.product_reviews", dict(input), options
         )
-        return RunResult[TiktokShopProductReviewsData].model_validate(raw)
+        return parse_run_result(raw, TiktokShopProductReviewsData)
 
     async def search(
         self,
@@ -999,7 +1000,7 @@ class AsyncTiktokShopNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok_shop.search", dict(input), options
         )
-        return RunResult[TiktokShopSearchData].model_validate(raw)
+        return parse_run_result(raw, TiktokShopSearchData)
 
     async def search_suggestions(
         self,
@@ -1018,7 +1019,7 @@ class AsyncTiktokShopNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok_shop.search_suggestions", dict(input), options
         )
-        return RunResult[TiktokShopSearchSuggestionsData].model_validate(raw)
+        return parse_run_result(raw, TiktokShopSearchSuggestionsData)
 
     async def shop_products(
         self,
@@ -1037,7 +1038,7 @@ class AsyncTiktokShopNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok_shop.shop_products", dict(input), options
         )
-        return RunResult[TiktokShopShopProductsData].model_validate(raw)
+        return parse_run_result(raw, TiktokShopShopProductsData)
 
     def iter_shop_products(
         self,
@@ -1079,7 +1080,7 @@ class AsyncTiktokShopNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok_shop.user_showcase", dict(input), options
         )
-        return RunResult[TiktokShopUserShowcaseData].model_validate(raw)
+        return parse_run_result(raw, TiktokShopUserShowcaseData)
 
     def iter_user_showcase(
         self,

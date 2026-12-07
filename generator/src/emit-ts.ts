@@ -26,6 +26,7 @@ import {
   literalUnion,
   normalizeDashes,
   objectKey,
+  openLiteralUnion,
   pascalCase,
   titleCase,
   type TypeNameClaims,
@@ -82,12 +83,17 @@ function renderType(
   operationId: string,
   arrayPropName: string | null,
   hoist: Hoist,
+  openEnums: boolean,
 ): string {
   let rendered: string;
   switch (node.kind) {
     case "string":
       rendered =
-        node.enum && node.enum.length > 0 ? literalUnion(node.enum) : "string";
+        node.enum && node.enum.length > 0
+          ? openEnums
+            ? openLiteralUnion(node.enum)
+            : literalUnion(node.enum)
+          : "string";
       break;
     case "integer":
     case "number":
@@ -103,43 +109,88 @@ function renderType(
       rendered = "unknown";
       break;
     case "array":
-      rendered = renderArrayType(node, operationId, arrayPropName, hoist);
+      rendered = renderArrayType(
+        node,
+        operationId,
+        arrayPropName,
+        hoist,
+        openEnums,
+      );
       break;
     case "object":
-      rendered = renderInlineObject(node, operationId, hoist);
+      rendered = renderInlineObject(node, operationId, hoist, openEnums);
       break;
   }
   return node.nullable && rendered !== "null" ? `${rendered} | null` : rendered;
 }
 
+/** True when a schema subtree contains any string enum (rendered closed on input, open on output). */
+function hasStringEnum(node: SchemaNode): boolean {
+  switch (node.kind) {
+    case "string":
+      return Boolean(node.enum && node.enum.length > 0);
+    case "array":
+      return hasStringEnum(node.items);
+    case "object":
+      return Object.values(node.properties).some(hasStringEnum);
+    default:
+      return false;
+  }
+}
+
 /**
- * Array element type. When the element is an object, hoist it to a named item interface
- * (`itemTypeName(operationId, arrayPropName)`) and reference `Name[]`; otherwise render the
- * element inline and append `[]`. `arrayPropName` is the name of the property that HOLDS
- * this array (drives the item-type suffix); null (a nested/anonymous array) falls back to
- * "Item".
+ * Resolve the TS type expression for a single element of an ArrayNode. When the element is
+ * an object, hoist it to a named item interface (`itemTypeName(operationId, arrayPropName)`)
+ * and return its claimed name (plus `| null` if nullable); otherwise render the element
+ * inline. `arrayPropName` is the name of the property that HOLDS this array (drives the
+ * item-type suffix); null (a nested/anonymous array) falls back to "Item".
+ */
+function renderArrayElementType(
+  node: ArrayNode,
+  operationId: string,
+  arrayPropName: string | null,
+  hoist: Hoist,
+  openEnums: boolean,
+): string {
+  const items = node.items;
+  if (items.kind === "object") {
+    // Only split input/output interface claims when enum openness changes the emitted type.
+    const variant = hasStringEnum(items)
+      ? openEnums
+        ? "open"
+        : "closed"
+      : undefined;
+    const { name, fresh } = claimTypeName(
+      hoist.claims,
+      itemTypeName(operationId, arrayPropName ?? "item"),
+      items,
+      variant,
+    );
+    if (fresh) hoistItemInterface(name, items, operationId, hoist, openEnums);
+    return items.nullable ? `${name} | null` : name;
+  }
+  return renderType(items, operationId, null, hoist, openEnums);
+}
+
+/**
+ * Array type from an ArrayNode: render the element type via `renderArrayElementType` and
+ * append `[]`, parenthesizing union/intersection element types so `[]` binds correctly.
  */
 function renderArrayType(
   node: ArrayNode,
   operationId: string,
   arrayPropName: string | null,
   hoist: Hoist,
+  openEnums: boolean,
 ): string {
-  const items = node.items;
-  let inner: string;
-  if (items.kind === "object") {
-    const { name, fresh } = claimTypeName(
-      hoist.claims,
-      itemTypeName(operationId, arrayPropName ?? "item"),
-      items,
-    );
-    if (fresh) hoistItemInterface(name, items, operationId, hoist);
-    inner = items.nullable ? `${name} | null` : name;
-  } else {
-    inner = renderType(items, operationId, null, hoist);
-  }
-  // Parenthesize union element types so the `[]` binds correctly.
-  return /[ |]/.test(inner) ? `(${inner})[]` : `${inner}[]`;
+  const inner = renderArrayElementType(
+    node,
+    operationId,
+    arrayPropName,
+    hoist,
+    openEnums,
+  );
+  return /[ |&]/.test(inner) ? `(${inner})[]` : `${inner}[]`;
 }
 
 /** Render an object as an inline `{ key: Type; ... }` literal (used for non-hoisted objects). */
@@ -147,8 +198,15 @@ function renderInlineObject(
   node: ObjectNode,
   operationId: string,
   hoist: Hoist,
+  openEnums: boolean,
 ): string {
-  const members = renderObjectMembers(node, operationId, hoist, false);
+  const members = renderObjectMembers(
+    node,
+    operationId,
+    hoist,
+    false,
+    openEnums,
+  );
   return `{\n${members}\n}`;
 }
 
@@ -162,12 +220,19 @@ function hoistItemInterface(
   node: ObjectNode,
   operationId: string,
   hoist: Hoist,
+  openEnums: boolean,
 ): void {
   // The name is already claimed, so a self-similar nested shape reuses it instead of
   // recursing forever. Push a placeholder first to keep parent-before-child order.
   const entry: NestedType = { name, source: "" };
   hoist.types.push(entry);
-  const members = renderObjectMembers(node, operationId, hoist, false);
+  const members = renderObjectMembers(
+    node,
+    operationId,
+    hoist,
+    false,
+    openEnums,
+  );
   const index = node.open ? "\n  [extra: string]: unknown;" : "";
   const doc = node.description
     ? docComment([normalizeDashes(node.description)])
@@ -179,12 +244,16 @@ function hoistItemInterface(
  * Render the members of an object node. `topLevelInput` toggles input-optionality rules
  * (defaults / required per SPEC 1.4.3); for output data every declared property is emitted
  * as-is (required-ness is informational there, all output fields are present-or-typed).
+ * When `topLevelArrayElements` is provided, each direct array property records its exact
+ * element type so paginated iterators reuse it without re-deriving or assuming an object.
  */
 function renderObjectMembers(
   node: ObjectNode,
   operationId: string,
   hoist: Hoist,
   topLevelInput: boolean,
+  openEnums: boolean,
+  topLevelArrayElements?: Map<string, string>,
 ): string {
   const required = new Set(node.required);
   const mustPopulate = new Set(node.mustPopulate ?? []);
@@ -201,7 +270,21 @@ function renderObjectMembers(
       optional && mustPopulate.has(key),
       2,
     );
-    const type = renderType(child, operationId, key, hoist);
+    let type: string;
+    if (topLevelArrayElements && child.kind === "array") {
+      const elem = renderArrayElementType(
+        child,
+        operationId,
+        key,
+        hoist,
+        openEnums,
+      );
+      topLevelArrayElements.set(key, elem);
+      const arrType = /[ |&]/.test(elem) ? `(${elem})[]` : `${elem}[]`;
+      type = child.nullable ? `${arrType} | null` : arrType;
+    } else {
+      type = renderType(child, operationId, key, hoist, openEnums);
+    }
     if (doc) lines.push(doc.trimEnd());
     lines.push(`  ${objectKey(key)}${optional ? "?" : ""}: ${type};`);
   }
@@ -295,16 +378,22 @@ interface CoreImports {
   paginate: boolean;
 }
 
+interface EmittedSkuTypes {
+  source: string;
+  iterItemType: string | null;
+}
+
 /**
  * Emit the input interface, hoisted item interfaces, and the data type alias for one SKU.
- * Returns the concatenated type-declaration source (no namespace class) plus the collected
- * nested types already inlined in order (item interfaces first, then input, then data).
+ * Returns the concatenated type-declaration source (no namespace class) plus the resolved
+ * element type of `sku.pagination.itemsField` when the SKU is paginated.
  */
-function emitSkuTypes(sku: SkuEntry): string {
+function emitSkuTypes(sku: SkuEntry): EmittedSkuTypes {
   const parts: string[] = [];
 
   // Input interface. Input schema is always an object in this catalog; guard anyway.
   // One claim map across input and data: their hoisted interfaces share the module scope.
+  // Input enums stay closed so callers get strict checks before spending money.
   const claims: TypeNameClaims = new Map();
   const inputHoist: Hoist = { types: [], claims };
   if (sku.input.kind === "object") {
@@ -313,6 +402,7 @@ function emitSkuTypes(sku: SkuEntry): string {
       sku.operationId,
       inputHoist,
       true,
+      false,
     );
     const index = sku.input.open ? "\n  [extra: string]: unknown;" : "";
     const inputDoc = docComment([`Input for ${sku.name} (${sku.slug}).`]);
@@ -328,12 +418,15 @@ function emitSkuTypes(sku: SkuEntry): string {
         sku.operationId,
         null,
         inputHoist,
+        false,
       )};`,
     );
   }
 
   // Data payload type. Hoist item interfaces first, then the data type itself.
+  // Output enums are open (`"a" | "b" | (string & {})`) so new gateway values stay compatible.
   const dataHoist: Hoist = { types: [], claims };
+  const topLevelArrayElements = new Map<string, string>();
   const data = sku.output.data;
   if (data.kind === "object") {
     const members = renderObjectMembers(
@@ -341,6 +434,8 @@ function emitSkuTypes(sku: SkuEntry): string {
       sku.operationId,
       dataHoist,
       false,
+      true,
+      topLevelArrayElements,
     );
     const index = data.open ? "\n  [extra: string]: unknown;" : "";
     const dataDoc = docComment([
@@ -351,12 +446,17 @@ function emitSkuTypes(sku: SkuEntry): string {
       `${dataDoc}export interface ${sku.outputTypeName} {\n${members}${index}\n}`,
     );
   } else {
-    const rendered = renderType(data, sku.operationId, null, dataHoist);
+    const rendered = renderType(data, sku.operationId, null, dataHoist, true);
     for (const t of dataHoist.types) parts.push(t.source);
     parts.push(`export type ${sku.outputTypeName} = ${rendered};`);
   }
 
-  return parts.join("\n\n");
+  const iterItemType =
+    sku.pagination.paginated && sku.pagination.itemsField !== null
+      ? (topLevelArrayElements.get(sku.pagination.itemsField) ?? "unknown")
+      : null;
+
+  return { source: parts.join("\n\n"), iterItemType };
 }
 
 /** Build the TSDoc for a generated namespace method (SPEC 2.4). */
@@ -445,7 +545,7 @@ function resultType(sku: SkuEntry): string {
 }
 
 /** Emit one namespace method (the run call) plus, when paginated, its iterator method. */
-function emitMethods(sku: SkuEntry): string {
+function emitMethods(sku: SkuEntry, iterItemType: string | null): string {
   const doc = methodDoc(sku);
   const ret = resultType(sku);
   // Bare SKUs return output = data directly; cast the untyped core seam to the bare shape.
@@ -463,22 +563,23 @@ function emitMethods(sku: SkuEntry): string {
     `${body}\n` +
     `  }`;
 
-  const iter = emitIterator(sku);
+  const iter = emitIterator(sku, iterItemType);
   return iter ? `${run}\n\n${iter}` : run;
 }
 
 /**
  * Emit the paginated iterator method (SPEC 2.5), only when paginated AND itemsField is
- * non-null (and tsIterMethod is set). Returns "" otherwise. The item type is the hoisted
- * item interface for the itemsField array.
+ * non-null (and tsIterMethod is set). Returns "" otherwise. The item type comes from the
+ * resolved element type of the itemsField array (hoisted interface for object items, or
+ * inline scalar/union type for primitive items such as string[]).
  */
-function emitIterator(sku: SkuEntry): string {
+function emitIterator(sku: SkuEntry, iterItemType: string | null): string {
   if (!sku.pagination.paginated) return "";
   if (sku.pagination.itemsField === null) return "";
   if (sku.tsIterMethod === null) return "";
 
   const itemsField = sku.pagination.itemsField;
-  const itemType = itemTypeName(sku.operationId, itemsField);
+  const itemType = iterItemType ?? "unknown";
   const bare = sku.output.envelope === "bare";
   const pageResult = bare
     ? `BareRunResult<${sku.outputTypeName}>`
@@ -584,8 +685,11 @@ function emitPlatformFile(platform: string, skus: SkuEntry[]): string {
   const imports = coreImportsFor(skus);
   const className = namespaceClassName(platform);
 
-  const typeBlocks = skus.map(emitSkuTypes).join("\n\n");
-  const methodBlocks = skus.map(emitMethods).join("\n\n");
+  const emittedTypes = skus.map(emitSkuTypes);
+  const typeBlocks = emittedTypes.map((e) => e.source).join("\n\n");
+  const methodBlocks = skus
+    .map((sku, i) => emitMethods(sku, emittedTypes[i]!.iterItemType))
+    .join("\n\n");
 
   const classDoc = docComment([
     `Typed methods for the ${platform} platform. Attached to the AnyAPI client as`,

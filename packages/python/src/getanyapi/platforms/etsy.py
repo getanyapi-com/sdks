@@ -8,6 +8,7 @@ from typing import Literal, TYPE_CHECKING
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import NotRequired, Required, TypedDict, Unpack
 
+from .._hydrate import parse_run_result
 from ..types import RequestOptions, RunResult
 
 if TYPE_CHECKING:
@@ -400,7 +401,7 @@ class EtsyNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "etsy.product", dict(input), options
         )
-        return RunResult[EtsyProductData].model_validate(raw)
+        return parse_run_result(raw, EtsyProductData)
 
     def search(
         self, *, options: RequestOptions | None = None, **input: Unpack[EtsySearchInput]
@@ -418,7 +419,7 @@ class EtsyNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "etsy.search", dict(input), options
         )
-        return RunResult[EtsySearchData].model_validate(raw)
+        return parse_run_result(raw, EtsySearchData)
 
     def shop(
         self, *, options: RequestOptions | None = None, **input: Unpack[EtsyShopInput]
@@ -435,7 +436,7 @@ class EtsyNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "etsy.shop", dict(input), options
         )
-        return RunResult[EtsyShopData].model_validate(raw)
+        return parse_run_result(raw, EtsyShopData)
 
     def shop_listings(
         self,
@@ -455,7 +456,7 @@ class EtsyNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "etsy.shop_listings", dict(input), options
         )
-        return RunResult[EtsyShopListingsData].model_validate(raw)
+        return parse_run_result(raw, EtsyShopListingsData)
 
 
 class AsyncEtsyNamespace:
@@ -482,7 +483,7 @@ class AsyncEtsyNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "etsy.product", dict(input), options
         )
-        return RunResult[EtsyProductData].model_validate(raw)
+        return parse_run_result(raw, EtsyProductData)
 
     async def search(
         self, *, options: RequestOptions | None = None, **input: Unpack[EtsySearchInput]
@@ -500,7 +501,7 @@ class AsyncEtsyNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "etsy.search", dict(input), options
         )
-        return RunResult[EtsySearchData].model_validate(raw)
+        return parse_run_result(raw, EtsySearchData)
 
     async def shop(
         self, *, options: RequestOptions | None = None, **input: Unpack[EtsyShopInput]
@@ -517,7 +518,7 @@ class AsyncEtsyNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "etsy.shop", dict(input), options
         )
-        return RunResult[EtsyShopData].model_validate(raw)
+        return parse_run_result(raw, EtsyShopData)
 
     async def shop_listings(
         self,
@@ -537,4 +538,4 @@ class AsyncEtsyNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "etsy.shop_listings", dict(input), options
         )
-        return RunResult[EtsyShopListingsData].model_validate(raw)
+        return parse_run_result(raw, EtsyShopListingsData)

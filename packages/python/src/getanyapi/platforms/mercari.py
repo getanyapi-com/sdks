@@ -8,6 +8,7 @@ from typing import Literal, TYPE_CHECKING
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import NotRequired, Required, TypedDict, Unpack
 
+from .._hydrate import parse_run_result
 from ..types import RequestOptions, RunResult
 from .._pagination import (
     AsyncPaginator,
@@ -589,7 +590,7 @@ class MercariNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "mercari.product", dict(input), options
         )
-        return RunResult[MercariProductData].model_validate(raw)
+        return parse_run_result(raw, MercariProductData)
 
     def search(
         self,
@@ -612,7 +613,7 @@ class MercariNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "mercari.search", dict(input), options
         )
-        return RunResult[MercariSearchData].model_validate(raw)
+        return parse_run_result(raw, MercariSearchData)
 
     def iter_search(
         self,
@@ -658,7 +659,7 @@ class MercariNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "mercari.sold_listings", dict(input), options
         )
-        return RunResult[MercariSoldListingsData].model_validate(raw)
+        return parse_run_result(raw, MercariSoldListingsData)
 
     def iter_sold_listings(
         self,
@@ -711,7 +712,7 @@ class AsyncMercariNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "mercari.product", dict(input), options
         )
-        return RunResult[MercariProductData].model_validate(raw)
+        return parse_run_result(raw, MercariProductData)
 
     async def search(
         self,
@@ -734,7 +735,7 @@ class AsyncMercariNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "mercari.search", dict(input), options
         )
-        return RunResult[MercariSearchData].model_validate(raw)
+        return parse_run_result(raw, MercariSearchData)
 
     def iter_search(
         self,
@@ -780,7 +781,7 @@ class AsyncMercariNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "mercari.sold_listings", dict(input), options
         )
-        return RunResult[MercariSoldListingsData].model_validate(raw)
+        return parse_run_result(raw, MercariSoldListingsData)
 
     def iter_sold_listings(
         self,

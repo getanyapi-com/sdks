@@ -198,9 +198,12 @@ normalized, so they never re-parse raw JSON Schema.
    The extractor produces `output.data = SchemaNode(DATA)` (the non-null branch). If a data
    schema is not wrapped in `oneOf` (some may be a bare object), use it directly. `found`
    is never modeled as a field; it drives the discriminated union in the runtime.
-2. **Enums** map to `SchemaNode.enum` (a string array, order preserved). Emitters turn
-   these into literal unions (TS) / `Literal[...]` (Python). Enums only ever appear on
-   `string` nodes in this catalog; if a non-string enum appears, keep the values verbatim.
+2. **Enums** map to `SchemaNode.enum` (a string array, order preserved). Input enums stay
+   closed literal unions (TS `"a" | "b"`, Python `Literal["a", "b"]`) to catch caller mistakes
+   before billing. Output enums emit open unions (TS `"a" | "b" | (string & {})`, Python
+   `Literal["a", "b"] | str`) so new gateway values never break pinned SDKs while keeping IDE
+   autocomplete (same pattern as `NotFoundReason`). Enums only ever appear on `string` nodes in
+   this catalog; if a non-string enum appears, keep the values verbatim.
 3. **Defaults** map to `SchemaNode.default` (verbatim value, or `null` when absent). A
    property WITH a default is treated as optional in the input type regardless of the
    `required` array (the server fills it). A property in `required` and WITHOUT a default
@@ -1029,7 +1032,11 @@ method can reach.
 Field aliasing: wire keys are camelCase (`costUsd`); models use `populate_by_name=True`
 and `alias="costUsd"` (snake_case attribute, camelCase wire). Output data models set
 `model_config = ConfigDict(extra="allow")` so open provider records round-trip unknown
-fields; `.model_extra` exposes them.
+fields; `.model_extra` exposes them. Generated methods and paginators parse responses through
+`parse_run_result` / `parse_bare_run_result` / `hydrate_model` (`_hydrate.py`): valid responses
+take the fast `model_validate` path, while schema drift in the SKU data payload falls back to
+recursive `model_construct` hydration so pinned Python SDKs never fail a paid run with
+`ValidationError` (envelope errors and unretained-replay `AnyAPIError` still raise as before).
 
 **(v1 erratum) snake_case output attributes.** Generated pydantic OUTPUT models emit
 snake_case attribute names with a wire `Field(alias="wireKey")` and `populate_by_name=True`

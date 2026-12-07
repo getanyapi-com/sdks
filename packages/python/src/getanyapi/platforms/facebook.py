@@ -8,6 +8,7 @@ from typing import Literal, TYPE_CHECKING
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import NotRequired, Required, TypedDict, Unpack
 
+from .._hydrate import parse_run_result
 from ..types import RequestOptions, RunResult
 from .._pagination import (
     AsyncPaginator,
@@ -2880,7 +2881,7 @@ class FacebookNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.ad_details", dict(input), options
         )
-        return RunResult[FacebookAdDetailsData].model_validate(raw)
+        return parse_run_result(raw, FacebookAdDetailsData)
 
     def ad_details_full(
         self,
@@ -2899,7 +2900,7 @@ class FacebookNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.ad_details_full", dict(input), options
         )
-        return RunResult[FacebookAdDetailsFullData].model_validate(raw)
+        return parse_run_result(raw, FacebookAdDetailsFullData)
 
     def ad_transcript(
         self,
@@ -2918,7 +2919,7 @@ class FacebookNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.ad_transcript", dict(input), options
         )
-        return RunResult[FacebookAdTranscriptData].model_validate(raw)
+        return parse_run_result(raw, FacebookAdTranscriptData)
 
     def ads_search(
         self,
@@ -2937,7 +2938,7 @@ class FacebookNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.ads_search", dict(input), options
         )
-        return RunResult[FacebookAdsSearchData].model_validate(raw)
+        return parse_run_result(raw, FacebookAdsSearchData)
 
     def iter_ads_search(
         self,
@@ -2979,7 +2980,7 @@ class FacebookNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.comment_replies", dict(input), options
         )
-        return RunResult[FacebookCommentRepliesData].model_validate(raw)
+        return parse_run_result(raw, FacebookCommentRepliesData)
 
     def iter_comment_replies(
         self,
@@ -3022,7 +3023,7 @@ class FacebookNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.company_ads", dict(input), options
         )
-        return RunResult[FacebookCompanyAdsData].model_validate(raw)
+        return parse_run_result(raw, FacebookCompanyAdsData)
 
     def iter_company_ads(
         self,
@@ -3064,7 +3065,7 @@ class FacebookNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.event_details", dict(input), options
         )
-        return RunResult[FacebookEventDetailsData].model_validate(raw)
+        return parse_run_result(raw, FacebookEventDetailsData)
 
     def events(
         self,
@@ -3083,7 +3084,7 @@ class FacebookNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.events", dict(input), options
         )
-        return RunResult[FacebookEventsData].model_validate(raw)
+        return parse_run_result(raw, FacebookEventsData)
 
     def iter_events(
         self,
@@ -3125,7 +3126,7 @@ class FacebookNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.events_search", dict(input), options
         )
-        return RunResult[FacebookEventsSearchData].model_validate(raw)
+        return parse_run_result(raw, FacebookEventsSearchData)
 
     def iter_events_search(
         self,
@@ -3167,7 +3168,7 @@ class FacebookNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.followers", dict(input), options
         )
-        return RunResult[FacebookFollowersData].model_validate(raw)
+        return parse_run_result(raw, FacebookFollowersData)
 
     def group_posts(
         self,
@@ -3186,7 +3187,7 @@ class FacebookNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.group_posts", dict(input), options
         )
-        return RunResult[FacebookGroupPostsData].model_validate(raw)
+        return parse_run_result(raw, FacebookGroupPostsData)
 
     def iter_group_posts(
         self,
@@ -3229,7 +3230,7 @@ class FacebookNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.marketplace", dict(input), options
         )
-        return RunResult[FacebookMarketplaceData].model_validate(raw)
+        return parse_run_result(raw, FacebookMarketplaceData)
 
     def iter_marketplace(
         self,
@@ -3271,7 +3272,7 @@ class FacebookNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.marketplace_item", dict(input), options
         )
-        return RunResult[FacebookMarketplaceItemData].model_validate(raw)
+        return parse_run_result(raw, FacebookMarketplaceItemData)
 
     def marketplace_location_search(
         self,
@@ -3290,7 +3291,7 @@ class FacebookNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.marketplace_location_search", dict(input), options
         )
-        return RunResult[FacebookMarketplaceLocationSearchData].model_validate(raw)
+        return parse_run_result(raw, FacebookMarketplaceLocationSearchData)
 
     def page_contact(
         self,
@@ -3309,7 +3310,7 @@ class FacebookNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.page_contact", dict(input), options
         )
-        return RunResult[FacebookPageContactData].model_validate(raw)
+        return parse_run_result(raw, FacebookPageContactData)
 
     def page_lookup(
         self,
@@ -3331,7 +3332,7 @@ class FacebookNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.page_lookup", dict(input), options
         )
-        return RunResult[FacebookPageLookupData].model_validate(raw)
+        return parse_run_result(raw, FacebookPageLookupData)
 
     def photos(
         self,
@@ -3350,7 +3351,7 @@ class FacebookNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.photos", dict(input), options
         )
-        return RunResult[FacebookPhotosData].model_validate(raw)
+        return parse_run_result(raw, FacebookPhotosData)
 
     def iter_photos(
         self,
@@ -3392,7 +3393,7 @@ class FacebookNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.post", dict(input), options
         )
-        return RunResult[FacebookPostData].model_validate(raw)
+        return parse_run_result(raw, FacebookPostData)
 
     def post_comments(
         self,
@@ -3411,7 +3412,7 @@ class FacebookNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.post_comments", dict(input), options
         )
-        return RunResult[FacebookPostCommentsData].model_validate(raw)
+        return parse_run_result(raw, FacebookPostCommentsData)
 
     def iter_post_comments(
         self,
@@ -3453,7 +3454,7 @@ class FacebookNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.post_transcript", dict(input), options
         )
-        return RunResult[FacebookPostTranscriptData].model_validate(raw)
+        return parse_run_result(raw, FacebookPostTranscriptData)
 
     def profile(
         self,
@@ -3472,7 +3473,7 @@ class FacebookNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.profile", dict(input), options
         )
-        return RunResult[FacebookProfileData].model_validate(raw)
+        return parse_run_result(raw, FacebookProfileData)
 
     def profile_events(
         self,
@@ -3491,7 +3492,7 @@ class FacebookNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.profile_events", dict(input), options
         )
-        return RunResult[FacebookProfileEventsData].model_validate(raw)
+        return parse_run_result(raw, FacebookProfileEventsData)
 
     def iter_profile_events(
         self,
@@ -3533,7 +3534,7 @@ class FacebookNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.profile_posts", dict(input), options
         )
-        return RunResult[FacebookProfilePostsData].model_validate(raw)
+        return parse_run_result(raw, FacebookProfilePostsData)
 
     def iter_profile_posts(
         self,
@@ -3575,7 +3576,7 @@ class FacebookNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.profile_reels", dict(input), options
         )
-        return RunResult[FacebookProfileReelsData].model_validate(raw)
+        return parse_run_result(raw, FacebookProfileReelsData)
 
     def iter_profile_reels(
         self,
@@ -3618,7 +3619,7 @@ class FacebookNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.search_companies", dict(input), options
         )
-        return RunResult[FacebookSearchCompaniesData].model_validate(raw)
+        return parse_run_result(raw, FacebookSearchCompaniesData)
 
     def search_pages(
         self,
@@ -3637,7 +3638,7 @@ class FacebookNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.search_pages", dict(input), options
         )
-        return RunResult[FacebookSearchPagesData].model_validate(raw)
+        return parse_run_result(raw, FacebookSearchPagesData)
 
     def search_posts(
         self,
@@ -3656,7 +3657,7 @@ class FacebookNamespace:
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.search_posts", dict(input), options
         )
-        return RunResult[FacebookSearchPostsData].model_validate(raw)
+        return parse_run_result(raw, FacebookSearchPostsData)
 
 
 class AsyncFacebookNamespace:
@@ -3682,7 +3683,7 @@ class AsyncFacebookNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.ad_details", dict(input), options
         )
-        return RunResult[FacebookAdDetailsData].model_validate(raw)
+        return parse_run_result(raw, FacebookAdDetailsData)
 
     async def ad_details_full(
         self,
@@ -3701,7 +3702,7 @@ class AsyncFacebookNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.ad_details_full", dict(input), options
         )
-        return RunResult[FacebookAdDetailsFullData].model_validate(raw)
+        return parse_run_result(raw, FacebookAdDetailsFullData)
 
     async def ad_transcript(
         self,
@@ -3720,7 +3721,7 @@ class AsyncFacebookNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.ad_transcript", dict(input), options
         )
-        return RunResult[FacebookAdTranscriptData].model_validate(raw)
+        return parse_run_result(raw, FacebookAdTranscriptData)
 
     async def ads_search(
         self,
@@ -3739,7 +3740,7 @@ class AsyncFacebookNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.ads_search", dict(input), options
         )
-        return RunResult[FacebookAdsSearchData].model_validate(raw)
+        return parse_run_result(raw, FacebookAdsSearchData)
 
     def iter_ads_search(
         self,
@@ -3781,7 +3782,7 @@ class AsyncFacebookNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.comment_replies", dict(input), options
         )
-        return RunResult[FacebookCommentRepliesData].model_validate(raw)
+        return parse_run_result(raw, FacebookCommentRepliesData)
 
     def iter_comment_replies(
         self,
@@ -3824,7 +3825,7 @@ class AsyncFacebookNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.company_ads", dict(input), options
         )
-        return RunResult[FacebookCompanyAdsData].model_validate(raw)
+        return parse_run_result(raw, FacebookCompanyAdsData)
 
     def iter_company_ads(
         self,
@@ -3866,7 +3867,7 @@ class AsyncFacebookNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.event_details", dict(input), options
         )
-        return RunResult[FacebookEventDetailsData].model_validate(raw)
+        return parse_run_result(raw, FacebookEventDetailsData)
 
     async def events(
         self,
@@ -3885,7 +3886,7 @@ class AsyncFacebookNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.events", dict(input), options
         )
-        return RunResult[FacebookEventsData].model_validate(raw)
+        return parse_run_result(raw, FacebookEventsData)
 
     def iter_events(
         self,
@@ -3927,7 +3928,7 @@ class AsyncFacebookNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.events_search", dict(input), options
         )
-        return RunResult[FacebookEventsSearchData].model_validate(raw)
+        return parse_run_result(raw, FacebookEventsSearchData)
 
     def iter_events_search(
         self,
@@ -3969,7 +3970,7 @@ class AsyncFacebookNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.followers", dict(input), options
         )
-        return RunResult[FacebookFollowersData].model_validate(raw)
+        return parse_run_result(raw, FacebookFollowersData)
 
     async def group_posts(
         self,
@@ -3988,7 +3989,7 @@ class AsyncFacebookNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.group_posts", dict(input), options
         )
-        return RunResult[FacebookGroupPostsData].model_validate(raw)
+        return parse_run_result(raw, FacebookGroupPostsData)
 
     def iter_group_posts(
         self,
@@ -4031,7 +4032,7 @@ class AsyncFacebookNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.marketplace", dict(input), options
         )
-        return RunResult[FacebookMarketplaceData].model_validate(raw)
+        return parse_run_result(raw, FacebookMarketplaceData)
 
     def iter_marketplace(
         self,
@@ -4073,7 +4074,7 @@ class AsyncFacebookNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.marketplace_item", dict(input), options
         )
-        return RunResult[FacebookMarketplaceItemData].model_validate(raw)
+        return parse_run_result(raw, FacebookMarketplaceItemData)
 
     async def marketplace_location_search(
         self,
@@ -4092,7 +4093,7 @@ class AsyncFacebookNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.marketplace_location_search", dict(input), options
         )
-        return RunResult[FacebookMarketplaceLocationSearchData].model_validate(raw)
+        return parse_run_result(raw, FacebookMarketplaceLocationSearchData)
 
     async def page_contact(
         self,
@@ -4111,7 +4112,7 @@ class AsyncFacebookNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.page_contact", dict(input), options
         )
-        return RunResult[FacebookPageContactData].model_validate(raw)
+        return parse_run_result(raw, FacebookPageContactData)
 
     async def page_lookup(
         self,
@@ -4133,7 +4134,7 @@ class AsyncFacebookNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.page_lookup", dict(input), options
         )
-        return RunResult[FacebookPageLookupData].model_validate(raw)
+        return parse_run_result(raw, FacebookPageLookupData)
 
     async def photos(
         self,
@@ -4152,7 +4153,7 @@ class AsyncFacebookNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.photos", dict(input), options
         )
-        return RunResult[FacebookPhotosData].model_validate(raw)
+        return parse_run_result(raw, FacebookPhotosData)
 
     def iter_photos(
         self,
@@ -4194,7 +4195,7 @@ class AsyncFacebookNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.post", dict(input), options
         )
-        return RunResult[FacebookPostData].model_validate(raw)
+        return parse_run_result(raw, FacebookPostData)
 
     async def post_comments(
         self,
@@ -4213,7 +4214,7 @@ class AsyncFacebookNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.post_comments", dict(input), options
         )
-        return RunResult[FacebookPostCommentsData].model_validate(raw)
+        return parse_run_result(raw, FacebookPostCommentsData)
 
     def iter_post_comments(
         self,
@@ -4255,7 +4256,7 @@ class AsyncFacebookNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.post_transcript", dict(input), options
         )
-        return RunResult[FacebookPostTranscriptData].model_validate(raw)
+        return parse_run_result(raw, FacebookPostTranscriptData)
 
     async def profile(
         self,
@@ -4274,7 +4275,7 @@ class AsyncFacebookNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.profile", dict(input), options
         )
-        return RunResult[FacebookProfileData].model_validate(raw)
+        return parse_run_result(raw, FacebookProfileData)
 
     async def profile_events(
         self,
@@ -4293,7 +4294,7 @@ class AsyncFacebookNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.profile_events", dict(input), options
         )
-        return RunResult[FacebookProfileEventsData].model_validate(raw)
+        return parse_run_result(raw, FacebookProfileEventsData)
 
     def iter_profile_events(
         self,
@@ -4335,7 +4336,7 @@ class AsyncFacebookNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.profile_posts", dict(input), options
         )
-        return RunResult[FacebookProfilePostsData].model_validate(raw)
+        return parse_run_result(raw, FacebookProfilePostsData)
 
     def iter_profile_posts(
         self,
@@ -4377,7 +4378,7 @@ class AsyncFacebookNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.profile_reels", dict(input), options
         )
-        return RunResult[FacebookProfileReelsData].model_validate(raw)
+        return parse_run_result(raw, FacebookProfileReelsData)
 
     def iter_profile_reels(
         self,
@@ -4420,7 +4421,7 @@ class AsyncFacebookNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.search_companies", dict(input), options
         )
-        return RunResult[FacebookSearchCompaniesData].model_validate(raw)
+        return parse_run_result(raw, FacebookSearchCompaniesData)
 
     async def search_pages(
         self,
@@ -4439,7 +4440,7 @@ class AsyncFacebookNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.search_pages", dict(input), options
         )
-        return RunResult[FacebookSearchPagesData].model_validate(raw)
+        return parse_run_result(raw, FacebookSearchPagesData)
 
     async def search_posts(
         self,
@@ -4458,4 +4459,4 @@ class AsyncFacebookNamespace:
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.search_posts", dict(input), options
         )
-        return RunResult[FacebookSearchPostsData].model_validate(raw)
+        return parse_run_result(raw, FacebookSearchPostsData)
