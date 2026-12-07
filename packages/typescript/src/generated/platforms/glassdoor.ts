@@ -58,6 +58,7 @@ export interface GlassdoorJobsInput {
     | "logoUrl"
     | "normalizedTitle"
     | "sector"
+    | (string & {})
   )[];
   /**
    * Sort order: most recent (date) or best match (relevance). Keyword mode only.

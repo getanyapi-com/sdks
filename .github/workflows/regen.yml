@@ -12,10 +12,14 @@ name: regen
 #   - workflow_dispatch: manual kick.
 #
 # Loop guard: the job only commits/tags for patch or minor. `none` requires byte identity
-# across IR, fixtures, and both emitted trees. A classified breaking change (a removal, or a
-# requiredness, nullability, or enum change) publishes as a minor with every item named in
-# the release notes: the gateway already serves it, so holding it only kept new installs
-# wrong. Only a change the classifier cannot explain is blocked.
+# across IR, fixtures, and both emitted trees. Doc/example-only `patch` refreshes triggered
+# by per-deploy `repository_dispatch` are deferred to the nightly `schedule` (or manual
+# `workflow_dispatch`) so copy edits batch into at most one patch release a day instead of
+# cutting a release on every gateway deploy; `minor` refreshes (new SKUs or schema changes)
+# still publish immediately. A classified breaking change (a removal, or a requiredness,
+# nullability, or enum change) publishes as a minor with every item named in the release
+# notes: the gateway already serves it, so holding it only kept new installs wrong. Only a
+# change the classifier cannot explain is blocked.
 #
 # A blocked run needs a HUMAN, so it opens a GitHub issue assigned to the owner and keeps
 # one issue per outage rather than one per run. The next successful release closes it, in
@@ -172,6 +176,10 @@ jobs:
         if: steps.classify.outputs.bump == 'none'
         run: echo "IR, fixtures, and both emitted trees are byte-identical; nothing to release."
 
+      - name: defer doc-only patch refresh to nightly schedule
+        if: github.event_name == 'repository_dispatch' && steps.classify.outputs.bump == 'patch'
+        run: echo "Catalog refresh classified as patch (docs/examples only) on repository_dispatch; deferring release to nightly schedule or manual dispatch."
+
       - name: build TypeScript discovery reader
         run: pnpm --filter @getanyapi/sdk run build
       - name: install Python discovery reader
@@ -187,11 +195,11 @@ jobs:
       # its own tests is tagged and only release.yml finds out. A red gate fails the job, the
       # steps below are skipped, and the blocked-regen issue step reports it.
       - name: test gate on the regenerated tree (release.yml's verify gate)
-        if: steps.classify.outputs.bump == 'patch' || steps.classify.outputs.bump == 'minor'
+        if: steps.classify.outputs.bump == 'minor' || (steps.classify.outputs.bump == 'patch' && github.event_name != 'repository_dispatch')
         uses: ./.github/actions/test-gate
 
       - name: compute + apply lockstep version bump
-        if: steps.classify.outputs.bump == 'patch' || steps.classify.outputs.bump == 'minor'
+        if: steps.classify.outputs.bump == 'minor' || (steps.classify.outputs.bump == 'patch' && github.event_name != 'repository_dispatch')
         id: version
         run: |
           NEXT="$(pnpm --silent --filter @anyapi/generator run version:next ${{ steps.classify.outputs.bump }})"
@@ -200,7 +208,7 @@ jobs:
           echo "Bumping to v$NEXT (${{ steps.classify.outputs.bump }})."
 
       - name: commit, tag, push
-        if: steps.classify.outputs.bump == 'patch' || steps.classify.outputs.bump == 'minor'
+        if: steps.classify.outputs.bump == 'minor' || (steps.classify.outputs.bump == 'patch' && github.event_name != 'repository_dispatch')
         env:
           NEXT: ${{ steps.version.outputs.next }}
         run: |
@@ -225,7 +233,7 @@ jobs:
           git push origin "v$NEXT"
 
       - name: trigger release.yml for the new tag
-        if: steps.classify.outputs.bump == 'patch' || steps.classify.outputs.bump == 'minor'
+        if: steps.classify.outputs.bump == 'minor' || (steps.classify.outputs.bump == 'patch' && github.event_name != 'repository_dispatch')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NEXT: ${{ steps.version.outputs.next }}

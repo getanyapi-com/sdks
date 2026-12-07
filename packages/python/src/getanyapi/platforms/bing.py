@@ -44,6 +44,7 @@ class BingCopilotInput(TypedDict, total=False):
                 "tables",
                 "text",
             ]
+            | str
         ]
     ]
     """Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `answerMarkdown`, `inlineCitations` or `tables`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on an answer that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge."""
@@ -67,7 +68,10 @@ class BingSearchInput(TypedDict, total=False):
     query: Required[str]
     """The Bing search query."""
     requireFields: NotRequired[
-        list[Literal["answer", "peopleAlsoAsk", "publishedUtc", "question", "siteName"]]
+        list[
+            Literal["answer", "peopleAlsoAsk", "publishedUtc", "question", "siteName"]
+            | str
+        ]
     ]
     """Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `siteName` or `publishedUtc`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a result that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge."""
     safeSearch: NotRequired[Literal["off", "moderate", "strict"]]
