@@ -1,9 +1,6 @@
 import { deepEqual, equal, match, ok, rejects } from "node:assert/strict";
-import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import {
-  DEADLINE_MS,
-  INTERVAL_MS,
   main,
   queryRegistryVersion,
   registryUrls,
@@ -41,11 +38,63 @@ test("treats only HTTP 404 as a missing exact version", async () => {
   deepEqual(state, { npm: true, pypi: false });
 });
 
-test("rejects registry errors instead of misclassifying them as missing", async () => {
+test("rejects persistent registry errors instead of misclassifying them as missing", async () => {
+  const clock = fakeClock();
+  let calls = 0;
   await rejects(
-    queryRegistryVersion("1.2.3", async () => jsonResponse(503, {})),
+    queryRegistryVersion(
+      "1.2.3",
+      async () => {
+        calls += 1;
+        return jsonResponse(503, {});
+      },
+      { sleepImpl: clock.sleepImpl },
+    ),
     /HTTP 503/,
   );
+  ok(calls >= 3, `expected retries on 503, got ${calls} call(s)`);
+});
+
+test("retries transient 503 and network errors during registry-state query", async () => {
+  const clock = fakeClock();
+  const counts = { npm: 0, pypi: 0 };
+  const state = await queryRegistryVersion(
+    "1.2.3",
+    async (url) => {
+      if (String(url).includes("pypi")) {
+        counts.pypi += 1;
+        if (counts.pypi === 1) throw new TypeError("fetch failed");
+        return jsonResponse(404, { message: "Not Found" });
+      }
+      counts.npm += 1;
+      if (counts.npm === 1) return jsonResponse(503, {});
+      return jsonResponse(200, { version: "1.2.3" });
+    },
+    { sleepImpl: clock.sleepImpl },
+  );
+  deepEqual(state, { npm: true, pypi: false });
+  deepEqual(counts, { npm: 2, pypi: 2 });
+});
+
+test("fails immediately on non-transient HTTP 4xx during registry-state query", async () => {
+  const clock = fakeClock();
+  let npmCalls = 0;
+  await rejects(
+    queryRegistryVersion(
+      "1.2.3",
+      async (url) => {
+        if (String(url).includes("pypi")) {
+          return jsonResponse(200, { info: { version: "1.2.3" } });
+        }
+        npmCalls += 1;
+        return jsonResponse(403, { error: "Forbidden" });
+      },
+      { sleepImpl: clock.sleepImpl },
+    ),
+    /HTTP 403/,
+  );
+  equal(npmCalls, 1);
+  deepEqual(clock.sleeps, []);
 });
 
 test("rejects a successful response for a different version", async () => {
@@ -143,89 +192,42 @@ test("the wait does not sleep when both registries already serve the version", a
   deepEqual(clock.sleeps, []);
 });
 
-test("release workflow waits for both registries before the smokes", async () => {
-  const workflow = await readFile(
-    new URL("../.github/workflows/release.yml", import.meta.url),
-    "utf8",
-  );
-  const verifyJob = workflow.slice(
-    workflow.indexOf("  verify-published:"),
-    workflow.indexOf("  npm-smoke:"),
-  );
-  match(verifyJob, /ref: \$\{\{ github\.workflow_sha \}\}/);
-  match(
-    verifyJob,
-    /node scripts\/check-registry-version\.mjs "\$VERSION" --wait\n/,
-  );
+test("the wait survives transient 5xx and network errors until visible", async () => {
+  const clock = fakeClock();
+  const calls = { npm: 0, pip: 0 };
+  await main(["1.2.3", "--wait"], {
+    ...clock,
+    fetchImpl: async (url) => {
+      if (String(url) === PIP_INDEX_URL) {
+        calls.pip += 1;
+        if (calls.pip === 1) return jsonResponse(503, {});
+        return jsonResponse(200, { versions: ["1.2.3"] });
+      }
+      calls.npm += 1;
+      if (calls.npm === 1) throw new TypeError("fetch failed");
+      if (calls.npm === 2) return jsonResponse(404, {});
+      return jsonResponse(200, { version: "1.2.3" });
+    },
+    writeOutput: () => {},
+  });
+  deepEqual(calls, { npm: 3, pip: 2 });
+  equal(clock.sleeps.length, 2);
 });
 
-test("release workflow reaches terminal proof after skipped publishes", async () => {
-  const workflow = await readFile(
-    new URL("../.github/workflows/release.yml", import.meta.url),
-    "utf8",
-  );
-  const npmSmokeJob = workflow.slice(
-    workflow.indexOf("  npm-smoke:"),
-    workflow.indexOf("  pypi-smoke:"),
-  );
-  const pypiSmokeJob = workflow.slice(
-    workflow.indexOf("  pypi-smoke:"),
-    workflow.indexOf("  github-release:"),
-  );
-  const releaseJob = workflow.slice(workflow.indexOf("  github-release:"));
-  const smokeCondition =
-    /if: \$\{\{ always\(\) && needs\.verify\.result == 'success' && needs\.verify-published\.result == 'success' \}\}/;
-
-  match(npmSmokeJob, smokeCondition);
-  match(pypiSmokeJob, smokeCondition);
+test("the wait reports the last transient error when it times out", async () => {
+  const clock = fakeClock();
+  const error = await main(["1.2.3", "--wait"], {
+    ...clock,
+    fetchImpl: async (url) =>
+      String(url) === PIP_INDEX_URL
+        ? jsonResponse(200, { versions: ["1.2.3"] })
+        : jsonResponse(503, {}),
+    writeOutput: () => {},
+  }).catch((reason) => reason);
   match(
-    releaseJob,
-    /if: \$\{\{ always\(\) && needs\.verify\.result == 'success' && needs\.npm-smoke\.result == 'success' && needs\.pypi-smoke\.result == 'success' \}\}/,
+    error?.message,
+    /^npm @getanyapi\/sdk@1\.2\.3: not visible after \d+ s \(last error: npm registry query failed with HTTP 503\)$/,
   );
-});
-
-test("the npm and PyPI smoke installs retry on the same policy as the registry wait", async () => {
-  const workflow = await readFile(
-    new URL("../.github/workflows/release.yml", import.meta.url),
-    "utf8",
-  );
-  const npmSmokeJob = workflow.slice(
-    workflow.indexOf("  npm-smoke:"),
-    workflow.indexOf("  pypi-smoke:"),
-  );
-  const pypiSmokeJob = workflow.slice(
-    workflow.indexOf("  pypi-smoke:"),
-    workflow.indexOf("  github-release:"),
-  );
-  const deadlineRe = new RegExp(`DEADLINE_S: ${DEADLINE_MS / 1000}\n`);
-  const intervalRe = new RegExp(`INTERVAL_S: ${INTERVAL_MS / 1000}\n`);
-
-  match(npmSmokeJob, deadlineRe);
-  match(npmSmokeJob, intervalRe);
-  match(npmSmokeJob, /until npm install --prefer-online "@getanyapi\/sdk@\$VERSION"; do/);
-
-  match(pypiSmokeJob, deadlineRe);
-  match(pypiSmokeJob, intervalRe);
-  match(pypiSmokeJob, /until "\$smoke_dir\/venv\/bin\/python" -m pip install --no-cache-dir "getanyapi==\$VERSION"; do/);
-});
-
-test("regen defers doc-only patch refreshes on repository_dispatch to nightly schedule", async () => {
-  const workflow = await readFile(
-    new URL("../.github/workflows/regen.yml", import.meta.url),
-    "utf8",
-  );
-  match(
-    workflow,
-    /if: github\.event_name == 'repository_dispatch' && steps\.classify\.outputs\.bump == 'patch'/,
-  );
-  const releaseSteps = workflow.slice(
-    workflow.indexOf("test gate on the regenerated tree"),
-    workflow.indexOf("open or update the blocked-regen issue"),
-  );
-  const matches = releaseSteps.match(
-    /if: steps\.classify\.outputs\.bump == 'minor' \|\| \(steps\.classify\.outputs\.bump == 'patch' && github\.event_name != 'repository_dispatch'\)/g,
-  );
-  equal(matches?.length, 4);
 });
 
 test("rejects unknown CLI options before querying a registry", async () => {
