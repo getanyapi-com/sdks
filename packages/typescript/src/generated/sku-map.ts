@@ -1336,7 +1336,12 @@ import type {
   WeiboUserPostsData,
   WeiboUserPostsInput,
 } from "./platforms/weibo.js";
-import type { WorkdayJobsData, WorkdayJobsInput } from "./platforms/workday.js";
+import type {
+  WorkdayJobData,
+  WorkdayJobInput,
+  WorkdayJobsData,
+  WorkdayJobsInput,
+} from "./platforms/workday.js";
 import type {
   YahooFinanceQuoteData,
   YahooFinanceQuoteInput,
@@ -4317,6 +4322,11 @@ export interface SkuMap {
     input: WeiboUserPostsInput;
     data: WeiboUserPostsData;
     result: RunResult<WeiboUserPostsData>;
+  };
+  "workday.job": {
+    input: WorkdayJobInput;
+    data: WorkdayJobData;
+    result: RunResult<WorkdayJobData>;
   };
   "workday.jobs": {
     input: WorkdayJobsInput;

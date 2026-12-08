@@ -11374,6 +11374,21 @@
     "items": 1,
     "replayed": false
   },
+  "workday.job": {
+    "output": {
+      "found": true,
+      "data": {
+        "id": "sample",
+        "title": "sample",
+        "url": "sample",
+        "_extra": "passthrough"
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
   "workday.jobs": {
     "output": {
       "found": true,
