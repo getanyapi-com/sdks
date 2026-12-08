@@ -443,6 +443,105 @@ export interface YoutubeChannelPublicEmailData {
 }
 
 /**
+ * Input for YouTube Search Within Channel (youtube.channel_search).
+ */
+export interface YoutubeChannelSearchInput {
+  /**
+   * Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.
+   * Default: true.
+   */
+  allowFallbacks?: boolean;
+  /**
+   * YouTube channel ID (UC...). Send this or handle, not both.
+   */
+  channelId?: string;
+  /**
+   * Opaque pagination cursor from a previous response's nextCursor. Omit for the first page.
+   */
+  cursor?: string;
+  /**
+   * YouTube channel handle, with or without the @ (e.g. "@NASA"). Send this or channelId, not both.
+   */
+  handle?: string;
+  /**
+   * Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.
+   */
+  ignoreSources?: string[];
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
+   * Range: minimum 1.
+   */
+  preferLatencyUnderMs?: number;
+  /**
+   * Words to search the channel's videos for, e.g. "moon".
+   */
+  query: string;
+  /**
+   * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
+   */
+  source?: string[];
+}
+
+export interface YoutubeChannelSearchVideo {
+  /**
+   * The channel's YouTube channel ID. Null when the source does not report it.
+   */
+  authorId?: string | null;
+  /**
+   * Name of the channel searched; every row is from it. Populated whenever the provider has data for the entity.
+   * Present whenever the upstream returns this record.
+   */
+  channel?: string | null;
+  /**
+   * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Estimated from the relative publish time, so it can be off by up to that label's unit (a day, a month, a year).
+   */
+  createdUtc?: number | null;
+  /**
+   * YouTube video ID. Populated whenever the provider has data for the entity.
+   */
+  id: string;
+  /**
+   * Thumbnail image URL.
+   */
+  image?: string | null;
+  /**
+   * Video length as YouTube shows it, e.g. 3:24 or 00:03:24. Null for a live stream or when not shown.
+   */
+  lengthText?: string | null;
+  /**
+   * Relative publish time as YouTube shows it, e.g. "17y ago". Null when not shown.
+   */
+  publishedTime?: string | null;
+  /**
+   * Video title. Populated whenever the provider has data for the entity.
+   */
+  title: string;
+  /**
+   * Watch URL of the video. Populated whenever the provider has data for the entity.
+   */
+  url: string;
+  /**
+   * View count, rounded by YouTube ("2.5B" becomes 2500000000). Null when not shown.
+   */
+  views?: number | null;
+  [extra: string]: unknown;
+}
+
+/**
+ * The `data` payload of YouTube Search Within Channel (youtube.channel_search).
+ */
+export interface YoutubeChannelSearchData {
+  /**
+   * Cursor for the next page; pass it back as cursor. Null when there are no more results.
+   */
+  nextCursor?: string | null;
+  /**
+   * One page of the channel's matching videos, in YouTube's order. Populated whenever the provider has data for the entity.
+   */
+  videos: YoutubeChannelSearchVideo[];
+}
+
+/**
  * Input for YouTube Channel Shorts (youtube.channel_shorts).
  */
 export interface YoutubeChannelShortsInput {
@@ -797,6 +896,92 @@ export interface YoutubeCommunityPostData {
 }
 
 /**
+ * Input for YouTube Community Post Comments (youtube.community_post_comments).
+ */
+export interface YoutubeCommunityPostCommentsInput {
+  /**
+   * Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.
+   * Default: true.
+   */
+  allowFallbacks?: boolean;
+  /**
+   * Opaque pagination cursor from a previous response's nextCursor. Omit for the first page.
+   */
+  cursor?: string;
+  /**
+   * Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.
+   */
+  ignoreSources?: string[];
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
+   * Range: minimum 1.
+   */
+  preferLatencyUnderMs?: number;
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `likes` or `replies`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. Naming a combination that no single source returns together is refused as invalid input, with no charge.
+   */
+  requireFields?: ("replies" | (string & {}))[];
+  /**
+   * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
+   */
+  source?: string[];
+  /**
+   * URL of the YouTube community post, e.g. https://www.youtube.com/post/Ugkx....
+   */
+  url: string;
+}
+
+export interface YoutubeCommunityPostCommentsComment {
+  /**
+   * Commenter's handle, without the @. Populated whenever the provider has data for the entity.
+   */
+  author: string;
+  /**
+   * Commenter's YouTube channel ID.
+   */
+  authorId?: string | null;
+  /**
+   * Commenter's channel URL, https://www.youtube.com/channel/ followed by the channel ID.
+   */
+  authorUrl?: string | null;
+  /**
+   * Comment ID. Populated whenever the provider has data for the entity.
+   */
+  id: string;
+  /**
+   * Like count, rounded by YouTube ("2.6K" becomes 2600). Null when not shown.
+   */
+  likes?: number | null;
+  /**
+   * Relative time as YouTube shows it, e.g. "1 month ago".
+   */
+  publishedTime?: string | null;
+  /**
+   * Reply count. Null when not shown.
+   */
+  replies?: number | null;
+  /**
+   * Comment text. Populated whenever the provider has data for the entity.
+   */
+  text: string;
+  [extra: string]: unknown;
+}
+
+/**
+ * The `data` payload of YouTube Community Post Comments (youtube.community_post_comments).
+ */
+export interface YoutubeCommunityPostCommentsData {
+  /**
+   * One page of comments, about 20, in YouTube's order. Populated whenever the provider has data for the entity.
+   */
+  comments: YoutubeCommunityPostCommentsComment[];
+  /**
+   * Cursor for the next page; pass it back as cursor. Null when there are no more results.
+   */
+  nextCursor?: string | null;
+}
+
+/**
  * Input for YouTube Playlist (youtube.playlist).
  */
 export interface YoutubePlaylistInput {
@@ -890,6 +1075,96 @@ export interface YoutubePlaylistData {
    * Populated whenever the provider has data for the entity.
    */
   videos: YoutubePlaylistVideo[];
+}
+
+/**
+ * Input for YouTube Related Videos (youtube.related_videos).
+ */
+export interface YoutubeRelatedVideosInput {
+  /**
+   * Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.
+   * Default: true.
+   */
+  allowFallbacks?: boolean;
+  /**
+   * Opaque pagination cursor from a previous response's nextCursor. Omit for the first page.
+   */
+  cursor?: string;
+  /**
+   * Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.
+   */
+  ignoreSources?: string[];
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
+   * Range: minimum 1.
+   */
+  preferLatencyUnderMs?: number;
+  /**
+   * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
+   */
+  source?: string[];
+  /**
+   * Full YouTube video URL. Shorts (youtube.com/shorts/...) and youtu.be URLs also work.
+   */
+  url: string;
+}
+
+export interface YoutubeRelatedVideosVideo {
+  /**
+   * The channel's YouTube channel ID. Null when the source does not report it.
+   */
+  authorId?: string | null;
+  /**
+   * Name of the channel that published the video. Populated whenever the provider has data for the entity.
+   */
+  channel: string;
+  /**
+   * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Estimated from the relative publish time, so it can be off by up to that label's unit (a day, a month, a year).
+   */
+  createdUtc?: number | null;
+  /**
+   * YouTube video ID. Populated whenever the provider has data for the entity.
+   */
+  id: string;
+  /**
+   * Thumbnail image URL.
+   */
+  image?: string | null;
+  /**
+   * Video length as YouTube shows it, e.g. 3:24 or 00:03:24. Null for a live stream or when not shown.
+   */
+  lengthText?: string | null;
+  /**
+   * Relative publish time as YouTube shows it, e.g. "17y ago". Null when not shown.
+   */
+  publishedTime?: string | null;
+  /**
+   * Video title. Populated whenever the provider has data for the entity.
+   */
+  title: string;
+  /**
+   * Watch URL of the video. Populated whenever the provider has data for the entity.
+   */
+  url: string;
+  /**
+   * View count, rounded by YouTube ("2.5B" becomes 2500000000). Null when not shown.
+   */
+  views?: number | null;
+  [extra: string]: unknown;
+}
+
+/**
+ * The `data` payload of YouTube Related Videos (youtube.related_videos).
+ */
+export interface YoutubeRelatedVideosData {
+  /**
+   * Cursor for the next page; pass it back as cursor. Null when there are no more results.
+   */
+  nextCursor?: string | null;
+  /**
+   * One page of related videos, about 20, in YouTube's order. Populated whenever the provider has data for the entity.
+   */
+  videos: YoutubeRelatedVideosVideo[];
 }
 
 /**
@@ -999,6 +1274,92 @@ export interface YoutubeSearchData {
    * Populated whenever the provider has data for the entity.
    */
   videos: YoutubeSearchVideo[];
+}
+
+/**
+ * Input for YouTube Channel Search (youtube.search_channels).
+ */
+export interface YoutubeSearchChannelsInput {
+  /**
+   * Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.
+   * Default: true.
+   */
+  allowFallbacks?: boolean;
+  /**
+   * Opaque pagination cursor from a previous response's nextCursor. Omit for the first page.
+   */
+  cursor?: string;
+  /**
+   * Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.
+   */
+  ignoreSources?: string[];
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
+   * Range: minimum 1.
+   */
+  preferLatencyUnderMs?: number;
+  /**
+   * Words to search channel names and descriptions for, e.g. "minecraft".
+   */
+  query: string;
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `verified`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. Naming a combination that no single source returns together is refused as invalid input, with no charge.
+   */
+  requireFields?: ("verified" | (string & {}))[];
+  /**
+   * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
+   */
+  source?: string[];
+}
+
+export interface YoutubeSearchChannelsChannel {
+  /**
+   * YouTube channel ID (UC...). Populated whenever the provider has data for the entity.
+   */
+  channelId: string;
+  /**
+   * Channel description snippet. Null when not shown.
+   */
+  description?: string | null;
+  /**
+   * Channel handle with the @, e.g. @MinecraftCurios. Null when the channel has none.
+   */
+  handle?: string | null;
+  /**
+   * Channel avatar image URL.
+   */
+  image?: string | null;
+  /**
+   * Channel name. Populated whenever the provider has data for the entity.
+   */
+  name: string;
+  /**
+   * Subscriber count, rounded by YouTube ("1.68M" becomes 1680000). Null when hidden.
+   */
+  subscribers?: number | null;
+  /**
+   * Channel URL. Populated whenever the provider has data for the entity.
+   */
+  url: string;
+  /**
+   * True when the channel has YouTube's verified badge. Null when the source does not report it.
+   */
+  verified?: boolean | null;
+  [extra: string]: unknown;
+}
+
+/**
+ * The `data` payload of YouTube Channel Search (youtube.search_channels).
+ */
+export interface YoutubeSearchChannelsData {
+  /**
+   * One page of matching channels, about 20, in YouTube's order. Populated whenever the provider has data for the entity.
+   */
+  channels: YoutubeSearchChannelsChannel[];
+  /**
+   * Cursor for the next page; pass it back as cursor. Null when there are no more results.
+   */
+  nextCursor?: string | null;
 }
 
 /**
@@ -1185,6 +1546,53 @@ export interface YoutubeSearchShortsData {
    * Populated whenever the provider has data for the entity.
    */
   shorts: YoutubeSearchShortsShort[];
+}
+
+/**
+ * Input for YouTube Search Suggestions (youtube.search_suggestions).
+ */
+export interface YoutubeSearchSuggestionsInput {
+  /**
+   * Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.
+   * Default: true.
+   */
+  allowFallbacks?: boolean;
+  /**
+   * Two-letter country code for regional suggestions, e.g. US or GB. Defaults to US.
+   */
+  country?: string;
+  /**
+   * Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.
+   */
+  ignoreSources?: string[];
+  /**
+   * Two-letter language code, e.g. en or es. Defaults to en.
+   */
+  language?: string;
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
+   * Range: minimum 1.
+   */
+  preferLatencyUnderMs?: number;
+  /**
+   * The partial search query, e.g. "minecraft".
+   */
+  query: string;
+  /**
+   * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
+   */
+  source?: string[];
+}
+
+/**
+ * The `data` payload of YouTube Search Suggestions (youtube.search_suggestions).
+ */
+export interface YoutubeSearchSuggestionsData {
+  /**
+   * Suggested search queries, most popular first, about 10 to 14. Populated whenever the provider has data for the entity.
+   */
+  suggestions: string[];
+  [extra: string]: unknown;
 }
 
 /**
@@ -1961,6 +2369,44 @@ export class YoutubeNamespace {
   }
 
   /**
+   * YouTube Search Within Channel
+   *
+   * Search one YouTube channel's videos by keyword (title, views, length, publish time), by channel handle or channel ID.
+   *
+   * @example
+   * const res = await client.youtube.channelSearch({ query: "moon", handle: "@NASA" });
+   */
+  channelSearch(
+    input: YoutubeChannelSearchInput,
+    options?: RequestOptions,
+  ): Promise<RunResult<YoutubeChannelSearchData>> {
+    return this._core.run("youtube.channel_search", input, options);
+  }
+
+  /**
+   * Iterate every result of YouTube Search Within Channel across pages.
+   *
+   * Yields items directly; call `.pages()` on the return value to walk whole
+   * result pages instead (each carries its own costUsd).
+   */
+  iterChannelSearch(
+    input: YoutubeChannelSearchInput,
+    options?: RequestOptions,
+  ): Paginator<YoutubeChannelSearchVideo, RunResult<YoutubeChannelSearchData>> {
+    return paginate<
+      YoutubeChannelSearchVideo,
+      RunResult<YoutubeChannelSearchData>
+    >(
+      this._core,
+      "youtube.channel_search",
+      input as unknown as Record<string, unknown>,
+      "videos",
+      false,
+      options,
+    );
+  }
+
+  /**
    * YouTube Channel Shorts
    *
    * List a YouTube channel's Shorts by handle or channel ID with cursor pagination, views, and publish timestamps.
@@ -2067,6 +2513,47 @@ export class YoutubeNamespace {
   }
 
   /**
+   * YouTube Community Post Comments
+   *
+   * List the comments on a YouTube community post by post URL (text, author, likes, replies, time).
+   *
+   * @example
+   * const res = await client.youtube.communityPostComments({ url: "https://www.youtube.com/post/Ugkx2lkCYp85jak0n5z7-bq_4ug2Rntk9iWT" });
+   */
+  communityPostComments(
+    input: YoutubeCommunityPostCommentsInput,
+    options?: RequestOptions,
+  ): Promise<RunResult<YoutubeCommunityPostCommentsData>> {
+    return this._core.run("youtube.community_post_comments", input, options);
+  }
+
+  /**
+   * Iterate every result of YouTube Community Post Comments across pages.
+   *
+   * Yields items directly; call `.pages()` on the return value to walk whole
+   * result pages instead (each carries its own costUsd).
+   */
+  iterCommunityPostComments(
+    input: YoutubeCommunityPostCommentsInput,
+    options?: RequestOptions,
+  ): Paginator<
+    YoutubeCommunityPostCommentsComment,
+    RunResult<YoutubeCommunityPostCommentsData>
+  > {
+    return paginate<
+      YoutubeCommunityPostCommentsComment,
+      RunResult<YoutubeCommunityPostCommentsData>
+    >(
+      this._core,
+      "youtube.community_post_comments",
+      input as unknown as Record<string, unknown>,
+      "comments",
+      false,
+      options,
+    );
+  }
+
+  /**
    * YouTube Playlist
    *
    * List every video in a YouTube playlist (title, length, and channel per video plus playlist owner and totals).
@@ -2094,6 +2581,44 @@ export class YoutubeNamespace {
     return paginate<YoutubePlaylistVideo, RunResult<YoutubePlaylistData>>(
       this._core,
       "youtube.playlist",
+      input as unknown as Record<string, unknown>,
+      "videos",
+      false,
+      options,
+    );
+  }
+
+  /**
+   * YouTube Related Videos
+   *
+   * List the videos YouTube recommends next to a video (title, channel, views, length, publish time) by video URL.
+   *
+   * @example
+   * const res = await client.youtube.relatedVideos({ url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ" });
+   */
+  relatedVideos(
+    input: YoutubeRelatedVideosInput,
+    options?: RequestOptions,
+  ): Promise<RunResult<YoutubeRelatedVideosData>> {
+    return this._core.run("youtube.related_videos", input, options);
+  }
+
+  /**
+   * Iterate every result of YouTube Related Videos across pages.
+   *
+   * Yields items directly; call `.pages()` on the return value to walk whole
+   * result pages instead (each carries its own costUsd).
+   */
+  iterRelatedVideos(
+    input: YoutubeRelatedVideosInput,
+    options?: RequestOptions,
+  ): Paginator<YoutubeRelatedVideosVideo, RunResult<YoutubeRelatedVideosData>> {
+    return paginate<
+      YoutubeRelatedVideosVideo,
+      RunResult<YoutubeRelatedVideosData>
+    >(
+      this._core,
+      "youtube.related_videos",
       input as unknown as Record<string, unknown>,
       "videos",
       false,
@@ -2131,6 +2656,47 @@ export class YoutubeNamespace {
       "youtube.search",
       input as unknown as Record<string, unknown>,
       "videos",
+      false,
+      options,
+    );
+  }
+
+  /**
+   * YouTube Channel Search
+   *
+   * Search YouTube channels by keyword: channel ID, name, handle, description, subscriber count and avatar.
+   *
+   * @example
+   * const res = await client.youtube.searchChannels({ query: "minecraft" });
+   */
+  searchChannels(
+    input: YoutubeSearchChannelsInput,
+    options?: RequestOptions,
+  ): Promise<RunResult<YoutubeSearchChannelsData>> {
+    return this._core.run("youtube.search_channels", input, options);
+  }
+
+  /**
+   * Iterate every result of YouTube Channel Search across pages.
+   *
+   * Yields items directly; call `.pages()` on the return value to walk whole
+   * result pages instead (each carries its own costUsd).
+   */
+  iterSearchChannels(
+    input: YoutubeSearchChannelsInput,
+    options?: RequestOptions,
+  ): Paginator<
+    YoutubeSearchChannelsChannel,
+    RunResult<YoutubeSearchChannelsData>
+  > {
+    return paginate<
+      YoutubeSearchChannelsChannel,
+      RunResult<YoutubeSearchChannelsData>
+    >(
+      this._core,
+      "youtube.search_channels",
+      input as unknown as Record<string, unknown>,
+      "channels",
       false,
       options,
     );
@@ -2210,6 +2776,21 @@ export class YoutubeNamespace {
       false,
       options,
     );
+  }
+
+  /**
+   * YouTube Search Suggestions
+   *
+   * Get the search suggestions YouTube shows as you type a query, for keyword research.
+   *
+   * @example
+   * const res = await client.youtube.searchSuggestions({ query: "minecraft" });
+   */
+  searchSuggestions(
+    input: YoutubeSearchSuggestionsInput,
+    options?: RequestOptions,
+  ): Promise<RunResult<YoutubeSearchSuggestionsData>> {
+    return this._core.run("youtube.search_suggestions", input, options);
   }
 
   /**

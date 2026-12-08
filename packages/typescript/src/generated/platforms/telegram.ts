@@ -257,6 +257,180 @@ export interface TelegramChannelPostsData {
 }
 
 /**
+ * Input for Telegram Channel Search (telegram.channel_search).
+ */
+export interface TelegramChannelSearchInput {
+  /**
+   * Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.
+   * Default: true.
+   */
+  allowFallbacks?: boolean;
+  /**
+   * Opaque pagination cursor from a previous response's nextCursor. Omit for the first page.
+   */
+  cursor?: string;
+  /**
+   * Public Telegram username, with or without the @ (e.g. "durov"), or its t.me link.
+   */
+  handle: string;
+  /**
+   * Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.
+   */
+  ignoreSources?: string[];
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
+   * Range: minimum 1.
+   */
+  preferLatencyUnderMs?: number;
+  /**
+   * Words to search for in the channel's posts, e.g. "TON".
+   */
+  query: string;
+  /**
+   * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
+   */
+  source?: string[];
+}
+
+export interface TelegramChannelSearchPost {
+  /**
+   * Username of the channel that published the post. Populated whenever the provider has data for the entity.
+   */
+  channel: string;
+  /**
+   * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Populated whenever the provider has data for the entity.
+   * Present whenever the upstream returns this record.
+   */
+  createdUtc?: number | null;
+  /**
+   * Post number, unique within its channel. Populated whenever the provider has data for the entity.
+   */
+  id: string;
+  /**
+   * Post text or media caption, plain. Empty when the post has none. Populated whenever the provider has data for the entity.
+   */
+  text: string;
+  /**
+   * The post's t.me link, e.g. https://t.me/durov/562. Populated whenever the provider has data for the entity.
+   */
+  url: string;
+  /**
+   * View count. Telegram rounds it ("1.2K" becomes 1200). Null when not shown.
+   */
+  views?: number | null;
+  [extra: string]: unknown;
+}
+
+/**
+ * The `data` payload of Telegram Channel Search (telegram.channel_search).
+ */
+export interface TelegramChannelSearchData {
+  /**
+   * Cursor for the next page; pass it back as cursor. Null when there are no more results.
+   */
+  nextCursor?: string | null;
+  /**
+   * One page of the channel's posts that match, about 20, newest first. Populated whenever the provider has data for the entity.
+   */
+  posts: TelegramChannelSearchPost[];
+}
+
+/**
+ * Input for Telegram Group (telegram.group).
+ */
+export interface TelegramGroupInput {
+  /**
+   * Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.
+   * Default: true.
+   */
+  allowFallbacks?: boolean;
+  /**
+   * Public Telegram group username, with or without the @ (e.g. "DatascienceChats"), or its t.me link.
+   */
+  handle: string;
+  /**
+   * Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.
+   */
+  ignoreSources?: string[];
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
+   * Range: minimum 1.
+   */
+  preferLatencyUnderMs?: number;
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `createdUtc` or `id`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. Naming a combination that no single source returns together is refused as invalid input, with no charge.
+   */
+  requireFields?: (
+    | "createdUtc"
+    | "id"
+    | "image"
+    | "isForum"
+    | "online"
+    | "verified"
+    | (string & {})
+  )[];
+  /**
+   * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
+   */
+  source?: string[];
+}
+
+/**
+ * The `data` payload of Telegram Group (telegram.group).
+ */
+export interface TelegramGroupData {
+  /**
+   * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. When the group was created. Null when this source does not report it.
+   */
+  createdUtc?: number | null;
+  /**
+   * The group's description. Empty when it has none. Populated whenever the provider has data for the entity.
+   */
+  description: string;
+  /**
+   * Telegram's numeric id for the group. Null when this source does not report it.
+   */
+  id?: string | null;
+  /**
+   * The group's photo URL; null when it has none. Temporary: Telegram's CDN link expires.
+   */
+  image?: string | null;
+  /**
+   * True when the group is organised into topics. Null when this source does not report it.
+   */
+  isForum?: boolean | null;
+  /**
+   * Member count. Populated whenever the provider has data for the entity.
+   */
+  members: number | null;
+  /**
+   * Members online now. Null when this source does not report it.
+   */
+  online?: number | null;
+  /**
+   * The group's display name. Populated whenever the provider has data for the entity.
+   */
+  title: string;
+  /**
+   * Telegram's kind of group: group or supergroup (a supergroup is a large group, possibly a forum). Some sources report every group as group. Populated whenever the provider has data for the entity.
+   */
+  type: string;
+  /**
+   * The group's t.me link. Populated whenever the provider has data for the entity.
+   */
+  url: string;
+  /**
+   * The group's public username. Populated whenever the provider has data for the entity.
+   */
+  username: string;
+  /**
+   * True when Telegram shows the verified badge. Null when this source does not report it.
+   */
+  verified?: boolean | null;
+  [extra: string]: unknown;
+}
+
+/**
  * Input for Telegram Post (telegram.post).
  */
 export interface TelegramPostInput {
@@ -397,6 +571,172 @@ export interface TelegramPostData {
 }
 
 /**
+ * Input for Telegram Post Comments (telegram.post_comments).
+ */
+export interface TelegramPostCommentsInput {
+  /**
+   * Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.
+   * Default: true.
+   */
+  allowFallbacks?: boolean;
+  /**
+   * Opaque pagination cursor from a previous response's nextCursor. Omit for the first page.
+   */
+  cursor?: string;
+  /**
+   * Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.
+   */
+  ignoreSources?: string[];
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
+   * Range: minimum 1.
+   */
+  preferLatencyUnderMs?: number;
+  /**
+   * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
+   */
+  source?: string[];
+  /**
+   * The channel post's t.me link, e.g. "https://t.me/contest/198".
+   */
+  url: string;
+}
+
+export interface TelegramPostCommentsComment {
+  /**
+   * Commenter's display name. Populated whenever the provider has data for the entity.
+   */
+  authorName: string;
+  /**
+   * Commenter's t.me link. Null when they have no username.
+   */
+  authorUrl?: string | null;
+  /**
+   * Commenter's username. Null when they have none.
+   */
+  authorUsername?: string | null;
+  /**
+   * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Populated whenever the provider has data for the entity.
+   * Present whenever the upstream returns this record.
+   */
+  createdUtc?: number | null;
+  /**
+   * Comment id, unique within the channel's discussion group. Populated whenever the provider has data for the entity.
+   */
+  id: string;
+  /**
+   * Total reactions on the comment.
+   */
+  reactionCount?: number | null;
+  /**
+   * Comment text, plain. Empty when the comment is only media. Populated whenever the provider has data for the entity.
+   */
+  text: string;
+  [extra: string]: unknown;
+}
+
+/**
+ * The `data` payload of Telegram Post Comments (telegram.post_comments).
+ */
+export interface TelegramPostCommentsData {
+  /**
+   * One page of comments, newest first. Populated whenever the provider has data for the entity.
+   */
+  comments: TelegramPostCommentsComment[];
+  /**
+   * Cursor for the next page; pass it back as cursor. Null when there are no more results.
+   */
+  nextCursor?: string | null;
+}
+
+/**
+ * Input for Telegram Search (telegram.search).
+ */
+export interface TelegramSearchInput {
+  /**
+   * Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.
+   * Default: true.
+   */
+  allowFallbacks?: boolean;
+  /**
+   * Opaque pagination cursor from a previous response's nextCursor. Omit for the first page.
+   */
+  cursor?: string;
+  /**
+   * Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.
+   */
+  ignoreSources?: string[];
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
+   * Range: minimum 1.
+   */
+  preferLatencyUnderMs?: number;
+  /**
+   * Words to search for in public channel posts, e.g. "bitcoin".
+   */
+  query: string;
+  /**
+   * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
+   */
+  source?: string[];
+}
+
+export interface TelegramSearchPost {
+  /**
+   * Username of the channel that published the post. Populated whenever the provider has data for the entity.
+   */
+  channel: string;
+  /**
+   * The channel's subscriber count, rounded by Telegram. Null when not shown.
+   */
+  channelSubscribers?: number | null;
+  /**
+   * Display name of the channel.
+   */
+  channelTitle?: string | null;
+  /**
+   * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Populated whenever the provider has data for the entity.
+   * Present whenever the upstream returns this record.
+   */
+  createdUtc?: number | null;
+  /**
+   * Post number, unique within its channel. Populated whenever the provider has data for the entity.
+   */
+  id: string;
+  /**
+   * URL of the post's photo or video preview; null when it has none. Temporary: Telegram's CDN link expires.
+   */
+  image?: string | null;
+  /**
+   * Post text or media caption, plain. Empty when the post has none. Populated whenever the provider has data for the entity.
+   */
+  text: string;
+  /**
+   * The post's t.me link, e.g. https://t.me/durov/562. Populated whenever the provider has data for the entity.
+   */
+  url: string;
+  /**
+   * View count. Telegram rounds it ("1.2K" becomes 1200). Null when not shown.
+   */
+  views?: number | null;
+  [extra: string]: unknown;
+}
+
+/**
+ * The `data` payload of Telegram Search (telegram.search).
+ */
+export interface TelegramSearchData {
+  /**
+   * Cursor for the next page; pass it back as cursor. Null when there are no more results.
+   */
+  nextCursor?: string | null;
+  /**
+   * One page of matching posts, about 20, newest first. Populated whenever the provider has data for the entity.
+   */
+  posts: TelegramSearchPost[];
+}
+
+/**
  * Typed methods for the telegram platform. Attached to the AnyAPI client as
  * `client.telegram`.
  */
@@ -457,6 +797,62 @@ export class TelegramNamespace {
   }
 
   /**
+   * Telegram Channel Search
+   *
+   * Search one public Telegram channel's posts by keyword across its whole history: post link, text, time and views.
+   *
+   * @example
+   * const res = await client.telegram.channelSearch({ handle: "durov", query: "TON" });
+   */
+  channelSearch(
+    input: TelegramChannelSearchInput,
+    options?: RequestOptions,
+  ): Promise<RunResult<TelegramChannelSearchData>> {
+    return this._core.run("telegram.channel_search", input, options);
+  }
+
+  /**
+   * Iterate every result of Telegram Channel Search across pages.
+   *
+   * Yields items directly; call `.pages()` on the return value to walk whole
+   * result pages instead (each carries its own costUsd).
+   */
+  iterChannelSearch(
+    input: TelegramChannelSearchInput,
+    options?: RequestOptions,
+  ): Paginator<
+    TelegramChannelSearchPost,
+    RunResult<TelegramChannelSearchData>
+  > {
+    return paginate<
+      TelegramChannelSearchPost,
+      RunResult<TelegramChannelSearchData>
+    >(
+      this._core,
+      "telegram.channel_search",
+      input as unknown as Record<string, unknown>,
+      "posts",
+      false,
+      options,
+    );
+  }
+
+  /**
+   * Telegram Group
+   *
+   * Get a public Telegram group by username: title, description, member count, members online, photo and when it was created.
+   *
+   * @example
+   * const res = await client.telegram.group({ handle: "DatascienceChats" });
+   */
+  group(
+    input: TelegramGroupInput,
+    options?: RequestOptions,
+  ): Promise<RunResult<TelegramGroupData>> {
+    return this._core.run("telegram.group", input, options);
+  }
+
+  /**
    * Telegram Post
    *
    * Get one public Telegram channel post by its t.me link: text, posting time, views, photo and video links, and reactions.
@@ -469,5 +865,81 @@ export class TelegramNamespace {
     options?: RequestOptions,
   ): Promise<RunResult<TelegramPostData>> {
     return this._core.run("telegram.post", input, options);
+  }
+
+  /**
+   * Telegram Post Comments
+   *
+   * List the comments under a public Telegram channel post by its t.me link: text, time, commenter and reactions, newest first.
+   *
+   * @example
+   * const res = await client.telegram.postComments({ url: "https://t.me/contest/198" });
+   */
+  postComments(
+    input: TelegramPostCommentsInput,
+    options?: RequestOptions,
+  ): Promise<RunResult<TelegramPostCommentsData>> {
+    return this._core.run("telegram.post_comments", input, options);
+  }
+
+  /**
+   * Iterate every result of Telegram Post Comments across pages.
+   *
+   * Yields items directly; call `.pages()` on the return value to walk whole
+   * result pages instead (each carries its own costUsd).
+   */
+  iterPostComments(
+    input: TelegramPostCommentsInput,
+    options?: RequestOptions,
+  ): Paginator<
+    TelegramPostCommentsComment,
+    RunResult<TelegramPostCommentsData>
+  > {
+    return paginate<
+      TelegramPostCommentsComment,
+      RunResult<TelegramPostCommentsData>
+    >(
+      this._core,
+      "telegram.post_comments",
+      input as unknown as Record<string, unknown>,
+      "comments",
+      false,
+      options,
+    );
+  }
+
+  /**
+   * Telegram Search
+   *
+   * Search public Telegram channel posts by keyword across all channels Telegram indexes: post link, text, time, views and the channel that posted it.
+   *
+   * @example
+   * const res = await client.telegram.search({ query: "bitcoin" });
+   */
+  search(
+    input: TelegramSearchInput,
+    options?: RequestOptions,
+  ): Promise<RunResult<TelegramSearchData>> {
+    return this._core.run("telegram.search", input, options);
+  }
+
+  /**
+   * Iterate every result of Telegram Search across pages.
+   *
+   * Yields items directly; call `.pages()` on the return value to walk whole
+   * result pages instead (each carries its own costUsd).
+   */
+  iterSearch(
+    input: TelegramSearchInput,
+    options?: RequestOptions,
+  ): Paginator<TelegramSearchPost, RunResult<TelegramSearchData>> {
+    return paginate<TelegramSearchPost, RunResult<TelegramSearchData>>(
+      this._core,
+      "telegram.search",
+      input as unknown as Record<string, unknown>,
+      "posts",
+      false,
+      options,
+    );
   }
 }

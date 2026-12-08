@@ -23,12 +23,20 @@ import type {
   AlibabaSearchInput,
 } from "./platforms/alibaba.js";
 import type {
+  Alibaba1688ProductData,
+  Alibaba1688ProductInput,
+  Alibaba1688SearchData,
+  Alibaba1688SearchInput,
+} from "./platforms/alibaba_1688.js";
+import type {
   AliexpressProductData,
   AliexpressProductInput,
   AliexpressReviewsData,
   AliexpressReviewsInput,
   AliexpressSearchData,
   AliexpressSearchInput,
+  AliexpressStoreData,
+  AliexpressStoreInput,
 } from "./platforms/aliexpress.js";
 import type {
   AmazonAsinsData,
@@ -91,10 +99,28 @@ import type {
   BingSearchInput,
 } from "./platforms/bing.js";
 import type {
+  BlueskyFeedPostsData,
+  BlueskyFeedPostsInput,
+  BlueskyFollowersData,
+  BlueskyFollowersInput,
+  BlueskyFollowingData,
+  BlueskyFollowingInput,
   BlueskyPostData,
   BlueskyPostInput,
+  BlueskyPostLikesData,
+  BlueskyPostLikesInput,
+  BlueskyPostQuotesData,
+  BlueskyPostQuotesInput,
+  BlueskyPostRepliesData,
+  BlueskyPostRepliesInput,
+  BlueskyPostRepostsData,
+  BlueskyPostRepostsInput,
   BlueskyProfileData,
   BlueskyProfileInput,
+  BlueskySearchData,
+  BlueskySearchInput,
+  BlueskySearchUsersData,
+  BlueskySearchUsersInput,
   BlueskyUserPostsData,
   BlueskyUserPostsInput,
 } from "./platforms/bluesky.js";
@@ -214,8 +240,16 @@ import type {
   EbayProductFullData,
   EbayProductFullInput,
   EbayProductInput,
+  EbayProductReviewsData,
+  EbayProductReviewsInput,
   EbaySearchData,
   EbaySearchInput,
+  EbaySellerData,
+  EbaySellerFeedbackData,
+  EbaySellerFeedbackInput,
+  EbaySellerInput,
+  EbaySellerListingsData,
+  EbaySellerListingsInput,
   EbaySoldListingsData,
   EbaySoldListingsInput,
   EbaySoldListingsThinData,
@@ -256,6 +290,8 @@ import type {
   EmailVerificationZerobounceInput,
 } from "./platforms/email_verification.js";
 import type {
+  EtsyCategoryListingsData,
+  EtsyCategoryListingsInput,
   EtsyProductData,
   EtsyProductInput,
   EtsySearchData,
@@ -264,6 +300,8 @@ import type {
   EtsyShopInput,
   EtsyShopListingsData,
   EtsyShopListingsInput,
+  EtsyShopReviewsData,
+  EtsyShopReviewsInput,
 } from "./platforms/etsy.js";
 import type {
   FacebookAdDetailsData,
@@ -325,7 +363,20 @@ import type {
   FiverrSearchData,
   FiverrSearchInput,
 } from "./platforms/fiverr.js";
-import type { G2ReviewsData, G2ReviewsInput } from "./platforms/g2.js";
+import type {
+  G2AlternativesData,
+  G2AlternativesInput,
+  G2CategoryData,
+  G2CategoryInput,
+  G2CompareData,
+  G2CompareInput,
+  G2ProductData,
+  G2ProductInput,
+  G2ReviewsData,
+  G2ReviewsInput,
+  G2VendorData,
+  G2VendorInput,
+} from "./platforms/g2.js";
 import type {
   GeminiSearchData,
   GeminiSearchInput,
@@ -365,8 +416,18 @@ import type {
   GithubUserRepositoriesInput,
 } from "./platforms/github.js";
 import type {
+  GlassdoorCompanyData,
+  GlassdoorCompanyInput,
+  GlassdoorInterviewsData,
+  GlassdoorInterviewsInput,
   GlassdoorJobsData,
   GlassdoorJobsInput,
+  GlassdoorReviewsData,
+  GlassdoorReviewsInput,
+  GlassdoorSalariesData,
+  GlassdoorSalariesInput,
+  GlassdoorSearchCompaniesData,
+  GlassdoorSearchCompaniesInput,
 } from "./platforms/glassdoor.js";
 import type {
   GoogleAiModeData,
@@ -447,7 +508,18 @@ import type {
   HackernewsStoryInput,
 } from "./platforms/hackernews.js";
 import type { IkeaSearchData, IkeaSearchInput } from "./platforms/ikea.js";
-import type { IndeedJobsData, IndeedJobsInput } from "./platforms/indeed.js";
+import type {
+  IndeedCompanyData,
+  IndeedCompanyInput,
+  IndeedCompanyReviewsData,
+  IndeedCompanyReviewsInput,
+  IndeedJobData,
+  IndeedJobInput,
+  IndeedJobsData,
+  IndeedJobsInput,
+  IndeedSalariesData,
+  IndeedSalariesInput,
+} from "./platforms/indeed.js";
 import type {
   InstagramAccountAboutData,
   InstagramAccountAboutInput,
@@ -511,6 +583,8 @@ import type {
   InstagramSearchProfilesContactInput,
   InstagramSearchProfilesData,
   InstagramSearchProfilesInput,
+  InstagramShopAboutData,
+  InstagramShopAboutInput,
   InstagramSimilarProfilesData,
   InstagramSimilarProfilesInput,
   InstagramStoriesFullData,
@@ -628,6 +702,8 @@ import type {
   MapsContactsInput,
   MapsPlaceData,
   MapsPlaceInput,
+  MapsPostsData,
+  MapsPostsInput,
   MapsReviewsData,
   MapsReviewsInput,
   MapsSearchData,
@@ -746,6 +822,12 @@ import type {
 import type {
   RedditAvatarData,
   RedditAvatarInput,
+  RedditCommentData,
+  RedditCommentInput,
+  RedditCommentRepliesData,
+  RedditCommentRepliesInput,
+  RedditPopularPostsData,
+  RedditPopularPostsInput,
   RedditPostCommentsData,
   RedditPostCommentsInput,
   RedditPostData,
@@ -754,16 +836,24 @@ import type {
   RedditPostTranscriptInput,
   RedditProfileData,
   RedditProfileInput,
+  RedditSearchCommentsData,
+  RedditSearchCommentsInput,
   RedditSearchData,
   RedditSearchInput,
+  RedditSearchUsersData,
+  RedditSearchUsersInput,
   RedditSubredditDetailsData,
   RedditSubredditDetailsInput,
   RedditSubredditPostsData,
   RedditSubredditPostsInput,
+  RedditSubredditRulesData,
+  RedditSubredditRulesInput,
   RedditSubredditSearchData,
   RedditSubredditSearchInput,
   RedditTrendingPostsData,
   RedditTrendingPostsInput,
+  RedditTrendingSearchesData,
+  RedditTrendingSearchesInput,
   RedditUserCommentsData,
   RedditUserCommentsInput,
   RedditUserPostsData,
@@ -855,6 +945,12 @@ import type {
   SeoTopPagesInput,
 } from "./platforms/seo.js";
 import type {
+  SheinProductData,
+  SheinProductInput,
+  SheinSearchData,
+  SheinSearchInput,
+} from "./platforms/shein.js";
+import type {
   ShopifyProductData,
   ShopifyProductInput,
   ShopifyProductsData,
@@ -921,9 +1017,23 @@ import type {
   TelegramChannelInput,
   TelegramChannelPostsData,
   TelegramChannelPostsInput,
+  TelegramChannelSearchData,
+  TelegramChannelSearchInput,
+  TelegramGroupData,
+  TelegramGroupInput,
+  TelegramPostCommentsData,
+  TelegramPostCommentsInput,
   TelegramPostData,
   TelegramPostInput,
+  TelegramSearchData,
+  TelegramSearchInput,
 } from "./platforms/telegram.js";
+import type {
+  TemuProductData,
+  TemuProductInput,
+  TemuSearchData,
+  TemuSearchInput,
+} from "./platforms/temu.js";
 import type {
   ThreadsPostData,
   ThreadsPostInput,
@@ -1013,16 +1123,22 @@ import type {
   TiktokShopCategoriesInput,
   TiktokShopCreatorData,
   TiktokShopCreatorInput,
+  TiktokShopProductAffiliatesData,
+  TiktokShopProductAffiliatesInput,
   TiktokShopProductData,
   TiktokShopProductInput,
   TiktokShopProductReviewsData,
   TiktokShopProductReviewsInput,
+  TiktokShopSearchAffiliatesData,
+  TiktokShopSearchAffiliatesInput,
   TiktokShopSearchData,
   TiktokShopSearchInput,
   TiktokShopSearchSuggestionsData,
   TiktokShopSearchSuggestionsInput,
   TiktokShopShopProductsData,
   TiktokShopShopProductsInput,
+  TiktokShopSimilarAffiliatesData,
+  TiktokShopSimilarAffiliatesInput,
   TiktokShopUserShowcaseData,
   TiktokShopUserShowcaseInput,
 } from "./platforms/tiktok_shop.js";
@@ -1033,8 +1149,12 @@ import type {
   TripadvisorSearchInput,
 } from "./platforms/tripadvisor.js";
 import type {
+  TrustpilotCompanyData,
+  TrustpilotCompanyInput,
   TrustpilotReviewsData,
   TrustpilotReviewsInput,
+  TrustpilotSearchData,
+  TrustpilotSearchInput,
 } from "./platforms/trustpilot.js";
 import type {
   TruthsocialPostData,
@@ -1162,6 +1282,12 @@ import type {
   WalmartReviewsInput,
   WalmartSearchData,
   WalmartSearchInput,
+  WalmartSellerData,
+  WalmartSellerInput,
+  WalmartSellerProductsData,
+  WalmartSellerProductsInput,
+  WalmartStoreData,
+  WalmartStoreInput,
 } from "./platforms/walmart.js";
 import type {
   WebCrawlData,
@@ -1201,7 +1327,14 @@ import type {
   YahooFinanceQuoteData,
   YahooFinanceQuoteInput,
 } from "./platforms/yahoo_finance.js";
-import type { YelpSearchData, YelpSearchInput } from "./platforms/yelp.js";
+import type {
+  YelpBusinessData,
+  YelpBusinessInput,
+  YelpReviewsData,
+  YelpReviewsInput,
+  YelpSearchData,
+  YelpSearchInput,
+} from "./platforms/yelp.js";
 import type {
   YoutubeChannelCommunityPostsData,
   YoutubeChannelCommunityPostsInput,
@@ -1215,22 +1348,32 @@ import type {
   YoutubeChannelPlaylistsInput,
   YoutubeChannelPublicEmailData,
   YoutubeChannelPublicEmailInput,
+  YoutubeChannelSearchData,
+  YoutubeChannelSearchInput,
   YoutubeChannelShortsData,
   YoutubeChannelShortsInput,
   YoutubeChannelVideosData,
   YoutubeChannelVideosInput,
   YoutubeCommentRepliesData,
   YoutubeCommentRepliesInput,
+  YoutubeCommunityPostCommentsData,
+  YoutubeCommunityPostCommentsInput,
   YoutubeCommunityPostData,
   YoutubeCommunityPostInput,
   YoutubePlaylistData,
   YoutubePlaylistInput,
+  YoutubeRelatedVideosData,
+  YoutubeRelatedVideosInput,
+  YoutubeSearchChannelsData,
+  YoutubeSearchChannelsInput,
   YoutubeSearchData,
   YoutubeSearchHashtagData,
   YoutubeSearchHashtagInput,
   YoutubeSearchInput,
   YoutubeSearchShortsData,
   YoutubeSearchShortsInput,
+  YoutubeSearchSuggestionsData,
+  YoutubeSearchSuggestionsInput,
   YoutubeTrendingShortsData,
   YoutubeTrendingShortsInput,
   YoutubeVideoCommentsData,
@@ -1307,6 +1450,16 @@ export interface SkuMap {
     data: AlibabaSearchData;
     result: RunResult<AlibabaSearchData>;
   };
+  "alibaba_1688.product": {
+    input: Alibaba1688ProductInput;
+    data: Alibaba1688ProductData;
+    result: RunResult<Alibaba1688ProductData>;
+  };
+  "alibaba_1688.search": {
+    input: Alibaba1688SearchInput;
+    data: Alibaba1688SearchData;
+    result: RunResult<Alibaba1688SearchData>;
+  };
   "aliexpress.product": {
     input: AliexpressProductInput;
     data: AliexpressProductData;
@@ -1321,6 +1474,11 @@ export interface SkuMap {
     input: AliexpressSearchInput;
     data: AliexpressSearchData;
     result: RunResult<AliexpressSearchData>;
+  };
+  "aliexpress.store": {
+    input: AliexpressStoreInput;
+    data: AliexpressStoreData;
+    result: RunResult<AliexpressStoreData>;
   };
   "amazon.asins": {
     input: AmazonAsinsInput;
@@ -1442,15 +1600,60 @@ export interface SkuMap {
     data: BingSearchData;
     result: RunResult<BingSearchData>;
   };
+  "bluesky.feed_posts": {
+    input: BlueskyFeedPostsInput;
+    data: BlueskyFeedPostsData;
+    result: RunResult<BlueskyFeedPostsData>;
+  };
+  "bluesky.followers": {
+    input: BlueskyFollowersInput;
+    data: BlueskyFollowersData;
+    result: RunResult<BlueskyFollowersData>;
+  };
+  "bluesky.following": {
+    input: BlueskyFollowingInput;
+    data: BlueskyFollowingData;
+    result: RunResult<BlueskyFollowingData>;
+  };
   "bluesky.post": {
     input: BlueskyPostInput;
     data: BlueskyPostData;
     result: RunResult<BlueskyPostData>;
   };
+  "bluesky.post_likes": {
+    input: BlueskyPostLikesInput;
+    data: BlueskyPostLikesData;
+    result: RunResult<BlueskyPostLikesData>;
+  };
+  "bluesky.post_quotes": {
+    input: BlueskyPostQuotesInput;
+    data: BlueskyPostQuotesData;
+    result: RunResult<BlueskyPostQuotesData>;
+  };
+  "bluesky.post_replies": {
+    input: BlueskyPostRepliesInput;
+    data: BlueskyPostRepliesData;
+    result: RunResult<BlueskyPostRepliesData>;
+  };
+  "bluesky.post_reposts": {
+    input: BlueskyPostRepostsInput;
+    data: BlueskyPostRepostsData;
+    result: RunResult<BlueskyPostRepostsData>;
+  };
   "bluesky.profile": {
     input: BlueskyProfileInput;
     data: BlueskyProfileData;
     result: RunResult<BlueskyProfileData>;
+  };
+  "bluesky.search": {
+    input: BlueskySearchInput;
+    data: BlueskySearchData;
+    result: RunResult<BlueskySearchData>;
+  };
+  "bluesky.search_users": {
+    input: BlueskySearchUsersInput;
+    data: BlueskySearchUsersData;
+    result: RunResult<BlueskySearchUsersData>;
   };
   "bluesky.user_posts": {
     input: BlueskyUserPostsInput;
@@ -1687,10 +1890,30 @@ export interface SkuMap {
     data: EbayProductFullData;
     result: RunResult<EbayProductFullData>;
   };
+  "ebay.product_reviews": {
+    input: EbayProductReviewsInput;
+    data: EbayProductReviewsData;
+    result: RunResult<EbayProductReviewsData>;
+  };
   "ebay.search": {
     input: EbaySearchInput;
     data: EbaySearchData;
     result: RunResult<EbaySearchData>;
+  };
+  "ebay.seller": {
+    input: EbaySellerInput;
+    data: EbaySellerData;
+    result: RunResult<EbaySellerData>;
+  };
+  "ebay.seller_feedback": {
+    input: EbaySellerFeedbackInput;
+    data: EbaySellerFeedbackData;
+    result: RunResult<EbaySellerFeedbackData>;
+  };
+  "ebay.seller_listings": {
+    input: EbaySellerListingsInput;
+    data: EbaySellerListingsData;
+    result: RunResult<EbaySellerListingsData>;
   };
   "ebay.sold_listings": {
     input: EbaySoldListingsInput;
@@ -1772,6 +1995,11 @@ export interface SkuMap {
     data: EmailVerificationZerobounceActivityData;
     result: RunResult<EmailVerificationZerobounceActivityData>;
   };
+  "etsy.category_listings": {
+    input: EtsyCategoryListingsInput;
+    data: EtsyCategoryListingsData;
+    result: RunResult<EtsyCategoryListingsData>;
+  };
   "etsy.product": {
     input: EtsyProductInput;
     data: EtsyProductData;
@@ -1791,6 +2019,11 @@ export interface SkuMap {
     input: EtsyShopListingsInput;
     data: EtsyShopListingsData;
     result: RunResult<EtsyShopListingsData>;
+  };
+  "etsy.shop_reviews": {
+    input: EtsyShopReviewsInput;
+    data: EtsyShopReviewsData;
+    result: RunResult<EtsyShopReviewsData>;
   };
   "facebook.ad_details": {
     input: FacebookAdDetailsInput;
@@ -1932,10 +2165,35 @@ export interface SkuMap {
     data: FiverrSearchData;
     result: RunResult<FiverrSearchData>;
   };
+  "g2.alternatives": {
+    input: G2AlternativesInput;
+    data: G2AlternativesData;
+    result: RunResult<G2AlternativesData>;
+  };
+  "g2.category": {
+    input: G2CategoryInput;
+    data: G2CategoryData;
+    result: RunResult<G2CategoryData>;
+  };
+  "g2.compare": {
+    input: G2CompareInput;
+    data: G2CompareData;
+    result: RunResult<G2CompareData>;
+  };
+  "g2.product": {
+    input: G2ProductInput;
+    data: G2ProductData;
+    result: RunResult<G2ProductData>;
+  };
   "g2.reviews": {
     input: G2ReviewsInput;
     data: G2ReviewsData;
     result: RunResult<G2ReviewsData>;
+  };
+  "g2.vendor": {
+    input: G2VendorInput;
+    data: G2VendorData;
+    result: RunResult<G2VendorData>;
   };
   "gemini.search": {
     input: GeminiSearchInput;
@@ -2022,10 +2280,35 @@ export interface SkuMap {
     data: GithubUserRepositoriesData;
     result: RunResult<GithubUserRepositoriesData>;
   };
+  "glassdoor.company": {
+    input: GlassdoorCompanyInput;
+    data: GlassdoorCompanyData;
+    result: RunResult<GlassdoorCompanyData>;
+  };
+  "glassdoor.interviews": {
+    input: GlassdoorInterviewsInput;
+    data: GlassdoorInterviewsData;
+    result: RunResult<GlassdoorInterviewsData>;
+  };
   "glassdoor.jobs": {
     input: GlassdoorJobsInput;
     data: GlassdoorJobsData;
     result: RunResult<GlassdoorJobsData>;
+  };
+  "glassdoor.reviews": {
+    input: GlassdoorReviewsInput;
+    data: GlassdoorReviewsData;
+    result: RunResult<GlassdoorReviewsData>;
+  };
+  "glassdoor.salaries": {
+    input: GlassdoorSalariesInput;
+    data: GlassdoorSalariesData;
+    result: RunResult<GlassdoorSalariesData>;
+  };
+  "glassdoor.search_companies": {
+    input: GlassdoorSearchCompaniesInput;
+    data: GlassdoorSearchCompaniesData;
+    result: RunResult<GlassdoorSearchCompaniesData>;
   };
   "google.ai_mode": {
     input: GoogleAiModeInput;
@@ -2192,10 +2475,30 @@ export interface SkuMap {
     data: IkeaSearchData;
     result: RunResult<IkeaSearchData>;
   };
+  "indeed.company": {
+    input: IndeedCompanyInput;
+    data: IndeedCompanyData;
+    result: RunResult<IndeedCompanyData>;
+  };
+  "indeed.company_reviews": {
+    input: IndeedCompanyReviewsInput;
+    data: IndeedCompanyReviewsData;
+    result: RunResult<IndeedCompanyReviewsData>;
+  };
+  "indeed.job": {
+    input: IndeedJobInput;
+    data: IndeedJobData;
+    result: RunResult<IndeedJobData>;
+  };
   "indeed.jobs": {
     input: IndeedJobsInput;
     data: IndeedJobsData;
     result: RunResult<IndeedJobsData>;
+  };
+  "indeed.salaries": {
+    input: IndeedSalariesInput;
+    data: IndeedSalariesData;
+    result: RunResult<IndeedSalariesData>;
   };
   "instagram.account_about": {
     input: InstagramAccountAboutInput;
@@ -2351,6 +2654,11 @@ export interface SkuMap {
     input: InstagramSearchProfilesContactInput;
     data: InstagramSearchProfilesContactData;
     result: RunResult<InstagramSearchProfilesContactData>;
+  };
+  "instagram.shop_about": {
+    input: InstagramShopAboutInput;
+    data: InstagramShopAboutData;
+    result: RunResult<InstagramShopAboutData>;
   };
   "instagram.similar_profiles": {
     input: InstagramSimilarProfilesInput;
@@ -2627,6 +2935,11 @@ export interface SkuMap {
     data: MapsPlaceData;
     result: RunResult<MapsPlaceData>;
   };
+  "maps.posts": {
+    input: MapsPostsInput;
+    data: MapsPostsData;
+    result: RunResult<MapsPostsData>;
+  };
   "maps.reviews": {
     input: MapsReviewsInput;
     data: MapsReviewsData;
@@ -2847,6 +3160,21 @@ export interface SkuMap {
     data: RedditAvatarData;
     result: RunResult<RedditAvatarData>;
   };
+  "reddit.comment": {
+    input: RedditCommentInput;
+    data: RedditCommentData;
+    result: RunResult<RedditCommentData>;
+  };
+  "reddit.comment_replies": {
+    input: RedditCommentRepliesInput;
+    data: RedditCommentRepliesData;
+    result: RunResult<RedditCommentRepliesData>;
+  };
+  "reddit.popular_posts": {
+    input: RedditPopularPostsInput;
+    data: RedditPopularPostsData;
+    result: RunResult<RedditPopularPostsData>;
+  };
   "reddit.post": {
     input: RedditPostInput;
     data: RedditPostData;
@@ -2872,6 +3200,16 @@ export interface SkuMap {
     data: RedditSearchData;
     result: RunResult<RedditSearchData>;
   };
+  "reddit.search_comments": {
+    input: RedditSearchCommentsInput;
+    data: RedditSearchCommentsData;
+    result: RunResult<RedditSearchCommentsData>;
+  };
+  "reddit.search_users": {
+    input: RedditSearchUsersInput;
+    data: RedditSearchUsersData;
+    result: RunResult<RedditSearchUsersData>;
+  };
   "reddit.subreddit_details": {
     input: RedditSubredditDetailsInput;
     data: RedditSubredditDetailsData;
@@ -2882,6 +3220,11 @@ export interface SkuMap {
     data: RedditSubredditPostsData;
     result: RunResult<RedditSubredditPostsData>;
   };
+  "reddit.subreddit_rules": {
+    input: RedditSubredditRulesInput;
+    data: RedditSubredditRulesData;
+    result: RunResult<RedditSubredditRulesData>;
+  };
   "reddit.subreddit_search": {
     input: RedditSubredditSearchInput;
     data: RedditSubredditSearchData;
@@ -2891,6 +3234,11 @@ export interface SkuMap {
     input: RedditTrendingPostsInput;
     data: RedditTrendingPostsData;
     result: RunResult<RedditTrendingPostsData>;
+  };
+  "reddit.trending_searches": {
+    input: RedditTrendingSearchesInput;
+    data: RedditTrendingSearchesData;
+    result: RunResult<RedditTrendingSearchesData>;
   };
   "reddit.user_comments": {
     input: RedditUserCommentsInput;
@@ -3092,6 +3440,16 @@ export interface SkuMap {
     data: SeoTopPagesData;
     result: RunResult<SeoTopPagesData>;
   };
+  "shein.product": {
+    input: SheinProductInput;
+    data: SheinProductData;
+    result: RunResult<SheinProductData>;
+  };
+  "shein.search": {
+    input: SheinSearchInput;
+    data: SheinSearchData;
+    result: RunResult<SheinSearchData>;
+  };
   "shopify.product": {
     input: ShopifyProductInput;
     data: ShopifyProductData;
@@ -3212,10 +3570,40 @@ export interface SkuMap {
     data: TelegramChannelPostsData;
     result: RunResult<TelegramChannelPostsData>;
   };
+  "telegram.channel_search": {
+    input: TelegramChannelSearchInput;
+    data: TelegramChannelSearchData;
+    result: RunResult<TelegramChannelSearchData>;
+  };
+  "telegram.group": {
+    input: TelegramGroupInput;
+    data: TelegramGroupData;
+    result: RunResult<TelegramGroupData>;
+  };
   "telegram.post": {
     input: TelegramPostInput;
     data: TelegramPostData;
     result: RunResult<TelegramPostData>;
+  };
+  "telegram.post_comments": {
+    input: TelegramPostCommentsInput;
+    data: TelegramPostCommentsData;
+    result: RunResult<TelegramPostCommentsData>;
+  };
+  "telegram.search": {
+    input: TelegramSearchInput;
+    data: TelegramSearchData;
+    result: RunResult<TelegramSearchData>;
+  };
+  "temu.product": {
+    input: TemuProductInput;
+    data: TemuProductData;
+    result: RunResult<TemuProductData>;
+  };
+  "temu.search": {
+    input: TemuSearchInput;
+    data: TemuSearchData;
+    result: RunResult<TemuSearchData>;
   };
   "threads.post": {
     input: ThreadsPostInput;
@@ -3432,6 +3820,11 @@ export interface SkuMap {
     data: TiktokShopProductData;
     result: RunResult<TiktokShopProductData>;
   };
+  "tiktok_shop.product_affiliates": {
+    input: TiktokShopProductAffiliatesInput;
+    data: TiktokShopProductAffiliatesData;
+    result: RunResult<TiktokShopProductAffiliatesData>;
+  };
   "tiktok_shop.product_reviews": {
     input: TiktokShopProductReviewsInput;
     data: TiktokShopProductReviewsData;
@@ -3442,6 +3835,11 @@ export interface SkuMap {
     data: TiktokShopSearchData;
     result: RunResult<TiktokShopSearchData>;
   };
+  "tiktok_shop.search_affiliates": {
+    input: TiktokShopSearchAffiliatesInput;
+    data: TiktokShopSearchAffiliatesData;
+    result: RunResult<TiktokShopSearchAffiliatesData>;
+  };
   "tiktok_shop.search_suggestions": {
     input: TiktokShopSearchSuggestionsInput;
     data: TiktokShopSearchSuggestionsData;
@@ -3451,6 +3849,11 @@ export interface SkuMap {
     input: TiktokShopShopProductsInput;
     data: TiktokShopShopProductsData;
     result: RunResult<TiktokShopShopProductsData>;
+  };
+  "tiktok_shop.similar_affiliates": {
+    input: TiktokShopSimilarAffiliatesInput;
+    data: TiktokShopSimilarAffiliatesData;
+    result: RunResult<TiktokShopSimilarAffiliatesData>;
   };
   "tiktok_shop.user_showcase": {
     input: TiktokShopUserShowcaseInput;
@@ -3467,10 +3870,20 @@ export interface SkuMap {
     data: TripadvisorSearchData;
     result: RunResult<TripadvisorSearchData>;
   };
+  "trustpilot.company": {
+    input: TrustpilotCompanyInput;
+    data: TrustpilotCompanyData;
+    result: RunResult<TrustpilotCompanyData>;
+  };
   "trustpilot.reviews": {
     input: TrustpilotReviewsInput;
     data: TrustpilotReviewsData;
     result: RunResult<TrustpilotReviewsData>;
+  };
+  "trustpilot.search": {
+    input: TrustpilotSearchInput;
+    data: TrustpilotSearchData;
+    result: RunResult<TrustpilotSearchData>;
   };
   "truthsocial.post": {
     input: TruthsocialPostInput;
@@ -3767,6 +4180,21 @@ export interface SkuMap {
     data: WalmartSearchData;
     result: RunResult<WalmartSearchData>;
   };
+  "walmart.seller": {
+    input: WalmartSellerInput;
+    data: WalmartSellerData;
+    result: RunResult<WalmartSellerData>;
+  };
+  "walmart.seller_products": {
+    input: WalmartSellerProductsInput;
+    data: WalmartSellerProductsData;
+    result: RunResult<WalmartSellerProductsData>;
+  };
+  "walmart.store": {
+    input: WalmartStoreInput;
+    data: WalmartStoreData;
+    result: RunResult<WalmartStoreData>;
+  };
   "web.crawl": {
     input: WebCrawlInput;
     data: WebCrawlData;
@@ -3842,6 +4270,16 @@ export interface SkuMap {
     data: YahooFinanceQuoteData;
     result: RunResult<YahooFinanceQuoteData>;
   };
+  "yelp.business": {
+    input: YelpBusinessInput;
+    data: YelpBusinessData;
+    result: RunResult<YelpBusinessData>;
+  };
+  "yelp.reviews": {
+    input: YelpReviewsInput;
+    data: YelpReviewsData;
+    result: RunResult<YelpReviewsData>;
+  };
   "yelp.search": {
     input: YelpSearchInput;
     data: YelpSearchData;
@@ -3877,6 +4315,11 @@ export interface SkuMap {
     data: YoutubeChannelPublicEmailData;
     result: RunResult<YoutubeChannelPublicEmailData>;
   };
+  "youtube.channel_search": {
+    input: YoutubeChannelSearchInput;
+    data: YoutubeChannelSearchData;
+    result: RunResult<YoutubeChannelSearchData>;
+  };
   "youtube.channel_shorts": {
     input: YoutubeChannelShortsInput;
     data: YoutubeChannelShortsData;
@@ -3897,15 +4340,30 @@ export interface SkuMap {
     data: YoutubeCommunityPostData;
     result: RunResult<YoutubeCommunityPostData>;
   };
+  "youtube.community_post_comments": {
+    input: YoutubeCommunityPostCommentsInput;
+    data: YoutubeCommunityPostCommentsData;
+    result: RunResult<YoutubeCommunityPostCommentsData>;
+  };
   "youtube.playlist": {
     input: YoutubePlaylistInput;
     data: YoutubePlaylistData;
     result: RunResult<YoutubePlaylistData>;
   };
+  "youtube.related_videos": {
+    input: YoutubeRelatedVideosInput;
+    data: YoutubeRelatedVideosData;
+    result: RunResult<YoutubeRelatedVideosData>;
+  };
   "youtube.search": {
     input: YoutubeSearchInput;
     data: YoutubeSearchData;
     result: RunResult<YoutubeSearchData>;
+  };
+  "youtube.search_channels": {
+    input: YoutubeSearchChannelsInput;
+    data: YoutubeSearchChannelsData;
+    result: RunResult<YoutubeSearchChannelsData>;
   };
   "youtube.search_hashtag": {
     input: YoutubeSearchHashtagInput;
@@ -3916,6 +4374,11 @@ export interface SkuMap {
     input: YoutubeSearchShortsInput;
     data: YoutubeSearchShortsData;
     result: RunResult<YoutubeSearchShortsData>;
+  };
+  "youtube.search_suggestions": {
+    input: YoutubeSearchSuggestionsInput;
+    data: YoutubeSearchSuggestionsData;
+    result: RunResult<YoutubeSearchSuggestionsData>;
   };
   "youtube.trending_shorts": {
     input: YoutubeTrendingShortsInput;

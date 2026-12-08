@@ -122,6 +122,61 @@
     "items": 1,
     "replayed": false
   },
+  "alibaba_1688.product": {
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "productId": "sample",
+            "title": "sample",
+            "url": "sample",
+            "images": [
+              "sample"
+            ],
+            "specifications": [
+              {
+                "_extra": "passthrough"
+              }
+            ],
+            "variants": [
+              {
+                "skuId": "sample",
+                "_extra": "passthrough"
+              }
+            ],
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "alibaba_1688.search": {
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "productId": "sample",
+            "title": "sample",
+            "url": "sample",
+            "serviceTags": [
+              "sample"
+            ],
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
   "aliexpress.product": {
     "output": {
       "found": true,
@@ -178,6 +233,25 @@
               "sample"
             ],
             "isSponsored": true,
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "aliexpress.store": {
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "storeId": "sample",
+            "name": "sample",
+            "url": "sample",
             "_extra": "passthrough"
           }
         ]
@@ -706,6 +780,62 @@
     "items": 1,
     "replayed": false
   },
+  "bluesky.feed_posts": {
+    "output": {
+      "found": true,
+      "data": {
+        "posts": [
+          {
+            "id": "sample",
+            "authorId": "sample",
+            "text": "sample",
+            "authorHandle": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "bluesky.followers": {
+    "output": {
+      "found": true,
+      "data": {
+        "users": [
+          {
+            "id": "sample",
+            "handle": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "bluesky.following": {
+    "output": {
+      "found": true,
+      "data": {
+        "users": [
+          {
+            "id": "sample",
+            "handle": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
   "bluesky.post": {
     "output": {
       "found": true,
@@ -724,6 +854,82 @@
     "items": 1,
     "replayed": false
   },
+  "bluesky.post_likes": {
+    "output": {
+      "found": true,
+      "data": {
+        "users": [
+          {
+            "id": "sample",
+            "handle": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "bluesky.post_quotes": {
+    "output": {
+      "found": true,
+      "data": {
+        "posts": [
+          {
+            "id": "sample",
+            "authorId": "sample",
+            "text": "sample",
+            "authorHandle": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "bluesky.post_replies": {
+    "output": {
+      "found": true,
+      "data": {
+        "posts": [
+          {
+            "id": "sample",
+            "authorId": "sample",
+            "text": "sample",
+            "authorHandle": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "bluesky.post_reposts": {
+    "output": {
+      "found": true,
+      "data": {
+        "users": [
+          {
+            "id": "sample",
+            "handle": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
   "bluesky.profile": {
     "output": {
       "found": true,
@@ -735,6 +941,44 @@
         "following": 1,
         "postsCount": 1,
         "_extra": "passthrough"
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "bluesky.search": {
+    "output": {
+      "found": true,
+      "data": {
+        "posts": [
+          {
+            "id": "sample",
+            "authorId": "sample",
+            "text": "sample",
+            "authorHandle": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "bluesky.search_users": {
+    "output": {
+      "found": true,
+      "data": {
+        "users": [
+          {
+            "id": "sample",
+            "handle": "sample",
+            "_extra": "passthrough"
+          }
+        ]
       }
     },
     "provider": "AnyAPI",
@@ -1593,7 +1837,80 @@
     "items": 1,
     "replayed": false
   },
+  "ebay.product_reviews": {
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "reviewId": "sample",
+            "rating": 1.5,
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
   "ebay.search": {
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "itemId": "sample",
+            "title": "sample",
+            "url": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "ebay.seller": {
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "username": "sample",
+            "url": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "ebay.seller_feedback": {
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "feedbackId": "sample",
+            "rating": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "ebay.seller_listings": {
     "output": {
       "found": true,
       "data": {
@@ -1855,6 +2172,25 @@
     "items": 1,
     "replayed": false
   },
+  "etsy.category_listings": {
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "listingId": "sample",
+            "title": "sample",
+            "url": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
   "etsy.product": {
     "output": {
       "found": true,
@@ -1926,6 +2262,24 @@
           }
         ],
         "totalResults": 1
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "etsy.shop_reviews": {
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "reviewId": "sample",
+            "rating": 1.5,
+            "_extra": "passthrough"
+          }
+        ]
       }
     },
     "provider": "AnyAPI",
@@ -2572,6 +2926,81 @@
     "items": 1,
     "replayed": false
   },
+  "g2.alternatives": {
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "position": 1,
+            "slug": "sample",
+            "name": "sample",
+            "url": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "g2.category": {
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "position": 1,
+            "slug": "sample",
+            "name": "sample",
+            "url": "sample",
+            "_extra": "passthrough"
+          }
+        ],
+        "nextCursor": "sample"
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "g2.compare": {
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "slug": "sample",
+            "name": "sample",
+            "url": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "g2.product": {
+    "output": {
+      "found": true,
+      "data": {
+        "slug": "sample",
+        "name": "sample",
+        "url": "sample",
+        "_extra": "passthrough"
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
   "g2.reviews": {
     "output": {
       "found": true,
@@ -2583,6 +3012,21 @@
             "_extra": "passthrough"
           }
         ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "g2.vendor": {
+    "output": {
+      "found": true,
+      "data": {
+        "slug": "sample",
+        "name": "sample",
+        "url": "sample",
+        "_extra": "passthrough"
       }
     },
     "provider": "AnyAPI",
@@ -3030,6 +3474,41 @@
     "items": 1,
     "replayed": false
   },
+  "glassdoor.company": {
+    "output": {
+      "found": true,
+      "data": {
+        "id": "sample",
+        "name": "sample",
+        "url": "sample",
+        "_extra": "passthrough"
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "glassdoor.interviews": {
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "id": "sample",
+            "jobTitle": "sample",
+            "createdUtc": 1.5,
+            "_extra": "passthrough"
+          }
+        ],
+        "nextCursor": "sample"
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
   "glassdoor.jobs": {
     "output": {
       "found": true,
@@ -3042,6 +3521,69 @@
             "_extra": "passthrough"
           }
         ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "glassdoor.reviews": {
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "id": "sample",
+            "title": "sample",
+            "pros": "sample",
+            "cons": "sample",
+            "rating": 1.5,
+            "createdUtc": 1.5,
+            "_extra": "passthrough"
+          }
+        ],
+        "nextCursor": "sample"
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "glassdoor.salaries": {
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "jobTitle": "sample",
+            "payPeriod": "sample",
+            "currency": "sample",
+            "_extra": "passthrough"
+          }
+        ],
+        "nextCursor": "sample"
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "glassdoor.search_companies": {
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "id": "sample",
+            "name": "sample",
+            "url": "sample",
+            "_extra": "passthrough"
+          }
+        ],
+        "nextCursor": "sample"
       }
     },
     "provider": "AnyAPI",
@@ -3713,6 +4255,59 @@
     "items": 1,
     "replayed": false
   },
+  "indeed.company": {
+    "output": {
+      "found": true,
+      "data": {
+        "slug": "sample",
+        "name": "sample",
+        "url": "sample",
+        "_extra": "passthrough"
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "indeed.company_reviews": {
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "id": "sample",
+            "url": "sample",
+            "title": "sample",
+            "text": "sample",
+            "rating": 1.5,
+            "createdUtc": 1.5,
+            "_extra": "passthrough"
+          }
+        ],
+        "nextCursor": "sample"
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "indeed.job": {
+    "output": {
+      "found": true,
+      "data": {
+        "jobId": "sample",
+        "title": "sample",
+        "url": "sample",
+        "_extra": "passthrough"
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
   "indeed.jobs": {
     "output": {
       "found": true,
@@ -3721,6 +4316,27 @@
           {
             "jobId": "sample",
             "title": "sample",
+            "url": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "indeed.salaries": {
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "jobTitle": "sample",
+            "averagePay": 1.5,
+            "payPeriod": "sample",
+            "currency": "sample",
             "url": "sample",
             "_extra": "passthrough"
           }
@@ -4357,6 +4973,18 @@
             "_extra": "passthrough"
           }
         ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "instagram.shop_about": {
+    "output": {
+      "found": true,
+      "data": {
+        "_extra": "passthrough"
       }
     },
     "provider": "AnyAPI",
@@ -5451,6 +6079,26 @@
     "items": 1,
     "replayed": false
   },
+  "maps.posts": {
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "url": "sample",
+            "images": [
+              "sample"
+            ],
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
   "maps.reviews": {
     "output": {
       "found": true,
@@ -6202,6 +6850,59 @@
     "items": 1,
     "replayed": false
   },
+  "reddit.comment": {
+    "output": {
+      "found": true,
+      "data": {
+        "id": "sample",
+        "author": "sample",
+        "body": "sample",
+        "_extra": "passthrough"
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "reddit.comment_replies": {
+    "output": {
+      "found": true,
+      "data": {
+        "replies": [
+          {
+            "id": "sample",
+            "body": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "reddit.popular_posts": {
+    "output": {
+      "found": true,
+      "data": {
+        "posts": [
+          {
+            "id": "sample",
+            "title": "sample",
+            "permalink": "sample",
+            "subreddit": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
   "reddit.post": {
     "output": {
       "found": true,
@@ -6301,6 +7002,43 @@
     "items": 1,
     "replayed": false
   },
+  "reddit.search_comments": {
+    "output": {
+      "found": true,
+      "data": {
+        "comments": [
+          {
+            "id": "sample",
+            "body": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "reddit.search_users": {
+    "output": {
+      "found": true,
+      "data": {
+        "users": [
+          {
+            "id": "sample",
+            "username": "sample",
+            "url": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
   "reddit.subreddit_details": {
     "output": {
       "found": true,
@@ -6339,6 +7077,24 @@
           }
         ],
         "nextCursor": "sample"
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "reddit.subreddit_rules": {
+    "output": {
+      "found": true,
+      "data": {
+        "rules": [
+          {
+            "title": "sample",
+            "description": "sample",
+            "_extra": "passthrough"
+          }
+        ]
       }
     },
     "provider": "AnyAPI",
@@ -6392,6 +7148,23 @@
           }
         ],
         "nextCursor": "sample"
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "reddit.trending_searches": {
+    "output": {
+      "found": true,
+      "data": {
+        "searches": [
+          {
+            "query": "sample",
+            "_extra": "passthrough"
+          }
+        ]
       }
     },
     "provider": "AnyAPI",
@@ -7084,6 +7857,61 @@
     "items": 1,
     "replayed": false
   },
+  "shein.product": {
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "productId": "sample",
+            "title": "sample",
+            "url": "sample",
+            "images": [
+              "sample"
+            ],
+            "specifications": [
+              {
+                "_extra": "passthrough"
+              }
+            ],
+            "sizes": [
+              {
+                "size": "sample",
+                "_extra": "passthrough"
+              }
+            ],
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "shein.search": {
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "productId": "sample",
+            "title": "sample",
+            "url": "sample",
+            "images": [
+              "sample"
+            ],
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
   "shopify.product": {
     "output": {
       "found": true,
@@ -7628,12 +8456,149 @@
     "items": 1,
     "replayed": false
   },
+  "telegram.channel_search": {
+    "output": {
+      "found": true,
+      "data": {
+        "posts": [
+          {
+            "id": "sample",
+            "url": "sample",
+            "channel": "sample",
+            "text": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "telegram.group": {
+    "output": {
+      "found": true,
+      "data": {
+        "username": "sample",
+        "title": "sample",
+        "description": "sample",
+        "members": 1,
+        "type": "sample",
+        "url": "sample",
+        "_extra": "passthrough"
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
   "telegram.post": {
     "output": {
       "found": true,
       "data": {
         "id": "sample",
         "_extra": "passthrough"
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "telegram.post_comments": {
+    "output": {
+      "found": true,
+      "data": {
+        "comments": [
+          {
+            "id": "sample",
+            "text": "sample",
+            "authorName": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "telegram.search": {
+    "output": {
+      "found": true,
+      "data": {
+        "posts": [
+          {
+            "id": "sample",
+            "url": "sample",
+            "channel": "sample",
+            "text": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "temu.product": {
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "productId": "sample",
+            "title": "sample",
+            "url": "sample",
+            "images": [
+              "sample"
+            ],
+            "videos": [
+              "sample"
+            ],
+            "specifications": [
+              {
+                "_extra": "passthrough"
+              }
+            ],
+            "variants": [
+              {
+                "skuId": "sample",
+                "attributes": [
+                  {
+                    "_extra": "passthrough"
+                  }
+                ],
+                "_extra": "passthrough"
+              }
+            ],
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "temu.search": {
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "productId": "sample",
+            "title": "sample",
+            "url": "sample",
+            "_extra": "passthrough"
+          }
+        ]
       }
     },
     "provider": "AnyAPI",
@@ -8573,6 +9538,23 @@
     "items": 1,
     "replayed": false
   },
+  "tiktok_shop.product_affiliates": {
+    "output": {
+      "found": true,
+      "data": {
+        "creators": [
+          {
+            "handle": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
   "tiktok_shop.product_reviews": {
     "output": {
       "found": true,
@@ -8608,6 +9590,23 @@
           {
             "productId": "sample",
             "title": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "tiktok_shop.search_affiliates": {
+    "output": {
+      "found": true,
+      "data": {
+        "creators": [
+          {
+            "handle": "sample",
             "_extra": "passthrough"
           }
         ]
@@ -8654,6 +9653,23 @@
             "reviewCount": 1,
             "soldCount": 1,
             "url": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "tiktok_shop.similar_affiliates": {
+    "output": {
+      "found": true,
+      "data": {
+        "creators": [
+          {
+            "handle": "sample",
             "_extra": "passthrough"
           }
         ]
@@ -8728,6 +9744,21 @@
     "items": 1,
     "replayed": false
   },
+  "trustpilot.company": {
+    "output": {
+      "found": true,
+      "data": {
+        "domain": "sample",
+        "name": "sample",
+        "url": "sample",
+        "_extra": "passthrough"
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
   "trustpilot.reviews": {
     "output": {
       "found": true,
@@ -8739,6 +9770,27 @@
             "_extra": "passthrough"
           }
         ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "trustpilot.search": {
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "id": "sample",
+            "domain": "sample",
+            "name": "sample",
+            "url": "sample",
+            "_extra": "passthrough"
+          }
+        ],
+        "hasMore": true
       }
     },
     "provider": "AnyAPI",
@@ -9890,6 +10942,63 @@
     "items": 1,
     "replayed": false
   },
+  "walmart.seller": {
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "sellerId": "sample",
+            "name": "sample",
+            "url": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "walmart.seller_products": {
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "itemId": "sample",
+            "title": "sample",
+            "url": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "walmart.store": {
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "storeId": "sample",
+            "name": "sample",
+            "url": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
   "web.crawl": {
     "output": {
       "found": true,
@@ -10142,6 +11251,40 @@
     "items": 1,
     "replayed": false
   },
+  "yelp.business": {
+    "output": {
+      "found": true,
+      "data": {
+        "id": "sample",
+        "alias": "sample",
+        "name": "sample",
+        "url": "sample",
+        "_extra": "passthrough"
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "yelp.reviews": {
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "reviewId": "sample",
+            "rating": 1.5,
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
   "yelp.search": {
     "output": {
       "found": true,
@@ -10274,6 +11417,25 @@
     "items": 1,
     "replayed": false
   },
+  "youtube.channel_search": {
+    "output": {
+      "found": true,
+      "data": {
+        "videos": [
+          {
+            "id": "sample",
+            "url": "sample",
+            "title": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
   "youtube.channel_shorts": {
     "output": {
       "found": true,
@@ -10360,6 +11522,25 @@
     "items": 1,
     "replayed": false
   },
+  "youtube.community_post_comments": {
+    "output": {
+      "found": true,
+      "data": {
+        "comments": [
+          {
+            "id": "sample",
+            "text": "sample",
+            "author": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
   "youtube.playlist": {
     "output": {
       "found": true,
@@ -10387,6 +11568,26 @@
     "items": 1,
     "replayed": false
   },
+  "youtube.related_videos": {
+    "output": {
+      "found": true,
+      "data": {
+        "videos": [
+          {
+            "id": "sample",
+            "url": "sample",
+            "title": "sample",
+            "channel": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
   "youtube.search": {
     "output": {
       "found": true,
@@ -10400,6 +11601,25 @@
             "views": 1,
             "lengthText": "sample",
             "publishedTime": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "youtube.search_channels": {
+    "output": {
+      "found": true,
+      "data": {
+        "channels": [
+          {
+            "channelId": "sample",
+            "name": "sample",
+            "url": "sample",
             "_extra": "passthrough"
           }
         ]
@@ -10449,6 +11669,21 @@
             "_extra": "passthrough"
           }
         ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "youtube.search_suggestions": {
+    "output": {
+      "found": true,
+      "data": {
+        "suggestions": [
+          "sample"
+        ],
+        "_extra": "passthrough"
       }
     },
     "provider": "AnyAPI",

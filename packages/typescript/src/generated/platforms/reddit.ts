@@ -84,6 +84,267 @@ export interface RedditAvatarData {
 }
 
 /**
+ * Input for Reddit Comment (reddit.comment).
+ */
+export interface RedditCommentInput {
+  /**
+   * Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.
+   * Default: true.
+   */
+  allowFallbacks?: boolean;
+  /**
+   * Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.
+   */
+  ignoreSources?: string[];
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
+   * Range: minimum 1.
+   */
+  preferLatencyUnderMs?: number;
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `parentId` or `postId`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. Naming a combination that no single source returns together is refused as invalid input, with no charge.
+   */
+  requireFields?: ("parentId" | "url" | (string & {}))[];
+  /**
+   * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
+   */
+  source?: string[];
+  /**
+   * Reddit comment permalink, e.g. "https://www.reddit.com/r/pics/comments/1xwxo1e/comment/19sogasefdc5g/".
+   */
+  url: string;
+}
+
+/**
+ * The `data` payload of Reddit Comment (reddit.comment).
+ */
+export interface RedditCommentData {
+  /**
+   * Commenter's username. Null or [deleted] when the account is gone. Populated whenever the provider has data for the entity.
+   */
+  author: string | null;
+  /**
+   * Comment text. Populated whenever the provider has data for the entity.
+   */
+  body: string;
+  /**
+   * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Populated whenever the provider has data for the entity.
+   * Present whenever the upstream returns this record.
+   */
+  createdUtc?: number | null;
+  /**
+   * Comment ID (without the t1_ prefix). Populated whenever the provider has data for the entity.
+   */
+  id: string;
+  /**
+   * ID of the comment this one replies to; null for a top-level comment or when this source does not report it.
+   */
+  parentId?: string | null;
+  /**
+   * ID of the post the comment is on (without t3_). Null when this source does not report it.
+   */
+  postId?: string | null;
+  /**
+   * Title of the post the comment is on. Null when this source does not report it.
+   */
+  postTitle?: string | null;
+  /**
+   * Score (upvotes minus downvotes) as Reddit shows it.
+   */
+  score?: number | null;
+  /**
+   * Subreddit name, without r/.
+   */
+  subreddit?: string | null;
+  /**
+   * The comment's permalink. Null when this source does not report it.
+   */
+  url?: string | null;
+  [extra: string]: unknown;
+}
+
+/**
+ * Input for Reddit Comment Replies (reddit.comment_replies).
+ */
+export interface RedditCommentRepliesInput {
+  /**
+   * Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.
+   * Default: true.
+   */
+  allowFallbacks?: boolean;
+  /**
+   * Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.
+   */
+  ignoreSources?: string[];
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
+   * Range: minimum 1.
+   */
+  preferLatencyUnderMs?: number;
+  /**
+   * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
+   */
+  source?: string[];
+  /**
+   * Reddit comment permalink, e.g. "https://www.reddit.com/r/pics/comments/1xwxo1e/comment/19sogasefdc5g/".
+   */
+  url: string;
+}
+
+export interface RedditCommentRepliesReplie {
+  /**
+   * Commenter's username. Null or [deleted] when the account is gone. Populated whenever the provider has data for the entity.
+   * Present whenever the upstream returns this record.
+   */
+  author?: string | null;
+  /**
+   * Comment text. Populated whenever the provider has data for the entity.
+   */
+  body: string;
+  /**
+   * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Populated whenever the provider has data for the entity.
+   * Present whenever the upstream returns this record.
+   */
+  createdUtc?: number | null;
+  /**
+   * How deep the reply sits under the comment: 1 for a direct reply.
+   */
+  depth?: number | null;
+  /**
+   * Comment ID (without the t1_ prefix). Populated whenever the provider has data for the entity.
+   */
+  id: string;
+  /**
+   * ID of the comment this one replies to; null for a top-level comment or when this source does not report it.
+   */
+  parentId?: string | null;
+  /**
+   * Score (upvotes minus downvotes) as Reddit shows it.
+   */
+  score?: number | null;
+  /**
+   * The comment's permalink. Null when this source does not report it.
+   */
+  url?: string | null;
+  [extra: string]: unknown;
+}
+
+/**
+ * The `data` payload of Reddit Comment Replies (reddit.comment_replies).
+ */
+export interface RedditCommentRepliesData {
+  /**
+   * Replies under the comment, in Reddit's order. Populated whenever the provider has data for the entity.
+   */
+  replies: RedditCommentRepliesReplie[];
+}
+
+/**
+ * Input for Reddit Popular Feeds (reddit.popular_posts).
+ */
+export interface RedditPopularPostsInput {
+  /**
+   * Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.
+   * Default: true.
+   */
+  allowFallbacks?: boolean;
+  /**
+   * Opaque pagination cursor from a previous response's nextCursor. Omit for the first page.
+   */
+  cursor?: string;
+  /**
+   * Which Reddit feed: popular (r/popular), the only one served.
+   * One of: popular.
+   * Default: popular.
+   */
+  feed?: "popular";
+  /**
+   * Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.
+   */
+  ignoreSources?: string[];
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
+   * Range: minimum 1.
+   */
+  preferLatencyUnderMs?: number;
+  /**
+   * Sort order, as on Reddit: hot (the default), new, top, rising or controversial.
+   * One of: hot, new, top, rising, controversial.
+   * Default: hot.
+   */
+  sort?: "hot" | "new" | "top" | "rising" | "controversial";
+  /**
+   * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
+   */
+  source?: string[];
+  /**
+   * Time window for top and controversial: hour, day, week, month, year or all.
+   * One of: hour, day, week, month, year, all.
+   */
+  timeframe?: "hour" | "day" | "week" | "month" | "year" | "all";
+}
+
+export interface RedditPopularPostsPost {
+  /**
+   * Poster's username. Populated whenever the provider has data for the entity.
+   * Present whenever the upstream returns this record.
+   */
+  author?: string | null;
+  /**
+   * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Populated whenever the provider has data for the entity.
+   * Present whenever the upstream returns this record.
+   */
+  createdUtc?: number | null;
+  /**
+   * Post ID (without the t3_ prefix). Populated whenever the provider has data for the entity.
+   */
+  id: string;
+  /**
+   * Comment count.
+   */
+  numComments?: number | null;
+  /**
+   * Path of the post on reddit.com, e.g. /r/comics/comments/1yf88d5/not_like_this/. Populated whenever the provider has data for the entity.
+   */
+  permalink: string;
+  /**
+   * Score as Reddit shows it.
+   */
+  score?: number | null;
+  /**
+   * Text of a text post. Null or empty for a link, image or video post.
+   */
+  selftext?: string | null;
+  /**
+   * Subreddit name, without r/. Populated whenever the provider has data for the entity.
+   */
+  subreddit: string;
+  /**
+   * Post title. Populated whenever the provider has data for the entity.
+   */
+  title: string;
+  /**
+   * The link the post points to: the external page, image or video, or the post itself for a text post.
+   */
+  url?: string | null;
+  [extra: string]: unknown;
+}
+
+/**
+ * The `data` payload of Reddit Popular Feeds (reddit.popular_posts).
+ */
+export interface RedditPopularPostsData {
+  /**
+   * Cursor for the next page; pass it back as cursor. Null when there are no more results.
+   */
+  nextCursor?: string | null;
+  /**
+   * One page of posts, about 25, in the feed's order. Populated whenever the provider has data for the entity.
+   */
+  posts: RedditPopularPostsPost[];
+}
+
+/**
  * Input for Reddit Post (reddit.post).
  */
 export interface RedditPostInput {
@@ -617,6 +878,180 @@ export interface RedditSearchData {
 }
 
 /**
+ * Input for Reddit Comment Search (reddit.search_comments).
+ */
+export interface RedditSearchCommentsInput {
+  /**
+   * Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.
+   * Default: true.
+   */
+  allowFallbacks?: boolean;
+  /**
+   * Opaque pagination cursor from a previous response's nextCursor. Omit for the first page.
+   */
+  cursor?: string;
+  /**
+   * Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.
+   */
+  ignoreSources?: string[];
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
+   * Range: minimum 1.
+   */
+  preferLatencyUnderMs?: number;
+  /**
+   * Words to search for in comments, e.g. "coffee".
+   */
+  query: string;
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `url`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. Naming a combination that no single source returns together is refused as invalid input, with no charge.
+   */
+  requireFields?: ("url" | (string & {}))[];
+  /**
+   * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
+   */
+  source?: string[];
+}
+
+export interface RedditSearchCommentsComment {
+  /**
+   * Commenter's username. Null or [deleted] when the account is gone. Populated whenever the provider has data for the entity.
+   * Present whenever the upstream returns this record.
+   */
+  author?: string | null;
+  /**
+   * Comment text. Populated whenever the provider has data for the entity.
+   */
+  body: string;
+  /**
+   * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Populated whenever the provider has data for the entity.
+   * Present whenever the upstream returns this record.
+   */
+  createdUtc?: number | null;
+  /**
+   * Comment ID (without the t1_ prefix). Populated whenever the provider has data for the entity.
+   */
+  id: string;
+  /**
+   * ID of the post the comment is on (without t3_). Null when this source does not report it.
+   */
+  postId?: string | null;
+  /**
+   * Title of the post the comment is on. Null when this source does not report it.
+   */
+  postTitle?: string | null;
+  /**
+   * Score (upvotes minus downvotes) as Reddit shows it.
+   */
+  score?: number | null;
+  /**
+   * Subreddit name, without r/.
+   */
+  subreddit?: string | null;
+  /**
+   * The comment's permalink. Null when this source does not report it.
+   */
+  url?: string | null;
+  [extra: string]: unknown;
+}
+
+/**
+ * The `data` payload of Reddit Comment Search (reddit.search_comments).
+ */
+export interface RedditSearchCommentsData {
+  /**
+   * One page of matching comments, best match first. Populated whenever the provider has data for the entity.
+   */
+  comments: RedditSearchCommentsComment[];
+  /**
+   * Cursor for the next page; pass it back as cursor. Null when there are no more results.
+   */
+  nextCursor?: string | null;
+}
+
+/**
+ * Input for Reddit User Search (reddit.search_users).
+ */
+export interface RedditSearchUsersInput {
+  /**
+   * Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.
+   * Default: true.
+   */
+  allowFallbacks?: boolean;
+  /**
+   * Opaque pagination cursor from a previous response's nextCursor. Omit for the first page.
+   */
+  cursor?: string;
+  /**
+   * Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.
+   */
+  ignoreSources?: string[];
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
+   * Range: minimum 1.
+   */
+  preferLatencyUnderMs?: number;
+  /**
+   * Words to match against usernames, e.g. "coffee".
+   */
+  query: string;
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `description`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. Naming a combination that no single source returns together is refused as invalid input, with no charge.
+   */
+  requireFields?: ("description" | "karma" | (string & {}))[];
+  /**
+   * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
+   */
+  source?: string[];
+}
+
+export interface RedditSearchUsersUser {
+  /**
+   * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. When the account was created.
+   */
+  createdUtc?: number | null;
+  /**
+   * Profile description. Null when empty or the source does not report it.
+   */
+  description?: string | null;
+  /**
+   * Account ID (without the t2_ prefix). Populated whenever the provider has data for the entity.
+   */
+  id: string;
+  /**
+   * Avatar image URL.
+   */
+  image?: string | null;
+  /**
+   * Total karma, as Reddit's profile API reports it. Null when the source does not report it.
+   */
+  karma?: number | null;
+  /**
+   * Profile URL. Populated whenever the provider has data for the entity.
+   */
+  url: string;
+  /**
+   * Username, without u/. Populated whenever the provider has data for the entity.
+   */
+  username: string;
+  [extra: string]: unknown;
+}
+
+/**
+ * The `data` payload of Reddit User Search (reddit.search_users).
+ */
+export interface RedditSearchUsersData {
+  /**
+   * Cursor for the next page; pass it back as cursor. Null when there are no more results.
+   */
+  nextCursor?: string | null;
+  /**
+   * One page of matching accounts, best match first. Populated whenever the provider has data for the entity.
+   */
+  users: RedditSearchUsersUser[];
+}
+
+/**
  * Input for Reddit Subreddit Details (reddit.subreddit_details).
  */
 export interface RedditSubredditDetailsInput {
@@ -825,6 +1260,64 @@ export interface RedditSubredditPostsData {
    * Populated whenever the provider has data for the entity.
    */
   posts: RedditSubredditPostsPost[];
+}
+
+/**
+ * Input for Reddit Subreddit Rules (reddit.subreddit_rules).
+ */
+export interface RedditSubredditRulesInput {
+  /**
+   * Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.
+   * Default: true.
+   */
+  allowFallbacks?: boolean;
+  /**
+   * Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.
+   */
+  ignoreSources?: string[];
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
+   * Range: minimum 1.
+   */
+  preferLatencyUnderMs?: number;
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `kind`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. Naming a combination that no single source returns together is refused as invalid input, with no charge.
+   */
+  requireFields?: ("kind" | (string & {}))[];
+  /**
+   * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
+   */
+  source?: string[];
+  /**
+   * Subreddit name without r/ (e.g. "python"), or its reddit.com link.
+   */
+  subreddit: string;
+}
+
+export interface RedditSubredditRulesRule {
+  /**
+   * The rule's full explanation. Empty when the subreddit gives none. Populated whenever the provider has data for the entity.
+   */
+  description: string;
+  /**
+   * What the rule applies to as Reddit labels it: link (posts), comment or all. Null when the source does not report it.
+   */
+  kind?: string | null;
+  /**
+   * The rule's short title. Populated whenever the provider has data for the entity.
+   */
+  title: string;
+  [extra: string]: unknown;
+}
+
+/**
+ * The `data` payload of Reddit Subreddit Rules (reddit.subreddit_rules).
+ */
+export interface RedditSubredditRulesData {
+  /**
+   * The subreddit's rules in the order it lists them. Populated whenever the provider has data for the entity.
+   */
+  rules: RedditSubredditRulesRule[];
 }
 
 /**
@@ -1067,6 +1560,56 @@ export interface RedditTrendingPostsData {
    * Populated whenever the provider has data for the entity.
    */
   posts: RedditTrendingPostsPost[];
+}
+
+/**
+ * Input for Reddit Trending Searches (reddit.trending_searches).
+ */
+export interface RedditTrendingSearchesInput {
+  /**
+   * Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.
+   * Default: true.
+   */
+  allowFallbacks?: boolean;
+  /**
+   * Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.
+   */
+  ignoreSources?: string[];
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
+   * Range: minimum 1.
+   */
+  preferLatencyUnderMs?: number;
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `url`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. Naming a combination that no single source returns together is refused as invalid input, with no charge.
+   */
+  requireFields?: ("url" | (string & {}))[];
+  /**
+   * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
+   */
+  source?: string[];
+}
+
+export interface RedditTrendingSearchesSearche {
+  /**
+   * The trending search phrase. Populated whenever the provider has data for the entity.
+   */
+  query: string;
+  /**
+   * Link to Reddit's results for the phrase. Null when the source does not report it.
+   */
+  url?: string | null;
+  [extra: string]: unknown;
+}
+
+/**
+ * The `data` payload of Reddit Trending Searches (reddit.trending_searches).
+ */
+export interface RedditTrendingSearchesData {
+  /**
+   * Trending searches, top first. Populated whenever the provider has data for the entity.
+   */
+  searches: RedditTrendingSearchesSearche[];
 }
 
 /**
@@ -1332,6 +1875,71 @@ export class RedditNamespace {
   }
 
   /**
+   * Reddit Comment
+   *
+   * Get one Reddit comment by its permalink: text, author, score, time, subreddit and the post it is on.
+   *
+   * @example
+   * const res = await client.reddit.comment({ url: "https://www.reddit.com/r/pics/comments/1xwxo1e/comment/19sogasefdc5g/" });
+   */
+  comment(
+    input: RedditCommentInput,
+    options?: RequestOptions,
+  ): Promise<RunResult<RedditCommentData>> {
+    return this._core.run("reddit.comment", input, options);
+  }
+
+  /**
+   * Reddit Comment Replies
+   *
+   * List the replies under one Reddit comment, by the comment's permalink: text, author, score, time and depth.
+   *
+   * @example
+   * const res = await client.reddit.commentReplies({ url: "https://www.reddit.com/r/pics/comments/1xwxo1e/comment/19sogasefdc5g/" });
+   */
+  commentReplies(
+    input: RedditCommentRepliesInput,
+    options?: RequestOptions,
+  ): Promise<RunResult<RedditCommentRepliesData>> {
+    return this._core.run("reddit.comment_replies", input, options);
+  }
+
+  /**
+   * Reddit Popular Feeds
+   *
+   * List posts from r/popular, Reddit's own feed, sorted hot, new, top, rising or controversial.
+   *
+   * @example
+   * const res = await client.reddit.popularPosts({ feed: "popular" });
+   */
+  popularPosts(
+    input: RedditPopularPostsInput,
+    options?: RequestOptions,
+  ): Promise<RunResult<RedditPopularPostsData>> {
+    return this._core.run("reddit.popular_posts", input, options);
+  }
+
+  /**
+   * Iterate every result of Reddit Popular Feeds across pages.
+   *
+   * Yields items directly; call `.pages()` on the return value to walk whole
+   * result pages instead (each carries its own costUsd).
+   */
+  iterPopularPosts(
+    input: RedditPopularPostsInput,
+    options?: RequestOptions,
+  ): Paginator<RedditPopularPostsPost, RunResult<RedditPopularPostsData>> {
+    return paginate<RedditPopularPostsPost, RunResult<RedditPopularPostsData>>(
+      this._core,
+      "reddit.popular_posts",
+      input as unknown as Record<string, unknown>,
+      "posts",
+      false,
+      options,
+    );
+  }
+
+  /**
    * Reddit Post
    *
    * Fetch a single Reddit post by URL, including its full body text, score, comment count, upvote ratio, and subreddit, as normalized JSON.
@@ -1450,6 +2058,82 @@ export class RedditNamespace {
   }
 
   /**
+   * Reddit Comment Search
+   *
+   * Search Reddit comments across all subreddits by keyword: text, author, score, time, subreddit and the post each is on.
+   *
+   * @example
+   * const res = await client.reddit.searchComments({ query: "coffee" });
+   */
+  searchComments(
+    input: RedditSearchCommentsInput,
+    options?: RequestOptions,
+  ): Promise<RunResult<RedditSearchCommentsData>> {
+    return this._core.run("reddit.search_comments", input, options);
+  }
+
+  /**
+   * Iterate every result of Reddit Comment Search across pages.
+   *
+   * Yields items directly; call `.pages()` on the return value to walk whole
+   * result pages instead (each carries its own costUsd).
+   */
+  iterSearchComments(
+    input: RedditSearchCommentsInput,
+    options?: RequestOptions,
+  ): Paginator<
+    RedditSearchCommentsComment,
+    RunResult<RedditSearchCommentsData>
+  > {
+    return paginate<
+      RedditSearchCommentsComment,
+      RunResult<RedditSearchCommentsData>
+    >(
+      this._core,
+      "reddit.search_comments",
+      input as unknown as Record<string, unknown>,
+      "comments",
+      false,
+      options,
+    );
+  }
+
+  /**
+   * Reddit User Search
+   *
+   * Search Reddit accounts by keyword: username, profile link, karma, account age and avatar.
+   *
+   * @example
+   * const res = await client.reddit.searchUsers({ query: "coffee" });
+   */
+  searchUsers(
+    input: RedditSearchUsersInput,
+    options?: RequestOptions,
+  ): Promise<RunResult<RedditSearchUsersData>> {
+    return this._core.run("reddit.search_users", input, options);
+  }
+
+  /**
+   * Iterate every result of Reddit User Search across pages.
+   *
+   * Yields items directly; call `.pages()` on the return value to walk whole
+   * result pages instead (each carries its own costUsd).
+   */
+  iterSearchUsers(
+    input: RedditSearchUsersInput,
+    options?: RequestOptions,
+  ): Paginator<RedditSearchUsersUser, RunResult<RedditSearchUsersData>> {
+    return paginate<RedditSearchUsersUser, RunResult<RedditSearchUsersData>>(
+      this._core,
+      "reddit.search_users",
+      input as unknown as Record<string, unknown>,
+      "users",
+      false,
+      options,
+    );
+  }
+
+  /**
    * Reddit Subreddit Details
    *
    * Fetch a subreddit's metadata (weekly active users, description, and category).
@@ -1500,6 +2184,21 @@ export class RedditNamespace {
       false,
       options,
     );
+  }
+
+  /**
+   * Reddit Subreddit Rules
+   *
+   * Get a subreddit's posting rules by name: each rule's title, full explanation and whether it covers posts or comments.
+   *
+   * @example
+   * const res = await client.reddit.subredditRules({ subreddit: "python" });
+   */
+  subredditRules(
+    input: RedditSubredditRulesInput,
+    options?: RequestOptions,
+  ): Promise<RunResult<RedditSubredditRulesData>> {
+    return this._core.run("reddit.subreddit_rules", input, options);
   }
 
   /**
@@ -1556,6 +2255,21 @@ export class RedditNamespace {
     options?: RequestOptions,
   ): Promise<RunResult<RedditTrendingPostsData>> {
     return this._core.run("reddit.trending_posts", input, options);
+  }
+
+  /**
+   * Reddit Trending Searches
+   *
+   * Get the searches trending on Reddit right now, as shown under Reddit's search box.
+   *
+   * @example
+   * const res = await client.reddit.trendingSearches({});
+   */
+  trendingSearches(
+    input: RedditTrendingSearchesInput,
+    options?: RequestOptions,
+  ): Promise<RunResult<RedditTrendingSearchesData>> {
+    return this._core.run("reddit.trending_searches", input, options);
   }
 
   /**

@@ -111,6 +111,23 @@ class MapsPlaceInput(TypedDict, total=False):
     """Filter by whether the place lists a website: allPlaces (default), withWebsite (only if it has a website), or withoutWebsite (only if it has none). Omit this field, or send allPlaces, to stay on the cheapest price; withWebsite and withoutWebsite route to a dearer source."""
 
 
+class MapsPostsInput(TypedDict, total=False):
+    """Input for Google Maps Posts."""
+
+    allowFallbacks: NotRequired[bool]
+    """Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price. Default: true."""
+    cursor: NotRequired[str]
+    """Opaque cursor from a previous response's nextCursor; omit it for the first page."""
+    ignoreSources: NotRequired[list[str]]
+    """Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way."""
+    placeId: Required[str]
+    """The Google Maps place ID of the business (e.g. ChIJQUDJNjzEyIAR_BJ0mv20ZIg). The Google Maps Search and Place SKUs return it as placeId."""
+    preferLatencyUnderMs: NotRequired[int]
+    """Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted. Minimum: 1."""
+    source: NotRequired[list[str]]
+    """Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`."""
+
+
 class MapsReviewsInput(TypedDict, total=False):
     """Input for Google Maps Reviews."""
 
@@ -426,6 +443,63 @@ class MapsPlaceHour(BaseModel):
     model_config = ConfigDict(extra="allow")
 
 
+class MapsPostsData(BaseModel):
+    model_config = ConfigDict(populate_by_name=True)
+
+    items: list[MapsPostsItem] = Field(
+        description="Posts on this page, newest first, up to 10. Populated whenever the provider has data for the entity."
+    )
+    next_cursor: str | None = Field(
+        default=None,
+        alias="nextCursor",
+        description="Cursor for the next page; pass it back as cursor. Null when there are no more pages.",
+    )
+
+
+class MapsPostsItem(BaseModel):
+    model_config = ConfigDict(extra="allow", populate_by_name=True)
+
+    created_utc: float | None = Field(
+        default=None,
+        alias="createdUtc",
+        description="UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Populated whenever the provider has data for the entity. Present whenever the upstream returns this record.",
+    )
+    end_utc: float | None = Field(
+        default=None,
+        alias="endUtc",
+        description="End of the offer or event the post announces. UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Null on posts that are not offers or events.",
+    )
+    images: list[str] = Field(
+        description="Image URLs attached to the post; empty when it has none."
+    )
+    link_text: str | None = Field(
+        default=None,
+        alias="linkText",
+        description='The call-to-action button text, e.g. "Learn more" or "View Offer", or null when the post has none.',
+    )
+    link_url: str | None = Field(
+        default=None,
+        alias="linkUrl",
+        description="The post's call-to-action link (an offer page, the business's site), or null when it has none.",
+    )
+    start_utc: float | None = Field(
+        default=None,
+        alias="startUtc",
+        description="Start of the offer or event the post announces. UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Null on posts that are not offers or events.",
+    )
+    text: str | None = Field(
+        default=None,
+        description="Post text, or null when the post has only an image. Populated whenever the provider has data for the entity. Present whenever the upstream returns this record.",
+    )
+    title: str | None = Field(
+        default=None,
+        description="Post title, set on offer and event posts; null on plain updates.",
+    )
+    url: str = Field(
+        description="Link to the post on Google. Populated whenever the provider has data for the entity."
+    )
+
+
 class MapsReviewsData(BaseModel):
     items: list[MapsReviewsItem] = Field(
         description="Review records: reviewer, star rating, review text (empty when the reviewer left only a rating), publish date, likes, and owner response where present. Populated whenever the provider has data for the entity."
@@ -718,6 +792,43 @@ class MapsNamespace:
         )
         return parse_run_result(raw, MapsPlaceData)
 
+    def posts(
+        self, *, options: RequestOptions | None = None, **input: Unpack[MapsPostsInput]
+    ) -> RunResult[MapsPostsData]:
+        """Google Maps Posts
+
+        Get the posts, offers and events a business has published on its Google Maps
+        profile, newest first, by place ID: text, title, date, images, offer or
+        event dates and the call-to-action link, a page at a time.
+
+        Example:
+            res = client.maps.posts(placeId="ChIJQUDJNjzEyIAR_BJ0mv20ZIg")
+        """
+        raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
+            "maps.posts", dict(input), options
+        )
+        return parse_run_result(raw, MapsPostsData)
+
+    def iter_posts(
+        self, *, options: RequestOptions | None = None, **input: Unpack[MapsPostsInput]
+    ) -> Paginator[MapsPostsItem, MapsPostsData]:
+        """Iterate Google Maps Posts results, following pagination cursors.
+
+        Yields validated `MapsPostsItem` items from the `items` field of
+        each page. Use `.pages()` on the returned paginator to walk whole
+        `RunResult` pages.
+        """
+        return paginate(
+            self._client,
+            "maps.posts",
+            dict(input),
+            "items",
+            item_model=MapsPostsItem,
+            data_model=MapsPostsData,
+            bare=False,
+            options=options,
+        )
+
     def reviews(
         self,
         *,
@@ -842,6 +953,43 @@ class AsyncMapsNamespace:
             "maps.place", dict(input), options
         )
         return parse_run_result(raw, MapsPlaceData)
+
+    async def posts(
+        self, *, options: RequestOptions | None = None, **input: Unpack[MapsPostsInput]
+    ) -> RunResult[MapsPostsData]:
+        """Google Maps Posts
+
+        Get the posts, offers and events a business has published on its Google Maps
+        profile, newest first, by place ID: text, title, date, images, offer or
+        event dates and the call-to-action link, a page at a time.
+
+        Example:
+            res = client.maps.posts(placeId="ChIJQUDJNjzEyIAR_BJ0mv20ZIg")
+        """
+        raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
+            "maps.posts", dict(input), options
+        )
+        return parse_run_result(raw, MapsPostsData)
+
+    def iter_posts(
+        self, *, options: RequestOptions | None = None, **input: Unpack[MapsPostsInput]
+    ) -> AsyncPaginator[MapsPostsItem, MapsPostsData]:
+        """Iterate Google Maps Posts results, following pagination cursors.
+
+        Yields validated `MapsPostsItem` items from the `items` field of
+        each page. Use `.pages()` on the returned paginator to walk whole
+        `RunResult` pages.
+        """
+        return apaginate(
+            self._client,
+            "maps.posts",
+            dict(input),
+            "items",
+            item_model=MapsPostsItem,
+            data_model=MapsPostsData,
+            bare=False,
+            options=options,
+        )
 
     async def reviews(
         self,

@@ -2,9 +2,11 @@
 
 import type {
   ClientCore,
+  Paginator,
   RequestOptions,
   RunResult,
 } from "../../core/index.js";
+import { paginate } from "../../core/index.js";
 
 /**
  * Input for eBay Accepted Offer Prices (ebay.accepted_offers).
@@ -497,6 +499,122 @@ export interface EbayProductFullData {
 }
 
 /**
+ * Input for eBay Product Reviews (ebay.product_reviews).
+ */
+export interface EbayProductReviewsInput {
+  /**
+   * Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.
+   * Default: true.
+   */
+  allowFallbacks?: boolean;
+  /**
+   * Pagination cursor: pass the previous response's nextCursor; omit for the first page.
+   */
+  cursor?: string;
+  /**
+   * Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.
+   */
+  ignoreSources?: string[];
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
+   * Range: minimum 1.
+   */
+  preferLatencyUnderMs?: number;
+  /**
+   * eBay catalog product id (ePID), the number in https://www.ebay.com/p/<productId>, e.g. 19040936896. eBay Product returns it for a listing tied to a catalog product.
+   */
+  productId: string;
+  /**
+   * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
+   */
+  source?: string[];
+}
+
+export interface EbayProductReviewsItem {
+  /**
+   * The condition the reviewer bought (new, pre-owned, ...), when shown.
+   */
+  condition?: string | null;
+  /**
+   * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. eBay shows only the day a review was written, so this is midnight UTC of that day.
+   */
+  createdUtc?: number | null;
+  /**
+   * Readers who marked it helpful.
+   */
+  helpfulVotes?: number | null;
+  /**
+   * Stars given, 1 to 5. Populated whenever the provider has data for the entity.
+   */
+  rating: number;
+  /**
+   * eBay's id of the review. Populated whenever the provider has data for the entity.
+   */
+  reviewId: string;
+  /**
+   * The reviewer's eBay username.
+   */
+  reviewer?: string | null;
+  /**
+   * The eBay seller the reviewer bought from, when shown.
+   */
+  soldBy?: string | null;
+  /**
+   * The review text.
+   */
+  text?: string;
+  /**
+   * The review's headline.
+   */
+  title?: string | null;
+  /**
+   * Readers who marked it not helpful.
+   */
+  unhelpfulVotes?: number | null;
+  /**
+   * True when eBay marks it a verified purchase.
+   */
+  verifiedPurchase?: boolean | null;
+  [extra: string]: unknown;
+}
+
+/**
+ * The `data` payload of eBay Product Reviews (ebay.product_reviews).
+ */
+export interface EbayProductReviewsData {
+  /**
+   * Buyer reviews of the product. Populated whenever the provider has data for the entity.
+   */
+  items: EbayProductReviewsItem[];
+  /**
+   * Opaque cursor for the next page of reviews, or null when this is the last page. Pass it back as cursor to continue.
+   */
+  nextCursor?: string | null;
+  /**
+   * Average star rating, out of 5.
+   */
+  rating?: number | null;
+  /**
+   * Ratings at each star level, keyed "1" to "5".
+   */
+  ratingDistribution?: {
+    "1"?: number | null;
+    "2"?: number | null;
+    "3"?: number | null;
+    "4"?: number | null;
+    "5"?: number | null;
+  } | null;
+  /**
+   * Star ratings the product has in all.
+   */
+  totalRatings?: number | null;
+  /**
+   * Written reviews the product has in all.
+   */
+  totalReviews?: number | null;
+}
+
+/**
  * Input for eBay Search (ebay.search).
  */
 export interface EbaySearchInput {
@@ -630,6 +748,374 @@ export interface EbaySearchData {
    * Listing records: title, price, condition, shipping cost, seller info, image, and item URL. Populated whenever the provider has data for the entity.
    */
   items: EbaySearchItem[];
+}
+
+/**
+ * Input for eBay Seller (ebay.seller).
+ */
+export interface EbaySellerInput {
+  /**
+   * Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.
+   * Default: true.
+   */
+  allowFallbacks?: boolean;
+  /**
+   * Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.
+   */
+  ignoreSources?: string[];
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
+   * Range: minimum 1.
+   */
+  preferLatencyUnderMs?: number;
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `feedbackScore`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. Naming a combination that no single source returns together is refused as invalid input, with no charge.
+   */
+  requireFields?: (
+    | "description"
+    | "feedbackScore"
+    | "isBusiness"
+    | "location"
+    | "memberSinceUtc"
+    | "negativeLast12Months"
+    | "neutralLast12Months"
+    | "positiveLast12Months"
+    | "topRated"
+    | (string & {})
+  )[];
+  /**
+   * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
+   */
+  source?: string[];
+  /**
+   * eBay seller username, as in https://www.ebay.com/usr/<username>, e.g. musicmagpie. eBay Search and eBay Product return it as sellerName.
+   */
+  username: string;
+}
+
+export interface EbaySellerItem {
+  /**
+   * What the seller writes about itself on its store page, or null.
+   */
+  description?: string | null;
+  /**
+   * The seller's lifetime feedback score, or null when the serving source does not report it.
+   */
+  feedbackScore?: number | null;
+  /**
+   * People following the seller, as eBay shows it: rounded where eBay rounds it (505K is 505000).
+   */
+  followers?: number | null;
+  /**
+   * True for a registered business seller, or null when the serving source does not report it.
+   */
+  isBusiness?: boolean | null;
+  /**
+   * Items the seller has sold, as eBay shows it: rounded where eBay rounds it (52.1M is 52100000).
+   */
+  itemsSold?: number | null;
+  /**
+   * The country the seller is registered in, or null when the serving source does not report it.
+   */
+  location?: string | null;
+  /**
+   * When the seller joined eBay. UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Null when the serving source does not report it.
+   */
+  memberSinceUtc?: number | null;
+  /**
+   * Negative ratings received in the last 12 months, or null when the serving source does not report it.
+   */
+  negativeLast12Months?: number | null;
+  /**
+   * Neutral ratings received in the last 12 months, or null when the serving source does not report it.
+   */
+  neutralLast12Months?: number | null;
+  /**
+   * Positive ratings received in the last 12 months, or null when the serving source does not report it.
+   */
+  positiveLast12Months?: number | null;
+  /**
+   * Positive feedback over the last 12 months, as a percentage (99.5 means 99.5%). Populated whenever the provider has data for the entity.
+   * Present whenever the upstream returns this record.
+   */
+  positivePercent?: number;
+  /**
+   * The seller's eBay Store name, or null when the seller has no store.
+   */
+  storeName?: string | null;
+  /**
+   * The seller's eBay Store page, or null when the seller has no store.
+   */
+  storeUrl?: string | null;
+  /**
+   * True when eBay shows the seller as Top Rated, or null when the serving source does not report it.
+   */
+  topRated?: boolean | null;
+  /**
+   * The seller's eBay profile page. Populated whenever the provider has data for the entity.
+   */
+  url: string;
+  /**
+   * The seller's eBay username. Populated whenever the provider has data for the entity.
+   */
+  username: string;
+  [extra: string]: unknown;
+}
+
+/**
+ * The `data` payload of eBay Seller (ebay.seller).
+ */
+export interface EbaySellerData {
+  /**
+   * Seller profile records (one per requested username). Populated whenever the provider has data for the entity.
+   */
+  items: EbaySellerItem[];
+}
+
+/**
+ * Input for eBay Seller Feedback (ebay.seller_feedback).
+ */
+export interface EbaySellerFeedbackInput {
+  /**
+   * Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.
+   * Default: true.
+   */
+  allowFallbacks?: boolean;
+  /**
+   * Pagination cursor: pass the previous response's nextCursor; omit for the first page.
+   */
+  cursor?: string;
+  /**
+   * Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.
+   */
+  ignoreSources?: string[];
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
+   * Range: minimum 1.
+   */
+  preferLatencyUnderMs?: number;
+  /**
+   * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
+   */
+  source?: string[];
+  /**
+   * eBay seller username, as in https://www.ebay.com/usr/<username>, e.g. musicmagpie. eBay Search and eBay Product return it as sellerName.
+   */
+  username: string;
+}
+
+export interface EbaySellerFeedbackItem {
+  /**
+   * True for eBay's automatic feedback on an order delivered on time.
+   */
+  automated?: boolean | null;
+  /**
+   * The feedback text.
+   */
+  comment?: string;
+  /**
+   * eBay's id of the feedback entry. Populated whenever the provider has data for the entity.
+   */
+  feedbackId: string;
+  /**
+   * Who left it, as eBay shows it (masked, e.g. c***7, or "eBay automated feedback").
+   */
+  from?: string | null;
+  /**
+   * The feedback score of whoever left it, when eBay shows it.
+   */
+  fromFeedbackScore?: number | null;
+  /**
+   * Currency code of itemPrice (e.g. USD, GBP).
+   */
+  itemCurrency?: string | null;
+  /**
+   * The eBay item the feedback is about.
+   */
+  itemId?: string | null;
+  /**
+   * What the item sold for, in itemCurrency.
+   */
+  itemPrice?: number | null;
+  /**
+   * The title of that item.
+   */
+  itemTitle?: string | null;
+  /**
+   * positive, neutral or negative. Populated whenever the provider has data for the entity.
+   */
+  rating: string;
+  /**
+   * When it was left, as eBay labels it (e.g. "Past month", "Past 6 months"); eBay shows no exact date.
+   */
+  timeframe?: string | null;
+  /**
+   * True when eBay marks it a verified purchase.
+   */
+  verifiedPurchase?: boolean | null;
+  [extra: string]: unknown;
+}
+
+/**
+ * The `data` payload of eBay Seller Feedback (ebay.seller_feedback).
+ */
+export interface EbaySellerFeedbackData {
+  /**
+   * Detailed seller rating for accurate description, out of 5.
+   */
+  accurateDescriptionRating?: number | null;
+  /**
+   * Detailed seller rating for communication, out of 5.
+   */
+  communicationRating?: number | null;
+  /**
+   * Feedback entries the seller received, newest first. Populated whenever the provider has data for the entity.
+   */
+  items: EbaySellerFeedbackItem[];
+  /**
+   * Negative ratings in the last 12 months.
+   */
+  negativeLast12Months?: number | null;
+  /**
+   * Negative ratings in the last 6 months.
+   */
+  negativeLast6Months?: number | null;
+  /**
+   * Negative ratings in the last month.
+   */
+  negativeLastMonth?: number | null;
+  /**
+   * Neutral ratings in the last 12 months.
+   */
+  neutralLast12Months?: number | null;
+  /**
+   * Neutral ratings in the last 6 months.
+   */
+  neutralLast6Months?: number | null;
+  /**
+   * Neutral ratings in the last month.
+   */
+  neutralLastMonth?: number | null;
+  /**
+   * Opaque cursor for the next page of feedback, or null when this is the last page. Pass it back as cursor to continue.
+   */
+  nextCursor?: string | null;
+  /**
+   * Positive ratings in the last 12 months.
+   */
+  positiveLast12Months?: number | null;
+  /**
+   * Positive ratings in the last 6 months.
+   */
+  positiveLast6Months?: number | null;
+  /**
+   * Positive ratings in the last month.
+   */
+  positiveLastMonth?: number | null;
+  /**
+   * Detailed seller rating for reasonable shipping cost, out of 5.
+   */
+  shippingCostRating?: number | null;
+  /**
+   * Detailed seller rating for shipping speed, out of 5.
+   */
+  shippingSpeedRating?: number | null;
+  /**
+   * Feedback entries the member has received in all.
+   */
+  totalFeedback?: number | null;
+}
+
+/**
+ * Input for eBay Seller Listings (ebay.seller_listings).
+ */
+export interface EbaySellerListingsInput {
+  /**
+   * Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.
+   * Default: true.
+   */
+  allowFallbacks?: boolean;
+  /**
+   * Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.
+   */
+  ignoreSources?: string[];
+  /**
+   * 1-based page of the seller's listings, 60 a page. Each page is billed as one request.
+   * Range: minimum 1.
+   * Default: 1.
+   */
+  page?: number;
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
+   * Range: minimum 1.
+   */
+  preferLatencyUnderMs?: number;
+  /**
+   * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
+   */
+  source?: string[];
+  /**
+   * eBay seller username, as in https://www.ebay.com/usr/<username>, e.g. musicmagpie. eBay Search and eBay Product return it as sellerName.
+   */
+  username: string;
+}
+
+export interface EbaySellerListingsItem {
+  /**
+   * Condition as eBay shows it (Brand New, Pre-Owned, ...).
+   */
+  condition?: string | null;
+  /**
+   * ISO currency code of the price (e.g. USD).
+   */
+  currency?: string | null;
+  /**
+   * Primary listing image URL.
+   */
+  image?: string | null;
+  /**
+   * eBay item identifier. Populated whenever the provider has data for the entity.
+   */
+  itemId: string;
+  /**
+   * Buy It Now or Auction, as eBay shows it.
+   */
+  listingType?: string | null;
+  /**
+   * Where the item ships from.
+   */
+  location?: string | null;
+  /**
+   * Listing price.
+   */
+  price?: number | null;
+  /**
+   * Shipping cost or free-delivery label.
+   */
+  shippingCost?: string | null;
+  /**
+   * Listing title. Populated whenever the provider has data for the entity.
+   */
+  title: string;
+  /**
+   * Listing URL. Populated whenever the provider has data for the entity.
+   */
+  url: string;
+  [extra: string]: unknown;
+}
+
+/**
+ * The `data` payload of eBay Seller Listings (ebay.seller_listings).
+ */
+export interface EbaySellerListingsData {
+  /**
+   * True when another page of listings follows this one (request it with page + 1), or null when not reported.
+   */
+  hasMore?: boolean | null;
+  /**
+   * The seller's active listings. Populated whenever the provider has data for the entity.
+   */
+  items: EbaySellerListingsItem[];
 }
 
 /**
@@ -1004,6 +1490,41 @@ export class EbayNamespace {
   }
 
   /**
+   * eBay Product Reviews
+   *
+   * Read buyer reviews of one eBay catalog product (the eBay product page, by its product id), 10 a page, newest first: each review's stars, title, text, reviewer, date, verified-purchase flag, condition bought and seller, plus the product's average rating, rating and review counts and star distribution.
+   *
+   * @example
+   * const res = await client.ebay.productReviews({ productId: "19040936896" });
+   */
+  productReviews(
+    input: EbayProductReviewsInput,
+    options?: RequestOptions,
+  ): Promise<RunResult<EbayProductReviewsData>> {
+    return this._core.run("ebay.product_reviews", input, options);
+  }
+
+  /**
+   * Iterate every result of eBay Product Reviews across pages.
+   *
+   * Yields items directly; call `.pages()` on the return value to walk whole
+   * result pages instead (each carries its own costUsd).
+   */
+  iterProductReviews(
+    input: EbayProductReviewsInput,
+    options?: RequestOptions,
+  ): Paginator<EbayProductReviewsItem, RunResult<EbayProductReviewsData>> {
+    return paginate<EbayProductReviewsItem, RunResult<EbayProductReviewsData>>(
+      this._core,
+      "ebay.product_reviews",
+      input as unknown as Record<string, unknown>,
+      "items",
+      false,
+      options,
+    );
+  }
+
+  /**
    * eBay Search
    *
    * Search eBay active listings by keyword with optional price-range, item-condition, listing-type, and sort filters and get title, price, condition, shipping, and seller in one normalized response.
@@ -1016,6 +1537,71 @@ export class EbayNamespace {
     options?: RequestOptions,
   ): Promise<RunResult<EbaySearchData>> {
     return this._core.run("ebay.search", input, options);
+  }
+
+  /**
+   * eBay Seller
+   *
+   * Look up one eBay seller by username and get its store name and link, positive feedback share, items sold, followers, feedback score, member-since date, country, business and Top Rated status, and 12-month rating counts, in one normalized response.
+   *
+   * @example
+   * const res = await client.ebay.seller({ username: "musicmagpie" });
+   */
+  seller(
+    input: EbaySellerInput,
+    options?: RequestOptions,
+  ): Promise<RunResult<EbaySellerData>> {
+    return this._core.run("ebay.seller", input, options);
+  }
+
+  /**
+   * eBay Seller Feedback
+   *
+   * Read the feedback an eBay seller has received, newest first, 25 entries a page: each entry's rating, comment, who left it, when, and the item and price it was about, plus the seller's total feedback count, 1, 6 and 12-month rating counts and detailed seller ratings.
+   *
+   * @example
+   * const res = await client.ebay.sellerFeedback({ username: "musicmagpie" });
+   */
+  sellerFeedback(
+    input: EbaySellerFeedbackInput,
+    options?: RequestOptions,
+  ): Promise<RunResult<EbaySellerFeedbackData>> {
+    return this._core.run("ebay.seller_feedback", input, options);
+  }
+
+  /**
+   * Iterate every result of eBay Seller Feedback across pages.
+   *
+   * Yields items directly; call `.pages()` on the return value to walk whole
+   * result pages instead (each carries its own costUsd).
+   */
+  iterSellerFeedback(
+    input: EbaySellerFeedbackInput,
+    options?: RequestOptions,
+  ): Paginator<EbaySellerFeedbackItem, RunResult<EbaySellerFeedbackData>> {
+    return paginate<EbaySellerFeedbackItem, RunResult<EbaySellerFeedbackData>>(
+      this._core,
+      "ebay.seller_feedback",
+      input as unknown as Record<string, unknown>,
+      "items",
+      false,
+      options,
+    );
+  }
+
+  /**
+   * eBay Seller Listings
+   *
+   * List the items one eBay seller has for sale, by username, 60 a page: each listing's item id, title, link, price, currency, condition, Buy It Now or auction, shipping, location and image.
+   *
+   * @example
+   * const res = await client.ebay.sellerListings({ username: "musicmagpie" });
+   */
+  sellerListings(
+    input: EbaySellerListingsInput,
+    options?: RequestOptions,
+  ): Promise<RunResult<EbaySellerListingsData>> {
+    return this._core.run("ebay.seller_listings", input, options);
   }
 
   /**

@@ -2,9 +2,11 @@
 
 import type {
   ClientCore,
+  Paginator,
   RequestOptions,
   RunResult,
 } from "../../core/index.js";
+import { paginate } from "../../core/index.js";
 
 /**
  * Input for Walmart Product (walmart.product).
@@ -430,6 +432,336 @@ export interface WalmartSearchData {
 }
 
 /**
+ * Input for Walmart Seller (walmart.seller).
+ */
+export interface WalmartSellerInput {
+  /**
+   * Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.
+   * Default: true.
+   */
+  allowFallbacks?: boolean;
+  /**
+   * Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.
+   */
+  ignoreSources?: string[];
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
+   * Range: minimum 1.
+   */
+  preferLatencyUnderMs?: number;
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `email`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. Naming a combination that no single source returns together is refused as invalid input, with no charge.
+   */
+  requireFields?: ("address2" | "email" | "phone" | (string & {}))[];
+  /**
+   * Walmart seller id: the number in the storefront address https://www.walmart.com/seller/<sellerId>, e.g. 101074895.
+   */
+  sellerId: string;
+  /**
+   * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
+   */
+  source?: string[];
+}
+
+export interface WalmartSellerItem {
+  /**
+   * What the seller writes about itself.
+   */
+  about?: string | null;
+  /**
+   * First line of the business's street address.
+   */
+  address?: string | null;
+  /**
+   * Second line of the business's street address (building, district), or null when it has none or the source does not report it.
+   */
+  address2?: string | null;
+  /**
+   * City of the business.
+   */
+  city?: string | null;
+  /**
+   * Two-letter country code of the business.
+   */
+  country?: string | null;
+  /**
+   * The business's email as the storefront publishes it, or null when the serving source does not report it.
+   */
+  email?: string | null;
+  /**
+   * The seller's logo.
+   */
+  image?: string | null;
+  /**
+   * The business's registered name, as Walmart publishes it.
+   */
+  legalName?: string | null;
+  /**
+   * The name the seller trades under on Walmart. Populated whenever the provider has data for the entity.
+   */
+  name: string;
+  /**
+   * The business's phone number as the storefront publishes it, or null when the serving source does not report it.
+   */
+  phone?: string | null;
+  /**
+   * Postal code of the business.
+   */
+  postalCode?: string | null;
+  /**
+   * The seller's average rating, out of 5.
+   */
+  rating?: number | null;
+  /**
+   * Ratings the seller has received.
+   */
+  ratingsCount?: number | null;
+  /**
+   * Walmart's id of the seller: the number in its storefront address. Populated whenever the provider has data for the entity.
+   */
+  sellerId: string;
+  /**
+   * Walmart's other id of the seller, the one Walmart Product returns as the seller id.
+   */
+  sellerKey?: string | null;
+  /**
+   * State or region of the business.
+   */
+  state?: string | null;
+  /**
+   * Walmart's status for the seller account (e.g. ACTIVE).
+   */
+  status?: string | null;
+  /**
+   * The seller's storefront on walmart.com. Populated whenever the provider has data for the entity.
+   */
+  url: string;
+  [extra: string]: unknown;
+}
+
+/**
+ * The `data` payload of Walmart Seller (walmart.seller).
+ */
+export interface WalmartSellerData {
+  /**
+   * Seller records (one per requested seller id). Populated whenever the provider has data for the entity.
+   */
+  items: WalmartSellerItem[];
+}
+
+/**
+ * Input for Walmart Seller Products (walmart.seller_products).
+ */
+export interface WalmartSellerProductsInput {
+  /**
+   * Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.
+   * Default: true.
+   */
+  allowFallbacks?: boolean;
+  /**
+   * Pagination cursor: pass the previous response's nextCursor; omit for the first page.
+   */
+  cursor?: string;
+  /**
+   * Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.
+   */
+  ignoreSources?: string[];
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
+   * Range: minimum 1.
+   */
+  preferLatencyUnderMs?: number;
+  /**
+   * Walmart seller id: the number in the storefront address https://www.walmart.com/seller/<sellerId>, e.g. 101074895. Walmart Seller returns it.
+   */
+  sellerId: string;
+  /**
+   * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
+   */
+  source?: string[];
+}
+
+export interface WalmartSellerProductsItem {
+  /**
+   * ISO currency code of the price.
+   */
+  currency?: string | null;
+  /**
+   * Main product image.
+   */
+  image?: string | null;
+  /**
+   * True when the product can be bought now.
+   */
+  inStock?: boolean | null;
+  /**
+   * Walmart item id (the number in the product URL). Populated whenever the provider has data for the entity.
+   */
+  itemId: string;
+  /**
+   * Current price.
+   */
+  price?: number | null;
+  /**
+   * Average star rating, out of 5.
+   */
+  rating?: number | null;
+  /**
+   * Reviews the product has.
+   */
+  reviewsCount?: number | null;
+  /**
+   * The seller's name as Walmart shows it.
+   */
+  sellerName?: string | null;
+  /**
+   * Product title. Populated whenever the provider has data for the entity.
+   */
+  title: string;
+  /**
+   * Product page URL. Populated whenever the provider has data for the entity.
+   */
+  url: string;
+  /**
+   * Struck-through earlier price, when shown.
+   */
+  wasPrice?: number | null;
+  [extra: string]: unknown;
+}
+
+/**
+ * The `data` payload of Walmart Seller Products (walmart.seller_products).
+ */
+export interface WalmartSellerProductsData {
+  /**
+   * Products the seller sells on Walmart. Populated whenever the provider has data for the entity.
+   */
+  items: WalmartSellerProductsItem[];
+  /**
+   * Opaque cursor for the next page of products, or null when this is the last page. Pass it back as cursor to continue.
+   */
+  nextCursor?: string | null;
+}
+
+/**
+ * Input for Walmart Store (walmart.store).
+ */
+export interface WalmartStoreInput {
+  /**
+   * Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.
+   * Default: true.
+   */
+  allowFallbacks?: boolean;
+  /**
+   * Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.
+   */
+  ignoreSources?: string[];
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
+   * Range: minimum 1.
+   */
+  preferLatencyUnderMs?: number;
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `hours`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. Naming a combination that no single source returns together is refused as invalid input, with no charge.
+   */
+  requireFields?: ("hours" | (string & {}))[];
+  /**
+   * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
+   */
+  source?: string[];
+  /**
+   * Walmart store number, as in https://www.walmart.com/store/<storeId>, e.g. 2280.
+   */
+  storeId: string;
+}
+
+export interface WalmartStoreItem {
+  /**
+   * Street address.
+   */
+  address?: string | null;
+  /**
+   * City.
+   */
+  city?: string | null;
+  /**
+   * Two-letter country code.
+   */
+  country?: string | null;
+  /**
+   * The store format (e.g. Walmart Supercenter, Neighborhood Market).
+   */
+  format?: string | null;
+  /**
+   * Regular opening hours by day of the week, or null when the serving source does not report them.
+   */
+  hours?: WalmartStoreHour[] | null;
+  /**
+   * Latitude.
+   */
+  latitude?: number | null;
+  /**
+   * Longitude.
+   */
+  longitude?: number | null;
+  /**
+   * The store's name (e.g. Mountain View Supercenter). Populated whenever the provider has data for the entity.
+   */
+  name: string;
+  /**
+   * The store's phone number.
+   */
+  phone?: string | null;
+  /**
+   * ZIP code.
+   */
+  postalCode?: string | null;
+  /**
+   * Two-letter state code.
+   */
+  state?: string | null;
+  /**
+   * Walmart's store number. Populated whenever the provider has data for the entity.
+   */
+  storeId: string;
+  /**
+   * The store's page on walmart.com. Populated whenever the provider has data for the entity.
+   */
+  url: string;
+  [extra: string]: unknown;
+}
+
+export interface WalmartStoreHour {
+  /**
+   * Closing time, 24-hour HH:MM local.
+   */
+  close?: string | null;
+  /**
+   * True when the store is closed that day.
+   */
+  closed?: boolean | null;
+  /**
+   * Day of the week.
+   */
+  day?: string | null;
+  /**
+   * Opening time, 24-hour HH:MM local.
+   */
+  open?: string | null;
+  [extra: string]: unknown;
+}
+
+/**
+ * The `data` payload of Walmart Store (walmart.store).
+ */
+export interface WalmartStoreData {
+  /**
+   * Store records (one per requested store number). Populated whenever the provider has data for the entity.
+   */
+  items: WalmartStoreItem[];
+}
+
+/**
  * Typed methods for the walmart platform. Attached to the AnyAPI client as
  * `client.walmart`.
  */
@@ -479,5 +811,76 @@ export class WalmartNamespace {
     options?: RequestOptions,
   ): Promise<RunResult<WalmartSearchData>> {
     return this._core.run("walmart.search", input, options);
+  }
+
+  /**
+   * Walmart Seller
+   *
+   * Look up one Walmart Marketplace seller by its seller id and get the business name, registered name, about text, logo, the email, phone and address its storefront publishes, its rating and rating count, in one normalized response.
+   *
+   * @example
+   * const res = await client.walmart.seller({ sellerId: "101074895" });
+   */
+  seller(
+    input: WalmartSellerInput,
+    options?: RequestOptions,
+  ): Promise<RunResult<WalmartSellerData>> {
+    return this._core.run("walmart.seller", input, options);
+  }
+
+  /**
+   * Walmart Seller Products
+   *
+   * List the products one Walmart Marketplace seller sells, by seller id, about 40 a page: each product's item id, title, link, price and earlier price, rating, reviews count, stock and image.
+   *
+   * @example
+   * const res = await client.walmart.sellerProducts({ sellerId: "101074895" });
+   */
+  sellerProducts(
+    input: WalmartSellerProductsInput,
+    options?: RequestOptions,
+  ): Promise<RunResult<WalmartSellerProductsData>> {
+    return this._core.run("walmart.seller_products", input, options);
+  }
+
+  /**
+   * Iterate every result of Walmart Seller Products across pages.
+   *
+   * Yields items directly; call `.pages()` on the return value to walk whole
+   * result pages instead (each carries its own costUsd).
+   */
+  iterSellerProducts(
+    input: WalmartSellerProductsInput,
+    options?: RequestOptions,
+  ): Paginator<
+    WalmartSellerProductsItem,
+    RunResult<WalmartSellerProductsData>
+  > {
+    return paginate<
+      WalmartSellerProductsItem,
+      RunResult<WalmartSellerProductsData>
+    >(
+      this._core,
+      "walmart.seller_products",
+      input as unknown as Record<string, unknown>,
+      "items",
+      false,
+      options,
+    );
+  }
+
+  /**
+   * Walmart Store
+   *
+   * Look up one physical Walmart store by its store number and get its name, format, phone, street address, coordinates and weekly opening hours, in one normalized response.
+   *
+   * @example
+   * const res = await client.walmart.store({ storeId: "2280" });
+   */
+  store(
+    input: WalmartStoreInput,
+    options?: RequestOptions,
+  ): Promise<RunResult<WalmartStoreData>> {
+    return this._core.run("walmart.store", input, options);
   }
 }

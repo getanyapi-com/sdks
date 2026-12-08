@@ -410,6 +410,301 @@ export interface TiktokShopProductData {
 }
 
 /**
+ * Input for TikTok Shop Product Affiliates (tiktok_shop.product_affiliates).
+ */
+export interface TiktokShopProductAffiliatesInput {
+  /**
+   * Only creators who promoted a product within this many days.
+   * Range: minimum 1, maximum 3650.
+   */
+  activeWithinDays?: number;
+  /**
+   * Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.
+   * Default: true.
+   */
+  allowFallbacks?: boolean;
+  /**
+   * Comma-separated TikTok Shop category ids: only creators who promote products in them.
+   */
+  categoryIds?: string;
+  /**
+   * Comma-separated TikTok Shop product ids or links: leave out creators who promoted any of them.
+   */
+  excludePromotersOfProducts?: string;
+  /**
+   * Comma-separated TikTok Shop shop ids or links: leave out creators who promoted any of their products.
+   */
+  excludePromotersOfShops?: string;
+  /**
+   * Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.
+   */
+  ignoreSources?: string[];
+  /**
+   * How many creators to return, 1 to 25. Default 10. You are charged per creator returned.
+   * Range: minimum 1, maximum 25.
+   * Default: 10.
+   */
+  limit?: number;
+  /**
+   * Comma-separated TikTok Shop markets to search: US, GB, SG (up to 3). Default all three.
+   */
+  markets?: string;
+  /**
+   * Maximum followers.
+   * Range: minimum 0.
+   */
+  maxFollowers?: number;
+  /**
+   * Maximum sales (GMV) over the period, USD.
+   * Range: minimum 0.
+   */
+  maxGmvUsd?: number;
+  /**
+   * Maximum sales per 1,000 video views, USD.
+   * Range: minimum 0.
+   */
+  maxGpmUsd?: number;
+  /**
+   * Maximum median comments of the creator's recent videos.
+   * Range: minimum 0.
+   */
+  maxMedianComments?: number;
+  /**
+   * Maximum median likes of the creator's recent videos.
+   * Range: minimum 0.
+   */
+  maxMedianLikes?: number;
+  /**
+   * Maximum median plays of the creator's recent videos.
+   * Range: minimum 0.
+   */
+  maxMedianPlays?: number;
+  /**
+   * Minimum followers.
+   * Range: minimum 0.
+   */
+  minFollowers?: number;
+  /**
+   * Minimum sales (GMV) over the period, USD.
+   * Range: minimum 0.
+   */
+  minGmvUsd?: number;
+  /**
+   * Minimum sales per 1,000 video views, USD.
+   * Range: minimum 0.
+   */
+  minGpmUsd?: number;
+  /**
+   * Minimum sales growth on the period before, percent.
+   */
+  minGrowthPct?: number;
+  /**
+   * Minimum median comments of the creator's recent videos.
+   * Range: minimum 0.
+   */
+  minMedianComments?: number;
+  /**
+   * Minimum median likes of the creator's recent videos.
+   * Range: minimum 0.
+   */
+  minMedianLikes?: number;
+  /**
+   * Minimum median plays of the creator's recent videos.
+   * Range: minimum 0.
+   */
+  minMedianPlays?: number;
+  /**
+   * The period, in days, that the sales figures and the sort use: 7, 30 or 90. Default 30.
+   * One of: 7, 30, 90.
+   */
+  periodDays?: "7" | "30" | "90";
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
+   * Range: minimum 1.
+   */
+  preferLatencyUnderMs?: number;
+  /**
+   * Order, highest first: gmv (sales, the default), growth (sales growth on the period before) or followers.
+   * One of: gmv, growth, followers.
+   */
+  sortBy?: "gmv" | "growth" | "followers";
+  /**
+   * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
+   */
+  source?: string[];
+  /**
+   * The product's TikTok Shop link, such as https://shop.tiktok.com/us/pdp/1732321194921726640, or its 19-digit product id.
+   */
+  url: string;
+}
+
+export interface TiktokShopProductAffiliatesCreator {
+  /**
+   * Average price of the items the creator sold, USD.
+   */
+  avgItemPriceUsd?: number | null;
+  /**
+   * The creator's profile bio.
+   */
+  bio?: string | null;
+  /**
+   * TikTok Shop categories of the products the creator promotes.
+   */
+  categories?: string[];
+  /**
+   * The creator's display name.
+   */
+  displayName?: string | null;
+  /**
+   * Follower count.
+   */
+  followers?: number | null;
+  /**
+   * How many accounts the creator follows.
+   */
+  following?: number | null;
+  /**
+   * Sales growth over the last 30 days against the 30 days before, percent.
+   */
+  gmvGrowthPct30d?: number | null;
+  /**
+   * Sales growth over the last 7 days against the 7 days before, percent.
+   */
+  gmvGrowthPct7d?: number | null;
+  /**
+   * Sales growth over the last 90 days against the 90 days before, percent. Often null.
+   */
+  gmvGrowthPct90d?: number | null;
+  /**
+   * Sales the creator drove in the last 30 days, USD.
+   */
+  gmvUsd30d?: number | null;
+  /**
+   * Sales (gross merchandise value) the creator drove in the last 7 days, USD.
+   */
+  gmvUsd7d?: number | null;
+  /**
+   * Sales the creator drove in the last 90 days, USD.
+   */
+  gmvUsd90d?: number | null;
+  /**
+   * Sales per 1,000 video views, USD.
+   */
+  gpmUsd?: number | null;
+  /**
+   * The creator's TikTok username, without the @. Populated whenever the provider has data for the entity.
+   */
+  handle: string;
+  /**
+   * Avatar image URL. Often null.
+   */
+  image?: string | null;
+  /**
+   * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. The day the creator last promoted a product.
+   */
+  lastPromotionUtc?: number | null;
+  /**
+   * Sales the creator has driven in total, USD.
+   */
+  lifetimeGmvUsd?: number | null;
+  /**
+   * Total likes across the creator's videos.
+   */
+  likes?: number | null;
+  /**
+   * Products the creator promotes, with their sales through the creator.
+   */
+  products?: TiktokShopProductAffiliatesProduct[];
+  /**
+   * How many products the creator has promoted.
+   */
+  productsPromoted?: number | null;
+  /**
+   * The TikTok Shop market the sales figures are for: US, GB or SG.
+   */
+  salesMarket?: string | null;
+  /**
+   * TikTok's secure user id for the creator, accepted by the other TikTok APIs.
+   */
+  secUid?: string | null;
+  /**
+   * How many shops' products the creator has promoted.
+   */
+  shopsPromoted?: number | null;
+  /**
+   * Units sold through the creator over the requested period.
+   */
+  unitsSold?: number | null;
+  /**
+   * The creator's TikTok profile URL.
+   */
+  url?: string | null;
+  /**
+   * True when the account carries a verified badge.
+   */
+  verified?: boolean | null;
+  /**
+   * How many videos the creator has posted.
+   */
+  videos?: number | null;
+  [extra: string]: unknown;
+}
+
+export interface TiktokShopProductAffiliatesProduct {
+  /**
+   * Sales of the product through the creator in the last 30 days, USD.
+   */
+  gmvUsd30d?: number | null;
+  /**
+   * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. The day the creator last promoted the product.
+   */
+  lastPromotedUtc?: number | null;
+  /**
+   * Product name.
+   */
+  name?: string | null;
+  /**
+   * Product price, USD.
+   */
+  priceUsd?: number | null;
+  /**
+   * TikTok Shop product id.
+   */
+  productId: string;
+  /**
+   * TikTok Shop seller id.
+   */
+  sellerId?: string | null;
+  /**
+   * Name of the shop selling the product.
+   */
+  shopName?: string | null;
+  /**
+   * Units of the product sold through the creator in the last 30 days.
+   */
+  unitsSold30d?: number | null;
+  /**
+   * TikTok Shop product page URL.
+   */
+  url?: string | null;
+  /**
+   * How many of the creator's videos promote the product.
+   */
+  videos?: number | null;
+  [extra: string]: unknown;
+}
+
+/**
+ * The `data` payload of TikTok Shop Product Affiliates (tiktok_shop.product_affiliates).
+ */
+export interface TiktokShopProductAffiliatesData {
+  /**
+   * Matching TikTok Shop affiliate creators, highest first by the chosen sort.
+   */
+  creators: TiktokShopProductAffiliatesCreator[];
+}
+
+/**
  * Input for TikTok Shop Product Reviews (tiktok_shop.product_reviews).
  */
 export interface TiktokShopProductReviewsInput {
@@ -647,6 +942,297 @@ export interface TiktokShopSearchData {
 }
 
 /**
+ * Input for TikTok Shop Affiliate Search (tiktok_shop.search_affiliates).
+ */
+export interface TiktokShopSearchAffiliatesInput {
+  /**
+   * Only creators who promoted a product within this many days.
+   * Range: minimum 1, maximum 3650.
+   */
+  activeWithinDays?: number;
+  /**
+   * Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.
+   * Default: true.
+   */
+  allowFallbacks?: boolean;
+  /**
+   * Comma-separated TikTok Shop category ids: only creators who promote products in them.
+   */
+  categoryIds?: string;
+  /**
+   * Comma-separated TikTok Shop product ids or links: leave out creators who promoted any of them.
+   */
+  excludePromotersOfProducts?: string;
+  /**
+   * Comma-separated TikTok Shop shop ids or links: leave out creators who promoted any of their products.
+   */
+  excludePromotersOfShops?: string;
+  /**
+   * Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.
+   */
+  ignoreSources?: string[];
+  /**
+   * How many creators to return, 1 to 25. Default 10. You are charged per creator returned.
+   * Range: minimum 1, maximum 25.
+   * Default: 10.
+   */
+  limit?: number;
+  /**
+   * Comma-separated TikTok Shop markets to search: US, GB, SG (up to 3). Default all three.
+   */
+  markets?: string;
+  /**
+   * Maximum followers.
+   * Range: minimum 0.
+   */
+  maxFollowers?: number;
+  /**
+   * Maximum sales (GMV) over the period, USD.
+   * Range: minimum 0.
+   */
+  maxGmvUsd?: number;
+  /**
+   * Maximum sales per 1,000 video views, USD.
+   * Range: minimum 0.
+   */
+  maxGpmUsd?: number;
+  /**
+   * Maximum median comments of the creator's recent videos.
+   * Range: minimum 0.
+   */
+  maxMedianComments?: number;
+  /**
+   * Maximum median likes of the creator's recent videos.
+   * Range: minimum 0.
+   */
+  maxMedianLikes?: number;
+  /**
+   * Maximum median plays of the creator's recent videos.
+   * Range: minimum 0.
+   */
+  maxMedianPlays?: number;
+  /**
+   * Minimum followers.
+   * Range: minimum 0.
+   */
+  minFollowers?: number;
+  /**
+   * Minimum sales (GMV) over the period, USD.
+   * Range: minimum 0.
+   */
+  minGmvUsd?: number;
+  /**
+   * Minimum sales per 1,000 video views, USD.
+   * Range: minimum 0.
+   */
+  minGpmUsd?: number;
+  /**
+   * Minimum sales growth on the period before, percent.
+   */
+  minGrowthPct?: number;
+  /**
+   * Minimum median comments of the creator's recent videos.
+   * Range: minimum 0.
+   */
+  minMedianComments?: number;
+  /**
+   * Minimum median likes of the creator's recent videos.
+   * Range: minimum 0.
+   */
+  minMedianLikes?: number;
+  /**
+   * Minimum median plays of the creator's recent videos.
+   * Range: minimum 0.
+   */
+  minMedianPlays?: number;
+  /**
+   * The period, in days, that the sales figures and the sort use: 7, 30 or 90. Default 30.
+   * One of: 7, 30, 90.
+   */
+  periodDays?: "7" | "30" | "90";
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
+   * Range: minimum 1.
+   */
+  preferLatencyUnderMs?: number;
+  /**
+   * Order, highest first: gmv (sales, the default), growth (sales growth on the period before) or followers.
+   * One of: gmv, growth, followers.
+   */
+  sortBy?: "gmv" | "growth" | "followers";
+  /**
+   * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
+   */
+  source?: string[];
+}
+
+export interface TiktokShopSearchAffiliatesCreator {
+  /**
+   * Average price of the items the creator sold, USD.
+   */
+  avgItemPriceUsd?: number | null;
+  /**
+   * The creator's profile bio.
+   */
+  bio?: string | null;
+  /**
+   * TikTok Shop categories of the products the creator promotes.
+   */
+  categories?: string[];
+  /**
+   * The creator's display name.
+   */
+  displayName?: string | null;
+  /**
+   * Follower count.
+   */
+  followers?: number | null;
+  /**
+   * How many accounts the creator follows.
+   */
+  following?: number | null;
+  /**
+   * Sales growth over the last 30 days against the 30 days before, percent.
+   */
+  gmvGrowthPct30d?: number | null;
+  /**
+   * Sales growth over the last 7 days against the 7 days before, percent.
+   */
+  gmvGrowthPct7d?: number | null;
+  /**
+   * Sales growth over the last 90 days against the 90 days before, percent. Often null.
+   */
+  gmvGrowthPct90d?: number | null;
+  /**
+   * Sales the creator drove in the last 30 days, USD.
+   */
+  gmvUsd30d?: number | null;
+  /**
+   * Sales (gross merchandise value) the creator drove in the last 7 days, USD.
+   */
+  gmvUsd7d?: number | null;
+  /**
+   * Sales the creator drove in the last 90 days, USD.
+   */
+  gmvUsd90d?: number | null;
+  /**
+   * Sales per 1,000 video views, USD.
+   */
+  gpmUsd?: number | null;
+  /**
+   * The creator's TikTok username, without the @. Populated whenever the provider has data for the entity.
+   */
+  handle: string;
+  /**
+   * Avatar image URL. Often null.
+   */
+  image?: string | null;
+  /**
+   * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. The day the creator last promoted a product.
+   */
+  lastPromotionUtc?: number | null;
+  /**
+   * Sales the creator has driven in total, USD.
+   */
+  lifetimeGmvUsd?: number | null;
+  /**
+   * Total likes across the creator's videos.
+   */
+  likes?: number | null;
+  /**
+   * Products the creator promotes, with their sales through the creator.
+   */
+  products?: TiktokShopSearchAffiliatesProduct[];
+  /**
+   * How many products the creator has promoted.
+   */
+  productsPromoted?: number | null;
+  /**
+   * The TikTok Shop market the sales figures are for: US, GB or SG.
+   */
+  salesMarket?: string | null;
+  /**
+   * TikTok's secure user id for the creator, accepted by the other TikTok APIs.
+   */
+  secUid?: string | null;
+  /**
+   * How many shops' products the creator has promoted.
+   */
+  shopsPromoted?: number | null;
+  /**
+   * Units sold through the creator over the requested period.
+   */
+  unitsSold?: number | null;
+  /**
+   * The creator's TikTok profile URL.
+   */
+  url?: string | null;
+  /**
+   * True when the account carries a verified badge.
+   */
+  verified?: boolean | null;
+  /**
+   * How many videos the creator has posted.
+   */
+  videos?: number | null;
+  [extra: string]: unknown;
+}
+
+export interface TiktokShopSearchAffiliatesProduct {
+  /**
+   * Sales of the product through the creator in the last 30 days, USD.
+   */
+  gmvUsd30d?: number | null;
+  /**
+   * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. The day the creator last promoted the product.
+   */
+  lastPromotedUtc?: number | null;
+  /**
+   * Product name.
+   */
+  name?: string | null;
+  /**
+   * Product price, USD.
+   */
+  priceUsd?: number | null;
+  /**
+   * TikTok Shop product id.
+   */
+  productId: string;
+  /**
+   * TikTok Shop seller id.
+   */
+  sellerId?: string | null;
+  /**
+   * Name of the shop selling the product.
+   */
+  shopName?: string | null;
+  /**
+   * Units of the product sold through the creator in the last 30 days.
+   */
+  unitsSold30d?: number | null;
+  /**
+   * TikTok Shop product page URL.
+   */
+  url?: string | null;
+  /**
+   * How many of the creator's videos promote the product.
+   */
+  videos?: number | null;
+  [extra: string]: unknown;
+}
+
+/**
+ * The `data` payload of TikTok Shop Affiliate Search (tiktok_shop.search_affiliates).
+ */
+export interface TiktokShopSearchAffiliatesData {
+  /**
+   * Matching TikTok Shop affiliate creators, highest first by the chosen sort.
+   */
+  creators: TiktokShopSearchAffiliatesCreator[];
+}
+
+/**
  * Input for TikTok Shop Search Suggestions (tiktok_shop.search_suggestions).
  */
 export interface TiktokShopSearchSuggestionsInput {
@@ -816,6 +1402,301 @@ export interface TiktokShopShopProductsData {
 }
 
 /**
+ * Input for TikTok Shop Similar Affiliates (tiktok_shop.similar_affiliates).
+ */
+export interface TiktokShopSimilarAffiliatesInput {
+  /**
+   * Only creators who promoted a product within this many days.
+   * Range: minimum 1, maximum 3650.
+   */
+  activeWithinDays?: number;
+  /**
+   * Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.
+   * Default: true.
+   */
+  allowFallbacks?: boolean;
+  /**
+   * Comma-separated TikTok Shop category ids: only creators who promote products in them.
+   */
+  categoryIds?: string;
+  /**
+   * Comma-separated TikTok Shop product ids or links: leave out creators who promoted any of them.
+   */
+  excludePromotersOfProducts?: string;
+  /**
+   * Comma-separated TikTok Shop shop ids or links: leave out creators who promoted any of their products.
+   */
+  excludePromotersOfShops?: string;
+  /**
+   * Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.
+   */
+  ignoreSources?: string[];
+  /**
+   * How many creators to return, 1 to 25. Default 10. You are charged per creator returned.
+   * Range: minimum 1, maximum 25.
+   * Default: 10.
+   */
+  limit?: number;
+  /**
+   * Comma-separated TikTok Shop markets to search: US, GB, SG (up to 3). Default all three.
+   */
+  markets?: string;
+  /**
+   * Maximum followers.
+   * Range: minimum 0.
+   */
+  maxFollowers?: number;
+  /**
+   * Maximum sales (GMV) over the period, USD.
+   * Range: minimum 0.
+   */
+  maxGmvUsd?: number;
+  /**
+   * Maximum sales per 1,000 video views, USD.
+   * Range: minimum 0.
+   */
+  maxGpmUsd?: number;
+  /**
+   * Maximum median comments of the creator's recent videos.
+   * Range: minimum 0.
+   */
+  maxMedianComments?: number;
+  /**
+   * Maximum median likes of the creator's recent videos.
+   * Range: minimum 0.
+   */
+  maxMedianLikes?: number;
+  /**
+   * Maximum median plays of the creator's recent videos.
+   * Range: minimum 0.
+   */
+  maxMedianPlays?: number;
+  /**
+   * Minimum followers.
+   * Range: minimum 0.
+   */
+  minFollowers?: number;
+  /**
+   * Minimum sales (GMV) over the period, USD.
+   * Range: minimum 0.
+   */
+  minGmvUsd?: number;
+  /**
+   * Minimum sales per 1,000 video views, USD.
+   * Range: minimum 0.
+   */
+  minGpmUsd?: number;
+  /**
+   * Minimum sales growth on the period before, percent.
+   */
+  minGrowthPct?: number;
+  /**
+   * Minimum median comments of the creator's recent videos.
+   * Range: minimum 0.
+   */
+  minMedianComments?: number;
+  /**
+   * Minimum median likes of the creator's recent videos.
+   * Range: minimum 0.
+   */
+  minMedianLikes?: number;
+  /**
+   * Minimum median plays of the creator's recent videos.
+   * Range: minimum 0.
+   */
+  minMedianPlays?: number;
+  /**
+   * The period, in days, that the sales figures and the sort use: 7, 30 or 90. Default 30.
+   * One of: 7, 30, 90.
+   */
+  periodDays?: "7" | "30" | "90";
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
+   * Range: minimum 1.
+   */
+  preferLatencyUnderMs?: number;
+  /**
+   * Describe your product in 3 to 500 characters, such as "vitamin C face serum".
+   */
+  query: string;
+  /**
+   * Order, highest first: gmv (sales, the default), growth (sales growth on the period before) or followers.
+   * One of: gmv, growth, followers.
+   */
+  sortBy?: "gmv" | "growth" | "followers";
+  /**
+   * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
+   */
+  source?: string[];
+}
+
+export interface TiktokShopSimilarAffiliatesCreator {
+  /**
+   * Average price of the items the creator sold, USD.
+   */
+  avgItemPriceUsd?: number | null;
+  /**
+   * The creator's profile bio.
+   */
+  bio?: string | null;
+  /**
+   * TikTok Shop categories of the products the creator promotes.
+   */
+  categories?: string[];
+  /**
+   * The creator's display name.
+   */
+  displayName?: string | null;
+  /**
+   * Follower count.
+   */
+  followers?: number | null;
+  /**
+   * How many accounts the creator follows.
+   */
+  following?: number | null;
+  /**
+   * Sales growth over the last 30 days against the 30 days before, percent.
+   */
+  gmvGrowthPct30d?: number | null;
+  /**
+   * Sales growth over the last 7 days against the 7 days before, percent.
+   */
+  gmvGrowthPct7d?: number | null;
+  /**
+   * Sales growth over the last 90 days against the 90 days before, percent. Often null.
+   */
+  gmvGrowthPct90d?: number | null;
+  /**
+   * Sales the creator drove in the last 30 days, USD.
+   */
+  gmvUsd30d?: number | null;
+  /**
+   * Sales (gross merchandise value) the creator drove in the last 7 days, USD.
+   */
+  gmvUsd7d?: number | null;
+  /**
+   * Sales the creator drove in the last 90 days, USD.
+   */
+  gmvUsd90d?: number | null;
+  /**
+   * Sales per 1,000 video views, USD.
+   */
+  gpmUsd?: number | null;
+  /**
+   * The creator's TikTok username, without the @. Populated whenever the provider has data for the entity.
+   */
+  handle: string;
+  /**
+   * Avatar image URL. Often null.
+   */
+  image?: string | null;
+  /**
+   * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. The day the creator last promoted a product.
+   */
+  lastPromotionUtc?: number | null;
+  /**
+   * Sales the creator has driven in total, USD.
+   */
+  lifetimeGmvUsd?: number | null;
+  /**
+   * Total likes across the creator's videos.
+   */
+  likes?: number | null;
+  /**
+   * Products the creator promotes, with their sales through the creator.
+   */
+  products?: TiktokShopSimilarAffiliatesProduct[];
+  /**
+   * How many products the creator has promoted.
+   */
+  productsPromoted?: number | null;
+  /**
+   * The TikTok Shop market the sales figures are for: US, GB or SG.
+   */
+  salesMarket?: string | null;
+  /**
+   * TikTok's secure user id for the creator, accepted by the other TikTok APIs.
+   */
+  secUid?: string | null;
+  /**
+   * How many shops' products the creator has promoted.
+   */
+  shopsPromoted?: number | null;
+  /**
+   * Units sold through the creator over the requested period.
+   */
+  unitsSold?: number | null;
+  /**
+   * The creator's TikTok profile URL.
+   */
+  url?: string | null;
+  /**
+   * True when the account carries a verified badge.
+   */
+  verified?: boolean | null;
+  /**
+   * How many videos the creator has posted.
+   */
+  videos?: number | null;
+  [extra: string]: unknown;
+}
+
+export interface TiktokShopSimilarAffiliatesProduct {
+  /**
+   * Sales of the product through the creator in the last 30 days, USD.
+   */
+  gmvUsd30d?: number | null;
+  /**
+   * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. The day the creator last promoted the product.
+   */
+  lastPromotedUtc?: number | null;
+  /**
+   * Product name.
+   */
+  name?: string | null;
+  /**
+   * Product price, USD.
+   */
+  priceUsd?: number | null;
+  /**
+   * TikTok Shop product id.
+   */
+  productId: string;
+  /**
+   * TikTok Shop seller id.
+   */
+  sellerId?: string | null;
+  /**
+   * Name of the shop selling the product.
+   */
+  shopName?: string | null;
+  /**
+   * Units of the product sold through the creator in the last 30 days.
+   */
+  unitsSold30d?: number | null;
+  /**
+   * TikTok Shop product page URL.
+   */
+  url?: string | null;
+  /**
+   * How many of the creator's videos promote the product.
+   */
+  videos?: number | null;
+  [extra: string]: unknown;
+}
+
+/**
+ * The `data` payload of TikTok Shop Similar Affiliates (tiktok_shop.similar_affiliates).
+ */
+export interface TiktokShopSimilarAffiliatesData {
+  /**
+   * Matching TikTok Shop affiliate creators, highest first by the chosen sort.
+   */
+  creators: TiktokShopSimilarAffiliatesCreator[];
+}
+
+/**
  * Input for TikTok Shop User Showcase (tiktok_shop.user_showcase).
  */
 export interface TiktokShopUserShowcaseInput {
@@ -958,6 +1839,21 @@ export class TiktokShopNamespace {
   }
 
   /**
+   * TikTok Shop Product Affiliates
+   *
+   * Find the TikTok creators who promote a TikTok Shop product, with the sales each drives and the other products they promote. Charged per creator returned.
+   *
+   * @example
+   * const res = await client.tiktokShop.productAffiliates({ url: "https://shop.tiktok.com/us/pdp/1732321194921726640", limit: 2 });
+   */
+  productAffiliates(
+    input: TiktokShopProductAffiliatesInput,
+    options?: RequestOptions,
+  ): Promise<RunResult<TiktokShopProductAffiliatesData>> {
+    return this._core.run("tiktok_shop.product_affiliates", input, options);
+  }
+
+  /**
    * TikTok Shop Product Reviews
    *
    * Fetch customer reviews for a TikTok Shop product by URL (rating, text, reviewer, country, and verified-purchase flag).
@@ -985,6 +1881,21 @@ export class TiktokShopNamespace {
     options?: RequestOptions,
   ): Promise<RunResult<TiktokShopSearchData>> {
     return this._core.run("tiktok_shop.search", input, options);
+  }
+
+  /**
+   * TikTok Shop Affiliate Search
+   *
+   * Find TikTok Shop affiliate creators ranked by the sales they drive, their sales growth or their followers, filtered by market, category, sales, followers and engagement. Each creator comes with their sales figures and the products they promote. Charged per creator returned.
+   *
+   * @example
+   * const res = await client.tiktokShop.searchAffiliates({ limit: 2, markets: "US" });
+   */
+  searchAffiliates(
+    input: TiktokShopSearchAffiliatesInput,
+    options?: RequestOptions,
+  ): Promise<RunResult<TiktokShopSearchAffiliatesData>> {
+    return this._core.run("tiktok_shop.search_affiliates", input, options);
   }
 
   /**
@@ -1041,6 +1952,21 @@ export class TiktokShopNamespace {
       false,
       options,
     );
+  }
+
+  /**
+   * TikTok Shop Similar Affiliates
+   *
+   * Describe a product and find the TikTok Shop affiliate creators who promote products like it, with their sales figures and the products they promote. Charged per creator returned.
+   *
+   * @example
+   * const res = await client.tiktokShop.similarAffiliates({ query: "vitamin C face serum", limit: 2 });
+   */
+  similarAffiliates(
+    input: TiktokShopSimilarAffiliatesInput,
+    options?: RequestOptions,
+  ): Promise<RunResult<TiktokShopSimilarAffiliatesData>> {
+    return this._core.run("tiktok_shop.similar_affiliates", input, options);
   }
 
   /**

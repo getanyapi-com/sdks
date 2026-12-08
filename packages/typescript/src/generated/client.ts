@@ -9,6 +9,7 @@ import type { SkuMap } from "./sku-map.js";
 import { AhrefsNamespace } from "./platforms/ahrefs.js";
 import { AirbnbNamespace } from "./platforms/airbnb.js";
 import { AlibabaNamespace } from "./platforms/alibaba.js";
+import { Alibaba1688Namespace } from "./platforms/alibaba_1688.js";
 import { AliexpressNamespace } from "./platforms/aliexpress.js";
 import { AmazonNamespace } from "./platforms/amazon.js";
 import { AppstoreNamespace } from "./platforms/appstore.js";
@@ -77,6 +78,7 @@ import { SamsclubNamespace } from "./platforms/samsclub.js";
 import { SecNamespace } from "./platforms/sec.js";
 import { SemrushNamespace } from "./platforms/semrush.js";
 import { SeoNamespace } from "./platforms/seo.js";
+import { SheinNamespace } from "./platforms/shein.js";
 import { ShopifyNamespace } from "./platforms/shopify.js";
 import { SimilarwebNamespace } from "./platforms/similarweb.js";
 import { SlickdealsNamespace } from "./platforms/slickdeals.js";
@@ -87,6 +89,7 @@ import { SubstackNamespace } from "./platforms/substack.js";
 import { TargetNamespace } from "./platforms/target.js";
 import { TechnographicsNamespace } from "./platforms/technographics.js";
 import { TelegramNamespace } from "./platforms/telegram.js";
+import { TemuNamespace } from "./platforms/temu.js";
 import { ThreadsNamespace } from "./platforms/threads.js";
 import { TiktokNamespace } from "./platforms/tiktok.js";
 import { TiktokShopNamespace } from "./platforms/tiktok_shop.js";
@@ -163,6 +166,15 @@ export class AnyAPI extends AnyAPIBase {
     return (this._namespaces["alibaba"] ??= new AlibabaNamespace(
       this._core,
     )) as AlibabaNamespace;
+  }
+
+  /**
+   * Typed methods for the alibaba_1688 platform.
+   */
+  get alibaba1688(): Alibaba1688Namespace {
+    return (this._namespaces["alibaba1688"] ??= new Alibaba1688Namespace(
+      this._core,
+    )) as Alibaba1688Namespace;
   }
 
   /**
@@ -772,6 +784,15 @@ export class AnyAPI extends AnyAPIBase {
   }
 
   /**
+   * Typed methods for the shein platform.
+   */
+  get shein(): SheinNamespace {
+    return (this._namespaces["shein"] ??= new SheinNamespace(
+      this._core,
+    )) as SheinNamespace;
+  }
+
+  /**
    * Typed methods for the shopify platform.
    */
   get shopify(): ShopifyNamespace {
@@ -859,6 +880,15 @@ export class AnyAPI extends AnyAPIBase {
     return (this._namespaces["telegram"] ??= new TelegramNamespace(
       this._core,
     )) as TelegramNamespace;
+  }
+
+  /**
+   * Typed methods for the temu platform.
+   */
+  get temu(): TemuNamespace {
+    return (this._namespaces["temu"] ??= new TemuNamespace(
+      this._core,
+    )) as TemuNamespace;
   }
 
   /**
