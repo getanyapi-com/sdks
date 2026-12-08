@@ -104,6 +104,7 @@ import { WalmartNamespace } from "./platforms/walmart.js";
 import { WebNamespace } from "./platforms/web.js";
 import { WechatNamespace } from "./platforms/wechat.js";
 import { WeiboNamespace } from "./platforms/weibo.js";
+import { WorkdayNamespace } from "./platforms/workday.js";
 import { YahooFinanceNamespace } from "./platforms/yahoo_finance.js";
 import { YelpNamespace } from "./platforms/yelp.js";
 import { YoutubeNamespace } from "./platforms/youtube.js";
@@ -1015,6 +1016,15 @@ export class AnyAPI extends AnyAPIBase {
     return (this._namespaces["weibo"] ??= new WeiboNamespace(
       this._core,
     )) as WeiboNamespace;
+  }
+
+  /**
+   * Typed methods for the workday platform.
+   */
+  get workday(): WorkdayNamespace {
+    return (this._namespaces["workday"] ??= new WorkdayNamespace(
+      this._core,
+    )) as WorkdayNamespace;
   }
 
   /**

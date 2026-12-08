@@ -105,6 +105,7 @@ export * from "./platforms/walmart.js";
 export * from "./platforms/web.js";
 export * from "./platforms/wechat.js";
 export * from "./platforms/weibo.js";
+export * from "./platforms/workday.js";
 export * from "./platforms/yahoo_finance.js";
 export * from "./platforms/yelp.js";
 export * from "./platforms/youtube.js";

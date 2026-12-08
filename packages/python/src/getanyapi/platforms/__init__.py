@@ -175,6 +175,7 @@ REGISTRY: dict[str, tuple[str, str, str]] = {
     "web": ("web", "WebNamespace", "AsyncWebNamespace"),
     "wechat": ("wechat", "WechatNamespace", "AsyncWechatNamespace"),
     "weibo": ("weibo", "WeiboNamespace", "AsyncWeiboNamespace"),
+    "workday": ("workday", "WorkdayNamespace", "AsyncWorkdayNamespace"),
     "yahoo_finance": (
         "yahoo_finance",
         "YahooFinanceNamespace",

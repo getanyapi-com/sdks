@@ -11268,6 +11268,25 @@
     "items": 1,
     "replayed": false
   },
+  "workday.jobs": {
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "id": "sample",
+            "title": "sample",
+            "url": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
   "yahoo_finance.quote": {
     "output": {
       "found": true,
