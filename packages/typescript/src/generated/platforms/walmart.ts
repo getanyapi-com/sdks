@@ -313,7 +313,16 @@ export interface WalmartSearchInput {
   /**
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `totalPages`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. Naming a combination that no single source returns together is refused as invalid input, with no charge.
    */
-  requireFields?: ("totalPages" | (string & {}))[];
+  requireFields?: (
+    | "brand"
+    | "inStock"
+    | "isSponsored"
+    | "listPrice"
+    | "position"
+    | "sellerId"
+    | "totalPages"
+    | (string & {})
+  )[];
   /**
    * Result sort order; omit for Walmart's Best Match (e.g. price_low sorts by lowest price first).
    * One of: best_match, best_seller, price_low, price_high, rating_high, new.
