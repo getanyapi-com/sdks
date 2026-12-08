@@ -5,18 +5,33 @@ import { setTimeout as sleep } from "node:timers/promises";
 import { pathToFileURL } from "node:url";
 
 // Since 2026-09-17 npm has made a version visible only some time after `npm publish`
-// returns. Measured over all 25 releases since (v0.47.0 to v0.63.0) as the registry's own
-// `time[<version>]` minus the release run's `+ @getanyapi/sdk@<version>` publish log line,
-// a measure every one-shot re-query in those runs agrees with: 54.8 to 247.6 s, median
-// 126.6 s. The 19 releases before it (v0.38.0 to v0.46.2) were visible at once.
+// returns. The original 248 s deadline was the max of 25 releases (v0.47.0 to v0.63.0,
+// v0.52.0 at 247.6 s), which left zero headroom as npm's indexing latency hit discrete
+// ~60 s buckets well beyond 4 minutes: across all ~181 releases from v0.47.0 to v0.228.0
+// (2026-09-17 to 2026-12-08), 17 releases timed out in verify-published (9 at 305.7 to
+// 307.5 s, 3 at 367.0 to 368.4 s including v0.227.0, 3 at 426.1 to 428.8 s, 2 at 491.4
+// to 492.7 s, and v0.95.0 at 725.8 s). Every one of those 17 releases had already
+// published cleanly to npm and PyPI; the poll simply gave up too early.
 //
-// The deadline is the slowest of them, v0.52.0's 247.6 s, rounded up to a whole second.
-// It counts from the first poll, which starts only after both publish jobs have finished.
-export const DEADLINE_MS = 248_000;
-// The measured delays land on a few distinct values (55, 75, 96, 127, 157, 188, 200 and
-// 248 s), the closest two 12.6 s apart (v0.59.0 at 187.7 s, v0.58.0 at 200.3 s). Polling
-// every 12 s adds less wait after a version appears than separates any two of them.
+// The deadline is the slowest measured single-run publish-to-visible lag across that full
+// history, v0.95.0's 725.8 s, rounded up to a whole second. It counts from the first poll,
+// which starts only after both publish jobs have finished.
+export const DEADLINE_MS = 726_000;
+// The measured delays land on distinct clusters (closest two 12.6 s apart: v0.59.0 at
+// 187.7 s, v0.58.0 at 200.3 s). Polling every 12 s adds less wait after a version appears
+// than separates any two of them.
 export const INTERVAL_MS = 12_000;
+// One-shot registry-state queries (before publishing) retry transient 429/5xx/network
+// failures (e.g. v0.126.7 npm HTTP 503) using the repo's 3-attempt transient-error policy
+// (smoke/npm-smoke.mjs, smoke/pypi-smoke.py) before failing closed.
+export const QUERY_ATTEMPTS = 3;
+
+export class TransientRegistryError extends Error {
+  constructor(message, options) {
+    super(message, options);
+    this.name = "TransientRegistryError";
+  }
+}
 
 // pip installs from the simple index, not the JSON API, and the two can disagree: in 6
 // releases (v0.34.0, v0.34.1, v0.34.4, v0.39.1, v0.40.1, v0.61.0) the JSON API served the
@@ -39,10 +54,24 @@ export function registryUrls(version) {
 }
 
 async function fetchJson(name, url, headers, fetchImpl) {
-  const response = await fetchImpl(url, {
-    headers: { "user-agent": "AnyAPI SDK release workflow", ...headers },
-  });
+  let response;
+  try {
+    response = await fetchImpl(url, {
+      headers: { "user-agent": "AnyAPI SDK release workflow", ...headers },
+    });
+  } catch (error) {
+    const detail = error instanceof Error ? error.message : String(error);
+    throw new TransientRegistryError(
+      `${name} registry query failed: ${detail}`,
+      { cause: error },
+    );
+  }
   if (response.status === 404) return undefined;
+  if (response.status === 429 || response.status >= 500) {
+    throw new TransientRegistryError(
+      `${name} registry query failed with HTTP ${response.status}`,
+    );
+  }
   if (!response.ok) {
     throw new Error(
       `${name} registry query failed with HTTP ${response.status}`,
@@ -81,22 +110,56 @@ async function queryPipIndex(version, fetchImpl) {
   return payload.versions.includes(version);
 }
 
-export async function queryRegistryVersion(version, fetchImpl = fetch) {
+async function queryWithRetry(label, query, { sleepImpl, writeOutput }) {
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      return await query();
+    } catch (error) {
+      if (
+        !(error instanceof TransientRegistryError) ||
+        attempt >= QUERY_ATTEMPTS
+      ) {
+        throw error;
+      }
+      writeOutput(
+        `${label}: transient error (${error.message}), retrying (${attempt}/${QUERY_ATTEMPTS})\n`,
+      );
+      await sleepImpl(INTERVAL_MS);
+    }
+  }
+}
+
+export async function queryRegistryVersion(
+  version,
+  fetchImpl = fetch,
+  { sleepImpl = sleep, writeOutput = () => {} } = {},
+) {
   const urls = registryUrls(version);
   const [npm, pypi] = await Promise.all([
-    queryNpm(version, fetchImpl),
-    queryOne(
-      "PyPI",
-      urls.pypi,
-      version,
-      (value) => value?.info?.version,
-      fetchImpl,
+    queryWithRetry(
+      `npm @getanyapi/sdk@${version}`,
+      () => queryNpm(version, fetchImpl),
+      { sleepImpl, writeOutput },
+    ),
+    queryWithRetry(
+      `PyPI getanyapi==${version}`,
+      () =>
+        queryOne(
+          "PyPI",
+          urls.pypi,
+          version,
+          (value) => value?.info?.version,
+          fetchImpl,
+        ),
+      { sleepImpl, writeOutput },
     ),
   ]);
   return { npm, pypi };
 }
 
 // Poll until npm and pip's index both serve the exact version, or fail at the deadline.
+// Transient 429/5xx/network errors on an individual poll are logged and retried until
+// the deadline instead of aborting the whole propagation wait.
 async function waitForRegistryVersion(
   version,
   { fetchImpl, sleepImpl, now, writeOutput },
@@ -108,20 +171,35 @@ async function waitForRegistryVersion(
       () => queryPipIndex(version, fetchImpl),
     ],
   ]);
+  const lastErrors = new Map();
   const start = now();
   for (;;) {
     for (const [label, query] of pending) {
-      if (await query()) {
-        const seconds = Math.round((now() - start) / 1000);
-        writeOutput(`${label}: visible after ${seconds} s of polling\n`);
-        pending.delete(label);
+      try {
+        if (await query()) {
+          const seconds = Math.round((now() - start) / 1000);
+          writeOutput(`${label}: visible after ${seconds} s of polling\n`);
+          pending.delete(label);
+          lastErrors.delete(label);
+        }
+      } catch (error) {
+        if (!(error instanceof TransientRegistryError)) {
+          throw error;
+        }
+        lastErrors.set(label, error.message);
+        writeOutput(
+          `${label}: transient error (${error.message}), will retry\n`,
+        );
       }
     }
     if (pending.size === 0) return;
     const remaining = DEADLINE_MS - (now() - start);
     if (remaining <= 0) {
+      const details = [...lastErrors.values()];
+      const suffix =
+        details.length > 0 ? ` (last error: ${details.join("; ")})` : "";
       throw new Error(
-        `${[...pending.keys()].join(" and ")}: not visible after ${DEADLINE_MS / 1000} s`,
+        `${[...pending.keys()].join(" and ")}: not visible after ${DEADLINE_MS / 1000} s${suffix}`,
       );
     }
     await sleepImpl(Math.min(INTERVAL_MS, remaining));
@@ -171,7 +249,10 @@ export async function main(
     return;
   }
 
-  const state = await queryRegistryVersion(version, fetchImpl);
+  const state = await queryRegistryVersion(version, fetchImpl, {
+    sleepImpl,
+    writeOutput,
+  });
   writeOutput(
     `npm @getanyapi/sdk@${version}: ${state.npm ? "present" : "missing"}\n`,
   );

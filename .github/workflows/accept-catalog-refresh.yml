@@ -152,4 +152,14 @@ jobs:
         #
         # release.yml's `verify` job re-runs the test gate above plus both live discovery
         # canaries and the dash guard against the tag before anything is published.
-        run: gh workflow run release.yml --ref "v$VERSION" -f tag="v$VERSION"
+        run: |
+          for attempt in 1 2 3; do
+            if gh workflow run release.yml --ref "v$VERSION" -f tag="v$VERSION"; then
+              exit 0
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+            echo "gh workflow run release.yml failed (attempt $attempt/3); retrying..." >&2
+            sleep "$((attempt * 5))"
+          done

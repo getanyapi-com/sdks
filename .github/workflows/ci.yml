@@ -67,9 +67,14 @@ jobs:
         run: python scripts/live-discovery-python.py
 
   guards:
-    name: guards (dash guard)
+    name: guards (dash guard + release scripts)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
       - name: dash guard (ASCII hyphen only; openapi.json + catalog.json exempt)
         run: bash scripts/check-dashes.sh
+      - name: release script tests (registry wait, workflow guards, incident upsert)
+        run: node --test scripts/*.test.mjs

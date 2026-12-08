@@ -20,14 +20,57 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 export const DEFAULT_ASSIGNEE = "kev1n";
+export const GH_ATTEMPTS = 3;
+export const GH_RETRY_BASE_MS = 500;
 
 const FINGERPRINT_PATTERN = /<!-- regen-blocked:(\[[^\n]*\]) -->/u;
+const TRANSIENT_GH_PATTERN =
+  /GraphQL:\s*Something went wrong|HTTP 5(?:00|02|03|04)\b|502 Bad Gateway|503 Service Unavailable|504 Gateway Timeout|ETIMEDOUT|ECONNRESET|connection reset|TLS handshake timeout/i;
 
-const executeGh = (args) =>
-  execFileSync("gh", args, {
-    encoding: "utf8",
-    stdio: ["ignore", "pipe", "inherit"],
-  });
+const defaultSleepSync = (ms) => {
+  if (ms > 0) {
+    Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+  }
+};
+
+export function isTransientGhError(error) {
+  if (!error) return false;
+  const message = error instanceof Error ? error.message : String(error);
+  const stderr =
+    typeof error === "object" && "stderr" in error && error.stderr != null
+      ? String(error.stderr)
+      : "";
+  return TRANSIENT_GH_PATTERN.test(`${message}\n${stderr}`);
+}
+
+const executeGh = (args) => {
+  try {
+    return execFileSync("gh", args, {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+  } catch (error) {
+    if (error && typeof error === "object" && "stderr" in error && error.stderr) {
+      process.stderr.write(String(error.stderr));
+    }
+    throw error;
+  }
+};
+
+function makeRetryingGh(runGh, sleepSync) {
+  return (args) => {
+    for (let attempt = 1; ; attempt += 1) {
+      try {
+        return runGh(args);
+      } catch (error) {
+        if (!isTransientGhError(error) || attempt >= GH_ATTEMPTS) {
+          throw error;
+        }
+        sleepSync(GH_RETRY_BASE_MS * attempt);
+      }
+    }
+  };
+}
 
 export function decideIssueAction(issues, title) {
   if (!Array.isArray(issues)) {
@@ -106,16 +149,18 @@ export function upsertRegenIssue({
   items,
   assignee = DEFAULT_ASSIGNEE,
   runGh = executeGh,
+  sleepSync = defaultSleepSync,
   readBodyFile = (path) => readFileSync(path, "utf8"),
   writeBodyFile = (path, body) => writeFileSync(path, body),
 }) {
+  const retryingGh = makeRetryingGh(runGh, sleepSync);
   const current = normalizeItems(items);
-  const decision = findOpenIssue(title, runGh);
+  const decision = findOpenIssue(title, retryingGh);
   const body = renderIssueBody(readBodyFile(bodyFile), current);
   writeBodyFile(bodyFile, body);
 
   if (decision.kind === "create") {
-    runGh([
+    const createArgs = [
       "issue",
       "create",
       "--title",
@@ -124,27 +169,49 @@ export function upsertRegenIssue({
       bodyFile,
       "--assignee",
       assignee,
-    ]);
-    return { kind: "create" };
+    ];
+    for (let attempt = 1; ; attempt += 1) {
+      try {
+        runGh(createArgs);
+        return { kind: "create" };
+      } catch (error) {
+        if (!isTransientGhError(error) || attempt >= GH_ATTEMPTS) {
+          throw error;
+        }
+        sleepSync(GH_RETRY_BASE_MS * attempt);
+        // GitHub GraphQL can return 500 after creating the issue (seen on #111).
+        // Re-check before retrying `create` so we never open a duplicate incident.
+        const recheck = findOpenIssue(title, retryingGh);
+        if (recheck.kind === "update") {
+          return { kind: "create" };
+        }
+      }
+    }
   }
 
   const issueNumber = String(decision.issueNumber);
   // Rewriting the body refreshes the run link and evidence without notifying anyone.
-  runGh(["issue", "edit", issueNumber, "--body-file", bodyFile]);
+  retryingGh(["issue", "edit", issueNumber, "--body-file", bodyFile]);
   const delta = deltaBetween(parseFingerprint(decision.body), current);
   if (delta.added.length === 0 && delta.cleared.length === 0) {
     return { kind: "unchanged", issueNumber: decision.issueNumber };
   }
-  runGh(["issue", "comment", issueNumber, "--body", deltaComment(delta)]);
+  retryingGh(["issue", "comment", issueNumber, "--body", deltaComment(delta)]);
   return { kind: "change", issueNumber: decision.issueNumber, ...delta };
 }
 
-export function resolveRegenIssue({ title, comment, runGh = executeGh }) {
-  const decision = findOpenIssue(title, runGh);
+export function resolveRegenIssue({
+  title,
+  comment,
+  runGh = executeGh,
+  sleepSync = defaultSleepSync,
+}) {
+  const retryingGh = makeRetryingGh(runGh, sleepSync);
+  const decision = findOpenIssue(title, retryingGh);
   if (decision.kind === "create") return { kind: "noop" };
   const issueNumber = String(decision.issueNumber);
-  runGh(["issue", "comment", issueNumber, "--body", comment]);
-  runGh(["issue", "close", issueNumber]);
+  retryingGh(["issue", "comment", issueNumber, "--body", comment]);
+  retryingGh(["issue", "close", issueNumber]);
   return { kind: "resolved", issueNumber: decision.issueNumber };
 }
 

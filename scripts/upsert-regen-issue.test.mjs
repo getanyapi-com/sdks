@@ -212,6 +212,99 @@ test("the CLI splits --items on newlines so an item may carry a comma", () => {
   ]);
 });
 
+test("retries transient GitHub GraphQL 500 errors on issue updates", () => {
+  const existing = renderIssueBody("old", ["a"]);
+  let commentAttempts = 0;
+  const sleeps = [];
+  const runGh = (args) => {
+    if (args[1] === "list") {
+      return JSON.stringify([{ title: TITLE, number: 12, body: existing }]);
+    }
+    if (args[1] === "comment") {
+      commentAttempts += 1;
+      if (commentAttempts === 1) {
+        const err = new Error("Command failed: gh issue comment 12");
+        err.stderr = "GraphQL: Something went wrong while executing your query";
+        throw err;
+      }
+    }
+    return "";
+  };
+  const result = upsertRegenIssue({
+    title: TITLE,
+    bodyFile: "body.md",
+    items: ["a", "b"],
+    runGh,
+    sleepSync: (ms) => sleeps.push(ms),
+    ...memoryBody("new"),
+  });
+  deepEqual(result, {
+    kind: "change",
+    issueNumber: 12,
+    added: ["b"],
+    cleared: [],
+  });
+  equal(commentAttempts, 2);
+  deepEqual(sleeps, [500]);
+});
+
+test("does not duplicate an issue when create returns GraphQL 500 after succeeding", () => {
+  let createAttempts = 0;
+  let listCalls = 0;
+  const sleeps = [];
+  const runGh = (args) => {
+    if (args[1] === "list") {
+      listCalls += 1;
+      // Absent before create; already present when re-checked after the 500.
+      return JSON.stringify(
+        listCalls === 1 ? [] : [{ title: TITLE, number: 111, body: "created" }],
+      );
+    }
+    if (args[1] === "create") {
+      createAttempts += 1;
+      const err = new Error("Command failed: gh issue create");
+      err.stderr = "GraphQL: Something went wrong while executing your query";
+      throw err;
+    }
+    return "";
+  };
+  const result = upsertRegenIssue({
+    title: TITLE,
+    bodyFile: "body.md",
+    items: ["a"],
+    runGh,
+    sleepSync: (ms) => sleeps.push(ms),
+    ...memoryBody("evidence"),
+  });
+  deepEqual(result, { kind: "create" });
+  equal(createAttempts, 1);
+  equal(listCalls, 2);
+  deepEqual(sleeps, [500]);
+});
+
+test("does not retry non-transient gh errors", () => {
+  let calls = 0;
+  const sleeps = [];
+  throws(
+    () =>
+      upsertRegenIssue({
+        title: TITLE,
+        bodyFile: "body.md",
+        items: ["a"],
+        runGh: () => {
+          calls += 1;
+          const err = new Error("HTTP 422: Validation Failed");
+          throw err;
+        },
+        sleepSync: (ms) => sleeps.push(ms),
+        ...memoryBody("evidence"),
+      }),
+    /HTTP 422/u,
+  );
+  equal(calls, 1);
+  deepEqual(sleeps, []);
+});
+
 test("only a successful release closes the regen incident", () => {
   const workflow = (name) =>
     readFileSync(new URL(`../.github/workflows/${name}`, import.meta.url), "utf8");

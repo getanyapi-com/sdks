@@ -180,7 +180,12 @@ jobs:
   verify-published:
     name: wait for exact version in both registries
     needs: [verify, registry-state, publish-npm, publish-pypi]
-    if: ${{ always() && needs.verify.result == 'success' && needs.registry-state.result == 'success' }}
+    if: >-
+      ${{ always()
+      && needs.verify.result == 'success'
+      && needs.registry-state.result == 'success'
+      && (needs.publish-npm.result == 'success' || needs.publish-npm.result == 'skipped')
+      && (needs.publish-pypi.result == 'success' || needs.publish-pypi.result == 'skipped') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -214,7 +219,7 @@ jobs:
       - name: install exact package into a clean directory and smoke it
         env:
           VERSION: ${{ needs.verify.outputs.version }}
-          DEADLINE_S: 248
+          DEADLINE_S: 726
           INTERVAL_S: 12
         run: |
           set -euo pipefail
@@ -251,7 +256,7 @@ jobs:
       - name: install exact package into a fresh venv and smoke it
         env:
           VERSION: ${{ needs.verify.outputs.version }}
-          DEADLINE_S: 248
+          DEADLINE_S: 726
           INTERVAL_S: 12
         run: |
           set -euo pipefail
@@ -305,13 +310,20 @@ jobs:
           TAG: v${{ needs.verify.outputs.version }}
           NOTES: ${{ steps.notes.outputs.notes }}
         run: |
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            echo "GitHub Release $TAG already exists; exact-version recovery is complete."
-            exit 0
-          fi
-          gh release create "$TAG" \
-            --title "$TAG" \
-            --notes "$NOTES"
+          for attempt in 1 2 3; do
+            if gh release view "$TAG" >/dev/null 2>&1; then
+              echo "GitHub Release $TAG already exists; exact-version recovery is complete."
+              exit 0
+            fi
+            if gh release create "$TAG" --title "$TAG" --notes "$NOTES"; then
+              exit 0
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+            echo "gh release create failed (attempt $attempt/3); retrying..." >&2
+            sleep "$((attempt * 5))"
+          done
 
   # The only place the publish result is known. Between 2026-09-17 and 2026-09-25, 20 release
   # runs failed (17 of them after publishing) and none reached a human: nothing here reported,
