@@ -2665,6 +2665,23 @@
     "items": 1,
     "replayed": false
   },
+  "facebook.page_reviews": {
+    "output": {
+      "found": true,
+      "data": {
+        "reviews": [
+          {
+            "id": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
   "facebook.photos": {
     "output": {
       "found": true,
@@ -8122,6 +8139,23 @@
             "url": "sample",
             "handle": "sample",
             "displayName": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "snapchat.spotlight": {
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "id": "sample",
             "_extra": "passthrough"
           }
         ]

@@ -101,6 +101,120 @@ export interface SnapchatProfileData {
 }
 
 /**
+ * Input for Snapchat Spotlight (snapchat.spotlight).
+ */
+export interface SnapchatSpotlightInput {
+  /**
+   * Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.
+   * Default: true.
+   */
+  allowFallbacks?: boolean;
+  /**
+   * Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.
+   */
+  ignoreSources?: string[];
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
+   * Range: minimum 1.
+   */
+  preferLatencyUnderMs?: number;
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `durationMs`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. Naming a combination that no single source returns together is refused as invalid input, with no charge.
+   */
+  requireFields?: ("durationMs" | (string & {}))[];
+  /**
+   * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
+   */
+  source?: string[];
+  /**
+   * Snapchat Spotlight URL, e.g. https://www.snapchat.com/spotlight/<id> or https://www.snapchat.com/@<user>/spotlight/<id>. The bare Spotlight id also works.
+   */
+  url: string;
+}
+
+export interface SnapchatSpotlightItem {
+  /**
+   * Creator's Snapchat username.
+   */
+  author?: string;
+  /**
+   * Creator's display name.
+   */
+  authorName?: string;
+  /**
+   * Creator's Snapchat profile URL.
+   */
+  authorUrl?: string | null;
+  /**
+   * Comment count.
+   */
+  comments?: number | null;
+  /**
+   * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.
+   */
+  createdUtc?: number | null;
+  /**
+   * Description Snapchat generates for the video.
+   */
+  description?: string;
+  /**
+   * Video length in milliseconds. Some sources round it to whole seconds; name durationMs in requireFields for the exact value.
+   */
+  durationMs?: number | null;
+  /**
+   * Video height in pixels.
+   */
+  height?: number | null;
+  /**
+   * Spotlight story id. Populated whenever the provider has data for the entity.
+   */
+  id: string;
+  /**
+   * Thumbnail image URL.
+   */
+  image?: string | null;
+  /**
+   * Like count.
+   */
+  likes?: number | null;
+  /**
+   * Share count.
+   */
+  shares?: number | null;
+  /**
+   * Title Snapchat generates for the video.
+   */
+  title?: string;
+  /**
+   * Canonical Spotlight URL.
+   */
+  url?: string | null;
+  /**
+   * Video file URL.
+   */
+  videoUrl?: string | null;
+  /**
+   * View count.
+   */
+  views?: number | null;
+  /**
+   * Video width in pixels.
+   */
+  width?: number | null;
+  [extra: string]: unknown;
+}
+
+/**
+ * The `data` payload of Snapchat Spotlight (snapchat.spotlight).
+ */
+export interface SnapchatSpotlightData {
+  /**
+   * The Spotlight, as a single-item list. Populated whenever the provider has data for the entity.
+   */
+  items: SnapchatSpotlightItem[];
+}
+
+/**
  * Typed methods for the snapchat platform. Attached to the AnyAPI client as
  * `client.snapchat`.
  */
@@ -120,5 +234,20 @@ export class SnapchatNamespace {
     options?: RequestOptions,
   ): Promise<RunResult<SnapchatProfileData>> {
     return this._core.run("snapchat.profile", input, options);
+  }
+
+  /**
+   * Snapchat Spotlight
+   *
+   * Fetch a public Snapchat Spotlight video by URL: title, description, views, shares, comments, likes, upload date, duration, creator, thumbnail and video URL.
+   *
+   * @example
+   * const res = await client.snapchat.spotlight({ url: "https://www.snapchat.com/@moulayeelmehdi1/spotlight/W7_EDlXWTBiXAEEniNoMPwAAYYXpwaXp5bWpsAZ_PjPNVAZ_PjOwpAAAAAw" });
+   */
+  spotlight(
+    input: SnapchatSpotlightInput,
+    options?: RequestOptions,
+  ): Promise<RunResult<SnapchatSpotlightData>> {
+    return this._core.run("snapchat.spotlight", input, options);
   }
 }

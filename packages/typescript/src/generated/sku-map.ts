@@ -336,6 +336,8 @@ import type {
   FacebookPageContactInput,
   FacebookPageLookupData,
   FacebookPageLookupInput,
+  FacebookPageReviewsData,
+  FacebookPageReviewsInput,
   FacebookPhotosData,
   FacebookPhotosInput,
   FacebookPostCommentsData,
@@ -975,6 +977,8 @@ import type {
 import type {
   SnapchatProfileData,
   SnapchatProfileInput,
+  SnapchatSpotlightData,
+  SnapchatSpotlightInput,
 } from "./platforms/snapchat.js";
 import type {
   SocialFinderData,
@@ -2104,6 +2108,11 @@ export interface SkuMap {
     input: FacebookPageLookupInput;
     data: FacebookPageLookupData;
     result: RunResult<FacebookPageLookupData>;
+  };
+  "facebook.page_reviews": {
+    input: FacebookPageReviewsInput;
+    data: FacebookPageReviewsData;
+    result: RunResult<FacebookPageReviewsData>;
   };
   "facebook.photos": {
     input: FacebookPhotosInput;
@@ -3494,6 +3503,11 @@ export interface SkuMap {
     input: SnapchatProfileInput;
     data: SnapchatProfileData;
     result: RunResult<SnapchatProfileData>;
+  };
+  "snapchat.spotlight": {
+    input: SnapchatSpotlightInput;
+    data: SnapchatSpotlightData;
+    result: RunResult<SnapchatSpotlightData>;
   };
   "social.finder": {
     input: SocialFinderInput;
