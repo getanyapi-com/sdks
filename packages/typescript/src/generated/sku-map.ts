@@ -72,6 +72,7 @@ import type {
   AsosSearchData,
   AsosSearchInput,
 } from "./platforms/asos.js";
+import type { BaiduSearchData, BaiduSearchInput } from "./platforms/baidu.js";
 import type {
   BestbuyProductData,
   BestbuyProductInput,
@@ -440,6 +441,8 @@ import type {
   GoogleAiOverviewPreviewInput,
   GoogleAutocompleteData,
   GoogleAutocompleteInput,
+  GoogleEventsData,
+  GoogleEventsInput,
   GoogleImagesData,
   GoogleImagesInput,
   GoogleJobData,
@@ -702,6 +705,8 @@ import type {
 import type {
   MapsContactsData,
   MapsContactsInput,
+  MapsDirectionsData,
+  MapsDirectionsInput,
   MapsPlaceData,
   MapsPlaceInput,
   MapsPostsData,
@@ -730,6 +735,10 @@ import type {
 import type {
   NaverBlogSearchData,
   NaverBlogSearchInput,
+  NaverNewsData,
+  NaverNewsInput,
+  NaverSearchData,
+  NaverSearchInput,
 } from "./platforms/naver.js";
 import type {
   NextdoorBusinessData,
@@ -1333,6 +1342,10 @@ import type {
   YahooFinanceQuoteInput,
 } from "./platforms/yahoo_finance.js";
 import type {
+  YandexReverseImageData,
+  YandexReverseImageInput,
+} from "./platforms/yandex.js";
+import type {
   YelpBusinessData,
   YelpBusinessInput,
   YelpReviewsData,
@@ -1554,6 +1567,11 @@ export interface SkuMap {
     input: AsosSearchInput;
     data: AsosSearchData;
     result: RunResult<AsosSearchData>;
+  };
+  "baidu.search": {
+    input: BaiduSearchInput;
+    data: BaiduSearchData;
+    result: RunResult<BaiduSearchData>;
   };
   "bestbuy.product": {
     input: BestbuyProductInput;
@@ -2340,6 +2358,11 @@ export interface SkuMap {
     data: GoogleAutocompleteData;
     result: RunResult<GoogleAutocompleteData>;
   };
+  "google.events": {
+    input: GoogleEventsInput;
+    data: GoogleEventsData;
+    result: RunResult<GoogleEventsData>;
+  };
   "google.images": {
     input: GoogleImagesInput;
     data: GoogleImagesData;
@@ -2940,6 +2963,11 @@ export interface SkuMap {
     data: MapsContactsData;
     result: RunResult<MapsContactsData>;
   };
+  "maps.directions": {
+    input: MapsDirectionsInput;
+    data: MapsDirectionsData;
+    result: RunResult<MapsDirectionsData>;
+  };
   "maps.place": {
     input: MapsPlaceInput;
     data: MapsPlaceData;
@@ -2994,6 +3022,16 @@ export interface SkuMap {
     input: NaverBlogSearchInput;
     data: NaverBlogSearchData;
     result: RunResult<NaverBlogSearchData>;
+  };
+  "naver.news": {
+    input: NaverNewsInput;
+    data: NaverNewsData;
+    result: RunResult<NaverNewsData>;
+  };
+  "naver.search": {
+    input: NaverSearchInput;
+    data: NaverSearchData;
+    result: RunResult<NaverSearchData>;
   };
   "nextdoor.business": {
     input: NextdoorBusinessInput;
@@ -4289,6 +4327,11 @@ export interface SkuMap {
     input: YahooFinanceQuoteInput;
     data: YahooFinanceQuoteData;
     result: RunResult<YahooFinanceQuoteData>;
+  };
+  "yandex.reverse_image": {
+    input: YandexReverseImageInput;
+    data: YandexReverseImageData;
+    result: RunResult<YandexReverseImageData>;
   };
   "yelp.business": {
     input: YelpBusinessInput;

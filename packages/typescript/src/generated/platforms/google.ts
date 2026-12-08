@@ -271,6 +271,119 @@ export interface GoogleAutocompleteData {
 }
 
 /**
+ * Input for Google Events (google.events).
+ */
+export interface GoogleEventsInput {
+  /**
+   * Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.
+   * Default: true.
+   */
+  allowFallbacks?: boolean;
+  /**
+   * Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.
+   */
+  ignoreSources?: string[];
+  /**
+   * City, region or country to search around when the query names no place, e.g. Austin, Texas. Add the region or country after a comma to pick one of several places with the same name.
+   */
+  location?: string;
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
+   * Range: minimum 1.
+   */
+  preferLatencyUnderMs?: number;
+  /**
+   * What to look for, e.g. concerts in austin or tech conferences in san francisco. A place written into the query localizes the search, and then location has no effect.
+   */
+  query: string;
+  /**
+   * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
+   */
+  source?: string[];
+}
+
+/**
+ * One Google Events listing.
+ */
+export interface GoogleEventsItem {
+  /**
+   * Where the event is, usually the city and region, e.g. Austin, TX.
+   */
+  address?: string | null;
+  /**
+   * Kind of event Google gives, e.g. Rock concert.
+   */
+  category?: string | null;
+  /**
+   * Day of the event as Google displays it, e.g. Fri, Dec 11, Today or Tomorrow.
+   */
+  dateText?: string | null;
+  /**
+   * Google Knowledge Graph id of the event, e.g. /g/11zfk2kv87.
+   */
+  entityId?: string | null;
+  /**
+   * Event thumbnail image URL.
+   */
+  image?: string | null;
+  /**
+   * True when Google marks the event free. Null when Google says nothing about it.
+   */
+  isFree?: boolean | null;
+  /**
+   * Event or ticket page on the site that lists it, exactly as Google links it. Null when Google links none.
+   */
+  link?: string | null;
+  /**
+   * 1-based rank of the event in Google's list.
+   */
+  position?: number | null;
+  /**
+   * Numeric price in the currency of priceText, e.g. 28. Null when Google shows no numeric price.
+   */
+  price?: number | null;
+  /**
+   * Price as Google displays it, with its currency, e.g. $28 or Free. Null when Google shows no price.
+   */
+  priceText?: string | null;
+  /**
+   * Domain of the site that link points to, e.g. ticketmaster.com.
+   */
+  seller?: string | null;
+  /**
+   * Start date and time as Google displays it, in the venue's local time and without a year, e.g. Dec 11, 9:00 PM. Only the date when Google shows no time.
+   */
+  startText?: string | null;
+  /**
+   * Event name. Populated whenever the provider has data for the entity.
+   */
+  title: string;
+  /**
+   * Name of the venue.
+   */
+  venue?: string | null;
+  /**
+   * Google Knowledge Graph id of the venue, e.g. /m/05yxfd8.
+   */
+  venueEntityId?: string | null;
+  /**
+   * Google Maps link to the venue.
+   */
+  venueMapUrl?: string | null;
+  [extra: string]: unknown;
+}
+
+/**
+ * The `data` payload of Google Events (google.events).
+ */
+export interface GoogleEventsData {
+  /**
+   * Every event Google shows for the query, in Google's order. Google returns them all on one page.
+   */
+  items: GoogleEventsItem[];
+}
+
+/**
  * Input for Google Images (google.images).
  */
 export interface GoogleImagesInput {
@@ -1679,6 +1792,21 @@ export class GoogleNamespace {
     options?: RequestOptions,
   ): Promise<RunResult<GoogleAutocompleteData>> {
     return this._core.run("google.autocomplete", input, options);
+  }
+
+  /**
+   * Google Events
+   *
+   * Search Google Events, the concerts, festivals, conferences, meetups and shows Google gathers from Ticketmaster, Eventbrite, Bandsintown, Songkick, venue sites and other listings, and get every event Google shows for the query in one call, usually 20 to 30: title, date and start time, venue with its Google Maps link, address, the event or ticket page and the site it is on, image, price or free when Google shows it, and category. Write the place into the query ("concerts in austin") or send location.
+   *
+   * @example
+   * const res = await client.google.events({ query: "concerts in austin" });
+   */
+  events(
+    input: GoogleEventsInput,
+    options?: RequestOptions,
+  ): Promise<RunResult<GoogleEventsData>> {
+    return this._core.run("google.events", input, options);
   }
 
   /**

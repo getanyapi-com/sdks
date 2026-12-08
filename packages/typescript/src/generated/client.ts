@@ -14,6 +14,7 @@ import { AliexpressNamespace } from "./platforms/aliexpress.js";
 import { AmazonNamespace } from "./platforms/amazon.js";
 import { AppstoreNamespace } from "./platforms/appstore.js";
 import { AsosNamespace } from "./platforms/asos.js";
+import { BaiduNamespace } from "./platforms/baidu.js";
 import { BestbuyNamespace } from "./platforms/bestbuy.js";
 import { BilibiliNamespace } from "./platforms/bilibili.js";
 import { BingNamespace } from "./platforms/bing.js";
@@ -106,6 +107,7 @@ import { WechatNamespace } from "./platforms/wechat.js";
 import { WeiboNamespace } from "./platforms/weibo.js";
 import { WorkdayNamespace } from "./platforms/workday.js";
 import { YahooFinanceNamespace } from "./platforms/yahoo_finance.js";
+import { YandexNamespace } from "./platforms/yandex.js";
 import { YelpNamespace } from "./platforms/yelp.js";
 import { YoutubeNamespace } from "./platforms/youtube.js";
 import { ZhihuNamespace } from "./platforms/zhihu.js";
@@ -212,6 +214,15 @@ export class AnyAPI extends AnyAPIBase {
     return (this._namespaces["asos"] ??= new AsosNamespace(
       this._core,
     )) as AsosNamespace;
+  }
+
+  /**
+   * Typed methods for the baidu platform.
+   */
+  get baidu(): BaiduNamespace {
+    return (this._namespaces["baidu"] ??= new BaiduNamespace(
+      this._core,
+    )) as BaiduNamespace;
   }
 
   /**
@@ -1034,6 +1045,15 @@ export class AnyAPI extends AnyAPIBase {
     return (this._namespaces["yahooFinance"] ??= new YahooFinanceNamespace(
       this._core,
     )) as YahooFinanceNamespace;
+  }
+
+  /**
+   * Typed methods for the yandex platform.
+   */
+  get yandex(): YandexNamespace {
+    return (this._namespaces["yandex"] ??= new YandexNamespace(
+      this._core,
+    )) as YandexNamespace;
   }
 
   /**

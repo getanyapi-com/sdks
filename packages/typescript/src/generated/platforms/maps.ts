@@ -217,6 +217,224 @@ export interface MapsContactsData {
 }
 
 /**
+ * Input for Google Maps Directions (maps.directions).
+ */
+export interface MapsDirectionsInput {
+  /**
+   * Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.
+   * Default: true.
+   */
+  allowFallbacks?: boolean;
+  /**
+   * End point: an address, a place name, or lat,lng coordinates, e.g. JFK Airport, New York, NY.
+   */
+  destination: string;
+  /**
+   * Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.
+   */
+  ignoreSources?: string[];
+  /**
+   * Start point: an address, a place name, or lat,lng coordinates. Add the city and country for the best match, e.g. Times Square, New York, NY.
+   */
+  origin: string;
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
+   * Range: minimum 1.
+   */
+  preferLatencyUnderMs?: number;
+  /**
+   * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
+   */
+  source?: string[];
+  /**
+   * How to travel: driving (the default, with live traffic), transit (public transport, with fares and transfers), walking, or cycling.
+   * One of: driving, transit, walking, cycling.
+   * Default: driving.
+   */
+  travelMode?: "driving" | "transit" | "walking" | "cycling";
+}
+
+export interface MapsDirectionsRoute {
+  /**
+   * Transit only: arrival time. UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.
+   */
+  arrivalUtc?: number | null;
+  /**
+   * Transit only: departure time. UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.
+   */
+  departureUtc?: number | null;
+  /**
+   * Total route length in meters.
+   */
+  distanceMeters: number;
+  /**
+   * Total length as Google Maps shows it, e.g. 382 miles.
+   */
+  distanceText?: string | null;
+  /**
+   * Driving only: travel time in seconds with current traffic, null for other modes.
+   */
+  durationInTrafficSeconds?: number | null;
+  /**
+   * Driving only: travel time with current traffic as Google Maps shows it.
+   */
+  durationInTrafficText?: string | null;
+  /**
+   * Travel time for the route in seconds, as Google Maps shows it for the route.
+   */
+  durationSeconds: number;
+  /**
+   * Travel time as Google Maps shows it, e.g. 5 hr 59 min.
+   */
+  durationText?: string | null;
+  /**
+   * Transit only: total fare, null when Google shows none.
+   */
+  fareAmount?: number | null;
+  /**
+   * Transit only: ISO 4217 currency of the fare, e.g. USD.
+   */
+  fareCurrency?: string | null;
+  /**
+   * Transit only: fare as Google Maps shows it, e.g. $11.75.
+   */
+  fareText?: string | null;
+  /**
+   * Driving only: whether the route uses toll roads, null when Google does not say.
+   */
+  hasTolls?: boolean | null;
+  /**
+   * Transit only: number of changes between vehicles.
+   */
+  numTransfers?: number | null;
+  /**
+   * 1-based rank of the route among the alternatives; 1 is the route Google Maps recommends.
+   */
+  rank: number;
+  /**
+   * Turn-by-turn steps of the route in order.
+   */
+  steps?: MapsDirectionsStep[];
+  /**
+   * Main roads or lines the route takes, e.g. I-5 S.
+   */
+  summary?: string | null;
+  /**
+   * Driving only: current traffic on the route, e.g. light, moderate, heavy.
+   */
+  trafficLevel?: string | null;
+  [extra: string]: unknown;
+}
+
+export interface MapsDirectionsStep {
+  /**
+   * Length of the step in meters.
+   */
+  distanceMeters?: number | null;
+  /**
+   * Length of the step as Google Maps shows it, e.g. 0.2 mi.
+   */
+  distanceText?: string | null;
+  /**
+   * Time for the step in seconds.
+   */
+  durationSeconds?: number | null;
+  /**
+   * Time for the step as Google Maps shows it, e.g. 3 min.
+   */
+  durationText?: string | null;
+  /**
+   * Latitude where the step ends.
+   */
+  endLat?: number | null;
+  /**
+   * Longitude where the step ends.
+   */
+  endLng?: number | null;
+  /**
+   * Turn-by-turn instruction, e.g. Head toward 8th Ave.
+   */
+  instruction?: string | null;
+  /**
+   * Maneuver code, e.g. straight, turn-left, ramp-right.
+   */
+  maneuver?: string | null;
+  /**
+   * Latitude where the step starts.
+   */
+  startLat?: number | null;
+  /**
+   * Longitude where the step starts.
+   */
+  startLng?: number | null;
+  /**
+   * Mode of this step: driving, walking, cycling, or a transit vehicle leg.
+   */
+  travelMode?: string | null;
+  [extra: string]: unknown;
+}
+
+/**
+ * The `data` payload of Google Maps Directions (maps.directions).
+ */
+export interface MapsDirectionsData {
+  /**
+   * The end point as Google Maps resolved it.
+   */
+  destination: {
+    /**
+     * Latitude in decimal degrees, null when Google matched no place.
+     */
+    lat?: number | null;
+    /**
+     * Longitude in decimal degrees, null when Google matched no place.
+     */
+    lng?: number | null;
+    /**
+     * Full name or address Google Maps resolved the end point to.
+     */
+    name: string;
+    /**
+     * Google place id of the resolved point, null when Google matched no place.
+     */
+    placeId?: string | null;
+  };
+  /**
+   * Google Maps link that opens these directions.
+   */
+  googleMapsUrl: string | null;
+  /**
+   * The start point as Google Maps resolved it.
+   */
+  origin: {
+    /**
+     * Latitude in decimal degrees, null when Google matched no place.
+     */
+    lat?: number | null;
+    /**
+     * Longitude in decimal degrees, null when Google matched no place.
+     */
+    lng?: number | null;
+    /**
+     * Full name or address Google Maps resolved the start point to.
+     */
+    name: string;
+    /**
+     * Google place id of the resolved point, null when Google matched no place.
+     */
+    placeId?: string | null;
+  };
+  /**
+   * Up to three route alternatives, best first. Populated whenever the provider has data for the entity.
+   */
+  routes: MapsDirectionsRoute[];
+  /**
+   * Travel mode the routes are for: driving, transit, walking, or cycling.
+   */
+  travelMode: string;
+}
+
+/**
  * Input for Google Maps Place Lookup (maps.place).
  */
 export interface MapsPlaceInput {
@@ -1015,6 +1233,21 @@ export class MapsNamespace {
     options?: RequestOptions,
   ): Promise<RunResult<MapsContactsData>> {
     return this._core.run("maps.contacts", input, options);
+  }
+
+  /**
+   * Google Maps Directions
+   *
+   * Get Google Maps directions between two places by car, transit, walking or bicycle: the resolved start and end points, and up to three route alternatives with distance, duration, live traffic time, tolls, transit fare and transfers, and turn-by-turn steps.
+   *
+   * @example
+   * const res = await client.maps.directions({ destination: "Los Angeles, CA", origin: "San Francisco, CA", travelMode: "driving" });
+   */
+  directions(
+    input: MapsDirectionsInput,
+    options?: RequestOptions,
+  ): Promise<RunResult<MapsDirectionsData>> {
+    return this._core.run("maps.directions", input, options);
   }
 
   /**

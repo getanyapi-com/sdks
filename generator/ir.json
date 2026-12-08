@@ -7905,6 +7905,180 @@
       }
     },
     {
+      "slug": "baidu.search",
+      "platform": "baidu",
+      "action": "search",
+      "operationId": "baidu_search",
+      "name": "Baidu Search",
+      "category": "search",
+      "description": "Run a Baidu web search and get the ranked organic results (position, title, destination URL, snippet, domain, publish date) as clean JSON, about 10 per page. Page through deeper results with page.",
+      "tsNamespace": "baidu",
+      "tsMethod": "search",
+      "tsIterMethod": null,
+      "pyNamespace": "baidu",
+      "pyMethod": "search",
+      "pyIterMethod": null,
+      "inputTypeName": "BaiduSearchInput",
+      "outputTypeName": "BaiduSearchData",
+      "example": {
+        "page": 1,
+        "query": "人工智能"
+      },
+      "input": {
+        "kind": "object",
+        "properties": {
+          "allowFallbacks": {
+            "kind": "boolean",
+            "description": "Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
+            "default": true
+          },
+          "ignoreSources": {
+            "kind": "array",
+            "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
+          "page": {
+            "kind": "integer",
+            "description": "Which page of about 10 organic results to return, starting at 1. Send page 2, 3, ... to walk deeper; each page is billed as one request.",
+            "minimum": 1,
+            "maximum": null,
+            "default": 1
+          },
+          "preferLatencyUnderMs": {
+            "kind": "integer",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+            "minimum": 1,
+            "maximum": null,
+            "default": null
+          },
+          "query": {
+            "kind": "string",
+            "description": "The Baidu search query, in Chinese or any language, e.g. 人工智能.",
+            "enum": null,
+            "default": null,
+            "format": null
+          },
+          "source": {
+            "kind": "array",
+            "description": "Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "open": false
+      },
+      "output": {
+        "envelope": "found-data",
+        "data": {
+          "kind": "object",
+          "properties": {
+            "items": {
+              "kind": "array",
+              "description": "Organic results in Baidu's ranked order. Ads are not included, nor Baidu's own result blocks that link to no single page. Populated whenever the provider has data for the entity.",
+              "items": {
+                "kind": "object",
+                "properties": {
+                  "domain": {
+                    "kind": "string",
+                    "description": "Host of the result URL without a leading www., e.g. baike.baidu.com.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "position": {
+                    "kind": "integer",
+                    "description": "1-based rank of the result across pages, so page 2 starts at 11. Positions of dropped Baidu blocks are skipped, so the sequence can have gaps. Populated whenever the provider has data for the entity.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "publishedUtc": {
+                    "kind": "integer",
+                    "description": "Page date Baidu shows for the result, at day precision; Baidu often shows a relative age such as 4天前, so the date can be off by a day. UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. null when Baidu shows no date.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "snippet": {
+                    "kind": "string",
+                    "description": "Text excerpt Baidu shows under the result, null when it shows none. Populated whenever the provider has data for the entity.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "title": {
+                    "kind": "string",
+                    "description": "Result title as Baidu shows it. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "url": {
+                    "kind": "string",
+                    "description": "Destination URL of the result, resolved from Baidu's redirect link. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": "uri"
+                  }
+                },
+                "required": [
+                  "position",
+                  "title",
+                  "url"
+                ],
+                "open": true,
+                "mustPopulate": [
+                  "position",
+                  "snippet",
+                  "title",
+                  "url"
+                ]
+              },
+              "mustPopulate": true
+            },
+            "query": {
+              "kind": "string",
+              "description": "The query Baidu searched.",
+              "enum": null,
+              "default": null,
+              "format": null
+            }
+          },
+          "required": [
+            "query",
+            "items"
+          ],
+          "open": false,
+          "mustPopulate": [
+            "items"
+          ]
+        }
+      },
+      "pagination": {
+        "paginated": false,
+        "itemsField": null,
+        "cursorInputField": null,
+        "nextCursorField": null
+      }
+    },
+    {
       "slug": "bestbuy.product",
       "platform": "bestbuy",
       "action": "product",
@@ -54744,6 +54918,244 @@
       }
     },
     {
+      "slug": "google.events",
+      "platform": "google",
+      "action": "events",
+      "operationId": "google_events",
+      "name": "Google Events",
+      "category": "search",
+      "description": "Search Google Events, the concerts, festivals, conferences, meetups and shows Google gathers from Ticketmaster, Eventbrite, Bandsintown, Songkick, venue sites and other listings, and get every event Google shows for the query in one call, usually 20 to 30: title, date and start time, venue with its Google Maps link, address, the event or ticket page and the site it is on, image, price or free when Google shows it, and category. Write the place into the query (\"concerts in austin\") or send location.",
+      "tsNamespace": "google",
+      "tsMethod": "events",
+      "tsIterMethod": null,
+      "pyNamespace": "google",
+      "pyMethod": "events",
+      "pyIterMethod": null,
+      "inputTypeName": "GoogleEventsInput",
+      "outputTypeName": "GoogleEventsData",
+      "example": {
+        "query": "concerts in austin"
+      },
+      "input": {
+        "kind": "object",
+        "properties": {
+          "allowFallbacks": {
+            "kind": "boolean",
+            "description": "Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
+            "default": true
+          },
+          "ignoreSources": {
+            "kind": "array",
+            "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
+          "location": {
+            "kind": "string",
+            "description": "City, region or country to search around when the query names no place, e.g. Austin, Texas. Add the region or country after a comma to pick one of several places with the same name.",
+            "enum": null,
+            "default": null,
+            "format": null
+          },
+          "preferLatencyUnderMs": {
+            "kind": "integer",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+            "minimum": 1,
+            "maximum": null,
+            "default": null
+          },
+          "query": {
+            "kind": "string",
+            "description": "What to look for, e.g. concerts in austin or tech conferences in san francisco. A place written into the query localizes the search, and then location has no effect.",
+            "enum": null,
+            "default": null,
+            "format": null
+          },
+          "source": {
+            "kind": "array",
+            "description": "Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "open": false
+      },
+      "output": {
+        "envelope": "found-data",
+        "data": {
+          "kind": "object",
+          "properties": {
+            "items": {
+              "kind": "array",
+              "description": "Every event Google shows for the query, in Google's order. Google returns them all on one page.",
+              "items": {
+                "kind": "object",
+                "description": "One Google Events listing.",
+                "properties": {
+                  "address": {
+                    "kind": "string",
+                    "description": "Where the event is, usually the city and region, e.g. Austin, TX.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "category": {
+                    "kind": "string",
+                    "description": "Kind of event Google gives, e.g. Rock concert.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "dateText": {
+                    "kind": "string",
+                    "description": "Day of the event as Google displays it, e.g. Fri, Dec 11, Today or Tomorrow.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "entityId": {
+                    "kind": "string",
+                    "description": "Google Knowledge Graph id of the event, e.g. /g/11zfk2kv87.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "image": {
+                    "kind": "string",
+                    "description": "Event thumbnail image URL.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "isFree": {
+                    "kind": "boolean",
+                    "description": "True when Google marks the event free. Null when Google says nothing about it.",
+                    "nullable": true,
+                    "default": null
+                  },
+                  "link": {
+                    "kind": "string",
+                    "description": "Event or ticket page on the site that lists it, exactly as Google links it. Null when Google links none.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "position": {
+                    "kind": "integer",
+                    "description": "1-based rank of the event in Google's list.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "price": {
+                    "kind": "number",
+                    "description": "Numeric price in the currency of priceText, e.g. 28. Null when Google shows no numeric price.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "priceText": {
+                    "kind": "string",
+                    "description": "Price as Google displays it, with its currency, e.g. $28 or Free. Null when Google shows no price.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "seller": {
+                    "kind": "string",
+                    "description": "Domain of the site that link points to, e.g. ticketmaster.com.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "startText": {
+                    "kind": "string",
+                    "description": "Start date and time as Google displays it, in the venue's local time and without a year, e.g. Dec 11, 9:00 PM. Only the date when Google shows no time.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "title": {
+                    "kind": "string",
+                    "description": "Event name. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "venue": {
+                    "kind": "string",
+                    "description": "Name of the venue.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "venueEntityId": {
+                    "kind": "string",
+                    "description": "Google Knowledge Graph id of the venue, e.g. /m/05yxfd8.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "venueMapUrl": {
+                    "kind": "string",
+                    "description": "Google Maps link to the venue.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  }
+                },
+                "required": [
+                  "title"
+                ],
+                "open": true,
+                "mustPopulate": [
+                  "title"
+                ]
+              },
+              "mustPopulate": false
+            }
+          },
+          "required": [
+            "items"
+          ],
+          "open": false
+        }
+      },
+      "pagination": {
+        "paginated": false,
+        "itemsField": null,
+        "cursorInputField": null,
+        "nextCursorField": null
+      }
+    },
+    {
       "slug": "google.images",
       "platform": "google",
       "action": "images",
@@ -91623,6 +92035,459 @@
       }
     },
     {
+      "slug": "maps.directions",
+      "platform": "maps",
+      "action": "directions",
+      "operationId": "maps_directions",
+      "name": "Google Maps Directions",
+      "category": "data",
+      "description": "Get Google Maps directions between two places by car, transit, walking or bicycle: the resolved start and end points, and up to three route alternatives with distance, duration, live traffic time, tolls, transit fare and transfers, and turn-by-turn steps.",
+      "tsNamespace": "maps",
+      "tsMethod": "directions",
+      "tsIterMethod": null,
+      "pyNamespace": "maps",
+      "pyMethod": "directions",
+      "pyIterMethod": null,
+      "inputTypeName": "MapsDirectionsInput",
+      "outputTypeName": "MapsDirectionsData",
+      "example": {
+        "destination": "Los Angeles, CA",
+        "origin": "San Francisco, CA",
+        "travelMode": "driving"
+      },
+      "input": {
+        "kind": "object",
+        "properties": {
+          "allowFallbacks": {
+            "kind": "boolean",
+            "description": "Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
+            "default": true
+          },
+          "destination": {
+            "kind": "string",
+            "description": "End point: an address, a place name, or lat,lng coordinates, e.g. JFK Airport, New York, NY.",
+            "enum": null,
+            "default": null,
+            "format": null
+          },
+          "ignoreSources": {
+            "kind": "array",
+            "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
+          "origin": {
+            "kind": "string",
+            "description": "Start point: an address, a place name, or lat,lng coordinates. Add the city and country for the best match, e.g. Times Square, New York, NY.",
+            "enum": null,
+            "default": null,
+            "format": null
+          },
+          "preferLatencyUnderMs": {
+            "kind": "integer",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+            "minimum": 1,
+            "maximum": null,
+            "default": null
+          },
+          "source": {
+            "kind": "array",
+            "description": "Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
+          "travelMode": {
+            "kind": "string",
+            "description": "How to travel: driving (the default, with live traffic), transit (public transport, with fares and transfers), walking, or cycling.",
+            "enum": [
+              "driving",
+              "transit",
+              "walking",
+              "cycling"
+            ],
+            "default": "driving",
+            "format": null
+          }
+        },
+        "required": [
+          "origin",
+          "destination"
+        ],
+        "open": false
+      },
+      "output": {
+        "envelope": "found-data",
+        "data": {
+          "kind": "object",
+          "properties": {
+            "destination": {
+              "kind": "object",
+              "description": "The end point as Google Maps resolved it.",
+              "properties": {
+                "lat": {
+                  "kind": "number",
+                  "description": "Latitude in decimal degrees, null when Google matched no place.",
+                  "nullable": true,
+                  "minimum": null,
+                  "maximum": null,
+                  "default": null
+                },
+                "lng": {
+                  "kind": "number",
+                  "description": "Longitude in decimal degrees, null when Google matched no place.",
+                  "nullable": true,
+                  "minimum": null,
+                  "maximum": null,
+                  "default": null
+                },
+                "name": {
+                  "kind": "string",
+                  "description": "Full name or address Google Maps resolved the end point to.",
+                  "enum": null,
+                  "default": null,
+                  "format": null
+                },
+                "placeId": {
+                  "kind": "string",
+                  "description": "Google place id of the resolved point, null when Google matched no place.",
+                  "nullable": true,
+                  "enum": null,
+                  "default": null,
+                  "format": null
+                }
+              },
+              "required": [
+                "name"
+              ],
+              "open": true
+            },
+            "googleMapsUrl": {
+              "kind": "string",
+              "description": "Google Maps link that opens these directions.",
+              "nullable": true,
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "origin": {
+              "kind": "object",
+              "description": "The start point as Google Maps resolved it.",
+              "properties": {
+                "lat": {
+                  "kind": "number",
+                  "description": "Latitude in decimal degrees, null when Google matched no place.",
+                  "nullable": true,
+                  "minimum": null,
+                  "maximum": null,
+                  "default": null
+                },
+                "lng": {
+                  "kind": "number",
+                  "description": "Longitude in decimal degrees, null when Google matched no place.",
+                  "nullable": true,
+                  "minimum": null,
+                  "maximum": null,
+                  "default": null
+                },
+                "name": {
+                  "kind": "string",
+                  "description": "Full name or address Google Maps resolved the start point to.",
+                  "enum": null,
+                  "default": null,
+                  "format": null
+                },
+                "placeId": {
+                  "kind": "string",
+                  "description": "Google place id of the resolved point, null when Google matched no place.",
+                  "nullable": true,
+                  "enum": null,
+                  "default": null,
+                  "format": null
+                }
+              },
+              "required": [
+                "name"
+              ],
+              "open": true
+            },
+            "routes": {
+              "kind": "array",
+              "description": "Up to three route alternatives, best first. Populated whenever the provider has data for the entity.",
+              "items": {
+                "kind": "object",
+                "properties": {
+                  "arrivalUtc": {
+                    "kind": "integer",
+                    "description": "Transit only: arrival time. UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "departureUtc": {
+                    "kind": "integer",
+                    "description": "Transit only: departure time. UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "distanceMeters": {
+                    "kind": "integer",
+                    "description": "Total route length in meters.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "distanceText": {
+                    "kind": "string",
+                    "description": "Total length as Google Maps shows it, e.g. 382 miles.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "durationInTrafficSeconds": {
+                    "kind": "integer",
+                    "description": "Driving only: travel time in seconds with current traffic, null for other modes.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "durationInTrafficText": {
+                    "kind": "string",
+                    "description": "Driving only: travel time with current traffic as Google Maps shows it.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "durationSeconds": {
+                    "kind": "integer",
+                    "description": "Travel time for the route in seconds, as Google Maps shows it for the route.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "durationText": {
+                    "kind": "string",
+                    "description": "Travel time as Google Maps shows it, e.g. 5 hr 59 min.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "fareAmount": {
+                    "kind": "number",
+                    "description": "Transit only: total fare, null when Google shows none.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "fareCurrency": {
+                    "kind": "string",
+                    "description": "Transit only: ISO 4217 currency of the fare, e.g. USD.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "fareText": {
+                    "kind": "string",
+                    "description": "Transit only: fare as Google Maps shows it, e.g. $11.75.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "hasTolls": {
+                    "kind": "boolean",
+                    "description": "Driving only: whether the route uses toll roads, null when Google does not say.",
+                    "nullable": true,
+                    "default": null
+                  },
+                  "numTransfers": {
+                    "kind": "integer",
+                    "description": "Transit only: number of changes between vehicles.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "rank": {
+                    "kind": "integer",
+                    "description": "1-based rank of the route among the alternatives; 1 is the route Google Maps recommends.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "steps": {
+                    "kind": "array",
+                    "description": "Turn-by-turn steps of the route in order.",
+                    "items": {
+                      "kind": "object",
+                      "properties": {
+                        "distanceMeters": {
+                          "kind": "integer",
+                          "description": "Length of the step in meters.",
+                          "nullable": true,
+                          "minimum": null,
+                          "maximum": null,
+                          "default": null
+                        },
+                        "distanceText": {
+                          "kind": "string",
+                          "description": "Length of the step as Google Maps shows it, e.g. 0.2 mi.",
+                          "nullable": true,
+                          "enum": null,
+                          "default": null,
+                          "format": null
+                        },
+                        "durationSeconds": {
+                          "kind": "integer",
+                          "description": "Time for the step in seconds.",
+                          "nullable": true,
+                          "minimum": null,
+                          "maximum": null,
+                          "default": null
+                        },
+                        "durationText": {
+                          "kind": "string",
+                          "description": "Time for the step as Google Maps shows it, e.g. 3 min.",
+                          "nullable": true,
+                          "enum": null,
+                          "default": null,
+                          "format": null
+                        },
+                        "endLat": {
+                          "kind": "number",
+                          "description": "Latitude where the step ends.",
+                          "nullable": true,
+                          "minimum": null,
+                          "maximum": null,
+                          "default": null
+                        },
+                        "endLng": {
+                          "kind": "number",
+                          "description": "Longitude where the step ends.",
+                          "nullable": true,
+                          "minimum": null,
+                          "maximum": null,
+                          "default": null
+                        },
+                        "instruction": {
+                          "kind": "string",
+                          "description": "Turn-by-turn instruction, e.g. Head toward 8th Ave.",
+                          "nullable": true,
+                          "enum": null,
+                          "default": null,
+                          "format": null
+                        },
+                        "maneuver": {
+                          "kind": "string",
+                          "description": "Maneuver code, e.g. straight, turn-left, ramp-right.",
+                          "nullable": true,
+                          "enum": null,
+                          "default": null,
+                          "format": null
+                        },
+                        "startLat": {
+                          "kind": "number",
+                          "description": "Latitude where the step starts.",
+                          "nullable": true,
+                          "minimum": null,
+                          "maximum": null,
+                          "default": null
+                        },
+                        "startLng": {
+                          "kind": "number",
+                          "description": "Longitude where the step starts.",
+                          "nullable": true,
+                          "minimum": null,
+                          "maximum": null,
+                          "default": null
+                        },
+                        "travelMode": {
+                          "kind": "string",
+                          "description": "Mode of this step: driving, walking, cycling, or a transit vehicle leg.",
+                          "nullable": true,
+                          "enum": null,
+                          "default": null,
+                          "format": null
+                        }
+                      },
+                      "required": [],
+                      "open": true
+                    },
+                    "mustPopulate": false
+                  },
+                  "summary": {
+                    "kind": "string",
+                    "description": "Main roads or lines the route takes, e.g. I-5 S.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "trafficLevel": {
+                    "kind": "string",
+                    "description": "Driving only: current traffic on the route, e.g. light, moderate, heavy.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  }
+                },
+                "required": [
+                  "rank",
+                  "distanceMeters",
+                  "durationSeconds"
+                ],
+                "open": true
+              },
+              "mustPopulate": true
+            },
+            "travelMode": {
+              "kind": "string",
+              "description": "Travel mode the routes are for: driving, transit, walking, or cycling.",
+              "enum": null,
+              "default": null,
+              "format": null
+            }
+          },
+          "required": [
+            "travelMode",
+            "origin",
+            "destination",
+            "googleMapsUrl",
+            "routes"
+          ],
+          "open": false,
+          "mustPopulate": [
+            "routes"
+          ]
+        }
+      },
+      "pagination": {
+        "paginated": false,
+        "itemsField": null,
+        "cursorInputField": null,
+        "nextCursorField": null
+      }
+    },
+    {
       "slug": "maps.place",
       "platform": "maps",
       "action": "place",
@@ -94944,6 +95809,391 @@
         "itemsField": "items",
         "cursorInputField": "cursor",
         "nextCursorField": "nextCursor"
+      }
+    },
+    {
+      "slug": "naver.news",
+      "platform": "naver",
+      "action": "news",
+      "operationId": "naver_news",
+      "name": "Naver News",
+      "category": "search",
+      "description": "Search Naver News, Korea's leading news search, and get the matching articles (headline, article URL, snippet, publisher, publish date, thumbnail) as clean JSON, 10 per page, by relevance or newest first. Page through deeper results with page.",
+      "tsNamespace": "naver",
+      "tsMethod": "news",
+      "tsIterMethod": null,
+      "pyNamespace": "naver",
+      "pyMethod": "news",
+      "pyIterMethod": null,
+      "inputTypeName": "NaverNewsInput",
+      "outputTypeName": "NaverNewsData",
+      "example": {
+        "page": 1,
+        "query": "삼성전자",
+        "sort": "recent"
+      },
+      "input": {
+        "kind": "object",
+        "properties": {
+          "allowFallbacks": {
+            "kind": "boolean",
+            "description": "Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
+            "default": true
+          },
+          "ignoreSources": {
+            "kind": "array",
+            "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
+          "page": {
+            "kind": "integer",
+            "description": "Which page of 10 articles to return, from 1 to 40. Each page is billed as one request.",
+            "minimum": 1,
+            "maximum": 40,
+            "default": 1
+          },
+          "preferLatencyUnderMs": {
+            "kind": "integer",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+            "minimum": 1,
+            "maximum": null,
+            "default": null
+          },
+          "query": {
+            "kind": "string",
+            "description": "The Naver News search query, usually in Korean, e.g. 삼성전자.",
+            "enum": null,
+            "default": null,
+            "format": null
+          },
+          "sort": {
+            "kind": "string",
+            "description": "Order of the articles: relevance (the default, Naver's ranking) or recent (newest first).",
+            "enum": [
+              "relevance",
+              "recent"
+            ],
+            "default": "relevance",
+            "format": null
+          },
+          "source": {
+            "kind": "array",
+            "description": "Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "open": false
+      },
+      "output": {
+        "envelope": "found-data",
+        "data": {
+          "kind": "object",
+          "properties": {
+            "items": {
+              "kind": "array",
+              "description": "Articles in the requested order. Populated whenever the provider has data for the entity.",
+              "items": {
+                "kind": "object",
+                "properties": {
+                  "createdUtc": {
+                    "kind": "integer",
+                    "description": "Publication date at day precision (Naver shows the day, or an age such as 12시간 전), so the time of day is not known. UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Populated whenever the provider has data for the entity.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "image": {
+                    "kind": "string",
+                    "description": "Article thumbnail served from Naver's image proxy. The query string carries the image identity, so it is kept. null when the article has none.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "position": {
+                    "kind": "integer",
+                    "description": "1-based rank of the article on this page. Populated whenever the provider has data for the entity.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "snippet": {
+                    "kind": "string",
+                    "description": "Article excerpt Naver shows, null when it shows none. Populated whenever the provider has data for the entity.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "source": {
+                    "kind": "string",
+                    "description": "Publisher name, e.g. 연합뉴스. Populated whenever the provider has data for the entity.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "title": {
+                    "kind": "string",
+                    "description": "Article headline. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "url": {
+                    "kind": "string",
+                    "description": "Article URL on the publisher's site, with trailing utm_* tracking parameters removed. Query parameters a publisher needs to open the article are kept. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": "uri"
+                  }
+                },
+                "required": [
+                  "position",
+                  "title",
+                  "url"
+                ],
+                "open": true,
+                "mustPopulate": [
+                  "createdUtc",
+                  "position",
+                  "snippet",
+                  "source",
+                  "title",
+                  "url"
+                ]
+              },
+              "mustPopulate": true
+            },
+            "query": {
+              "kind": "string",
+              "description": "The query Naver News searched.",
+              "enum": null,
+              "default": null,
+              "format": null
+            }
+          },
+          "required": [
+            "query",
+            "items"
+          ],
+          "open": false,
+          "mustPopulate": [
+            "items"
+          ]
+        }
+      },
+      "pagination": {
+        "paginated": false,
+        "itemsField": null,
+        "cursorInputField": null,
+        "nextCursorField": null
+      }
+    },
+    {
+      "slug": "naver.search",
+      "platform": "naver",
+      "action": "search",
+      "operationId": "naver_search",
+      "name": "Naver Search",
+      "category": "search",
+      "description": "Run a Naver web search, Korea's leading search engine, and get the ranked web results (position, title, URL, snippet, display URL, domain, site name, site icon) as clean JSON, 15 per page. Page through deeper results with page.",
+      "tsNamespace": "naver",
+      "tsMethod": "search",
+      "tsIterMethod": null,
+      "pyNamespace": "naver",
+      "pyMethod": "search",
+      "pyIterMethod": null,
+      "inputTypeName": "NaverSearchInput",
+      "outputTypeName": "NaverSearchData",
+      "example": {
+        "page": 1,
+        "query": "삼성전자"
+      },
+      "input": {
+        "kind": "object",
+        "properties": {
+          "allowFallbacks": {
+            "kind": "boolean",
+            "description": "Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
+            "default": true
+          },
+          "ignoreSources": {
+            "kind": "array",
+            "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
+          "page": {
+            "kind": "integer",
+            "description": "Which page of 15 web results to return, from 1 to 40. Each page is billed as one request.",
+            "minimum": 1,
+            "maximum": 40,
+            "default": 1
+          },
+          "preferLatencyUnderMs": {
+            "kind": "integer",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+            "minimum": 1,
+            "maximum": null,
+            "default": null
+          },
+          "query": {
+            "kind": "string",
+            "description": "The Naver search query, usually in Korean, e.g. 삼성전자.",
+            "enum": null,
+            "default": null,
+            "format": null
+          },
+          "source": {
+            "kind": "array",
+            "description": "Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "open": false
+      },
+      "output": {
+        "envelope": "found-data",
+        "data": {
+          "kind": "object",
+          "properties": {
+            "items": {
+              "kind": "array",
+              "description": "Web results in Naver's ranked order. Populated whenever the provider has data for the entity.",
+              "items": {
+                "kind": "object",
+                "properties": {
+                  "displayUrl": {
+                    "kind": "string",
+                    "description": "The URL as Naver displays it under the title, e.g. www.samsung.com.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "domain": {
+                    "kind": "string",
+                    "description": "Host of the result URL without a leading www., e.g. samsung.com.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "image": {
+                    "kind": "string",
+                    "description": "Site icon or thumbnail Naver shows beside the result, served from Naver's image proxy. The query string carries the image identity, so it is kept. null when Naver shows none.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "position": {
+                    "kind": "integer",
+                    "description": "1-based rank of the result on this page; every page starts again at 1. Populated whenever the provider has data for the entity.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "siteName": {
+                    "kind": "string",
+                    "description": "Site name Naver shows beside the result, e.g. 나무위키.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "snippet": {
+                    "kind": "string",
+                    "description": "Text excerpt Naver shows under the result, null when it shows none. Populated whenever the provider has data for the entity.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "title": {
+                    "kind": "string",
+                    "description": "Result title as Naver shows it. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "url": {
+                    "kind": "string",
+                    "description": "Destination URL of the result. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": "uri"
+                  }
+                },
+                "required": [
+                  "position",
+                  "title",
+                  "url"
+                ],
+                "open": true,
+                "mustPopulate": [
+                  "position",
+                  "snippet",
+                  "title",
+                  "url"
+                ]
+              },
+              "mustPopulate": true
+            },
+            "query": {
+              "kind": "string",
+              "description": "The query Naver searched.",
+              "enum": null,
+              "default": null,
+              "format": null
+            }
+          },
+          "required": [
+            "query",
+            "items"
+          ],
+          "open": false,
+          "mustPopulate": [
+            "items"
+          ]
+        }
+      },
+      "pagination": {
+        "paginated": false,
+        "itemsField": null,
+        "cursorInputField": null,
+        "nextCursorField": null
       }
     },
     {
@@ -174356,6 +175606,279 @@
           "open": false,
           "mustPopulate": [
             "items"
+          ]
+        }
+      },
+      "pagination": {
+        "paginated": false,
+        "itemsField": null,
+        "cursorInputField": null,
+        "nextCursorField": null
+      }
+    },
+    {
+      "slug": "yandex.reverse_image",
+      "platform": "yandex",
+      "action": "reverse_image",
+      "operationId": "yandex_reverse_image",
+      "name": "Yandex Reverse Image Search",
+      "category": "search",
+      "description": "Reverse image search on Yandex: send an image URL and get the web pages that contain the image (page title, URL, domain, description, full-size image and its size), visually similar images, other sizes of the same image, and the Yandex results page.",
+      "tsNamespace": "yandex",
+      "tsMethod": "reverseImage",
+      "tsIterMethod": null,
+      "pyNamespace": "yandex",
+      "pyMethod": "reverse_image",
+      "pyIterMethod": null,
+      "inputTypeName": "YandexReverseImageInput",
+      "outputTypeName": "YandexReverseImageData",
+      "example": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Example.jpg"
+      },
+      "input": {
+        "kind": "object",
+        "properties": {
+          "allowFallbacks": {
+            "kind": "boolean",
+            "description": "Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
+            "default": true
+          },
+          "ignoreSources": {
+            "kind": "array",
+            "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
+          "preferLatencyUnderMs": {
+            "kind": "integer",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+            "minimum": 1,
+            "maximum": null,
+            "default": null
+          },
+          "source": {
+            "kind": "array",
+            "description": "Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
+          "url": {
+            "kind": "string",
+            "description": "Public direct link to the image file to search with (.jpg, .png, .webp). Some hosts refuse Yandex's image downloader; such an image is refused with no charge.",
+            "enum": null,
+            "default": null,
+            "format": "uri"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "open": false
+      },
+      "output": {
+        "envelope": "found-data",
+        "data": {
+          "kind": "object",
+          "properties": {
+            "imageUrl": {
+              "kind": "string",
+              "description": "The image URL that was searched.",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "otherSizes": {
+              "kind": "array",
+              "description": "Copies of the same image at other sizes found on the web.",
+              "items": {
+                "kind": "object",
+                "properties": {
+                  "height": {
+                    "kind": "integer",
+                    "description": "Height of the copy in pixels.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "image": {
+                    "kind": "string",
+                    "description": "URL of the copy.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "width": {
+                    "kind": "integer",
+                    "description": "Width of the copy in pixels.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  }
+                },
+                "required": [
+                  "image"
+                ],
+                "open": true
+              },
+              "mustPopulate": false
+            },
+            "searchUrl": {
+              "kind": "string",
+              "description": "Link to this search on Yandex Images.",
+              "nullable": true,
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "similarImages": {
+              "kind": "array",
+              "description": "Visually similar images Yandex suggests.",
+              "items": {
+                "kind": "object",
+                "properties": {
+                  "image": {
+                    "kind": "string",
+                    "description": "URL of the similar image file.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "searchUrl": {
+                    "kind": "string",
+                    "description": "Link to Yandex Images results for the similar image.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "thumbnail": {
+                    "kind": "string",
+                    "description": "Small preview hosted by Yandex. The query string carries the image identity, so it is kept.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "title": {
+                    "kind": "string",
+                    "description": "Title of the page the similar image comes from.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  }
+                },
+                "required": [],
+                "open": true
+              },
+              "mustPopulate": false
+            },
+            "sites": {
+              "kind": "array",
+              "description": "Web pages that contain the image, in Yandex's order. Populated whenever the provider has data for the entity.",
+              "items": {
+                "kind": "object",
+                "properties": {
+                  "description": {
+                    "kind": "string",
+                    "description": "Text Yandex shows for the page.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "domain": {
+                    "kind": "string",
+                    "description": "Domain of the page, e.g. alamy.com.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "image": {
+                    "kind": "string",
+                    "description": "URL of the matching image as published on the page, at full size. Populated whenever the provider has data for the entity.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "imageHeight": {
+                    "kind": "integer",
+                    "description": "Height of that image in pixels.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "imageWidth": {
+                    "kind": "integer",
+                    "description": "Width of that image in pixels.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "thumbnail": {
+                    "kind": "string",
+                    "description": "Small preview of the image hosted by Yandex. The query string carries the image identity, so it is kept.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "title": {
+                    "kind": "string",
+                    "description": "Title of the page. Populated whenever the provider has data for the entity.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "url": {
+                    "kind": "string",
+                    "description": "URL of the page, with the utm_* tracking parameters Yandex appends removed. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": "uri"
+                  }
+                },
+                "required": [
+                  "url"
+                ],
+                "open": true,
+                "mustPopulate": [
+                  "image",
+                  "title",
+                  "url"
+                ]
+              },
+              "mustPopulate": true
+            }
+          },
+          "required": [
+            "imageUrl",
+            "searchUrl",
+            "sites",
+            "similarImages",
+            "otherSizes"
+          ],
+          "open": false,
+          "mustPopulate": [
+            "sites"
           ]
         }
       },

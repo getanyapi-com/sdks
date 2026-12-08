@@ -515,6 +515,26 @@
     "items": 1,
     "replayed": false
   },
+  "baidu.search": {
+    "output": {
+      "found": true,
+      "data": {
+        "query": "sample",
+        "items": [
+          {
+            "position": 1,
+            "title": "sample",
+            "url": "https://example.com/x",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
   "bestbuy.product": {
     "output": {
       "found": true,
@@ -3688,6 +3708,23 @@
     "items": 1,
     "replayed": false
   },
+  "google.events": {
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "title": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
   "google.images": {
     "output": {
       "found": true,
@@ -6078,6 +6115,35 @@
     "items": 1,
     "replayed": false
   },
+  "maps.directions": {
+    "output": {
+      "found": true,
+      "data": {
+        "travelMode": "sample",
+        "origin": {
+          "name": "sample",
+          "_extra": "passthrough"
+        },
+        "destination": {
+          "name": "sample",
+          "_extra": "passthrough"
+        },
+        "googleMapsUrl": "sample",
+        "routes": [
+          {
+            "rank": 1,
+            "distanceMeters": 1,
+            "durationSeconds": 1,
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
   "maps.place": {
     "output": {
       "found": true,
@@ -6272,6 +6338,46 @@
           }
         ],
         "nextCursor": "sample"
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "naver.news": {
+    "output": {
+      "found": true,
+      "data": {
+        "query": "sample",
+        "items": [
+          {
+            "position": 1,
+            "title": "sample",
+            "url": "https://example.com/x",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "naver.search": {
+    "output": {
+      "found": true,
+      "data": {
+        "query": "sample",
+        "items": [
+          {
+            "position": 1,
+            "title": "sample",
+            "url": "https://example.com/x",
+            "_extra": "passthrough"
+          }
+        ]
       }
     },
     "provider": "AnyAPI",
@@ -11294,6 +11400,36 @@
         "items": [
           {
             "price": 1.5,
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "yandex.reverse_image": {
+    "output": {
+      "found": true,
+      "data": {
+        "imageUrl": "sample",
+        "searchUrl": "sample",
+        "sites": [
+          {
+            "url": "https://example.com/x",
+            "_extra": "passthrough"
+          }
+        ],
+        "similarImages": [
+          {
+            "_extra": "passthrough"
+          }
+        ],
+        "otherSizes": [
+          {
+            "image": "sample",
             "_extra": "passthrough"
           }
         ]
