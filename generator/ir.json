@@ -168167,6 +168167,9 @@
             "items": {
               "kind": "string",
               "enum": [
+                "authorFollowers",
+                "authorVerificationType",
+                "durationMs",
                 "height",
                 "inReplyToId",
                 "inReplyToUserId",
@@ -168210,6 +168213,14 @@
         "data": {
           "kind": "object",
           "properties": {
+            "authorFollowers": {
+              "kind": "integer",
+              "description": "Follower count of the account that posted, or null when the serving source does not report it.",
+              "nullable": true,
+              "minimum": null,
+              "maximum": null,
+              "default": null
+            },
             "authorHandle": {
               "kind": "string",
               "description": "Handle of the account that posted.",
@@ -168234,6 +168245,14 @@
             "authorName": {
               "kind": "string",
               "description": "Display name of the account that posted.",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "authorVerificationType": {
+              "kind": "string",
+              "description": "Organization verification X shows on the posting account, Business or Government, or null when the account has none or the serving source does not report it.",
+              "nullable": true,
               "enum": null,
               "default": null,
               "format": null
@@ -168313,9 +168332,16 @@
               "items": {
                 "kind": "object",
                 "properties": {
+                  "durationMs": {
+                    "kind": "integer",
+                    "description": "Length of a video in milliseconds. Absent on photos and GIFs, and when the serving source does not report it.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
                   "height": {
                     "kind": "integer",
-                    "description": "Pixel height of the media item, when the lane reports it.",
+                    "description": "Pixel height of the media item. Absent when the serving source does not report it.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -168343,7 +168369,7 @@
                   },
                   "width": {
                     "kind": "integer",
-                    "description": "Pixel width of the media item, when the lane reports it.",
+                    "description": "Pixel width of the media item. Absent when the serving source does not report it.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -168359,9 +168385,16 @@
             },
             "quotedPost": {
               "kind": "object",
-              "description": "The post this post quotes, with its id, url, text and author username. Null when the post quotes nothing, when it is a retweet (the retweeted post's own quote is not repeated here), or when the serving source does not report the quoted post. Some sources report only its id and url, without its text or author; name quotedPost in requireFields to be served only by a source that reports all four.",
+              "description": "The post this post quotes, with its id, url, text and author username, and, where the serving source reports them, its author's display name, creation time, engagement counts and media. Null when the post quotes nothing, when it is a retweet (the retweeted post's own quote is not repeated here), or when the serving source does not report the quoted post. Some sources report only its id and url, without its text or author; name quotedPost in requireFields to be served only by a source that reports all four.",
               "nullable": true,
               "properties": {
+                "authorName": {
+                  "kind": "string",
+                  "description": "Display name of the account that posted the quoted post.",
+                  "enum": null,
+                  "default": null,
+                  "format": null
+                },
                 "authorUsername": {
                   "kind": "string",
                   "description": "Username of the account that posted the quoted post, without the @.",
@@ -168369,12 +168402,104 @@
                   "default": null,
                   "format": null
                 },
+                "bookmarks": {
+                  "kind": "integer",
+                  "description": "Number of bookmarks of the quoted post.",
+                  "minimum": null,
+                  "maximum": null,
+                  "default": null
+                },
+                "createdUtc": {
+                  "kind": "number",
+                  "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+                  "minimum": null,
+                  "maximum": null,
+                  "default": null
+                },
                 "id": {
                   "kind": "string",
                   "description": "Id of the quoted post, as a string.",
                   "enum": null,
                   "default": null,
                   "format": null
+                },
+                "likes": {
+                  "kind": "integer",
+                  "description": "Number of likes on the quoted post.",
+                  "minimum": null,
+                  "maximum": null,
+                  "default": null
+                },
+                "media": {
+                  "kind": "array",
+                  "description": "Photo, video, and GIF attachments on the quoted post. Empty when it has none.",
+                  "items": {
+                    "kind": "object",
+                    "properties": {
+                      "height": {
+                        "kind": "integer",
+                        "description": "Pixel height of the media item, when the source reports it.",
+                        "minimum": null,
+                        "maximum": null,
+                        "default": null
+                      },
+                      "type": {
+                        "kind": "string",
+                        "description": "One of photo, video, or gif.",
+                        "enum": null,
+                        "default": null,
+                        "format": null
+                      },
+                      "url": {
+                        "kind": "string",
+                        "description": "Image URL. For a video or GIF this is the poster/thumbnail frame.",
+                        "enum": null,
+                        "default": null,
+                        "format": "uri"
+                      },
+                      "videoUrl": {
+                        "kind": "string",
+                        "description": "Playable video file URL. Present only for video and gif items.",
+                        "enum": null,
+                        "default": null,
+                        "format": "uri"
+                      },
+                      "width": {
+                        "kind": "integer",
+                        "description": "Pixel width of the media item, when the source reports it.",
+                        "minimum": null,
+                        "maximum": null,
+                        "default": null
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "url"
+                    ],
+                    "open": true
+                  },
+                  "mustPopulate": false
+                },
+                "quotes": {
+                  "kind": "integer",
+                  "description": "Number of quote posts of the quoted post.",
+                  "minimum": null,
+                  "maximum": null,
+                  "default": null
+                },
+                "replies": {
+                  "kind": "integer",
+                  "description": "Number of replies to the quoted post.",
+                  "minimum": null,
+                  "maximum": null,
+                  "default": null
+                },
+                "retweets": {
+                  "kind": "integer",
+                  "description": "Number of reposts of the quoted post.",
+                  "minimum": null,
+                  "maximum": null,
+                  "default": null
                 },
                 "text": {
                   "kind": "string",
@@ -168389,6 +168514,13 @@
                   "enum": null,
                   "default": null,
                   "format": null
+                },
+                "views": {
+                  "kind": "integer",
+                  "description": "Number of views of the quoted post.",
+                  "minimum": null,
+                  "maximum": null,
+                  "default": null
                 }
               },
               "required": [],
@@ -168408,9 +168540,16 @@
             },
             "retweetedPost": {
               "kind": "object",
-              "description": "The post this post retweets, with its id, url, text and author username. Null when the post is not a retweet or the serving source does not report the retweeted post. Some sources report only its id and url, without its text or author; name retweetedPost in requireFields to be served only by a source that reports all four. The post's own text is unchanged: on a retweet some sources give it as \"RT @user: ...\".",
+              "description": "The post this post retweets, with its id, url, text and author username, and, where the serving source reports them, its author's display name, creation time, engagement counts and media. Null when the post is not a retweet or the serving source does not report the retweeted post. Some sources report only its id and url, without its text or author; name retweetedPost in requireFields to be served only by a source that reports all four. The post's own text is unchanged: on a retweet some sources give it as \"RT @user: ...\".",
               "nullable": true,
               "properties": {
+                "authorName": {
+                  "kind": "string",
+                  "description": "Display name of the account that posted the retweeted post.",
+                  "enum": null,
+                  "default": null,
+                  "format": null
+                },
                 "authorUsername": {
                   "kind": "string",
                   "description": "Username of the account that posted the retweeted post, without the @.",
@@ -168418,12 +168557,104 @@
                   "default": null,
                   "format": null
                 },
+                "bookmarks": {
+                  "kind": "integer",
+                  "description": "Number of bookmarks of the retweeted post.",
+                  "minimum": null,
+                  "maximum": null,
+                  "default": null
+                },
+                "createdUtc": {
+                  "kind": "number",
+                  "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+                  "minimum": null,
+                  "maximum": null,
+                  "default": null
+                },
                 "id": {
                   "kind": "string",
                   "description": "Id of the retweeted post, as a string.",
                   "enum": null,
                   "default": null,
                   "format": null
+                },
+                "likes": {
+                  "kind": "integer",
+                  "description": "Number of likes on the retweeted post.",
+                  "minimum": null,
+                  "maximum": null,
+                  "default": null
+                },
+                "media": {
+                  "kind": "array",
+                  "description": "Photo, video, and GIF attachments on the retweeted post. Empty when it has none.",
+                  "items": {
+                    "kind": "object",
+                    "properties": {
+                      "height": {
+                        "kind": "integer",
+                        "description": "Pixel height of the media item, when the source reports it.",
+                        "minimum": null,
+                        "maximum": null,
+                        "default": null
+                      },
+                      "type": {
+                        "kind": "string",
+                        "description": "One of photo, video, or gif.",
+                        "enum": null,
+                        "default": null,
+                        "format": null
+                      },
+                      "url": {
+                        "kind": "string",
+                        "description": "Image URL. For a video or GIF this is the poster/thumbnail frame.",
+                        "enum": null,
+                        "default": null,
+                        "format": "uri"
+                      },
+                      "videoUrl": {
+                        "kind": "string",
+                        "description": "Playable video file URL. Present only for video and gif items.",
+                        "enum": null,
+                        "default": null,
+                        "format": "uri"
+                      },
+                      "width": {
+                        "kind": "integer",
+                        "description": "Pixel width of the media item, when the source reports it.",
+                        "minimum": null,
+                        "maximum": null,
+                        "default": null
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "url"
+                    ],
+                    "open": true
+                  },
+                  "mustPopulate": false
+                },
+                "quotes": {
+                  "kind": "integer",
+                  "description": "Number of quote posts of the retweeted post.",
+                  "minimum": null,
+                  "maximum": null,
+                  "default": null
+                },
+                "replies": {
+                  "kind": "integer",
+                  "description": "Number of replies to the retweeted post.",
+                  "minimum": null,
+                  "maximum": null,
+                  "default": null
+                },
+                "retweets": {
+                  "kind": "integer",
+                  "description": "Number of reposts of the retweeted post.",
+                  "minimum": null,
+                  "maximum": null,
+                  "default": null
                 },
                 "text": {
                   "kind": "string",
@@ -168438,6 +168669,13 @@
                   "enum": null,
                   "default": null,
                   "format": null
+                },
+                "views": {
+                  "kind": "integer",
+                  "description": "Number of views of the retweeted post.",
+                  "minimum": null,
+                  "maximum": null,
+                  "default": null
                 }
               },
               "required": [],
@@ -169756,9 +169994,16 @@
                   },
                   "quotedPost": {
                     "kind": "object",
-                    "description": "The post this post quotes, with its id, url, text and author username. Null when the post quotes nothing, when it is a retweet (the retweeted post's own quote is not repeated here), or when the serving source does not report the quoted post. Some sources report only its id and url, without its text or author; name quotedPost in requireFields to be served only by a source that reports all four.",
+                    "description": "The post this post quotes, with its id, url, text and author username, and, where the serving source reports them, its author's display name, creation time, engagement counts and media. Null when the post quotes nothing, when it is a retweet (the retweeted post's own quote is not repeated here), or when the serving source does not report the quoted post. Some sources report only its id and url, without its text or author; name quotedPost in requireFields to be served only by a source that reports all four.",
                     "nullable": true,
                     "properties": {
+                      "authorName": {
+                        "kind": "string",
+                        "description": "Display name of the account that posted the quoted post.",
+                        "enum": null,
+                        "default": null,
+                        "format": null
+                      },
                       "authorUsername": {
                         "kind": "string",
                         "description": "Username of the account that posted the quoted post, without the @.",
@@ -169766,12 +170011,104 @@
                         "default": null,
                         "format": null
                       },
+                      "bookmarks": {
+                        "kind": "integer",
+                        "description": "Number of bookmarks of the quoted post.",
+                        "minimum": null,
+                        "maximum": null,
+                        "default": null
+                      },
+                      "createdUtc": {
+                        "kind": "number",
+                        "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+                        "minimum": null,
+                        "maximum": null,
+                        "default": null
+                      },
                       "id": {
                         "kind": "string",
                         "description": "Id of the quoted post, as a string.",
                         "enum": null,
                         "default": null,
                         "format": null
+                      },
+                      "likes": {
+                        "kind": "integer",
+                        "description": "Number of likes on the quoted post.",
+                        "minimum": null,
+                        "maximum": null,
+                        "default": null
+                      },
+                      "media": {
+                        "kind": "array",
+                        "description": "Photo, video, and GIF attachments on the quoted post. Empty when it has none.",
+                        "items": {
+                          "kind": "object",
+                          "properties": {
+                            "height": {
+                              "kind": "integer",
+                              "description": "Pixel height of the media item, when the source reports it.",
+                              "minimum": null,
+                              "maximum": null,
+                              "default": null
+                            },
+                            "type": {
+                              "kind": "string",
+                              "description": "One of photo, video, or gif.",
+                              "enum": null,
+                              "default": null,
+                              "format": null
+                            },
+                            "url": {
+                              "kind": "string",
+                              "description": "Image URL. For a video or GIF this is the poster/thumbnail frame.",
+                              "enum": null,
+                              "default": null,
+                              "format": "uri"
+                            },
+                            "videoUrl": {
+                              "kind": "string",
+                              "description": "Playable video file URL. Present only for video and gif items.",
+                              "enum": null,
+                              "default": null,
+                              "format": "uri"
+                            },
+                            "width": {
+                              "kind": "integer",
+                              "description": "Pixel width of the media item, when the source reports it.",
+                              "minimum": null,
+                              "maximum": null,
+                              "default": null
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "url"
+                          ],
+                          "open": true
+                        },
+                        "mustPopulate": false
+                      },
+                      "quotes": {
+                        "kind": "integer",
+                        "description": "Number of quote posts of the quoted post.",
+                        "minimum": null,
+                        "maximum": null,
+                        "default": null
+                      },
+                      "replies": {
+                        "kind": "integer",
+                        "description": "Number of replies to the quoted post.",
+                        "minimum": null,
+                        "maximum": null,
+                        "default": null
+                      },
+                      "retweets": {
+                        "kind": "integer",
+                        "description": "Number of reposts of the quoted post.",
+                        "minimum": null,
+                        "maximum": null,
+                        "default": null
                       },
                       "text": {
                         "kind": "string",
@@ -169786,6 +170123,13 @@
                         "enum": null,
                         "default": null,
                         "format": null
+                      },
+                      "views": {
+                        "kind": "integer",
+                        "description": "Number of views of the quoted post.",
+                        "minimum": null,
+                        "maximum": null,
+                        "default": null
                       }
                     },
                     "required": [],
@@ -169807,9 +170151,16 @@
                   },
                   "retweetedPost": {
                     "kind": "object",
-                    "description": "The post this post retweets, with its id, url, text and author username. Null when the post is not a retweet or the serving source does not report the retweeted post. Some sources report only its id and url, without its text or author; name retweetedPost in requireFields to be served only by a source that reports all four. The post's own text is unchanged: on a retweet some sources give it as \"RT @user: ...\".",
+                    "description": "The post this post retweets, with its id, url, text and author username, and, where the serving source reports them, its author's display name, creation time, engagement counts and media. Null when the post is not a retweet or the serving source does not report the retweeted post. Some sources report only its id and url, without its text or author; name retweetedPost in requireFields to be served only by a source that reports all four. The post's own text is unchanged: on a retweet some sources give it as \"RT @user: ...\".",
                     "nullable": true,
                     "properties": {
+                      "authorName": {
+                        "kind": "string",
+                        "description": "Display name of the account that posted the retweeted post.",
+                        "enum": null,
+                        "default": null,
+                        "format": null
+                      },
                       "authorUsername": {
                         "kind": "string",
                         "description": "Username of the account that posted the retweeted post, without the @.",
@@ -169817,12 +170168,104 @@
                         "default": null,
                         "format": null
                       },
+                      "bookmarks": {
+                        "kind": "integer",
+                        "description": "Number of bookmarks of the retweeted post.",
+                        "minimum": null,
+                        "maximum": null,
+                        "default": null
+                      },
+                      "createdUtc": {
+                        "kind": "number",
+                        "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+                        "minimum": null,
+                        "maximum": null,
+                        "default": null
+                      },
                       "id": {
                         "kind": "string",
                         "description": "Id of the retweeted post, as a string.",
                         "enum": null,
                         "default": null,
                         "format": null
+                      },
+                      "likes": {
+                        "kind": "integer",
+                        "description": "Number of likes on the retweeted post.",
+                        "minimum": null,
+                        "maximum": null,
+                        "default": null
+                      },
+                      "media": {
+                        "kind": "array",
+                        "description": "Photo, video, and GIF attachments on the retweeted post. Empty when it has none.",
+                        "items": {
+                          "kind": "object",
+                          "properties": {
+                            "height": {
+                              "kind": "integer",
+                              "description": "Pixel height of the media item, when the source reports it.",
+                              "minimum": null,
+                              "maximum": null,
+                              "default": null
+                            },
+                            "type": {
+                              "kind": "string",
+                              "description": "One of photo, video, or gif.",
+                              "enum": null,
+                              "default": null,
+                              "format": null
+                            },
+                            "url": {
+                              "kind": "string",
+                              "description": "Image URL. For a video or GIF this is the poster/thumbnail frame.",
+                              "enum": null,
+                              "default": null,
+                              "format": "uri"
+                            },
+                            "videoUrl": {
+                              "kind": "string",
+                              "description": "Playable video file URL. Present only for video and gif items.",
+                              "enum": null,
+                              "default": null,
+                              "format": "uri"
+                            },
+                            "width": {
+                              "kind": "integer",
+                              "description": "Pixel width of the media item, when the source reports it.",
+                              "minimum": null,
+                              "maximum": null,
+                              "default": null
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "url"
+                          ],
+                          "open": true
+                        },
+                        "mustPopulate": false
+                      },
+                      "quotes": {
+                        "kind": "integer",
+                        "description": "Number of quote posts of the retweeted post.",
+                        "minimum": null,
+                        "maximum": null,
+                        "default": null
+                      },
+                      "replies": {
+                        "kind": "integer",
+                        "description": "Number of replies to the retweeted post.",
+                        "minimum": null,
+                        "maximum": null,
+                        "default": null
+                      },
+                      "retweets": {
+                        "kind": "integer",
+                        "description": "Number of reposts of the retweeted post.",
+                        "minimum": null,
+                        "maximum": null,
+                        "default": null
                       },
                       "text": {
                         "kind": "string",
@@ -169837,6 +170280,13 @@
                         "enum": null,
                         "default": null,
                         "format": null
+                      },
+                      "views": {
+                        "kind": "integer",
+                        "description": "Number of views of the retweeted post.",
+                        "minimum": null,
+                        "maximum": null,
+                        "default": null
                       }
                     },
                     "required": [],
@@ -171050,9 +171500,16 @@
                   },
                   "quotedPost": {
                     "kind": "object",
-                    "description": "The post this post quotes, with its id, url, text and author username. Null when the post quotes nothing, when it is a retweet (the retweeted post's own quote is not repeated here), or when the serving source does not report the quoted post. Some sources report only its id and url, without its text or author; name quotedPost in requireFields to be served only by a source that reports all four.",
+                    "description": "The post this post quotes, with its id, url, text and author username, and, where the serving source reports them, its author's display name, creation time, engagement counts and media. Null when the post quotes nothing, when it is a retweet (the retweeted post's own quote is not repeated here), or when the serving source does not report the quoted post. Some sources report only its id and url, without its text or author; name quotedPost in requireFields to be served only by a source that reports all four.",
                     "nullable": true,
                     "properties": {
+                      "authorName": {
+                        "kind": "string",
+                        "description": "Display name of the account that posted the quoted post.",
+                        "enum": null,
+                        "default": null,
+                        "format": null
+                      },
                       "authorUsername": {
                         "kind": "string",
                         "description": "Username of the account that posted the quoted post, without the @.",
@@ -171060,12 +171517,104 @@
                         "default": null,
                         "format": null
                       },
+                      "bookmarks": {
+                        "kind": "integer",
+                        "description": "Number of bookmarks of the quoted post.",
+                        "minimum": null,
+                        "maximum": null,
+                        "default": null
+                      },
+                      "createdUtc": {
+                        "kind": "number",
+                        "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+                        "minimum": null,
+                        "maximum": null,
+                        "default": null
+                      },
                       "id": {
                         "kind": "string",
                         "description": "Id of the quoted post, as a string.",
                         "enum": null,
                         "default": null,
                         "format": null
+                      },
+                      "likes": {
+                        "kind": "integer",
+                        "description": "Number of likes on the quoted post.",
+                        "minimum": null,
+                        "maximum": null,
+                        "default": null
+                      },
+                      "media": {
+                        "kind": "array",
+                        "description": "Photo, video, and GIF attachments on the quoted post. Empty when it has none.",
+                        "items": {
+                          "kind": "object",
+                          "properties": {
+                            "height": {
+                              "kind": "integer",
+                              "description": "Pixel height of the media item, when the source reports it.",
+                              "minimum": null,
+                              "maximum": null,
+                              "default": null
+                            },
+                            "type": {
+                              "kind": "string",
+                              "description": "One of photo, video, or gif.",
+                              "enum": null,
+                              "default": null,
+                              "format": null
+                            },
+                            "url": {
+                              "kind": "string",
+                              "description": "Image URL. For a video or GIF this is the poster/thumbnail frame.",
+                              "enum": null,
+                              "default": null,
+                              "format": "uri"
+                            },
+                            "videoUrl": {
+                              "kind": "string",
+                              "description": "Playable video file URL. Present only for video and gif items.",
+                              "enum": null,
+                              "default": null,
+                              "format": "uri"
+                            },
+                            "width": {
+                              "kind": "integer",
+                              "description": "Pixel width of the media item, when the source reports it.",
+                              "minimum": null,
+                              "maximum": null,
+                              "default": null
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "url"
+                          ],
+                          "open": true
+                        },
+                        "mustPopulate": false
+                      },
+                      "quotes": {
+                        "kind": "integer",
+                        "description": "Number of quote posts of the quoted post.",
+                        "minimum": null,
+                        "maximum": null,
+                        "default": null
+                      },
+                      "replies": {
+                        "kind": "integer",
+                        "description": "Number of replies to the quoted post.",
+                        "minimum": null,
+                        "maximum": null,
+                        "default": null
+                      },
+                      "retweets": {
+                        "kind": "integer",
+                        "description": "Number of reposts of the quoted post.",
+                        "minimum": null,
+                        "maximum": null,
+                        "default": null
                       },
                       "text": {
                         "kind": "string",
@@ -171080,6 +171629,13 @@
                         "enum": null,
                         "default": null,
                         "format": null
+                      },
+                      "views": {
+                        "kind": "integer",
+                        "description": "Number of views of the quoted post.",
+                        "minimum": null,
+                        "maximum": null,
+                        "default": null
                       }
                     },
                     "required": [],
@@ -171099,9 +171655,16 @@
                   },
                   "retweetedPost": {
                     "kind": "object",
-                    "description": "The post this post retweets, with its id, url, text and author username. Null when the post is not a retweet or the serving source does not report the retweeted post. Some sources report only its id and url, without its text or author; name retweetedPost in requireFields to be served only by a source that reports all four. The post's own text is unchanged: on a retweet some sources give it as \"RT @user: ...\".",
+                    "description": "The post this post retweets, with its id, url, text and author username, and, where the serving source reports them, its author's display name, creation time, engagement counts and media. Null when the post is not a retweet or the serving source does not report the retweeted post. Some sources report only its id and url, without its text or author; name retweetedPost in requireFields to be served only by a source that reports all four. The post's own text is unchanged: on a retweet some sources give it as \"RT @user: ...\".",
                     "nullable": true,
                     "properties": {
+                      "authorName": {
+                        "kind": "string",
+                        "description": "Display name of the account that posted the retweeted post.",
+                        "enum": null,
+                        "default": null,
+                        "format": null
+                      },
                       "authorUsername": {
                         "kind": "string",
                         "description": "Username of the account that posted the retweeted post, without the @.",
@@ -171109,12 +171672,104 @@
                         "default": null,
                         "format": null
                       },
+                      "bookmarks": {
+                        "kind": "integer",
+                        "description": "Number of bookmarks of the retweeted post.",
+                        "minimum": null,
+                        "maximum": null,
+                        "default": null
+                      },
+                      "createdUtc": {
+                        "kind": "number",
+                        "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+                        "minimum": null,
+                        "maximum": null,
+                        "default": null
+                      },
                       "id": {
                         "kind": "string",
                         "description": "Id of the retweeted post, as a string.",
                         "enum": null,
                         "default": null,
                         "format": null
+                      },
+                      "likes": {
+                        "kind": "integer",
+                        "description": "Number of likes on the retweeted post.",
+                        "minimum": null,
+                        "maximum": null,
+                        "default": null
+                      },
+                      "media": {
+                        "kind": "array",
+                        "description": "Photo, video, and GIF attachments on the retweeted post. Empty when it has none.",
+                        "items": {
+                          "kind": "object",
+                          "properties": {
+                            "height": {
+                              "kind": "integer",
+                              "description": "Pixel height of the media item, when the source reports it.",
+                              "minimum": null,
+                              "maximum": null,
+                              "default": null
+                            },
+                            "type": {
+                              "kind": "string",
+                              "description": "One of photo, video, or gif.",
+                              "enum": null,
+                              "default": null,
+                              "format": null
+                            },
+                            "url": {
+                              "kind": "string",
+                              "description": "Image URL. For a video or GIF this is the poster/thumbnail frame.",
+                              "enum": null,
+                              "default": null,
+                              "format": "uri"
+                            },
+                            "videoUrl": {
+                              "kind": "string",
+                              "description": "Playable video file URL. Present only for video and gif items.",
+                              "enum": null,
+                              "default": null,
+                              "format": "uri"
+                            },
+                            "width": {
+                              "kind": "integer",
+                              "description": "Pixel width of the media item, when the source reports it.",
+                              "minimum": null,
+                              "maximum": null,
+                              "default": null
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "url"
+                          ],
+                          "open": true
+                        },
+                        "mustPopulate": false
+                      },
+                      "quotes": {
+                        "kind": "integer",
+                        "description": "Number of quote posts of the retweeted post.",
+                        "minimum": null,
+                        "maximum": null,
+                        "default": null
+                      },
+                      "replies": {
+                        "kind": "integer",
+                        "description": "Number of replies to the retweeted post.",
+                        "minimum": null,
+                        "maximum": null,
+                        "default": null
+                      },
+                      "retweets": {
+                        "kind": "integer",
+                        "description": "Number of reposts of the retweeted post.",
+                        "minimum": null,
+                        "maximum": null,
+                        "default": null
                       },
                       "text": {
                         "kind": "string",
@@ -171129,6 +171784,13 @@
                         "enum": null,
                         "default": null,
                         "format": null
+                      },
+                      "views": {
+                        "kind": "integer",
+                        "description": "Number of views of the retweeted post.",
+                        "minimum": null,
+                        "maximum": null,
+                        "default": null
                       }
                     },
                     "required": [],

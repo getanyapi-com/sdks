@@ -4067,6 +4067,9 @@ export interface TwitterTweetInput {
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `videoUrl` or `width`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a tweet that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.
    */
   requireFields?: (
+    | "authorFollowers"
+    | "authorVerificationType"
+    | "durationMs"
     | "height"
     | "inReplyToId"
     | "inReplyToUserId"
@@ -4089,7 +4092,11 @@ export interface TwitterTweetInput {
 
 export interface TwitterTweetMedia {
   /**
-   * Pixel height of the media item, when the lane reports it.
+   * Length of a video in milliseconds. Absent on photos and GIFs, and when the serving source does not report it.
+   */
+  durationMs?: number;
+  /**
+   * Pixel height of the media item. Absent when the serving source does not report it.
    */
   height?: number;
   /**
@@ -4107,7 +4114,33 @@ export interface TwitterTweetMedia {
    */
   videoUrl?: string;
   /**
-   * Pixel width of the media item, when the lane reports it.
+   * Pixel width of the media item. Absent when the serving source does not report it.
+   */
+  width?: number;
+  [extra: string]: unknown;
+}
+
+export interface TwitterTweetMedia2 {
+  /**
+   * Pixel height of the media item, when the source reports it.
+   */
+  height?: number;
+  /**
+   * One of photo, video, or gif.
+   */
+  type: string;
+  /**
+   * Image URL. For a video or GIF this is the poster/thumbnail frame.
+   * Format: uri.
+   */
+  url: string;
+  /**
+   * Playable video file URL. Present only for video and gif items.
+   * Format: uri.
+   */
+  videoUrl?: string;
+  /**
+   * Pixel width of the media item, when the source reports it.
    */
   width?: number;
   [extra: string]: unknown;
@@ -4117,6 +4150,10 @@ export interface TwitterTweetMedia {
  * The `data` payload of Twitter Tweet (twitter.tweet).
  */
 export interface TwitterTweetData {
+  /**
+   * Follower count of the account that posted, or null when the serving source does not report it.
+   */
+  authorFollowers?: number | null;
   /**
    * Handle of the account that posted.
    */
@@ -4133,6 +4170,10 @@ export interface TwitterTweetData {
    * Display name of the account that posted.
    */
   authorName?: string;
+  /**
+   * Organization verification X shows on the posting account, Business or Government, or null when the account has none or the serving source does not report it.
+   */
+  authorVerificationType?: string | null;
   /**
    * Whether the posting account carries an X blue verification badge.
    */
@@ -4172,17 +4213,49 @@ export interface TwitterTweetData {
    */
   media?: TwitterTweetMedia[];
   /**
-   * The post this post quotes, with its id, url, text and author username. Null when the post quotes nothing, when it is a retweet (the retweeted post's own quote is not repeated here), or when the serving source does not report the quoted post. Some sources report only its id and url, without its text or author; name quotedPost in requireFields to be served only by a source that reports all four.
+   * The post this post quotes, with its id, url, text and author username, and, where the serving source reports them, its author's display name, creation time, engagement counts and media. Null when the post quotes nothing, when it is a retweet (the retweeted post's own quote is not repeated here), or when the serving source does not report the quoted post. Some sources report only its id and url, without its text or author; name quotedPost in requireFields to be served only by a source that reports all four.
    */
   quotedPost?: {
+    /**
+     * Display name of the account that posted the quoted post.
+     */
+    authorName?: string;
     /**
      * Username of the account that posted the quoted post, without the @.
      */
     authorUsername?: string;
     /**
+     * Number of bookmarks of the quoted post.
+     */
+    bookmarks?: number;
+    /**
+     * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.
+     */
+    createdUtc?: number;
+    /**
      * Id of the quoted post, as a string.
      */
     id?: string;
+    /**
+     * Number of likes on the quoted post.
+     */
+    likes?: number;
+    /**
+     * Photo, video, and GIF attachments on the quoted post. Empty when it has none.
+     */
+    media?: TwitterTweetMedia2[];
+    /**
+     * Number of quote posts of the quoted post.
+     */
+    quotes?: number;
+    /**
+     * Number of replies to the quoted post.
+     */
+    replies?: number;
+    /**
+     * Number of reposts of the quoted post.
+     */
+    retweets?: number;
     /**
      * Text of the quoted post.
      */
@@ -4191,21 +4264,57 @@ export interface TwitterTweetData {
      * Link to the quoted post on X.
      */
     url?: string;
+    /**
+     * Number of views of the quoted post.
+     */
+    views?: number;
   } | null;
   quotes: number;
   replies: number;
   /**
-   * The post this post retweets, with its id, url, text and author username. Null when the post is not a retweet or the serving source does not report the retweeted post. Some sources report only its id and url, without its text or author; name retweetedPost in requireFields to be served only by a source that reports all four. The post's own text is unchanged: on a retweet some sources give it as "RT @user: ...".
+   * The post this post retweets, with its id, url, text and author username, and, where the serving source reports them, its author's display name, creation time, engagement counts and media. Null when the post is not a retweet or the serving source does not report the retweeted post. Some sources report only its id and url, without its text or author; name retweetedPost in requireFields to be served only by a source that reports all four. The post's own text is unchanged: on a retweet some sources give it as "RT @user: ...".
    */
   retweetedPost?: {
+    /**
+     * Display name of the account that posted the retweeted post.
+     */
+    authorName?: string;
     /**
      * Username of the account that posted the retweeted post, without the @.
      */
     authorUsername?: string;
     /**
+     * Number of bookmarks of the retweeted post.
+     */
+    bookmarks?: number;
+    /**
+     * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.
+     */
+    createdUtc?: number;
+    /**
      * Id of the retweeted post, as a string.
      */
     id?: string;
+    /**
+     * Number of likes on the retweeted post.
+     */
+    likes?: number;
+    /**
+     * Photo, video, and GIF attachments on the retweeted post. Empty when it has none.
+     */
+    media?: TwitterTweetMedia2[];
+    /**
+     * Number of quote posts of the retweeted post.
+     */
+    quotes?: number;
+    /**
+     * Number of replies to the retweeted post.
+     */
+    replies?: number;
+    /**
+     * Number of reposts of the retweeted post.
+     */
+    retweets?: number;
     /**
      * Text of the retweeted post.
      */
@@ -4214,6 +4323,10 @@ export interface TwitterTweetData {
      * Link to the retweeted post on X.
      */
     url?: string;
+    /**
+     * Number of views of the retweeted post.
+     */
+    views?: number;
   } | null;
   retweets: number;
   /**
@@ -4803,17 +4916,49 @@ export interface TwitterUserPostsTweet {
    */
   media?: TwitterUserPostsMedia[];
   /**
-   * The post this post quotes, with its id, url, text and author username. Null when the post quotes nothing, when it is a retweet (the retweeted post's own quote is not repeated here), or when the serving source does not report the quoted post. Some sources report only its id and url, without its text or author; name quotedPost in requireFields to be served only by a source that reports all four.
+   * The post this post quotes, with its id, url, text and author username, and, where the serving source reports them, its author's display name, creation time, engagement counts and media. Null when the post quotes nothing, when it is a retweet (the retweeted post's own quote is not repeated here), or when the serving source does not report the quoted post. Some sources report only its id and url, without its text or author; name quotedPost in requireFields to be served only by a source that reports all four.
    */
   quotedPost?: {
+    /**
+     * Display name of the account that posted the quoted post.
+     */
+    authorName?: string;
     /**
      * Username of the account that posted the quoted post, without the @.
      */
     authorUsername?: string;
     /**
+     * Number of bookmarks of the quoted post.
+     */
+    bookmarks?: number;
+    /**
+     * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.
+     */
+    createdUtc?: number;
+    /**
      * Id of the quoted post, as a string.
      */
     id?: string;
+    /**
+     * Number of likes on the quoted post.
+     */
+    likes?: number;
+    /**
+     * Photo, video, and GIF attachments on the quoted post. Empty when it has none.
+     */
+    media?: TwitterUserPostsMedia[];
+    /**
+     * Number of quote posts of the quoted post.
+     */
+    quotes?: number;
+    /**
+     * Number of replies to the quoted post.
+     */
+    replies?: number;
+    /**
+     * Number of reposts of the quoted post.
+     */
+    retweets?: number;
     /**
      * Text of the quoted post.
      */
@@ -4822,6 +4967,10 @@ export interface TwitterUserPostsTweet {
      * Link to the quoted post on X.
      */
     url?: string;
+    /**
+     * Number of views of the quoted post.
+     */
+    views?: number;
   } | null;
   /**
    * Number of quote posts.
@@ -4832,17 +4981,49 @@ export interface TwitterUserPostsTweet {
    */
   replies: number;
   /**
-   * The post this post retweets, with its id, url, text and author username. Null when the post is not a retweet or the serving source does not report the retweeted post. Some sources report only its id and url, without its text or author; name retweetedPost in requireFields to be served only by a source that reports all four. The post's own text is unchanged: on a retweet some sources give it as "RT @user: ...".
+   * The post this post retweets, with its id, url, text and author username, and, where the serving source reports them, its author's display name, creation time, engagement counts and media. Null when the post is not a retweet or the serving source does not report the retweeted post. Some sources report only its id and url, without its text or author; name retweetedPost in requireFields to be served only by a source that reports all four. The post's own text is unchanged: on a retweet some sources give it as "RT @user: ...".
    */
   retweetedPost?: {
+    /**
+     * Display name of the account that posted the retweeted post.
+     */
+    authorName?: string;
     /**
      * Username of the account that posted the retweeted post, without the @.
      */
     authorUsername?: string;
     /**
+     * Number of bookmarks of the retweeted post.
+     */
+    bookmarks?: number;
+    /**
+     * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.
+     */
+    createdUtc?: number;
+    /**
      * Id of the retweeted post, as a string.
      */
     id?: string;
+    /**
+     * Number of likes on the retweeted post.
+     */
+    likes?: number;
+    /**
+     * Photo, video, and GIF attachments on the retweeted post. Empty when it has none.
+     */
+    media?: TwitterUserPostsMedia[];
+    /**
+     * Number of quote posts of the retweeted post.
+     */
+    quotes?: number;
+    /**
+     * Number of replies to the retweeted post.
+     */
+    replies?: number;
+    /**
+     * Number of reposts of the retweeted post.
+     */
+    retweets?: number;
     /**
      * Text of the retweeted post.
      */
@@ -4851,6 +5032,10 @@ export interface TwitterUserPostsTweet {
      * Link to the retweeted post on X.
      */
     url?: string;
+    /**
+     * Number of views of the retweeted post.
+     */
+    views?: number;
   } | null;
   /**
    * Number of reposts or retweets.
@@ -5425,17 +5610,49 @@ export interface TwitterUserTweetsTweet {
    */
   media?: TwitterUserTweetsMedia[];
   /**
-   * The post this post quotes, with its id, url, text and author username. Null when the post quotes nothing, when it is a retweet (the retweeted post's own quote is not repeated here), or when the serving source does not report the quoted post. Some sources report only its id and url, without its text or author; name quotedPost in requireFields to be served only by a source that reports all four.
+   * The post this post quotes, with its id, url, text and author username, and, where the serving source reports them, its author's display name, creation time, engagement counts and media. Null when the post quotes nothing, when it is a retweet (the retweeted post's own quote is not repeated here), or when the serving source does not report the quoted post. Some sources report only its id and url, without its text or author; name quotedPost in requireFields to be served only by a source that reports all four.
    */
   quotedPost?: {
+    /**
+     * Display name of the account that posted the quoted post.
+     */
+    authorName?: string;
     /**
      * Username of the account that posted the quoted post, without the @.
      */
     authorUsername?: string;
     /**
+     * Number of bookmarks of the quoted post.
+     */
+    bookmarks?: number;
+    /**
+     * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.
+     */
+    createdUtc?: number;
+    /**
      * Id of the quoted post, as a string.
      */
     id?: string;
+    /**
+     * Number of likes on the quoted post.
+     */
+    likes?: number;
+    /**
+     * Photo, video, and GIF attachments on the quoted post. Empty when it has none.
+     */
+    media?: TwitterUserTweetsMedia[];
+    /**
+     * Number of quote posts of the quoted post.
+     */
+    quotes?: number;
+    /**
+     * Number of replies to the quoted post.
+     */
+    replies?: number;
+    /**
+     * Number of reposts of the quoted post.
+     */
+    retweets?: number;
     /**
      * Text of the quoted post.
      */
@@ -5444,21 +5661,57 @@ export interface TwitterUserTweetsTweet {
      * Link to the quoted post on X.
      */
     url?: string;
+    /**
+     * Number of views of the quoted post.
+     */
+    views?: number;
   } | null;
   quotes?: number;
   replies: number;
   /**
-   * The post this post retweets, with its id, url, text and author username. Null when the post is not a retweet or the serving source does not report the retweeted post. Some sources report only its id and url, without its text or author; name retweetedPost in requireFields to be served only by a source that reports all four. The post's own text is unchanged: on a retweet some sources give it as "RT @user: ...".
+   * The post this post retweets, with its id, url, text and author username, and, where the serving source reports them, its author's display name, creation time, engagement counts and media. Null when the post is not a retweet or the serving source does not report the retweeted post. Some sources report only its id and url, without its text or author; name retweetedPost in requireFields to be served only by a source that reports all four. The post's own text is unchanged: on a retweet some sources give it as "RT @user: ...".
    */
   retweetedPost?: {
+    /**
+     * Display name of the account that posted the retweeted post.
+     */
+    authorName?: string;
     /**
      * Username of the account that posted the retweeted post, without the @.
      */
     authorUsername?: string;
     /**
+     * Number of bookmarks of the retweeted post.
+     */
+    bookmarks?: number;
+    /**
+     * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.
+     */
+    createdUtc?: number;
+    /**
      * Id of the retweeted post, as a string.
      */
     id?: string;
+    /**
+     * Number of likes on the retweeted post.
+     */
+    likes?: number;
+    /**
+     * Photo, video, and GIF attachments on the retweeted post. Empty when it has none.
+     */
+    media?: TwitterUserTweetsMedia[];
+    /**
+     * Number of quote posts of the retweeted post.
+     */
+    quotes?: number;
+    /**
+     * Number of replies to the retweeted post.
+     */
+    replies?: number;
+    /**
+     * Number of reposts of the retweeted post.
+     */
+    retweets?: number;
     /**
      * Text of the retweeted post.
      */
@@ -5467,6 +5720,10 @@ export interface TwitterUserTweetsTweet {
      * Link to the retweeted post on X.
      */
     url?: string;
+    /**
+     * Number of views of the retweeted post.
+     */
+    views?: number;
   } | null;
   retweets: number;
   /**
