@@ -872,6 +872,7 @@ class InstagramUserPostsInput(TypedDict, total=False):
             Literal[
                 "audioId",
                 "carouselCount",
+                "coauthors",
                 "countsHidden",
                 "durationSeconds",
                 "isPinned",

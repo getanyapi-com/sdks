@@ -4926,6 +4926,7 @@ export interface InstagramUserPostsInput {
   requireFields?: (
     | "audioId"
     | "carouselCount"
+    | "coauthors"
     | "countsHidden"
     | "durationSeconds"
     | "isPinned"

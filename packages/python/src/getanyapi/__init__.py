@@ -55,7 +55,7 @@ from .types import (
     unwrap,
 )
 
-__version__ = "0.242.0"
+__version__ = "0.243.0"
 
 __all__ = [
     # clients + top-level functions
