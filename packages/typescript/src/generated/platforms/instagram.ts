@@ -1804,17 +1804,26 @@ export interface InstagramPostInput {
   requireFields?: (
     | "altText"
     | "audioId"
+    | "carouselCount"
+    | "coauthors"
     | "countsHidden"
     | "durationSeconds"
     | "hasAudio"
+    | "height"
     | "locationId"
     | "locationLat"
     | "locationLng"
+    | "media"
     | "paidPartnership"
     | "plays"
+    | "reposts"
     | "reshares"
+    | "saves"
     | "soundAuthor"
     | "soundTitle"
+    | "taggedUsers"
+    | "username"
+    | "width"
     | (string & {})
   )[];
   /**
@@ -1829,6 +1838,68 @@ export interface InstagramPostInput {
    * Full Instagram post or reel URL, carrying the media shortcode: /p/, /reel/, /reels/, or /tv/. A profile URL such as https://www.instagram.com/username names no post, so it is rejected instead of charged for an empty result - send that account's handle to instagram.profile, or its posts to instagram.user_posts.
    */
   url: string;
+}
+
+export interface InstagramPostCoauthor {
+  /**
+   * Account display name.
+   */
+  displayName?: string;
+  /**
+   * Instagram's numeric account id, as a string.
+   */
+  userId?: string;
+  /**
+   * Instagram username without the leading @.
+   */
+  username: string;
+  /**
+   * Whether the account carries Instagram's verified badge.
+   */
+  verified?: boolean;
+  [extra: string]: unknown;
+}
+
+export interface InstagramPostMedia {
+  /**
+   * Pixel height of the media item, when the lane reports it.
+   */
+  height?: number;
+  /**
+   * One of photo, video, or gif.
+   */
+  type: string;
+  /**
+   * Image URL. For a video or GIF this is the poster/thumbnail frame.
+   * Format: uri.
+   */
+  url: string;
+  /**
+   * Playable video file URL. Present only for video and gif items.
+   * Format: uri.
+   */
+  videoUrl?: string;
+  /**
+   * Pixel width of the media item, when the lane reports it.
+   */
+  width?: number;
+  [extra: string]: unknown;
+}
+
+export interface InstagramPostTaggedUser {
+  /**
+   * Account display name.
+   */
+  displayName?: string;
+  /**
+   * Instagram's numeric account id, as a string.
+   */
+  userId?: string;
+  /**
+   * Instagram username without the leading @.
+   */
+  username: string;
+  [extra: string]: unknown;
 }
 
 /**
@@ -1856,6 +1927,14 @@ export interface InstagramPostData {
    * Present whenever the upstream returns this record.
    */
   caption?: string;
+  /**
+   * Number of slides, present on carousel posts only. Null when the serving source does not report it.
+   */
+  carouselCount?: number | null;
+  /**
+   * Accounts listed as coauthors of the post. Null when the serving source does not report it.
+   */
+  coauthors?: InstagramPostCoauthor[] | null;
   /**
    * Number of comments on the post.
    */
@@ -1920,6 +1999,10 @@ export interface InstagramPostData {
    */
   locationName?: string;
   /**
+   * Every photo and video in the post, one per carousel slide in order, or the single media item of a non-carousel post. Null when the serving source does not report it.
+   */
+  media?: InstagramPostMedia[] | null;
+  /**
    * Accounts mentioned in the caption, each including its leading @, in caption order. Empty when the caption mentions none.
    */
   mentions?: string[];
@@ -1940,9 +2023,17 @@ export interface InstagramPostData {
    */
   productType?: string;
   /**
+   * Number of times the post has been reposted to other accounts' profiles. Null when the serving source does not report it.
+   */
+  reposts?: number | null;
+  /**
    * Number of times the post has been reshared. Null when this source does not report it.
    */
   reshares?: number | null;
+  /**
+   * Number of times the post has been saved. Null when the serving source does not report it.
+   */
+  saves?: number | null;
   shortcode: string;
   /**
    * Credited author of the sound. Null when the media has no sound or this source does not report it.
@@ -1952,6 +2043,10 @@ export interface InstagramPostData {
    * Name of the sound. "Original audio" means the creator's own audio rather than a licensed track. Null when the media has no sound or this source does not report it.
    */
   soundTitle?: string | null;
+  /**
+   * Accounts tagged in the media. Null when the serving source does not report it.
+   */
+  taggedUsers?: InstagramPostTaggedUser[] | null;
   type: string;
   /**
    * Instagram user id of the posting account.
@@ -2479,7 +2574,14 @@ export interface InstagramProfileContactInput {
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `isBusiness`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a profile that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.
    */
   requireFields?: (
-    "bioLinks" | "isBusiness" | "title" | "url" | (string & {})
+    | "bioLinks"
+    | "followers"
+    | "following"
+    | "isBusiness"
+    | "posts"
+    | "title"
+    | "url"
+    | (string & {})
   )[];
   /**
    * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
@@ -2524,6 +2626,14 @@ export interface InstagramProfileContactData {
    */
   externalUrl?: string;
   /**
+   * Follower count. Null when this source does not report it.
+   */
+  followers?: number | null;
+  /**
+   * Number of accounts this account follows. Null when this source does not report it.
+   */
+  following?: number | null;
+  /**
    * Instagram username without the leading @. Populated whenever the provider has data for the entity.
    */
   handle: string;
@@ -2535,6 +2645,10 @@ export interface InstagramProfileContactData {
    * Phone numbers found for the account. A number read from the bio (written with + and a country code) is in E.164 form; a contact number a source supplies is as the source writes it, and a number found both ways appears once when the source writes it with its country code. Empty when none is found.
    */
   phones?: string[];
+  /**
+   * Total number of posts on the account. Null when this source does not report it.
+   */
+  posts?: number | null;
   /**
    * Whether the account is private.
    */
@@ -2736,6 +2850,10 @@ export interface InstagramReelsSearchInput {
    */
   query: string;
   /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `saves`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a reel that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge. On a paginated walk it applies to the first page only; later pages stay with the source that page chose, at the price it was quoted.
+   */
+  requireFields?: ("reposts" | "saves" | (string & {}))[];
+  /**
    * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
    */
   source?: string[];
@@ -2821,10 +2939,18 @@ export interface InstagramReelsSearchReel {
    */
   productType?: string;
   /**
+   * Number of times the post has been reposted to other accounts' profiles. Null when the serving source does not report it.
+   */
+  reposts?: number | null;
+  /**
    * Number of times the post has been reshared, when Instagram reports it. Populated whenever the provider has data for the entity.
    * Present whenever the upstream returns this record.
    */
   reshares?: number;
+  /**
+   * Number of times the post has been saved. Null when the serving source does not report it.
+   */
+  saves?: number | null;
   /**
    * Instagram media shortcode. Populated whenever the provider has data for the entity.
    */
@@ -4255,7 +4381,16 @@ export interface InstagramTaggedPostsInput {
   /**
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `reshares`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a post that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.
    */
-  requireFields?: ("carouselCount" | "reshares" | (string & {}))[];
+  requireFields?: (
+    | "carouselCount"
+    | "displayName"
+    | "media"
+    | "reposts"
+    | "reshares"
+    | "saves"
+    | "sponsors"
+    | (string & {})
+  )[];
   /**
    * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
    */
@@ -4292,6 +4427,10 @@ export interface InstagramTaggedPostsPost {
    */
   createdUtc: number;
   /**
+   * Display name of the posting account. Null when the serving source does not report it.
+   */
+  displayName?: string | null;
+  /**
    * Video length in seconds, present on video posts and reels only.
    */
   durationSeconds?: number;
@@ -4325,6 +4464,10 @@ export interface InstagramTaggedPostsPost {
    */
   locationName?: string | null;
   /**
+   * Photo, video, and GIF attachments on the post, one per carousel slide. Null when the serving source does not report it.
+   */
+  media?: InstagramTaggedPostsMedia[] | null;
+  /**
    * Accounts @mentioned in the caption, each including its leading @. Populated whenever the provider has data for the entity.
    * Present whenever the upstream returns this record.
    */
@@ -4338,9 +4481,17 @@ export interface InstagramTaggedPostsPost {
    */
   productType?: string | null;
   /**
+   * Number of times the post has been reposted to other accounts' profiles. Null when the serving source does not report it.
+   */
+  reposts?: number | null;
+  /**
    * Number of times the post has been reshared, when Instagram reports it. Null when the serving source does not report it.
    */
   reshares?: number | null;
+  /**
+   * Number of times the post has been saved. Null when the serving source does not report it.
+   */
+  saves?: number | null;
   /**
    * Credited artist of a licensed track, or the username of the account whose original audio it is. Absent when the post has no sound. Null when the serving source does not report it.
    */
@@ -4349,6 +4500,10 @@ export interface InstagramTaggedPostsPost {
    * Name of the sound on a reel or a post with music. "Original audio" means the creator's own audio rather than a licensed track. Absent when the post has no sound. Null when the serving source does not report it.
    */
   soundTitle?: string | null;
+  /**
+   * Brand accounts the post names as its paid-partnership sponsors. Empty when it names none. Null when the serving source does not report it.
+   */
+  sponsors?: InstagramTaggedPostsSponsor[] | null;
   /**
    * Accounts tagged in the media. Null when the serving source does not report it.
    */
@@ -4366,6 +4521,48 @@ export interface InstagramTaggedPostsPost {
    * Number of views on the post, when the upstream reports one.
    */
   views?: number;
+  [extra: string]: unknown;
+}
+
+export interface InstagramTaggedPostsMedia {
+  /**
+   * Pixel height of the media item, when the lane reports it.
+   */
+  height?: number;
+  /**
+   * One of photo, video, or gif.
+   */
+  type: string;
+  /**
+   * Image URL. For a video or GIF this is the poster/thumbnail frame.
+   * Format: uri.
+   */
+  url: string;
+  /**
+   * Playable video file URL. Present only for video and gif items.
+   * Format: uri.
+   */
+  videoUrl?: string;
+  /**
+   * Pixel width of the media item, when the lane reports it.
+   */
+  width?: number;
+  [extra: string]: unknown;
+}
+
+export interface InstagramTaggedPostsSponsor {
+  /**
+   * Account display name.
+   */
+  displayName?: string;
+  /**
+   * Instagram's numeric account id, as a string.
+   */
+  userId?: string;
+  /**
+   * Instagram username without the leading @.
+   */
+  username: string;
   [extra: string]: unknown;
 }
 
@@ -4878,7 +5075,9 @@ export interface InstagramUserReelsInput {
     | "locationName"
     | "paidPartnership"
     | "productType"
+    | "reposts"
     | "reshares"
+    | "saves"
     | "soundAuthor"
     | "soundTitle"
     | "taggedUsers"
@@ -4972,9 +5171,17 @@ export interface InstagramUserReelsReel {
    */
   productType?: string | null;
   /**
+   * Number of times the post has been reposted to other accounts' profiles. Null when the serving source does not report it.
+   */
+  reposts?: number | null;
+  /**
    * Number of times the post has been reshared, when Instagram reports it. Null when the serving source does not report it.
    */
   reshares?: number | null;
+  /**
+   * Number of times the post has been saved. Null when the serving source does not report it.
+   */
+  saves?: number | null;
   /**
    * Populated whenever the provider has data for the entity.
    */

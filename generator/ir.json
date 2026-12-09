@@ -67152,17 +67152,26 @@
               "enum": [
                 "altText",
                 "audioId",
+                "carouselCount",
+                "coauthors",
                 "countsHidden",
                 "durationSeconds",
                 "hasAudio",
+                "height",
                 "locationId",
                 "locationLat",
                 "locationLng",
+                "media",
                 "paidPartnership",
                 "plays",
+                "reposts",
                 "reshares",
+                "saves",
                 "soundAuthor",
-                "soundTitle"
+                "soundTitle",
+                "taggedUsers",
+                "username",
+                "width"
               ],
               "default": null,
               "format": null
@@ -67239,6 +67248,55 @@
               "enum": null,
               "default": null,
               "format": null
+            },
+            "carouselCount": {
+              "kind": "integer",
+              "description": "Number of slides, present on carousel posts only. Null when the serving source does not report it.",
+              "nullable": true,
+              "minimum": null,
+              "maximum": null,
+              "default": null
+            },
+            "coauthors": {
+              "kind": "array",
+              "description": "Accounts listed as coauthors of the post. Null when the serving source does not report it.",
+              "nullable": true,
+              "items": {
+                "kind": "object",
+                "properties": {
+                  "displayName": {
+                    "kind": "string",
+                    "description": "Account display name.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "userId": {
+                    "kind": "string",
+                    "description": "Instagram's numeric account id, as a string.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "username": {
+                    "kind": "string",
+                    "description": "Instagram username without the leading @.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "verified": {
+                    "kind": "boolean",
+                    "description": "Whether the account carries Instagram's verified badge.",
+                    "default": null
+                  }
+                },
+                "required": [
+                  "username"
+                ],
+                "open": true
+              },
+              "mustPopulate": false
             },
             "comments": {
               "kind": "integer",
@@ -67355,6 +67413,57 @@
               "default": null,
               "format": null
             },
+            "media": {
+              "kind": "array",
+              "description": "Every photo and video in the post, one per carousel slide in order, or the single media item of a non-carousel post. Null when the serving source does not report it.",
+              "nullable": true,
+              "items": {
+                "kind": "object",
+                "properties": {
+                  "height": {
+                    "kind": "integer",
+                    "description": "Pixel height of the media item, when the lane reports it.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "type": {
+                    "kind": "string",
+                    "description": "One of photo, video, or gif.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "url": {
+                    "kind": "string",
+                    "description": "Image URL. For a video or GIF this is the poster/thumbnail frame.",
+                    "enum": null,
+                    "default": null,
+                    "format": "uri"
+                  },
+                  "videoUrl": {
+                    "kind": "string",
+                    "description": "Playable video file URL. Present only for video and gif items.",
+                    "enum": null,
+                    "default": null,
+                    "format": "uri"
+                  },
+                  "width": {
+                    "kind": "integer",
+                    "description": "Pixel width of the media item, when the lane reports it.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  }
+                },
+                "required": [
+                  "type",
+                  "url"
+                ],
+                "open": true
+              },
+              "mustPopulate": false
+            },
             "mentions": {
               "kind": "array",
               "description": "Accounts mentioned in the caption, each including its leading @, in caption order. Empty when the caption mentions none.",
@@ -67393,9 +67502,25 @@
               "default": null,
               "format": null
             },
+            "reposts": {
+              "kind": "integer",
+              "description": "Number of times the post has been reposted to other accounts' profiles. Null when the serving source does not report it.",
+              "nullable": true,
+              "minimum": null,
+              "maximum": null,
+              "default": null
+            },
             "reshares": {
               "kind": "integer",
               "description": "Number of times the post has been reshared. Null when this source does not report it.",
+              "nullable": true,
+              "minimum": null,
+              "maximum": null,
+              "default": null
+            },
+            "saves": {
+              "kind": "integer",
+              "description": "Number of times the post has been saved. Null when the serving source does not report it.",
               "nullable": true,
               "minimum": null,
               "maximum": null,
@@ -67422,6 +67547,42 @@
               "enum": null,
               "default": null,
               "format": null
+            },
+            "taggedUsers": {
+              "kind": "array",
+              "description": "Accounts tagged in the media. Null when the serving source does not report it.",
+              "nullable": true,
+              "items": {
+                "kind": "object",
+                "properties": {
+                  "displayName": {
+                    "kind": "string",
+                    "description": "Account display name.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "userId": {
+                    "kind": "string",
+                    "description": "Instagram's numeric account id, as a string.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "username": {
+                    "kind": "string",
+                    "description": "Instagram username without the leading @.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  }
+                },
+                "required": [
+                  "username"
+                ],
+                "open": true
+              },
+              "mustPopulate": false
             },
             "type": {
               "kind": "string",
@@ -68529,7 +68690,10 @@
               "kind": "string",
               "enum": [
                 "bioLinks",
+                "followers",
+                "following",
                 "isBusiness",
+                "posts",
                 "title",
                 "url"
               ],
@@ -68621,6 +68785,22 @@
               "default": null,
               "format": null
             },
+            "followers": {
+              "kind": "integer",
+              "description": "Follower count. Null when this source does not report it.",
+              "nullable": true,
+              "minimum": null,
+              "maximum": null,
+              "default": null
+            },
+            "following": {
+              "kind": "integer",
+              "description": "Number of accounts this account follows. Null when this source does not report it.",
+              "nullable": true,
+              "minimum": null,
+              "maximum": null,
+              "default": null
+            },
             "handle": {
               "kind": "string",
               "description": "Instagram username without the leading @. Populated whenever the provider has data for the entity.",
@@ -68644,6 +68824,14 @@
                 "format": null
               },
               "mustPopulate": false
+            },
+            "posts": {
+              "kind": "integer",
+              "description": "Total number of posts on the account. Null when this source does not report it.",
+              "nullable": true,
+              "minimum": null,
+              "maximum": null,
+              "default": null
             },
             "private": {
               "kind": "boolean",
@@ -69047,6 +69235,20 @@
             "default": null,
             "format": null
           },
+          "requireFields": {
+            "kind": "array",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `saves`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a reel that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge. On a paginated walk it applies to the first page only; later pages stay with the source that page chose, at the price it was quoted.",
+            "items": {
+              "kind": "string",
+              "enum": [
+                "reposts",
+                "saves"
+              ],
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
           "source": {
             "kind": "array",
             "description": "Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.",
@@ -69223,9 +69425,25 @@
                     "default": null,
                     "format": null
                   },
+                  "reposts": {
+                    "kind": "integer",
+                    "description": "Number of times the post has been reposted to other accounts' profiles. Null when the serving source does not report it.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
                   "reshares": {
                     "kind": "integer",
                     "description": "Number of times the post has been reshared, when Instagram reports it. Populated whenever the provider has data for the entity.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "saves": {
+                    "kind": "integer",
+                    "description": "Number of times the post has been saved. Null when the serving source does not report it.",
+                    "nullable": true,
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -72296,7 +72514,12 @@
               "kind": "string",
               "enum": [
                 "carouselCount",
-                "reshares"
+                "displayName",
+                "media",
+                "reposts",
+                "reshares",
+                "saves",
+                "sponsors"
               ],
               "default": null,
               "format": null
@@ -72390,6 +72613,14 @@
                     "maximum": null,
                     "default": null
                   },
+                  "displayName": {
+                    "kind": "string",
+                    "description": "Display name of the posting account. Null when the serving source does not report it.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
                   "durationSeconds": {
                     "kind": "number",
                     "description": "Video length in seconds, present on video posts and reels only.",
@@ -72455,6 +72686,57 @@
                     "default": null,
                     "format": null
                   },
+                  "media": {
+                    "kind": "array",
+                    "description": "Photo, video, and GIF attachments on the post, one per carousel slide. Null when the serving source does not report it.",
+                    "nullable": true,
+                    "items": {
+                      "kind": "object",
+                      "properties": {
+                        "height": {
+                          "kind": "integer",
+                          "description": "Pixel height of the media item, when the lane reports it.",
+                          "minimum": null,
+                          "maximum": null,
+                          "default": null
+                        },
+                        "type": {
+                          "kind": "string",
+                          "description": "One of photo, video, or gif.",
+                          "enum": null,
+                          "default": null,
+                          "format": null
+                        },
+                        "url": {
+                          "kind": "string",
+                          "description": "Image URL. For a video or GIF this is the poster/thumbnail frame.",
+                          "enum": null,
+                          "default": null,
+                          "format": "uri"
+                        },
+                        "videoUrl": {
+                          "kind": "string",
+                          "description": "Playable video file URL. Present only for video and gif items.",
+                          "enum": null,
+                          "default": null,
+                          "format": "uri"
+                        },
+                        "width": {
+                          "kind": "integer",
+                          "description": "Pixel width of the media item, when the lane reports it.",
+                          "minimum": null,
+                          "maximum": null,
+                          "default": null
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "url"
+                      ],
+                      "open": true
+                    },
+                    "mustPopulate": false
+                  },
                   "mentions": {
                     "kind": "array",
                     "description": "Accounts @mentioned in the caption, each including its leading @. Populated whenever the provider has data for the entity.",
@@ -72480,9 +72762,25 @@
                     "default": null,
                     "format": null
                   },
+                  "reposts": {
+                    "kind": "integer",
+                    "description": "Number of times the post has been reposted to other accounts' profiles. Null when the serving source does not report it.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
                   "reshares": {
                     "kind": "integer",
                     "description": "Number of times the post has been reshared, when Instagram reports it. Null when the serving source does not report it.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "saves": {
+                    "kind": "integer",
+                    "description": "Number of times the post has been saved. Null when the serving source does not report it.",
                     "nullable": true,
                     "minimum": null,
                     "maximum": null,
@@ -72503,6 +72801,42 @@
                     "enum": null,
                     "default": null,
                     "format": null
+                  },
+                  "sponsors": {
+                    "kind": "array",
+                    "description": "Brand accounts the post names as its paid-partnership sponsors. Empty when it names none. Null when the serving source does not report it.",
+                    "nullable": true,
+                    "items": {
+                      "kind": "object",
+                      "properties": {
+                        "displayName": {
+                          "kind": "string",
+                          "description": "Account display name.",
+                          "enum": null,
+                          "default": null,
+                          "format": null
+                        },
+                        "userId": {
+                          "kind": "string",
+                          "description": "Instagram's numeric account id, as a string.",
+                          "enum": null,
+                          "default": null,
+                          "format": null
+                        },
+                        "username": {
+                          "kind": "string",
+                          "description": "Instagram username without the leading @.",
+                          "enum": null,
+                          "default": null,
+                          "format": null
+                        }
+                      },
+                      "required": [
+                        "username"
+                      ],
+                      "open": true
+                    },
+                    "mustPopulate": false
                   },
                   "taggedUsers": {
                     "kind": "array",
@@ -73602,7 +73936,9 @@
                 "locationName",
                 "paidPartnership",
                 "productType",
+                "reposts",
                 "reshares",
+                "saves",
                 "soundAuthor",
                 "soundTitle",
                 "taggedUsers"
@@ -73878,9 +74214,25 @@
                     "default": null,
                     "format": null
                   },
+                  "reposts": {
+                    "kind": "integer",
+                    "description": "Number of times the post has been reposted to other accounts' profiles. Null when the serving source does not report it.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
                   "reshares": {
                     "kind": "integer",
                     "description": "Number of times the post has been reshared, when Instagram reports it. Null when the serving source does not report it.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "saves": {
+                    "kind": "integer",
+                    "description": "Number of times the post has been saved. Null when the serving source does not report it.",
                     "nullable": true,
                     "minimum": null,
                     "maximum": null,
