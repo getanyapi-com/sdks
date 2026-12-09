@@ -41126,6 +41126,20 @@
             "maximum": null,
             "default": null
           },
+          "requireFields": {
+            "kind": "array",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `extraLinks`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be empty on an ad that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge. On a paginated walk it applies to the first page only; later pages stay with the source that page chose, at the price it was quoted.",
+            "items": {
+              "kind": "string",
+              "enum": [
+                "extraLinks",
+                "extraVideos"
+              ],
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
           "sortBy": {
             "kind": "string",
             "description": "Sort order: impressions (highest first, the default) or recent (most recent).",
@@ -41319,6 +41333,36 @@
                     "minimum": null,
                     "maximum": null,
                     "default": null
+                  },
+                  "extraLinks": {
+                    "kind": "array",
+                    "description": "Further destination links the ad carries beyond linkUrl, for example one per variant. Empty when it has none; absent when the source that served this request does not report them.",
+                    "items": {
+                      "kind": "string",
+                      "enum": null,
+                      "default": null,
+                      "format": null
+                    },
+                    "mustPopulate": false
+                  },
+                  "extraVideos": {
+                    "kind": "array",
+                    "description": "Further video variants of the ad beyond those in media. Empty when it has none; absent when the source that served this request does not report them.",
+                    "items": {
+                      "kind": "object",
+                      "properties": {
+                        "videoUrl": {
+                          "kind": "string",
+                          "description": "Playable video file URL, at the highest quality the source gives.",
+                          "enum": null,
+                          "default": null,
+                          "format": "uri"
+                        }
+                      },
+                      "required": [],
+                      "open": true
+                    },
+                    "mustPopulate": false
                   },
                   "id": {
                     "kind": "string",
@@ -44933,7 +44977,7 @@
             },
             "views": {
               "kind": "integer",
-              "description": "Number of views on the post's video. Null when the source cannot report an exact count, for example when it gives only a rounded figure such as 14K.",
+              "description": "Number of views on the post's video. Some sources give only a rounded figure such as 3.6M, served as 3600000, so the count can be approximate. Null when the source does not report it.",
               "nullable": true,
               "minimum": null,
               "maximum": null,
@@ -119374,7 +119418,11 @@
             "items": {
               "kind": "string",
               "enum": [
+                "authorAvatar",
+                "authorId",
+                "editedUtc",
                 "media",
+                "post",
                 "type"
               ],
               "default": null,
@@ -119429,6 +119477,20 @@
                     "default": null,
                     "format": null
                   },
+                  "authorAvatar": {
+                    "kind": "string",
+                    "description": "Avatar image of the commenter. Absent when the source that served this request does not report it.",
+                    "enum": null,
+                    "default": null,
+                    "format": "uri"
+                  },
+                  "authorId": {
+                    "kind": "string",
+                    "description": "Reddit account ID of the commenter, without the t2_ prefix. Absent when the source that served this request does not report it.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
                   "body": {
                     "kind": "string",
                     "description": "Comment text, as Markdown. Populated whenever the provider has data for the entity.",
@@ -119439,6 +119501,13 @@
                   "createdUtc": {
                     "kind": "number",
                     "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "editedUtc": {
+                    "kind": "number",
+                    "description": "UTC epoch timestamp in seconds (Unix time) of the comment's last edit. Multiply by 1000 for a JS Date in milliseconds. Absent when the comment was never edited or the source that served this request does not report it.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -119545,6 +119614,57 @@
               "enum": null,
               "default": null,
               "format": null
+            },
+            "post": {
+              "kind": "object",
+              "description": "The post these comments belong to. Each member is absent when the source that served this request does not report it; null when the source reports none of the post.",
+              "nullable": true,
+              "properties": {
+                "author": {
+                  "kind": "string",
+                  "description": "Author username, without the u/ prefix.",
+                  "enum": null,
+                  "default": null,
+                  "format": null
+                },
+                "id": {
+                  "kind": "string",
+                  "description": "Reddit post ID (base-36, without the t3_ prefix).",
+                  "enum": null,
+                  "default": null,
+                  "format": null
+                },
+                "numComments": {
+                  "kind": "integer",
+                  "description": "Total number of comments on the post.",
+                  "minimum": null,
+                  "maximum": null,
+                  "default": null
+                },
+                "score": {
+                  "kind": "integer",
+                  "description": "Net score (upvotes minus downvotes) at fetch time.",
+                  "minimum": null,
+                  "maximum": null,
+                  "default": null
+                },
+                "title": {
+                  "kind": "string",
+                  "description": "Post title.",
+                  "enum": null,
+                  "default": null,
+                  "format": null
+                },
+                "url": {
+                  "kind": "string",
+                  "description": "The post's thread on reddit.com.",
+                  "enum": null,
+                  "default": null,
+                  "format": "uri"
+                }
+              },
+              "required": [],
+              "open": true
             }
           },
           "required": [
@@ -119993,11 +120113,15 @@
             "items": {
               "kind": "string",
               "enum": [
+                "authorAvatar",
+                "editedUtc",
                 "flair",
                 "isArchived",
                 "isLocked",
+                "language",
                 "media",
                 "nextCursor",
+                "subredditSubscribers",
                 "upvoteRatio"
               ],
               "default": null,
@@ -120075,6 +120199,13 @@
                     "default": null,
                     "format": null
                   },
+                  "authorAvatar": {
+                    "kind": "string",
+                    "description": "Avatar image of the post's author. Absent when the source that served this request does not report it.",
+                    "enum": null,
+                    "default": null,
+                    "format": "uri"
+                  },
                   "authorId": {
                     "kind": "string",
                     "description": "Reddit account ID of the author, without the t2_ prefix.",
@@ -120085,6 +120216,13 @@
                   "createdUtc": {
                     "kind": "number",
                     "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "editedUtc": {
+                    "kind": "number",
+                    "description": "UTC epoch timestamp in seconds (Unix time) of the post's last edit. Multiply by 1000 for a JS Date in milliseconds. Absent when the post was never edited or the source that served this request does not report it.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -120113,12 +120251,26 @@
                     "description": "True when a moderator has locked the thread, which blocks new comments. Absent when the source that served this request does not report it, which means unknown rather than false.",
                     "default": null
                   },
+                  "language": {
+                    "kind": "string",
+                    "description": "Language code Reddit detected for the post, for example \"en\". Absent when the source that served this request does not report it.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
                   "media": {
                     "kind": "array",
                     "description": "Photo, video, and GIF attachments on the post: one photo per gallery image, at full size where the source gives it, and a video's playable file in videoUrl. Empty when the post has none.",
                     "items": {
                       "kind": "object",
                       "properties": {
+                        "durationSeconds": {
+                          "kind": "integer",
+                          "description": "Length of a video item in seconds. Absent on photos and GIFs, and when the source that served this request does not report it.",
+                          "minimum": null,
+                          "maximum": null,
+                          "default": null
+                        },
                         "height": {
                           "kind": "integer",
                           "minimum": null,
@@ -120200,6 +120352,13 @@
                     "enum": null,
                     "default": null,
                     "format": null
+                  },
+                  "subredditSubscribers": {
+                    "kind": "integer",
+                    "description": "Number of members of the subreddit the post is in, at fetch time. Absent when the source that served this request does not report it.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
                   },
                   "title": {
                     "kind": "string",
@@ -120900,11 +121059,17 @@
             "items": {
               "kind": "string",
               "enum": [
+                "authorAvatar",
                 "authorId",
+                "editedUtc",
+                "flair",
                 "isArchived",
                 "isLocked",
+                "language",
                 "media",
                 "nsfw",
+                "shareCount",
+                "subredditSubscribers",
                 "upvoteRatio"
               ],
               "default": null,
@@ -120987,6 +121152,13 @@
                     "default": null,
                     "format": null
                   },
+                  "authorAvatar": {
+                    "kind": "string",
+                    "description": "Avatar image of the post's author. Absent when the source that served this request does not report it.",
+                    "enum": null,
+                    "default": null,
+                    "format": "uri"
+                  },
                   "authorId": {
                     "kind": "string",
                     "description": "Reddit account ID of the author, without the t2_ prefix.",
@@ -121000,6 +121172,20 @@
                     "minimum": null,
                     "maximum": null,
                     "default": null
+                  },
+                  "editedUtc": {
+                    "kind": "number",
+                    "description": "UTC epoch timestamp in seconds (Unix time) of the post's last edit. Multiply by 1000 for a JS Date in milliseconds. Absent when the post was never edited or the source that served this request does not report it.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "flair": {
+                    "kind": "string",
+                    "description": "The post's flair label as the community shows it, for example \"Discussion\". A flair with an emoji carries the emoji's code, as in \":hardware: Need Help!\". Absent when the post has no flair or the source that served this request does not report it.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
                   },
                   "id": {
                     "kind": "string",
@@ -121018,12 +121204,26 @@
                     "description": "True when a moderator has locked the thread, which blocks new comments. Absent when the source that served this request does not report it, which means unknown rather than false.",
                     "default": null
                   },
+                  "language": {
+                    "kind": "string",
+                    "description": "Language code Reddit detected for the post, for example \"en\". Absent when the source that served this request does not report it.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
                   "media": {
                     "kind": "array",
                     "description": "Photo, video, and GIF attachments on the post: one photo per gallery image, at full size where the source gives it, and a video's playable file in videoUrl. Empty when the post has none. Some sources give only an image post's image, with no gallery images or video files; name media in requireFields to be served by a source that gives them. Absent when the source that served this request does not report it.",
                     "items": {
                       "kind": "object",
                       "properties": {
+                        "durationSeconds": {
+                          "kind": "integer",
+                          "description": "Length of a video item in seconds. Absent on photos and GIFs, and when the source that served this request does not report it.",
+                          "minimum": null,
+                          "maximum": null,
+                          "default": null
+                        },
                         "height": {
                           "kind": "integer",
                           "minimum": null,
@@ -121099,12 +121299,26 @@
                     "default": null,
                     "format": null
                   },
+                  "shareCount": {
+                    "kind": "integer",
+                    "description": "Number of times the post was shared. Absent when the source that served this request does not report it.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
                   "subreddit": {
                     "kind": "string",
                     "description": "Subreddit name, without the r/ prefix. Populated whenever the provider has data for the entity.",
                     "enum": null,
                     "default": null,
                     "format": null
+                  },
+                  "subredditSubscribers": {
+                    "kind": "integer",
+                    "description": "Number of members of the subreddit the post is in, at fetch time. Absent when the source that served this request does not report it.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
                   },
                   "title": {
                     "kind": "string",

@@ -54,7 +54,7 @@
           "lanes": {
             "description": "The sources that can serve this API, cheapest customer charge first. Each carries its own price and its own public identity.",
             "items": {
-              "$ref": "#/components/schemas/APISourceOffer"
+              "$ref": "#/components/schemas/APIDetailSourceOffer"
             },
             "type": "array"
           },
@@ -80,7 +80,7 @@
           "notServingSources": {
             "description": "Sources that belong to this API but are not being called right now: each served until it was withdrawn after failures, and each returns on its own once it passes again. Absent when every source is serving. Never merge these into the list above: the prices here cannot be charged and a failed call is not retried on them.",
             "items": {
-              "$ref": "#/components/schemas/APISourceOffer"
+              "$ref": "#/components/schemas/APIDetailSourceOffer"
             },
             "type": "array"
           },
@@ -133,6 +133,64 @@
           "tryEligible",
           "failover",
           "latency"
+        ],
+        "type": "object"
+      },
+      "APIDetailSourceOffer": {
+        "properties": {
+          "byName": {
+            "description": "True when this source serves only requests that name it in `source`. A request that does not name it is never answered by it, except a next page continuing a cursor it issued, and it plays no part in this endpoint's starting price or failover. Its results can differ from the other sources', so name it after testing it. Absent otherwise.",
+            "type": "boolean"
+          },
+          "declaredFields": {
+            "description": "On a seller's source, the requireFields options the seller says this source fills. It says nothing about the source's other fields, which is why such a source has no `fields`. Absent on AnyAPI's own sources and when the seller declared none.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "fields": {
+            "description": "The output fields this source returns, so you can see before calling which requireFields combinations one source can serve together. Absent when the set is not known for the source.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "fills": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DiscoverySourceFills"
+              }
+            ],
+            "description": "What this source returned to customers over the trailing window: the records it returned and how many filled each field. Absent when it returned none in the window."
+          },
+          "partialFields": {
+            "description": "Output fields this source returns only approximately, such as a count rounded from \"2.4M\" or a shortened link. They are not in `fields`, and requireFields never routes to them. Absent when there are none or the set is not known.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "pricing": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DiscoveryOffer"
+              }
+            ],
+            "description": "This source's own customer price."
+          },
+          "source": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DiscoverySource"
+              }
+            ],
+            "description": "This source's public identity."
+          }
+        },
+        "required": [
+          "pricing",
+          "source"
         ],
         "type": "object"
       },
@@ -827,6 +885,62 @@
           "name",
           "kind",
           "artworkKey"
+        ],
+        "type": "object"
+      },
+      "DiscoverySourceFills": {
+        "properties": {
+          "fields": {
+            "description": "Each field of this API's result record, with the records this source returned while the field was in the schema and how many of those filled it: present and not null, an empty string, an empty list or an empty object. 0 and false count as filled. A field added to the schema during the window counts only the records returned since.",
+            "items": {
+              "properties": {
+                "field": {
+                  "description": "A top-level field of the result record.",
+                  "type": "string"
+                },
+                "filled": {
+                  "description": "Of those records, how many filled it.",
+                  "type": "integer"
+                },
+                "records": {
+                  "description": "Records this source returned while the field was in the schema.",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "field",
+                "records",
+                "filled"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "records": {
+            "description": "Records this source returned in the window.",
+            "type": "integer"
+          },
+          "since": {
+            "description": "The first UTC day counted, the same for every API: the day AnyAPI began measuring while that is inside `window` (nothing earlier was added), otherwise the window's first day.",
+            "format": "date",
+            "type": "string"
+          },
+          "unit": {
+            "const": "record",
+            "description": "What `records` counts: each record this source returned, every item of a list API's results and each found answer of a single-record API, before any `fields` or `max_items` trimming.",
+            "type": "string"
+          },
+          "window": {
+            "description": "The trailing window counted, for example `30d`.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "window",
+          "since",
+          "unit",
+          "records",
+          "fields"
         ],
         "type": "object"
       },
@@ -1573,7 +1687,7 @@
     },
     "/v1/apis/{sku}": {
       "get": {
-        "description": "One API's full contract: its normalized `inputSchema` and `outputSchema`, its USD pricing, the sources behind it, and its trailing-30-day latency distribution. Build your input from `inputSchema` rather than from the description: the schema is strict, so an invented field name fails the call. The latency percentiles are observations of past successful runs, not execution ceilings.",
+        "description": "One API's full contract: its normalized `inputSchema` and `outputSchema`, its USD pricing, the sources behind it, and its trailing-30-day latency distribution. Each source carries `fills`: the records it returned to customers over the window and, per field, how many of them filled it, counted from `since`. Build your input from `inputSchema` rather than from the description: the schema is strict, so an invented field name fails the call. The latency percentiles are observations of past successful runs, not execution ceilings.",
         "operationId": "getApi",
         "parameters": [
           {
@@ -83991,6 +84105,18 @@
                     "minimum": 1,
                     "type": "integer"
                   },
+                  "requireFields": {
+                    "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `extraLinks`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be empty on an ad that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge. On a paginated walk it applies to the first page only; later pages stay with the source that page chose, at the price it was quoted.",
+                    "items": {
+                      "enum": [
+                        "extraLinks",
+                        "extraVideos"
+                      ],
+                      "type": "string"
+                    },
+                    "type": "array",
+                    "uniqueItems": true
+                  },
                   "sortBy": {
                     "description": "Sort order: impressions (highest first, the default) or recent (most recent).",
                     "enum": [
@@ -84165,6 +84291,33 @@
                                           "endDate": {
                                             "description": "Epoch seconds.",
                                             "type": "integer"
+                                          },
+                                          "extraLinks": {
+                                            "description": "Further destination links the ad carries beyond linkUrl, for example one per variant. Empty when it has none; absent when the source that served this request does not report them.",
+                                            "items": {
+                                              "type": "string"
+                                            },
+                                            "type": "array",
+                                            "x-anyapi-source-dependent": true
+                                          },
+                                          "extraVideos": {
+                                            "description": "Further video variants of the ad beyond those in media. Empty when it has none; absent when the source that served this request does not report them.",
+                                            "items": {
+                                              "properties": {
+                                                "videoUrl": {
+                                                  "description": "Playable video file URL, at the highest quality the source gives.",
+                                                  "format": "uri",
+                                                  "type": "string",
+                                                  "x-anyapi-domain": [
+                                                    "fbcdn.net",
+                                                    "cdninstagram.com"
+                                                  ]
+                                                }
+                                              },
+                                              "type": "object"
+                                            },
+                                            "type": "array",
+                                            "x-anyapi-source-dependent": true
                                           },
                                           "id": {
                                             "description": "Ad Library archive ID. Populated whenever the provider has data for the entity.",
@@ -91810,7 +91963,7 @@
                                       ]
                                     },
                                     "views": {
-                                      "description": "Number of views on the post's video. Null when the source cannot report an exact count, for example when it gives only a rounded figure such as 14K.",
+                                      "description": "Number of views on the post's video. Some sources give only a rounded figure such as 3.6M, served as 3600000, so the count can be approximate. Null when the source does not report it.",
                                       "type": [
                                         "integer",
                                         "null"
@@ -119686,7 +119839,7 @@
     },
     "/v1/run/google.news": {
       "post": {
-        "description": "Search Google News by keyword and get recent news articles: headline, source, link, and publish time.\n\n**Routing:** 4 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Google News pricing and uptime](https://getanyapi.com/api/google/news) - live USD price, lane routing, and measured 30-day uptime. [Every Google endpoint](https://getanyapi.com/api/google).",
+        "description": "Search Google News by keyword and get recent news articles: headline, source, link, and publish time.\n\n**Routing:** 3 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Google News pricing and uptime](https://getanyapi.com/api/google/news) - live USD price, lane routing, and measured 30-day uptime. [Every Google endpoint](https://getanyapi.com/api/google).",
         "operationId": "google_news",
         "parameters": [
           {
@@ -121778,7 +121931,7 @@
     },
     "/v1/run/google.search": {
       "post": {
-        "description": "Search Google and get the organic search results (SERP): title, link, snippet, and position for each result, about 10 per page.\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Google Search pricing and uptime](https://getanyapi.com/api/google/search) - live USD price, lane routing, and measured 30-day uptime. [Every Google endpoint](https://getanyapi.com/api/google).",
+        "description": "Search Google and get the organic search results (SERP): title, link, snippet, and position for each result, about 10 per page.\n\n**Routing:** 8 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Google Search pricing and uptime](https://getanyapi.com/api/google/search) - live USD price, lane routing, and measured 30-day uptime. [Every Google endpoint](https://getanyapi.com/api/google).",
         "operationId": "google_search",
         "parameters": [
           {
@@ -145288,7 +145441,7 @@
     },
     "/v1/run/instagram.post": {
       "post": {
-        "description": "Fetch a single Instagram post or reel by URL (media URLs, like count, owner, type) as normalized JSON. Turn on hostVideo to also get the post's video on a hosted MP4 link that plays without an Instagram session, charged as an extra on top of the price. If you want the spoken words as well, instagram.reel_transcript transcribes the same reel.\n\n**Routing:** 8 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Post pricing and uptime](https://getanyapi.com/api/instagram/post) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
+        "description": "Fetch a single Instagram post or reel by URL (media URLs, like count, owner, type) as normalized JSON. Turn on hostVideo to also get the post's video on a hosted MP4 link that plays without an Instagram session, charged as an extra on top of the price. If you want the spoken words as well, instagram.reel_transcript transcribes the same reel.\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Post pricing and uptime](https://getanyapi.com/api/instagram/post) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
         "operationId": "instagram_post",
         "parameters": [
           {
@@ -147176,7 +147329,7 @@
     },
     "/v1/run/instagram.profile": {
       "post": {
-        "description": "Get an Instagram profile and user info by username: followers, following, post count, bio, links, and verified status for any public account.\n\n**Routing:** 10 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Profile pricing and uptime](https://getanyapi.com/api/instagram/profile) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
+        "description": "Get an Instagram profile and user info by username: followers, following, post count, bio, links, and verified status for any public account.\n\n**Routing:** 9 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Profile pricing and uptime](https://getanyapi.com/api/instagram/profile) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
         "operationId": "instagram_profile",
         "parameters": [
           {
@@ -159432,7 +159585,7 @@
     },
     "/v1/run/instagram.user_posts": {
       "post": {
-        "description": "Get an Instagram user's posts by username: recent posts and reels with captions, like counts, and comment counts.\n\n**Routing:** 10 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram User Posts pricing and uptime](https://getanyapi.com/api/instagram/user-posts) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
+        "description": "Get an Instagram user's posts by username: recent posts and reels with captions, like counts, and comment counts.\n\n**Routing:** 9 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram User Posts pricing and uptime](https://getanyapi.com/api/instagram/user-posts) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
         "operationId": "instagram_user_posts",
         "parameters": [
           {
@@ -232546,7 +232699,11 @@
                     "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `media`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a post that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge. On a paginated walk it applies to the first page only; later pages stay with the source that page chose, at the price it was quoted.",
                     "items": {
                       "enum": [
+                        "authorAvatar",
+                        "authorId",
+                        "editedUtc",
                         "media",
+                        "post",
                         "type"
                       ],
                       "type": "string"
@@ -232634,6 +232791,22 @@
                                             "type": "string",
                                             "x-anyapi-must-populate": true
                                           },
+                                          "authorAvatar": {
+                                            "description": "Avatar image of the commenter. Absent when the source that served this request does not report it.",
+                                            "format": "uri",
+                                            "type": "string",
+                                            "x-anyapi-domain": [
+                                              "redd.it",
+                                              "redditmedia.com",
+                                              "redditstatic.com"
+                                            ],
+                                            "x-anyapi-source-dependent": true
+                                          },
+                                          "authorId": {
+                                            "description": "Reddit account ID of the commenter, without the t2_ prefix. Absent when the source that served this request does not report it.",
+                                            "type": "string",
+                                            "x-anyapi-source-dependent": true
+                                          },
                                           "body": {
                                             "description": "Comment text, as Markdown. Populated whenever the provider has data for the entity.",
                                             "type": "string",
@@ -232642,6 +232815,11 @@
                                           "createdUtc": {
                                             "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
                                             "type": "number"
+                                          },
+                                          "editedUtc": {
+                                            "description": "UTC epoch timestamp in seconds (Unix time) of the comment's last edit. Multiply by 1000 for a JS Date in milliseconds. Absent when the comment was never edited or the source that served this request does not report it.",
+                                            "type": "number",
+                                            "x-anyapi-source-dependent": true
                                           },
                                           "id": {
                                             "description": "Reddit comment ID (base-36, without the t1_ prefix). Populated whenever the provider has data for the entity.",
@@ -232727,6 +232905,42 @@
                                         "string",
                                         "null"
                                       ]
+                                    },
+                                    "post": {
+                                      "description": "The post these comments belong to. Each member is absent when the source that served this request does not report it; null when the source reports none of the post.",
+                                      "properties": {
+                                        "author": {
+                                          "description": "Author username, without the u/ prefix.",
+                                          "type": "string"
+                                        },
+                                        "id": {
+                                          "description": "Reddit post ID (base-36, without the t3_ prefix).",
+                                          "type": "string"
+                                        },
+                                        "numComments": {
+                                          "description": "Total number of comments on the post.",
+                                          "type": "integer"
+                                        },
+                                        "score": {
+                                          "description": "Net score (upvotes minus downvotes) at fetch time.",
+                                          "type": "integer"
+                                        },
+                                        "title": {
+                                          "description": "Post title.",
+                                          "type": "string"
+                                        },
+                                        "url": {
+                                          "description": "The post's thread on reddit.com.",
+                                          "format": "uri",
+                                          "type": "string",
+                                          "x-anyapi-domain": "reddit.com"
+                                        }
+                                      },
+                                      "type": [
+                                        "object",
+                                        "null"
+                                      ],
+                                      "x-anyapi-source-dependent": true
                                     }
                                   },
                                   "required": [
@@ -234163,11 +234377,15 @@
                     "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `nextCursor` or `media`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. Name `nextCursor` only if you will fetch more than the first page: when you leave it out, a cheaper source that cannot paginate may serve the request, and its nextCursor is null, so there is no next page to ask for. A named field can still be absent on a post that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge. On a paginated walk it applies to the first page only; later pages stay with the source that page chose, at the price it was quoted.",
                     "items": {
                       "enum": [
+                        "authorAvatar",
+                        "editedUtc",
                         "flair",
                         "isArchived",
                         "isLocked",
+                        "language",
                         "media",
                         "nextCursor",
+                        "subredditSubscribers",
                         "upvoteRatio"
                       ],
                       "type": "string"
@@ -234273,6 +234491,17 @@
                                             "description": "Author username, without the u/ prefix. Empty when the upstream omits it.",
                                             "type": "string"
                                           },
+                                          "authorAvatar": {
+                                            "description": "Avatar image of the post's author. Absent when the source that served this request does not report it.",
+                                            "format": "uri",
+                                            "type": "string",
+                                            "x-anyapi-domain": [
+                                              "redd.it",
+                                              "redditmedia.com",
+                                              "redditstatic.com"
+                                            ],
+                                            "x-anyapi-source-dependent": true
+                                          },
                                           "authorId": {
                                             "description": "Reddit account ID of the author, without the t2_ prefix.",
                                             "type": "string"
@@ -234280,6 +234509,11 @@
                                           "createdUtc": {
                                             "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
                                             "type": "number"
+                                          },
+                                          "editedUtc": {
+                                            "description": "UTC epoch timestamp in seconds (Unix time) of the post's last edit. Multiply by 1000 for a JS Date in milliseconds. Absent when the post was never edited or the source that served this request does not report it.",
+                                            "type": "number",
+                                            "x-anyapi-source-dependent": true
                                           },
                                           "flair": {
                                             "description": "The post's flair label as the community shows it, for example \"Discussion\". A flair with an emoji carries the emoji's code, as in \":hardware: Need Help!\". Absent when the post has no flair or the source that served this request does not report it.",
@@ -234299,10 +234533,20 @@
                                             "description": "True when a moderator has locked the thread, which blocks new comments. Absent when the source that served this request does not report it, which means unknown rather than false.",
                                             "type": "boolean"
                                           },
+                                          "language": {
+                                            "description": "Language code Reddit detected for the post, for example \"en\". Absent when the source that served this request does not report it.",
+                                            "type": "string",
+                                            "x-anyapi-source-dependent": true
+                                          },
                                           "media": {
                                             "description": "Photo, video, and GIF attachments on the post: one photo per gallery image, at full size where the source gives it, and a video's playable file in videoUrl. Empty when the post has none.",
                                             "items": {
                                               "properties": {
+                                                "durationSeconds": {
+                                                  "description": "Length of a video item in seconds. Absent on photos and GIFs, and when the source that served this request does not report it.",
+                                                  "type": "integer",
+                                                  "x-anyapi-source-dependent": true
+                                                },
                                                 "height": {
                                                   "type": "integer"
                                                 },
@@ -234367,6 +234611,11 @@
                                             "description": "Subreddit name, without the r/ prefix. Populated whenever the provider has data for the entity.",
                                             "type": "string",
                                             "x-anyapi-must-populate": true
+                                          },
+                                          "subredditSubscribers": {
+                                            "description": "Number of members of the subreddit the post is in, at fetch time. Absent when the source that served this request does not report it.",
+                                            "type": "integer",
+                                            "x-anyapi-source-dependent": true
                                           },
                                           "title": {
                                             "description": "Post title. Populated whenever the provider has data for the entity.",
@@ -236405,11 +236654,17 @@
                     "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `isArchived`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a post that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge. On a paginated walk it applies to the first page only; later pages stay with the source that page chose, at the price it was quoted.",
                     "items": {
                       "enum": [
+                        "authorAvatar",
                         "authorId",
+                        "editedUtc",
+                        "flair",
                         "isArchived",
                         "isLocked",
+                        "language",
                         "media",
                         "nsfw",
+                        "shareCount",
+                        "subredditSubscribers",
                         "upvoteRatio"
                       ],
                       "type": "string"
@@ -236514,6 +236769,17 @@
                                             "type": "string",
                                             "x-anyapi-must-populate": true
                                           },
+                                          "authorAvatar": {
+                                            "description": "Avatar image of the post's author. Absent when the source that served this request does not report it.",
+                                            "format": "uri",
+                                            "type": "string",
+                                            "x-anyapi-domain": [
+                                              "redd.it",
+                                              "redditmedia.com",
+                                              "redditstatic.com"
+                                            ],
+                                            "x-anyapi-source-dependent": true
+                                          },
                                           "authorId": {
                                             "description": "Reddit account ID of the author, without the t2_ prefix.",
                                             "type": "string"
@@ -236522,6 +236788,16 @@
                                             "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Populated whenever the provider has data for the entity.",
                                             "type": "number",
                                             "x-anyapi-must-populate": true
+                                          },
+                                          "editedUtc": {
+                                            "description": "UTC epoch timestamp in seconds (Unix time) of the post's last edit. Multiply by 1000 for a JS Date in milliseconds. Absent when the post was never edited or the source that served this request does not report it.",
+                                            "type": "number",
+                                            "x-anyapi-source-dependent": true
+                                          },
+                                          "flair": {
+                                            "description": "The post's flair label as the community shows it, for example \"Discussion\". A flair with an emoji carries the emoji's code, as in \":hardware: Need Help!\". Absent when the post has no flair or the source that served this request does not report it.",
+                                            "type": "string",
+                                            "x-anyapi-source-dependent": true
                                           },
                                           "id": {
                                             "description": "Reddit post ID (base-36, without the t3_ prefix). Populated whenever the provider has data for the entity.",
@@ -236536,10 +236812,20 @@
                                             "description": "True when a moderator has locked the thread, which blocks new comments. Absent when the source that served this request does not report it, which means unknown rather than false.",
                                             "type": "boolean"
                                           },
+                                          "language": {
+                                            "description": "Language code Reddit detected for the post, for example \"en\". Absent when the source that served this request does not report it.",
+                                            "type": "string",
+                                            "x-anyapi-source-dependent": true
+                                          },
                                           "media": {
                                             "description": "Photo, video, and GIF attachments on the post: one photo per gallery image, at full size where the source gives it, and a video's playable file in videoUrl. Empty when the post has none. Some sources give only an image post's image, with no gallery images or video files; name media in requireFields to be served by a source that gives them. Absent when the source that served this request does not report it.",
                                             "items": {
                                               "properties": {
+                                                "durationSeconds": {
+                                                  "description": "Length of a video item in seconds. Absent on photos and GIFs, and when the source that served this request does not report it.",
+                                                  "type": "integer",
+                                                  "x-anyapi-source-dependent": true
+                                                },
                                                 "height": {
                                                   "type": "integer"
                                                 },
@@ -236601,10 +236887,20 @@
                                             "description": "Body text the author wrote: Reddit Markdown, or plain text with the formatting lost, depending on the source. A link, image, video or gallery post can carry body text too. Empty when the post has none, and on a crosspost, which has no body of its own; some sources return it empty on every post that is not a text post, and some give a crosspost the original post's body.",
                                             "type": "string"
                                           },
+                                          "shareCount": {
+                                            "description": "Number of times the post was shared. Absent when the source that served this request does not report it.",
+                                            "type": "integer",
+                                            "x-anyapi-source-dependent": true
+                                          },
                                           "subreddit": {
                                             "description": "Subreddit name, without the r/ prefix. Populated whenever the provider has data for the entity.",
                                             "type": "string",
                                             "x-anyapi-must-populate": true
+                                          },
+                                          "subredditSubscribers": {
+                                            "description": "Number of members of the subreddit the post is in, at fetch time. Absent when the source that served this request does not report it.",
+                                            "type": "integer",
+                                            "x-anyapi-source-dependent": true
                                           },
                                           "title": {
                                             "description": "Post title. Populated whenever the provider has data for the entity.",
@@ -295263,7 +295559,7 @@
     },
     "/v1/run/tiktok.profile_videos": {
       "post": {
-        "description": "Get a TikTok user's videos by username: a creator's recent videos with view, like, and comment counts.\n\n**Routing:** 8 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [TikTok Profile Videos pricing and uptime](https://getanyapi.com/api/tiktok/profile-videos) - live USD price, lane routing, and measured 30-day uptime. [Every TikTok endpoint](https://getanyapi.com/api/tiktok).",
+        "description": "Get a TikTok user's videos by username: a creator's recent videos with view, like, and comment counts.\n\n**Routing:** 9 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [TikTok Profile Videos pricing and uptime](https://getanyapi.com/api/tiktok/profile-videos) - live USD price, lane routing, and measured 30-day uptime. [Every TikTok endpoint](https://getanyapi.com/api/tiktok).",
         "operationId": "tiktok_profile_videos",
         "parameters": [
           {
@@ -354544,7 +354840,7 @@
     },
     "/v1/run/web.scrape": {
       "post": {
-        "description": "Scrape any URL into clean Markdown: a web page's content as LLM-ready Markdown or HTML, with title and metadata.\n\n**Routing:** 8 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Scrape Markdown pricing and uptime](https://getanyapi.com/api/web/scrape) - live USD price, lane routing, and measured 30-day uptime. [Every Web endpoint](https://getanyapi.com/api/web).",
+        "description": "Scrape any URL into clean Markdown: a web page's content as LLM-ready Markdown or HTML, with title and metadata.\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Scrape Markdown pricing and uptime](https://getanyapi.com/api/web/scrape) - live USD price, lane routing, and measured 30-day uptime. [Every Web endpoint](https://getanyapi.com/api/web).",
         "operationId": "web_scrape",
         "parameters": [
           {

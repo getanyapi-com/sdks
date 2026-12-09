@@ -489,7 +489,15 @@ export interface RedditPostCommentsInput {
   /**
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `media`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a post that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge. On a paginated walk it applies to the first page only; later pages stay with the source that page chose, at the price it was quoted.
    */
-  requireFields?: ("media" | "type" | (string & {}))[];
+  requireFields?: (
+    | "authorAvatar"
+    | "authorId"
+    | "editedUtc"
+    | "media"
+    | "post"
+    | "type"
+    | (string & {})
+  )[];
   /**
    * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
    */
@@ -510,6 +518,15 @@ export interface RedditPostCommentsComment {
    */
   author: string;
   /**
+   * Avatar image of the commenter. Absent when the source that served this request does not report it.
+   * Format: uri.
+   */
+  authorAvatar?: string;
+  /**
+   * Reddit account ID of the commenter, without the t2_ prefix. Absent when the source that served this request does not report it.
+   */
+  authorId?: string;
+  /**
    * Comment text, as Markdown. Populated whenever the provider has data for the entity.
    */
   body: string;
@@ -517,6 +534,10 @@ export interface RedditPostCommentsComment {
    * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.
    */
   createdUtc: number;
+  /**
+   * UTC epoch timestamp in seconds (Unix time) of the comment's last edit. Multiply by 1000 for a JS Date in milliseconds. Absent when the comment was never edited or the source that served this request does not report it.
+   */
+  editedUtc?: number;
   /**
    * Reddit comment ID (base-36, without the t1_ prefix). Populated whenever the provider has data for the entity.
    */
@@ -572,6 +593,36 @@ export interface RedditPostCommentsData {
    * Opaque cursor for the next page of comments, or null when this lane has no more. Pass it back as cursor to continue.
    */
   nextCursor: string | null;
+  /**
+   * The post these comments belong to. Each member is absent when the source that served this request does not report it; null when the source reports none of the post.
+   */
+  post?: {
+    /**
+     * Author username, without the u/ prefix.
+     */
+    author?: string;
+    /**
+     * Reddit post ID (base-36, without the t3_ prefix).
+     */
+    id?: string;
+    /**
+     * Total number of comments on the post.
+     */
+    numComments?: number;
+    /**
+     * Net score (upvotes minus downvotes) at fetch time.
+     */
+    score?: number;
+    /**
+     * Post title.
+     */
+    title?: string;
+    /**
+     * The post's thread on reddit.com.
+     * Format: uri.
+     */
+    url?: string;
+  } | null;
 }
 
 /**
@@ -777,11 +828,15 @@ export interface RedditSearchInput {
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `nextCursor` or `media`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. Name `nextCursor` only if you will fetch more than the first page: when you leave it out, a cheaper source that cannot paginate may serve the request, and its nextCursor is null, so there is no next page to ask for. A named field can still be absent on a post that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge. On a paginated walk it applies to the first page only; later pages stay with the source that page chose, at the price it was quoted.
    */
   requireFields?: (
+    | "authorAvatar"
+    | "editedUtc"
     | "flair"
     | "isArchived"
     | "isLocked"
+    | "language"
     | "media"
     | "nextCursor"
+    | "subredditSubscribers"
     | "upvoteRatio"
     | (string & {})
   )[];
@@ -807,6 +862,11 @@ export interface RedditSearchPost {
    */
   author: string;
   /**
+   * Avatar image of the post's author. Absent when the source that served this request does not report it.
+   * Format: uri.
+   */
+  authorAvatar?: string;
+  /**
    * Reddit account ID of the author, without the t2_ prefix.
    */
   authorId?: string;
@@ -814,6 +874,10 @@ export interface RedditSearchPost {
    * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.
    */
   createdUtc: number;
+  /**
+   * UTC epoch timestamp in seconds (Unix time) of the post's last edit. Multiply by 1000 for a JS Date in milliseconds. Absent when the post was never edited or the source that served this request does not report it.
+   */
+  editedUtc?: number;
   /**
    * The post's flair label as the community shows it, for example "Discussion". A flair with an emoji carries the emoji's code, as in ":hardware: Need Help!". Absent when the post has no flair or the source that served this request does not report it.
    */
@@ -830,6 +894,10 @@ export interface RedditSearchPost {
    * True when a moderator has locked the thread, which blocks new comments. Absent when the source that served this request does not report it, which means unknown rather than false.
    */
   isLocked?: boolean;
+  /**
+   * Language code Reddit detected for the post, for example "en". Absent when the source that served this request does not report it.
+   */
+  language?: string;
   /**
    * Photo, video, and GIF attachments on the post: one photo per gallery image, at full size where the source gives it, and a video's playable file in videoUrl. Empty when the post has none.
    */
@@ -859,6 +927,10 @@ export interface RedditSearchPost {
    */
   subreddit: string;
   /**
+   * Number of members of the subreddit the post is in, at fetch time. Absent when the source that served this request does not report it.
+   */
+  subredditSubscribers?: number;
+  /**
    * Post title. Populated whenever the provider has data for the entity.
    */
   title: string;
@@ -874,6 +946,10 @@ export interface RedditSearchPost {
 }
 
 export interface RedditSearchMedia {
+  /**
+   * Length of a video item in seconds. Absent on photos and GIFs, and when the source that served this request does not report it.
+   */
+  durationSeconds?: number;
   height?: number;
   /**
    * One of photo, video, or gif.
@@ -1186,11 +1262,17 @@ export interface RedditSubredditPostsInput {
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `isArchived`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a post that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge. On a paginated walk it applies to the first page only; later pages stay with the source that page chose, at the price it was quoted.
    */
   requireFields?: (
+    | "authorAvatar"
     | "authorId"
+    | "editedUtc"
+    | "flair"
     | "isArchived"
     | "isLocked"
+    | "language"
     | "media"
     | "nsfw"
+    | "shareCount"
+    | "subredditSubscribers"
     | "upvoteRatio"
     | (string & {})
   )[];
@@ -1221,6 +1303,11 @@ export interface RedditSubredditPostsPost {
    */
   author: string;
   /**
+   * Avatar image of the post's author. Absent when the source that served this request does not report it.
+   * Format: uri.
+   */
+  authorAvatar?: string;
+  /**
    * Reddit account ID of the author, without the t2_ prefix.
    */
   authorId?: string;
@@ -1228,6 +1315,14 @@ export interface RedditSubredditPostsPost {
    * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Populated whenever the provider has data for the entity.
    */
   createdUtc: number;
+  /**
+   * UTC epoch timestamp in seconds (Unix time) of the post's last edit. Multiply by 1000 for a JS Date in milliseconds. Absent when the post was never edited or the source that served this request does not report it.
+   */
+  editedUtc?: number;
+  /**
+   * The post's flair label as the community shows it, for example "Discussion". A flair with an emoji carries the emoji's code, as in ":hardware: Need Help!". Absent when the post has no flair or the source that served this request does not report it.
+   */
+  flair?: string;
   /**
    * Reddit post ID (base-36, without the t3_ prefix). Populated whenever the provider has data for the entity.
    */
@@ -1240,6 +1335,10 @@ export interface RedditSubredditPostsPost {
    * True when a moderator has locked the thread, which blocks new comments. Absent when the source that served this request does not report it, which means unknown rather than false.
    */
   isLocked?: boolean;
+  /**
+   * Language code Reddit detected for the post, for example "en". Absent when the source that served this request does not report it.
+   */
+  language?: string;
   /**
    * Photo, video, and GIF attachments on the post: one photo per gallery image, at full size where the source gives it, and a video's playable file in videoUrl. Empty when the post has none. Some sources give only an image post's image, with no gallery images or video files; name media in requireFields to be served by a source that gives them. Absent when the source that served this request does not report it.
    */
@@ -1265,9 +1364,17 @@ export interface RedditSubredditPostsPost {
    */
   selftext?: string;
   /**
+   * Number of times the post was shared. Absent when the source that served this request does not report it.
+   */
+  shareCount?: number;
+  /**
    * Subreddit name, without the r/ prefix. Populated whenever the provider has data for the entity.
    */
   subreddit: string;
+  /**
+   * Number of members of the subreddit the post is in, at fetch time. Absent when the source that served this request does not report it.
+   */
+  subredditSubscribers?: number;
   /**
    * Post title. Populated whenever the provider has data for the entity.
    */
@@ -1284,6 +1391,10 @@ export interface RedditSubredditPostsPost {
 }
 
 export interface RedditSubredditPostsMedia {
+  /**
+   * Length of a video item in seconds. Absent on photos and GIFs, and when the source that served this request does not report it.
+   */
+  durationSeconds?: number;
   height?: number;
   /**
    * One of photo, video, or gif.

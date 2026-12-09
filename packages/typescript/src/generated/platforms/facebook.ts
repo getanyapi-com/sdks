@@ -898,6 +898,10 @@ export interface FacebookCompanyAdsInput {
    */
   preferLatencyUnderMs?: number;
   /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `extraLinks`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be empty on an ad that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge. On a paginated walk it applies to the first page only; later pages stay with the source that page chose, at the price it was quoted.
+   */
+  requireFields?: ("extraLinks" | "extraVideos" | (string & {}))[];
+  /**
    * Sort order: impressions (highest first, the default) or recent (most recent).
    * One of: impressions, recent.
    */
@@ -955,6 +959,14 @@ export interface FacebookCompanyAdsAd {
    * Epoch seconds.
    */
   endDate: number;
+  /**
+   * Further destination links the ad carries beyond linkUrl, for example one per variant. Empty when it has none; absent when the source that served this request does not report them.
+   */
+  extraLinks?: string[];
+  /**
+   * Further video variants of the ad beyond those in media. Empty when it has none; absent when the source that served this request does not report them.
+   */
+  extraVideos?: FacebookCompanyAdsExtraVideo[];
   /**
    * Ad Library archive ID. Populated whenever the provider has data for the entity.
    */
@@ -1058,6 +1070,15 @@ export interface FacebookCompanyAdsCreative {
   title?: string;
   /**
    * Card video file URL (HD when supplied, otherwise SD). Present only on video cards.
+   */
+  videoUrl?: string;
+  [extra: string]: unknown;
+}
+
+export interface FacebookCompanyAdsExtraVideo {
+  /**
+   * Playable video file URL, at the highest quality the source gives.
+   * Format: uri.
    */
   videoUrl?: string;
   [extra: string]: unknown;
@@ -2667,7 +2688,7 @@ export interface FacebookPostData {
    */
   videoUrl?: string | null;
   /**
-   * Number of views on the post's video. Null when the source cannot report an exact count, for example when it gives only a rounded figure such as 14K.
+   * Number of views on the post's video. Some sources give only a rounded figure such as 3.6M, served as 3600000, so the count can be approximate. Null when the source does not report it.
    */
   views: number | null;
   [extra: string]: unknown;
