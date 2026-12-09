@@ -1748,11 +1748,16 @@ export interface TiktokProfileVideosInput {
     | "authorFollowers"
     | "authorVerified"
     | "comments"
+    | "downloads"
     | "likes"
+    | "locationAddress"
+    | "locationLat"
+    | "locationLng"
     | "locationName"
     | "paidPartnership"
     | "region"
     | "shares"
+    | "soundUrl"
     | "views"
     | (string & {})
   )[];
@@ -1797,6 +1802,10 @@ export interface TiktokProfileVideosVideo {
    */
   createdUtc: number;
   /**
+   * Number of times the video was downloaded. Null when the serving source does not report it.
+   */
+  downloads?: number | null;
+  /**
    * Video duration in seconds.
    */
   durationSeconds?: number;
@@ -1817,6 +1826,18 @@ export interface TiktokProfileVideosVideo {
    */
   isPinned?: boolean;
   likes: number;
+  /**
+   * Address of the place the video is tagged at, as TikTok gives it, such as 300 E Green St, Pasadena, CA 91101, USA. For a city or region tag it can be the region alone. Absent when the video has no location tag. Null when the serving source does not report it.
+   */
+  locationAddress?: string | null;
+  /**
+   * Latitude of the tagged place, in decimal degrees. Absent when the video has no location tag. Null when the serving source does not report it.
+   */
+  locationLat?: number | null;
+  /**
+   * Longitude of the tagged place, in decimal degrees. Absent when the video has no location tag. Null when the serving source does not report it.
+   */
+  locationLng?: number | null;
   /**
    * Name of the place the video is tagged at. Absent when the video has no location tag. Null when the serving source does not report it.
    */
@@ -1847,6 +1868,10 @@ export interface TiktokProfileVideosVideo {
    * Name of the sound. "original sound" means the creator's own audio rather than a licensed track. Null when the serving source does not report it.
    */
   soundTitle?: string | null;
+  /**
+   * Audio file URL of the sound. Signed and short-lived, so keep the query string. Null when the serving source does not report it.
+   */
+  soundUrl?: string | null;
   /**
    * Populated whenever the provider has data for the entity.
    */
@@ -2044,8 +2069,13 @@ export interface TiktokSearchKeywordInput {
     | "authorFollowers"
     | "authorVerified"
     | "captionLanguage"
+    | "downloads"
+    | "locationAddress"
+    | "locationLat"
+    | "locationLng"
     | "locationName"
     | "nextCursor"
+    | "soundUrl"
     | (string & {})
   )[];
   /**
@@ -2106,6 +2136,10 @@ export interface TiktokSearchKeywordVideo {
    */
   createdUtc?: number;
   /**
+   * Number of times the video was downloaded. Null when the serving source does not report it.
+   */
+  downloads?: number | null;
+  /**
    * Video duration in seconds.
    */
   durationSeconds?: number;
@@ -2124,6 +2158,18 @@ export interface TiktokSearchKeywordVideo {
    */
   image?: string;
   likes: number;
+  /**
+   * Address of the place the video is tagged at, as TikTok gives it, such as 300 E Green St, Pasadena, CA 91101, USA. For a city or region tag it can be the region alone. Absent when the video has no location tag. Null when the serving source does not report it.
+   */
+  locationAddress?: string | null;
+  /**
+   * Latitude of the tagged place, in decimal degrees. Absent when the video has no location tag. Null when the serving source does not report it.
+   */
+  locationLat?: number | null;
+  /**
+   * Longitude of the tagged place, in decimal degrees. Absent when the video has no location tag. Null when the serving source does not report it.
+   */
+  locationLng?: number | null;
   /**
    * Name of the place the video is tagged at. Absent when the video has no location tag. Null when the serving source does not report it.
    */
@@ -2148,6 +2194,10 @@ export interface TiktokSearchKeywordVideo {
    * Name of the sound. "original sound" means the creator's own audio rather than a licensed track. Null when the serving source does not report it.
    */
   soundTitle?: string | null;
+  /**
+   * Audio file URL of the sound. Signed and short-lived, so keep the query string. Null when the serving source does not report it.
+   */
+  soundUrl?: string | null;
   /**
    * Canonical TikTok URL of the video. Populated whenever the provider has data for the entity.
    * Present whenever the upstream returns this record.
@@ -3762,7 +3812,7 @@ export interface TiktokVideoCommentsInput {
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `authorUserId` or `language`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a comment that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge. On a paginated walk it applies to the first page only; later pages stay with the source that page chose, at the price it was quoted.
    */
   requireFields?: (
-    "authorRegion" | "authorUserId" | "language" | (string & {})
+    "authorRegion" | "authorUserId" | "images" | "language" | (string & {})
   )[];
   /**
    * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
@@ -3803,6 +3853,10 @@ export interface TiktokVideoCommentsComment {
    * Populated whenever the provider has data for the entity.
    */
   id: string;
+  /**
+   * Images attached to the comment, as URLs. Signed and short-lived, so keep the query string. Empty when the comment has none. Null when the serving source does not report it.
+   */
+  images?: string[] | null;
   /**
    * Language TikTok detected for the comment text, as a code such as en. Null when the serving source does not report it.
    */
@@ -3856,10 +3910,13 @@ export interface TiktokVideoDownloadInput {
     | "authorFollowers"
     | "authorVerified"
     | "comments"
+    | "downloads"
     | "height"
     | "likes"
+    | "paidPartnership"
     | "saves"
     | "shares"
+    | "soundUrl"
     | "views"
     | "watermarkedUrl"
     | "width"
@@ -3917,6 +3974,10 @@ export interface TiktokVideoDownloadData {
    */
   createdUtc?: number;
   /**
+   * Number of times the video was downloaded. Null when the serving source does not report it.
+   */
+  downloads?: number | null;
+  /**
    * Length of the video in seconds.
    */
   durationSeconds?: number;
@@ -3941,6 +4002,10 @@ export interface TiktokVideoDownloadData {
    * Number of likes. Some sources round large counts (2.9M instead of 2,884,604); name `likes` in requireFields to be served only by a source that returns the exact count. Absent when the serving source does not report it.
    */
   likes?: number;
+  /**
+   * Whether the video is labeled as a paid partnership. Null when the serving source does not report it.
+   */
+  paidPartnership?: boolean | null;
   /**
    * Two-letter region code the video was published from.
    */
@@ -3973,6 +4038,10 @@ export interface TiktokVideoDownloadData {
    * Present whenever the upstream returns this record.
    */
   soundTitle?: string;
+  /**
+   * Audio file URL of the sound. Signed and short-lived, so keep the query string. Null when the serving source does not report it.
+   */
+  soundUrl?: string | null;
   /**
    * Canonical TikTok URL of the video.
    */

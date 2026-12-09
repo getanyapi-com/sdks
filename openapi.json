@@ -231148,7 +231148,7 @@
     },
     "/v1/run/reddit.post": {
       "post": {
-        "description": "Fetch a single Reddit post by URL, including its full body text, score, comment count, upvote ratio, and subreddit, as normalized JSON.\n\n**Routing:** 5 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Reddit Post pricing and uptime](https://getanyapi.com/api/reddit/post) - live USD price, lane routing, and measured 30-day uptime. [Every Reddit endpoint](https://getanyapi.com/api/reddit).",
+        "description": "Fetch a single Reddit post by URL, including its full body text, score, comment count, upvote ratio, and subreddit, as normalized JSON.\n\n**Routing:** 6 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Reddit Post pricing and uptime](https://getanyapi.com/api/reddit/post) - live USD price, lane routing, and measured 30-day uptime. [Every Reddit endpoint](https://getanyapi.com/api/reddit).",
         "operationId": "reddit_post",
         "parameters": [
           {
@@ -292592,7 +292592,8 @@
                                         "properties": {
                                           "domain": {
                                             "description": "The email address's own domain. Absent when the source that served the request does not report it.",
-                                            "type": "string"
+                                            "type": "string",
+                                            "x-anyapi-source-dependent": true
                                           },
                                           "domainHealth": {
                                             "description": "The source's verdict on whether the address can receive mail: healthy or unhealthy from a domain-level check, deliverable, risky or missing from a mailbox-level one. Which vocabulary you get varies with the source that served the request. Absent when the source gives no verdict for the address.",
@@ -294569,7 +294570,7 @@
     },
     "/v1/run/tiktok.profile_videos": {
       "post": {
-        "description": "Get a TikTok user's videos by username: a creator's recent videos with view, like, and comment counts.\n\n**Routing:** 8 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [TikTok Profile Videos pricing and uptime](https://getanyapi.com/api/tiktok/profile-videos) - live USD price, lane routing, and measured 30-day uptime. [Every TikTok endpoint](https://getanyapi.com/api/tiktok).",
+        "description": "Get a TikTok user's videos by username: a creator's recent videos with view, like, and comment counts.\n\n**Routing:** 9 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [TikTok Profile Videos pricing and uptime](https://getanyapi.com/api/tiktok/profile-videos) - live USD price, lane routing, and measured 30-day uptime. [Every TikTok endpoint](https://getanyapi.com/api/tiktok).",
         "operationId": "tiktok_profile_videos",
         "parameters": [
           {
@@ -294676,11 +294677,16 @@
                         "authorFollowers",
                         "authorVerified",
                         "comments",
+                        "downloads",
                         "likes",
+                        "locationAddress",
+                        "locationLat",
+                        "locationLng",
                         "locationName",
                         "paidPartnership",
                         "region",
                         "shares",
+                        "soundUrl",
                         "views"
                       ],
                       "type": "string"
@@ -294808,6 +294814,14 @@
                                             "type": "number",
                                             "x-anyapi-must-populate": true
                                           },
+                                          "downloads": {
+                                            "description": "Number of times the video was downloaded. Null when the serving source does not report it.",
+                                            "type": [
+                                              "integer",
+                                              "null"
+                                            ],
+                                            "x-anyapi-source-dependent": true
+                                          },
                                           "durationSeconds": {
                                             "description": "Video duration in seconds.",
                                             "type": "number"
@@ -294843,6 +294857,30 @@
                                           },
                                           "likes": {
                                             "type": "integer"
+                                          },
+                                          "locationAddress": {
+                                            "description": "Address of the place the video is tagged at, as TikTok gives it, such as 300 E Green St, Pasadena, CA 91101, USA. For a city or region tag it can be the region alone. Absent when the video has no location tag. Null when the serving source does not report it.",
+                                            "type": [
+                                              "string",
+                                              "null"
+                                            ],
+                                            "x-anyapi-source-dependent": true
+                                          },
+                                          "locationLat": {
+                                            "description": "Latitude of the tagged place, in decimal degrees. Absent when the video has no location tag. Null when the serving source does not report it.",
+                                            "type": [
+                                              "number",
+                                              "null"
+                                            ],
+                                            "x-anyapi-source-dependent": true
+                                          },
+                                          "locationLng": {
+                                            "description": "Longitude of the tagged place, in decimal degrees. Absent when the video has no location tag. Null when the serving source does not report it.",
+                                            "type": [
+                                              "number",
+                                              "null"
+                                            ],
+                                            "x-anyapi-source-dependent": true
                                           },
                                           "locationName": {
                                             "description": "Name of the place the video is tagged at. Absent when the video has no location tag. Null when the serving source does not report it.",
@@ -294891,6 +294929,24 @@
                                               "string",
                                               "null"
                                             ]
+                                          },
+                                          "soundUrl": {
+                                            "description": "Audio file URL of the sound. Signed and short-lived, so keep the query string. Null when the serving source does not report it.",
+                                            "type": [
+                                              "string",
+                                              "null"
+                                            ],
+                                            "x-anyapi-domain": [
+                                              "tiktokcdn.com",
+                                              "tiktokcdn-us.com",
+                                              "tiktokcdn-eu.com",
+                                              "tiktokv.com",
+                                              "tiktokv.us",
+                                              "tiktokv.eu",
+                                              "tiktok.com",
+                                              "tokcdn.com"
+                                            ],
+                                            "x-anyapi-source-dependent": true
                                           },
                                           "url": {
                                             "description": "Populated whenever the provider has data for the entity.",
@@ -295953,8 +296009,13 @@
                         "authorFollowers",
                         "authorVerified",
                         "captionLanguage",
+                        "downloads",
+                        "locationAddress",
+                        "locationLat",
+                        "locationLng",
                         "locationName",
-                        "nextCursor"
+                        "nextCursor",
+                        "soundUrl"
                       ],
                       "type": "string"
                     },
@@ -296118,6 +296179,14 @@
                                             "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
                                             "type": "number"
                                           },
+                                          "downloads": {
+                                            "description": "Number of times the video was downloaded. Null when the serving source does not report it.",
+                                            "type": [
+                                              "integer",
+                                              "null"
+                                            ],
+                                            "x-anyapi-source-dependent": true
+                                          },
                                           "durationSeconds": {
                                             "description": "Video duration in seconds.",
                                             "type": "number"
@@ -296151,6 +296220,30 @@
                                           },
                                           "likes": {
                                             "type": "integer"
+                                          },
+                                          "locationAddress": {
+                                            "description": "Address of the place the video is tagged at, as TikTok gives it, such as 300 E Green St, Pasadena, CA 91101, USA. For a city or region tag it can be the region alone. Absent when the video has no location tag. Null when the serving source does not report it.",
+                                            "type": [
+                                              "string",
+                                              "null"
+                                            ],
+                                            "x-anyapi-source-dependent": true
+                                          },
+                                          "locationLat": {
+                                            "description": "Latitude of the tagged place, in decimal degrees. Absent when the video has no location tag. Null when the serving source does not report it.",
+                                            "type": [
+                                              "number",
+                                              "null"
+                                            ],
+                                            "x-anyapi-source-dependent": true
+                                          },
+                                          "locationLng": {
+                                            "description": "Longitude of the tagged place, in decimal degrees. Absent when the video has no location tag. Null when the serving source does not report it.",
+                                            "type": [
+                                              "number",
+                                              "null"
+                                            ],
+                                            "x-anyapi-source-dependent": true
                                           },
                                           "locationName": {
                                             "description": "Name of the place the video is tagged at. Absent when the video has no location tag. Null when the serving source does not report it.",
@@ -296193,6 +296286,24 @@
                                               "string",
                                               "null"
                                             ]
+                                          },
+                                          "soundUrl": {
+                                            "description": "Audio file URL of the sound. Signed and short-lived, so keep the query string. Null when the serving source does not report it.",
+                                            "type": [
+                                              "string",
+                                              "null"
+                                            ],
+                                            "x-anyapi-domain": [
+                                              "tiktokcdn.com",
+                                              "tiktokcdn-us.com",
+                                              "tiktokcdn-eu.com",
+                                              "tiktokv.com",
+                                              "tiktokv.us",
+                                              "tiktokv.eu",
+                                              "tiktok.com",
+                                              "tokcdn.com"
+                                            ],
+                                            "x-anyapi-source-dependent": true
                                           },
                                           "url": {
                                             "description": "Canonical TikTok URL of the video. Populated whenever the provider has data for the entity.",
@@ -303808,6 +303919,7 @@
                       "enum": [
                         "authorRegion",
                         "authorUserId",
+                        "images",
                         "language"
                       ],
                       "type": "string"
@@ -303930,6 +304042,24 @@
                                             "description": "Populated whenever the provider has data for the entity.",
                                             "type": "string",
                                             "x-anyapi-must-populate": true
+                                          },
+                                          "images": {
+                                            "description": "Images attached to the comment, as URLs. Signed and short-lived, so keep the query string. Empty when the comment has none. Null when the serving source does not report it.",
+                                            "items": {
+                                              "type": "string",
+                                              "x-anyapi-domain": [
+                                                "tiktokcdn.com",
+                                                "tiktokcdn-us.com",
+                                                "tiktokcdn-eu.com",
+                                                "ibyteimg.com",
+                                                "ibytedtos.com"
+                                              ]
+                                            },
+                                            "type": [
+                                              "array",
+                                              "null"
+                                            ],
+                                            "x-anyapi-source-dependent": true
                                           },
                                           "language": {
                                             "description": "Language TikTok detected for the comment text, as a code such as en. Null when the serving source does not report it.",
@@ -304372,10 +304502,13 @@
                         "authorFollowers",
                         "authorVerified",
                         "comments",
+                        "downloads",
                         "height",
                         "likes",
+                        "paidPartnership",
                         "saves",
                         "shares",
+                        "soundUrl",
                         "views",
                         "watermarkedUrl",
                         "width"
@@ -304500,6 +304633,14 @@
                                       "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
                                       "type": "number"
                                     },
+                                    "downloads": {
+                                      "description": "Number of times the video was downloaded. Null when the serving source does not report it.",
+                                      "type": [
+                                        "integer",
+                                        "null"
+                                      ],
+                                      "x-anyapi-source-dependent": true
+                                    },
                                     "durationSeconds": {
                                       "description": "Length of the video in seconds.",
                                       "type": "number"
@@ -304537,6 +304678,14 @@
                                     "likes": {
                                       "description": "Number of likes. Some sources round large counts (2.9M instead of 2,884,604); name `likes` in requireFields to be served only by a source that returns the exact count. Absent when the serving source does not report it.",
                                       "type": "integer",
+                                      "x-anyapi-source-dependent": true
+                                    },
+                                    "paidPartnership": {
+                                      "description": "Whether the video is labeled as a paid partnership. Null when the serving source does not report it.",
+                                      "type": [
+                                        "boolean",
+                                        "null"
+                                      ],
                                       "x-anyapi-source-dependent": true
                                     },
                                     "region": {
@@ -304582,6 +304731,24 @@
                                       "description": "Name of the sound. \"original sound\" means the creator's own audio rather than a licensed track. Some sources answer in another language (\"原声\" for original sound). Populated whenever the provider has data for the entity.",
                                       "type": "string",
                                       "x-anyapi-must-populate": true
+                                    },
+                                    "soundUrl": {
+                                      "description": "Audio file URL of the sound. Signed and short-lived, so keep the query string. Null when the serving source does not report it.",
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ],
+                                      "x-anyapi-domain": [
+                                        "tiktokcdn.com",
+                                        "tiktokcdn-us.com",
+                                        "tiktokcdn-eu.com",
+                                        "tiktokv.com",
+                                        "tiktokv.us",
+                                        "tiktokv.eu",
+                                        "tiktok.com",
+                                        "tokcdn.com"
+                                      ],
+                                      "x-anyapi-source-dependent": true
                                     },
                                     "url": {
                                       "description": "Canonical TikTok URL of the video.",
@@ -335568,7 +335735,7 @@
     },
     "/v1/run/twitter.search_users": {
       "post": {
-        "description": "Search X (Twitter) accounts by keyword - the People tab of X search. Matches handles, display names, and profile bios, and returns normalized profile records with follower, following, and post counts plus cursor pagination. Use twitter.search for posts.\n\n**Routing:** 4 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [X / Twitter User Search pricing and uptime](https://getanyapi.com/api/x-twitter/search-users) - live USD price, lane routing, and measured 30-day uptime. [Every X (Twitter) endpoint](https://getanyapi.com/api/x-twitter).",
+        "description": "Search X (Twitter) accounts by keyword - the People tab of X search. Matches handles, display names, and profile bios, and returns normalized profile records with follower, following, and post counts plus cursor pagination. Use twitter.search for posts.\n\n**Routing:** 3 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [X / Twitter User Search pricing and uptime](https://getanyapi.com/api/x-twitter/search-users) - live USD price, lane routing, and measured 30-day uptime. [Every X (Twitter) endpoint](https://getanyapi.com/api/x-twitter).",
         "operationId": "twitter_search_users",
         "parameters": [
           {
@@ -337321,7 +337488,7 @@
     },
     "/v1/run/twitter.thread": {
       "post": {
-        "description": "Resolve the linear self-thread containing an X (Twitter) post, from its root through the author's linked continuations. This excludes replies from other users.\n\n**Routing:** 6 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [X / Twitter Tweet Thread pricing and uptime](https://getanyapi.com/api/x-twitter/thread) - live USD price, lane routing, and measured 30-day uptime. [Every X (Twitter) endpoint](https://getanyapi.com/api/x-twitter).",
+        "description": "Resolve the linear self-thread containing an X (Twitter) post, from its root through the author's linked continuations. This excludes replies from other users.\n\n**Routing:** 5 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [X / Twitter Tweet Thread pricing and uptime](https://getanyapi.com/api/x-twitter/thread) - live USD price, lane routing, and measured 30-day uptime. [Every X (Twitter) endpoint](https://getanyapi.com/api/x-twitter).",
         "operationId": "twitter_thread",
         "parameters": [
           {

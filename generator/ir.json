@@ -147808,11 +147808,16 @@
                 "authorFollowers",
                 "authorVerified",
                 "comments",
+                "downloads",
                 "likes",
+                "locationAddress",
+                "locationLat",
+                "locationLng",
                 "locationName",
                 "paidPartnership",
                 "region",
                 "shares",
+                "soundUrl",
                 "views"
               ],
               "default": null,
@@ -147917,6 +147922,14 @@
                     "maximum": null,
                     "default": null
                   },
+                  "downloads": {
+                    "kind": "integer",
+                    "description": "Number of times the video was downloaded. Null when the serving source does not report it.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
                   "durationSeconds": {
                     "kind": "number",
                     "description": "Video duration in seconds.",
@@ -147956,6 +147969,30 @@
                   },
                   "likes": {
                     "kind": "integer",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "locationAddress": {
+                    "kind": "string",
+                    "description": "Address of the place the video is tagged at, as TikTok gives it, such as 300 E Green St, Pasadena, CA 91101, USA. For a city or region tag it can be the region alone. Absent when the video has no location tag. Null when the serving source does not report it.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "locationLat": {
+                    "kind": "number",
+                    "description": "Latitude of the tagged place, in decimal degrees. Absent when the video has no location tag. Null when the serving source does not report it.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "locationLng": {
+                    "kind": "number",
+                    "description": "Longitude of the tagged place, in decimal degrees. Absent when the video has no location tag. Null when the serving source does not report it.",
+                    "nullable": true,
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -148013,6 +148050,14 @@
                   "soundTitle": {
                     "kind": "string",
                     "description": "Name of the sound. \"original sound\" means the creator's own audio rather than a licensed track. Null when the serving source does not report it.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "soundUrl": {
+                    "kind": "string",
+                    "description": "Audio file URL of the sound. Signed and short-lived, so keep the query string. Null when the serving source does not report it.",
                     "nullable": true,
                     "enum": null,
                     "default": null,
@@ -148457,8 +148502,13 @@
                 "authorFollowers",
                 "authorVerified",
                 "captionLanguage",
+                "downloads",
+                "locationAddress",
+                "locationLat",
+                "locationLng",
                 "locationName",
-                "nextCursor"
+                "nextCursor",
+                "soundUrl"
               ],
               "default": null,
               "format": null
@@ -148588,6 +148638,14 @@
                     "maximum": null,
                     "default": null
                   },
+                  "downloads": {
+                    "kind": "integer",
+                    "description": "Number of times the video was downloaded. Null when the serving source does not report it.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
                   "durationSeconds": {
                     "kind": "number",
                     "description": "Video duration in seconds.",
@@ -148622,6 +148680,30 @@
                   },
                   "likes": {
                     "kind": "integer",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "locationAddress": {
+                    "kind": "string",
+                    "description": "Address of the place the video is tagged at, as TikTok gives it, such as 300 E Green St, Pasadena, CA 91101, USA. For a city or region tag it can be the region alone. Absent when the video has no location tag. Null when the serving source does not report it.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "locationLat": {
+                    "kind": "number",
+                    "description": "Latitude of the tagged place, in decimal degrees. Absent when the video has no location tag. Null when the serving source does not report it.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "locationLng": {
+                    "kind": "number",
+                    "description": "Longitude of the tagged place, in decimal degrees. Absent when the video has no location tag. Null when the serving source does not report it.",
+                    "nullable": true,
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -148676,6 +148758,14 @@
                   "soundTitle": {
                     "kind": "string",
                     "description": "Name of the sound. \"original sound\" means the creator's own audio rather than a licensed track. Null when the serving source does not report it.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "soundUrl": {
+                    "kind": "string",
+                    "description": "Audio file URL of the sound. Signed and short-lived, so keep the query string. Null when the serving source does not report it.",
                     "nullable": true,
                     "enum": null,
                     "default": null,
@@ -152130,6 +152220,7 @@
               "enum": [
                 "authorRegion",
                 "authorUserId",
+                "images",
                 "language"
               ],
               "default": null,
@@ -152221,6 +152312,18 @@
                     "enum": null,
                     "default": null,
                     "format": null
+                  },
+                  "images": {
+                    "kind": "array",
+                    "description": "Images attached to the comment, as URLs. Signed and short-lived, so keep the query string. Empty when the comment has none. Null when the serving source does not report it.",
+                    "nullable": true,
+                    "items": {
+                      "kind": "string",
+                      "enum": null,
+                      "default": null,
+                      "format": null
+                    },
+                    "mustPopulate": false
                   },
                   "language": {
                     "kind": "string",
@@ -152351,10 +152454,13 @@
                 "authorFollowers",
                 "authorVerified",
                 "comments",
+                "downloads",
                 "height",
                 "likes",
+                "paidPartnership",
                 "saves",
                 "shares",
+                "soundUrl",
                 "views",
                 "watermarkedUrl",
                 "width"
@@ -152456,6 +152562,14 @@
               "maximum": null,
               "default": null
             },
+            "downloads": {
+              "kind": "integer",
+              "description": "Number of times the video was downloaded. Null when the serving source does not report it.",
+              "nullable": true,
+              "minimum": null,
+              "maximum": null,
+              "default": null
+            },
             "durationSeconds": {
               "kind": "number",
               "description": "Length of the video in seconds.",
@@ -152500,6 +152614,12 @@
               "description": "Number of likes. Some sources round large counts (2.9M instead of 2,884,604); name `likes` in requireFields to be served only by a source that returns the exact count. Absent when the serving source does not report it.",
               "minimum": null,
               "maximum": null,
+              "default": null
+            },
+            "paidPartnership": {
+              "kind": "boolean",
+              "description": "Whether the video is labeled as a paid partnership. Null when the serving source does not report it.",
+              "nullable": true,
               "default": null
             },
             "region": {
@@ -152547,6 +152667,14 @@
             "soundTitle": {
               "kind": "string",
               "description": "Name of the sound. \"original sound\" means the creator's own audio rather than a licensed track. Some sources answer in another language (\"原声\" for original sound). Populated whenever the provider has data for the entity.",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "soundUrl": {
+              "kind": "string",
+              "description": "Audio file URL of the sound. Signed and short-lived, so keep the query string. Null when the serving source does not report it.",
+              "nullable": true,
               "enum": null,
               "default": null,
               "format": null
