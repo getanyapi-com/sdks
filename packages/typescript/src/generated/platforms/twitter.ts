@@ -2790,7 +2790,13 @@ export interface TwitterSearchInput {
   /**
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `quotedPost`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a post that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge. On a paginated walk it applies to the first page only; later pages stay with the source that page chose, at the price it was quoted.
    */
-  requireFields?: ("quotedPost" | "retweetedPost" | (string & {}))[];
+  requireFields?: (
+    | "inReplyToUserId"
+    | "inReplyToUsername"
+    | "quotedPost"
+    | "retweetedPost"
+    | (string & {})
+  )[];
   /**
    * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
    */
@@ -2836,6 +2842,14 @@ export interface TwitterSearchItem {
    * Id of the post this post directly replies to, as a string, or null when the post is not a reply.
    */
   inReplyToId?: string | null;
+  /**
+   * Numeric X user id of the account this post directly replies to, as a string, or null when the post is not a reply or the serving source does not report it.
+   */
+  inReplyToUserId?: string | null;
+  /**
+   * Username of the account this post directly replies to, without the @, or null when the post is not a reply or the serving source does not report it.
+   */
+  inReplyToUsername?: string | null;
   isReply?: boolean;
   lang?: string;
   likeCount?: number;
@@ -2845,7 +2859,7 @@ export interface TwitterSearchItem {
   media?: TwitterSearchMedia[];
   quoteCount?: number;
   /**
-   * The post this post quotes, with its id, url, text and author username. Null when the post quotes nothing, when it is a retweet (the retweeted post's own quote is not repeated here), or when the serving source does not report the quoted post. Name quotedPost in requireFields to be served only by a source that reports it.
+   * The post this post quotes, with its id, url, text and author username. Null when the post quotes nothing, when it is a retweet (the retweeted post's own quote is not repeated here), or when the serving source does not report the quoted post. Some sources report only its id and url, without its text or author; name quotedPost in requireFields to be served only by a source that reports all four.
    */
   quotedPost?: {
     /**
@@ -2868,7 +2882,7 @@ export interface TwitterSearchItem {
   replyCount?: number;
   retweetCount?: number;
   /**
-   * The post this post retweets, with its id, url, text and author username. Null when the post is not a retweet or the serving source does not report the retweeted post. Name retweetedPost in requireFields to be served only by a source that reports it. The post's own text is unchanged: on a retweet some sources give it as "RT @user: ...".
+   * The post this post retweets, with its id, url, text and author username. Null when the post is not a retweet or the serving source does not report the retweeted post. Some sources report only its id and url, without its text or author; name retweetedPost in requireFields to be served only by a source that reports all four. The post's own text is unchanged: on a retweet some sources give it as "RT @user: ...".
    */
   retweetedPost?: {
     /**
@@ -3848,7 +3862,15 @@ export interface TwitterTweetInput {
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `videoUrl` or `width`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a tweet that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.
    */
   requireFields?: (
-    "height" | "inReplyToId" | "videoUrl" | "width" | (string & {})
+    | "height"
+    | "inReplyToId"
+    | "inReplyToUserId"
+    | "inReplyToUsername"
+    | "quotedPost"
+    | "retweetedPost"
+    | "videoUrl"
+    | "width"
+    | (string & {})
   )[];
   /**
    * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
@@ -3928,6 +3950,14 @@ export interface TwitterTweetData {
    */
   inReplyToId?: string | null;
   /**
+   * Numeric X user id of the account this post directly replies to, as a string, or null when the post is not a reply or the serving source does not report it.
+   */
+  inReplyToUserId?: string | null;
+  /**
+   * Username of the account this post directly replies to, without the @, or null when the post is not a reply or the serving source does not report it.
+   */
+  inReplyToUsername?: string | null;
+  /**
    * Two-letter language code X detected for the post.
    */
   lang?: string;
@@ -3936,8 +3966,50 @@ export interface TwitterTweetData {
    * Photo, video, and GIF attachments on the post. Empty when the post has none.
    */
   media?: TwitterTweetMedia[];
+  /**
+   * The post this post quotes, with its id, url, text and author username. Null when the post quotes nothing, when it is a retweet (the retweeted post's own quote is not repeated here), or when the serving source does not report the quoted post. Some sources report only its id and url, without its text or author; name quotedPost in requireFields to be served only by a source that reports all four.
+   */
+  quotedPost?: {
+    /**
+     * Username of the account that posted the quoted post, without the @.
+     */
+    authorUsername?: string;
+    /**
+     * Id of the quoted post, as a string.
+     */
+    id?: string;
+    /**
+     * Text of the quoted post.
+     */
+    text?: string;
+    /**
+     * Link to the quoted post on X.
+     */
+    url?: string;
+  } | null;
   quotes: number;
   replies: number;
+  /**
+   * The post this post retweets, with its id, url, text and author username. Null when the post is not a retweet or the serving source does not report the retweeted post. Some sources report only its id and url, without its text or author; name retweetedPost in requireFields to be served only by a source that reports all four. The post's own text is unchanged: on a retweet some sources give it as "RT @user: ...".
+   */
+  retweetedPost?: {
+    /**
+     * Username of the account that posted the retweeted post, without the @.
+     */
+    authorUsername?: string;
+    /**
+     * Id of the retweeted post, as a string.
+     */
+    id?: string;
+    /**
+     * Text of the retweeted post.
+     */
+    text?: string;
+    /**
+     * Link to the retweeted post on X.
+     */
+    url?: string;
+  } | null;
   retweets: number;
   /**
    * Populated whenever the provider has data for the entity.
@@ -4445,7 +4517,15 @@ export interface TwitterUserPostsInput {
   /**
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `isPinned`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a tweet that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge. On a paginated walk it applies to the first page only; later pages stay with the source that page chose, at the price it was quoted.
    */
-  requireFields?: ("isPinned" | (string & {}))[];
+  requireFields?: (
+    | "inReplyToId"
+    | "inReplyToUserId"
+    | "inReplyToUsername"
+    | "isPinned"
+    | "quotedPost"
+    | "retweetedPost"
+    | (string & {})
+  )[];
   /**
    * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
    */
@@ -4486,6 +4566,18 @@ export interface TwitterUserPostsTweet {
    */
   id: string;
   /**
+   * Id of the post this post directly replies to, as a string, or null when the post is not a reply or the serving source does not report it.
+   */
+  inReplyToId?: string | null;
+  /**
+   * Numeric X user id of the account this post directly replies to, as a string, or null when the post is not a reply or the serving source does not report it.
+   */
+  inReplyToUserId?: string | null;
+  /**
+   * Username of the account this post directly replies to, without the @, or null when the post is not a reply or the serving source does not report it.
+   */
+  inReplyToUsername?: string | null;
+  /**
    * Whether X marks the post as pinned on the profile, or null when the serving source does not publish it.
    */
   isPinned: boolean | null;
@@ -4506,6 +4598,27 @@ export interface TwitterUserPostsTweet {
    */
   media?: TwitterUserPostsMedia[];
   /**
+   * The post this post quotes, with its id, url, text and author username. Null when the post quotes nothing, when it is a retweet (the retweeted post's own quote is not repeated here), or when the serving source does not report the quoted post. Some sources report only its id and url, without its text or author; name quotedPost in requireFields to be served only by a source that reports all four.
+   */
+  quotedPost?: {
+    /**
+     * Username of the account that posted the quoted post, without the @.
+     */
+    authorUsername?: string;
+    /**
+     * Id of the quoted post, as a string.
+     */
+    id?: string;
+    /**
+     * Text of the quoted post.
+     */
+    text?: string;
+    /**
+     * Link to the quoted post on X.
+     */
+    url?: string;
+  } | null;
+  /**
    * Number of quote posts.
    */
   quotes?: number;
@@ -4513,6 +4626,27 @@ export interface TwitterUserPostsTweet {
    * Number of replies.
    */
   replies: number;
+  /**
+   * The post this post retweets, with its id, url, text and author username. Null when the post is not a retweet or the serving source does not report the retweeted post. Some sources report only its id and url, without its text or author; name retweetedPost in requireFields to be served only by a source that reports all four. The post's own text is unchanged: on a retweet some sources give it as "RT @user: ...".
+   */
+  retweetedPost?: {
+    /**
+     * Username of the account that posted the retweeted post, without the @.
+     */
+    authorUsername?: string;
+    /**
+     * Id of the retweeted post, as a string.
+     */
+    id?: string;
+    /**
+     * Text of the retweeted post.
+     */
+    text?: string;
+    /**
+     * Link to the retweeted post on X.
+     */
+    url?: string;
+  } | null;
   /**
    * Number of reposts or retweets.
    */
@@ -5018,7 +5152,13 @@ export interface TwitterUserTweetsInput {
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `isPinned`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a post that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge. On a paginated walk it applies to the first page only; later pages stay with the source that page chose, at the price it was quoted.
    */
   requireFields?: (
-    "isPinned" | "quotedPost" | "retweetedPost" | (string & {})
+    | "inReplyToId"
+    | "inReplyToUserId"
+    | "inReplyToUsername"
+    | "isPinned"
+    | "quotedPost"
+    | "retweetedPost"
+    | (string & {})
   )[];
   /**
    * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
@@ -5057,6 +5197,18 @@ export interface TwitterUserTweetsTweet {
    */
   id: string;
   /**
+   * Id of the post this post directly replies to, as a string, or null when the post is not a reply or the serving source does not report it.
+   */
+  inReplyToId?: string | null;
+  /**
+   * Numeric X user id of the account this post directly replies to, as a string, or null when the post is not a reply or the serving source does not report it.
+   */
+  inReplyToUserId?: string | null;
+  /**
+   * Username of the account this post directly replies to, without the @, or null when the post is not a reply or the serving source does not report it.
+   */
+  inReplyToUsername?: string | null;
+  /**
    * Whether X marks the post as pinned on the profile, or null when the serving source does not publish it.
    */
   isPinned: boolean | null;
@@ -5068,7 +5220,7 @@ export interface TwitterUserTweetsTweet {
    */
   media?: TwitterUserTweetsMedia[];
   /**
-   * The post this post quotes, with its id, url, text and author username. Null when the post quotes nothing, when it is a retweet (the retweeted post's own quote is not repeated here), or when the serving source does not report the quoted post. Name quotedPost in requireFields to be served only by a source that reports it.
+   * The post this post quotes, with its id, url, text and author username. Null when the post quotes nothing, when it is a retweet (the retweeted post's own quote is not repeated here), or when the serving source does not report the quoted post. Some sources report only its id and url, without its text or author; name quotedPost in requireFields to be served only by a source that reports all four.
    */
   quotedPost?: {
     /**
@@ -5091,7 +5243,7 @@ export interface TwitterUserTweetsTweet {
   quotes?: number;
   replies: number;
   /**
-   * The post this post retweets, with its id, url, text and author username. Null when the post is not a retweet or the serving source does not report the retweeted post. Name retweetedPost in requireFields to be served only by a source that reports it. The post's own text is unchanged: on a retweet some sources give it as "RT @user: ...".
+   * The post this post retweets, with its id, url, text and author username. Null when the post is not a retweet or the serving source does not report the retweeted post. Some sources report only its id and url, without its text or author; name retweetedPost in requireFields to be served only by a source that reports all four. The post's own text is unchanged: on a retweet some sources give it as "RT @user: ...".
    */
   retweetedPost?: {
     /**

@@ -164065,6 +164065,8 @@
             "items": {
               "kind": "string",
               "enum": [
+                "inReplyToUserId",
+                "inReplyToUsername",
                 "quotedPost",
                 "retweetedPost"
               ],
@@ -164174,6 +164176,22 @@
                     "default": null,
                     "format": null
                   },
+                  "inReplyToUserId": {
+                    "kind": "string",
+                    "description": "Numeric X user id of the account this post directly replies to, as a string, or null when the post is not a reply or the serving source does not report it.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "inReplyToUsername": {
+                    "kind": "string",
+                    "description": "Username of the account this post directly replies to, without the @, or null when the post is not a reply or the serving source does not report it.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
                   "isReply": {
                     "kind": "boolean",
                     "default": null
@@ -164248,7 +164266,7 @@
                   },
                   "quotedPost": {
                     "kind": "object",
-                    "description": "The post this post quotes, with its id, url, text and author username. Null when the post quotes nothing, when it is a retweet (the retweeted post's own quote is not repeated here), or when the serving source does not report the quoted post. Name quotedPost in requireFields to be served only by a source that reports it.",
+                    "description": "The post this post quotes, with its id, url, text and author username. Null when the post quotes nothing, when it is a retweet (the retweeted post's own quote is not repeated here), or when the serving source does not report the quoted post. Some sources report only its id and url, without its text or author; name quotedPost in requireFields to be served only by a source that reports all four.",
                     "nullable": true,
                     "properties": {
                       "authorUsername": {
@@ -164297,7 +164315,7 @@
                   },
                   "retweetedPost": {
                     "kind": "object",
-                    "description": "The post this post retweets, with its id, url, text and author username. Null when the post is not a retweet or the serving source does not report the retweeted post. Name retweetedPost in requireFields to be served only by a source that reports it. The post's own text is unchanged: on a retweet some sources give it as \"RT @user: ...\".",
+                    "description": "The post this post retweets, with its id, url, text and author username. Null when the post is not a retweet or the serving source does not report the retweeted post. Some sources report only its id and url, without its text or author; name retweetedPost in requireFields to be served only by a source that reports all four. The post's own text is unchanged: on a retweet some sources give it as \"RT @user: ...\".",
                     "nullable": true,
                     "properties": {
                       "authorUsername": {
@@ -166345,6 +166363,10 @@
               "enum": [
                 "height",
                 "inReplyToId",
+                "inReplyToUserId",
+                "inReplyToUsername",
+                "quotedPost",
+                "retweetedPost",
                 "videoUrl",
                 "width"
               ],
@@ -166450,6 +166472,22 @@
               "default": null,
               "format": null
             },
+            "inReplyToUserId": {
+              "kind": "string",
+              "description": "Numeric X user id of the account this post directly replies to, as a string, or null when the post is not a reply or the serving source does not report it.",
+              "nullable": true,
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "inReplyToUsername": {
+              "kind": "string",
+              "description": "Username of the account this post directly replies to, without the @, or null when the post is not a reply or the serving source does not report it.",
+              "nullable": true,
+              "enum": null,
+              "default": null,
+              "format": null
+            },
             "lang": {
               "kind": "string",
               "description": "Two-letter language code X detected for the post.",
@@ -166513,6 +166551,43 @@
               },
               "mustPopulate": false
             },
+            "quotedPost": {
+              "kind": "object",
+              "description": "The post this post quotes, with its id, url, text and author username. Null when the post quotes nothing, when it is a retweet (the retweeted post's own quote is not repeated here), or when the serving source does not report the quoted post. Some sources report only its id and url, without its text or author; name quotedPost in requireFields to be served only by a source that reports all four.",
+              "nullable": true,
+              "properties": {
+                "authorUsername": {
+                  "kind": "string",
+                  "description": "Username of the account that posted the quoted post, without the @.",
+                  "enum": null,
+                  "default": null,
+                  "format": null
+                },
+                "id": {
+                  "kind": "string",
+                  "description": "Id of the quoted post, as a string.",
+                  "enum": null,
+                  "default": null,
+                  "format": null
+                },
+                "text": {
+                  "kind": "string",
+                  "description": "Text of the quoted post.",
+                  "enum": null,
+                  "default": null,
+                  "format": null
+                },
+                "url": {
+                  "kind": "string",
+                  "description": "Link to the quoted post on X.",
+                  "enum": null,
+                  "default": null,
+                  "format": null
+                }
+              },
+              "required": [],
+              "open": true
+            },
             "quotes": {
               "kind": "integer",
               "minimum": null,
@@ -166524,6 +166599,43 @@
               "minimum": null,
               "maximum": null,
               "default": null
+            },
+            "retweetedPost": {
+              "kind": "object",
+              "description": "The post this post retweets, with its id, url, text and author username. Null when the post is not a retweet or the serving source does not report the retweeted post. Some sources report only its id and url, without its text or author; name retweetedPost in requireFields to be served only by a source that reports all four. The post's own text is unchanged: on a retweet some sources give it as \"RT @user: ...\".",
+              "nullable": true,
+              "properties": {
+                "authorUsername": {
+                  "kind": "string",
+                  "description": "Username of the account that posted the retweeted post, without the @.",
+                  "enum": null,
+                  "default": null,
+                  "format": null
+                },
+                "id": {
+                  "kind": "string",
+                  "description": "Id of the retweeted post, as a string.",
+                  "enum": null,
+                  "default": null,
+                  "format": null
+                },
+                "text": {
+                  "kind": "string",
+                  "description": "Text of the retweeted post.",
+                  "enum": null,
+                  "default": null,
+                  "format": null
+                },
+                "url": {
+                  "kind": "string",
+                  "description": "Link to the retweeted post on X.",
+                  "enum": null,
+                  "default": null,
+                  "format": null
+                }
+              },
+              "required": [],
+              "open": true
             },
             "retweets": {
               "kind": "integer",
@@ -167635,7 +167747,12 @@
             "items": {
               "kind": "string",
               "enum": [
-                "isPinned"
+                "inReplyToId",
+                "inReplyToUserId",
+                "inReplyToUsername",
+                "isPinned",
+                "quotedPost",
+                "retweetedPost"
               ],
               "default": null,
               "format": null
@@ -167734,6 +167851,30 @@
                     "default": null,
                     "format": null
                   },
+                  "inReplyToId": {
+                    "kind": "string",
+                    "description": "Id of the post this post directly replies to, as a string, or null when the post is not a reply or the serving source does not report it.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "inReplyToUserId": {
+                    "kind": "string",
+                    "description": "Numeric X user id of the account this post directly replies to, as a string, or null when the post is not a reply or the serving source does not report it.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "inReplyToUsername": {
+                    "kind": "string",
+                    "description": "Username of the account this post directly replies to, without the @, or null when the post is not a reply or the serving source does not report it.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
                   "isPinned": {
                     "kind": "boolean",
                     "description": "Whether X marks the post as pinned on the profile, or null when the serving source does not publish it.",
@@ -167807,6 +167948,43 @@
                     },
                     "mustPopulate": false
                   },
+                  "quotedPost": {
+                    "kind": "object",
+                    "description": "The post this post quotes, with its id, url, text and author username. Null when the post quotes nothing, when it is a retweet (the retweeted post's own quote is not repeated here), or when the serving source does not report the quoted post. Some sources report only its id and url, without its text or author; name quotedPost in requireFields to be served only by a source that reports all four.",
+                    "nullable": true,
+                    "properties": {
+                      "authorUsername": {
+                        "kind": "string",
+                        "description": "Username of the account that posted the quoted post, without the @.",
+                        "enum": null,
+                        "default": null,
+                        "format": null
+                      },
+                      "id": {
+                        "kind": "string",
+                        "description": "Id of the quoted post, as a string.",
+                        "enum": null,
+                        "default": null,
+                        "format": null
+                      },
+                      "text": {
+                        "kind": "string",
+                        "description": "Text of the quoted post.",
+                        "enum": null,
+                        "default": null,
+                        "format": null
+                      },
+                      "url": {
+                        "kind": "string",
+                        "description": "Link to the quoted post on X.",
+                        "enum": null,
+                        "default": null,
+                        "format": null
+                      }
+                    },
+                    "required": [],
+                    "open": true
+                  },
                   "quotes": {
                     "kind": "integer",
                     "description": "Number of quote posts.",
@@ -167820,6 +167998,43 @@
                     "minimum": null,
                     "maximum": null,
                     "default": null
+                  },
+                  "retweetedPost": {
+                    "kind": "object",
+                    "description": "The post this post retweets, with its id, url, text and author username. Null when the post is not a retweet or the serving source does not report the retweeted post. Some sources report only its id and url, without its text or author; name retweetedPost in requireFields to be served only by a source that reports all four. The post's own text is unchanged: on a retweet some sources give it as \"RT @user: ...\".",
+                    "nullable": true,
+                    "properties": {
+                      "authorUsername": {
+                        "kind": "string",
+                        "description": "Username of the account that posted the retweeted post, without the @.",
+                        "enum": null,
+                        "default": null,
+                        "format": null
+                      },
+                      "id": {
+                        "kind": "string",
+                        "description": "Id of the retweeted post, as a string.",
+                        "enum": null,
+                        "default": null,
+                        "format": null
+                      },
+                      "text": {
+                        "kind": "string",
+                        "description": "Text of the retweeted post.",
+                        "enum": null,
+                        "default": null,
+                        "format": null
+                      },
+                      "url": {
+                        "kind": "string",
+                        "description": "Link to the retweeted post on X.",
+                        "enum": null,
+                        "default": null,
+                        "format": null
+                      }
+                    },
+                    "required": [],
+                    "open": true
                   },
                   "retweets": {
                     "kind": "integer",
@@ -168830,6 +169045,9 @@
             "items": {
               "kind": "string",
               "enum": [
+                "inReplyToId",
+                "inReplyToUserId",
+                "inReplyToUsername",
                 "isPinned",
                 "quotedPost",
                 "retweetedPost"
@@ -168930,6 +169148,30 @@
                     "default": null,
                     "format": null
                   },
+                  "inReplyToId": {
+                    "kind": "string",
+                    "description": "Id of the post this post directly replies to, as a string, or null when the post is not a reply or the serving source does not report it.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "inReplyToUserId": {
+                    "kind": "string",
+                    "description": "Numeric X user id of the account this post directly replies to, as a string, or null when the post is not a reply or the serving source does not report it.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "inReplyToUsername": {
+                    "kind": "string",
+                    "description": "Username of the account this post directly replies to, without the @, or null when the post is not a reply or the serving source does not report it.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
                   "isPinned": {
                     "kind": "boolean",
                     "description": "Whether X marks the post as pinned on the profile, or null when the serving source does not publish it.",
@@ -169002,7 +169244,7 @@
                   },
                   "quotedPost": {
                     "kind": "object",
-                    "description": "The post this post quotes, with its id, url, text and author username. Null when the post quotes nothing, when it is a retweet (the retweeted post's own quote is not repeated here), or when the serving source does not report the quoted post. Name quotedPost in requireFields to be served only by a source that reports it.",
+                    "description": "The post this post quotes, with its id, url, text and author username. Null when the post quotes nothing, when it is a retweet (the retweeted post's own quote is not repeated here), or when the serving source does not report the quoted post. Some sources report only its id and url, without its text or author; name quotedPost in requireFields to be served only by a source that reports all four.",
                     "nullable": true,
                     "properties": {
                       "authorUsername": {
@@ -169051,7 +169293,7 @@
                   },
                   "retweetedPost": {
                     "kind": "object",
-                    "description": "The post this post retweets, with its id, url, text and author username. Null when the post is not a retweet or the serving source does not report the retweeted post. Name retweetedPost in requireFields to be served only by a source that reports it. The post's own text is unchanged: on a retweet some sources give it as \"RT @user: ...\".",
+                    "description": "The post this post retweets, with its id, url, text and author username. Null when the post is not a retweet or the serving source does not report the retweeted post. Some sources report only its id and url, without its text or author; name retweetedPost in requireFields to be served only by a source that reports all four. The post's own text is unchanged: on a retweet some sources give it as \"RT @user: ...\".",
                     "nullable": true,
                     "properties": {
                       "authorUsername": {

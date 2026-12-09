@@ -180753,7 +180753,7 @@
     },
     "/v1/run/linkedin.profile_thin": {
       "post": {
-        "description": "Lightweight profile: name, avatar, location, about text, followers, public id, current company, and a basic experience/education list (company + dates; headline, job titles, the current-role flag and the connections label only where the source and the profile show them, so name headline or currentPosition in requireFields when you need them; no per-role descriptions or skills; past companies may be redacted). How much work history comes back varies by source and may be only the latest role. For the full work history, skills, certifications, and verified flags use linkedin.profile.\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Profile (basic) pricing and uptime](https://getanyapi.com/api/linkedin/profile-thin) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
+        "description": "Lightweight profile: name, avatar, location, about text, followers, public id, current company, and a basic experience/education list (company + dates; headline, job titles, the current-role flag and the connections label only where the source and the profile show them, so name headline or currentPosition in requireFields when you need them; no per-role descriptions or skills; past companies may be redacted). How much work history comes back varies by source and may be only the latest role. For the full work history, skills, certifications, and verified flags use linkedin.profile.\n\n**Routing:** 6 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Profile (basic) pricing and uptime](https://getanyapi.com/api/linkedin/profile-thin) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
         "operationId": "linkedin_profile_thin",
         "parameters": [
           {
@@ -333069,6 +333069,8 @@
                     "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `quotedPost`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a post that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge. On a paginated walk it applies to the first page only; later pages stay with the source that page chose, at the price it was quoted.",
                     "items": {
                       "enum": [
+                        "inReplyToUserId",
+                        "inReplyToUsername",
                         "quotedPost",
                         "retweetedPost"
                       ],
@@ -333207,6 +333209,22 @@
                                               "null"
                                             ]
                                           },
+                                          "inReplyToUserId": {
+                                            "description": "Numeric X user id of the account this post directly replies to, as a string, or null when the post is not a reply or the serving source does not report it.",
+                                            "type": [
+                                              "string",
+                                              "null"
+                                            ],
+                                            "x-anyapi-source-dependent": true
+                                          },
+                                          "inReplyToUsername": {
+                                            "description": "Username of the account this post directly replies to, without the @, or null when the post is not a reply or the serving source does not report it.",
+                                            "type": [
+                                              "string",
+                                              "null"
+                                            ],
+                                            "x-anyapi-source-dependent": true
+                                          },
                                           "isReply": {
                                             "type": "boolean"
                                           },
@@ -333257,7 +333275,7 @@
                                             "type": "integer"
                                           },
                                           "quotedPost": {
-                                            "description": "The post this post quotes, with its id, url, text and author username. Null when the post quotes nothing, when it is a retweet (the retweeted post's own quote is not repeated here), or when the serving source does not report the quoted post. Name quotedPost in requireFields to be served only by a source that reports it.",
+                                            "description": "The post this post quotes, with its id, url, text and author username. Null when the post quotes nothing, when it is a retweet (the retweeted post's own quote is not repeated here), or when the serving source does not report the quoted post. Some sources report only its id and url, without its text or author; name quotedPost in requireFields to be served only by a source that reports all four.",
                                             "properties": {
                                               "authorUsername": {
                                                 "description": "Username of the account that posted the quoted post, without the @.",
@@ -333292,7 +333310,7 @@
                                             "type": "integer"
                                           },
                                           "retweetedPost": {
-                                            "description": "The post this post retweets, with its id, url, text and author username. Null when the post is not a retweet or the serving source does not report the retweeted post. Name retweetedPost in requireFields to be served only by a source that reports it. The post's own text is unchanged: on a retweet some sources give it as \"RT @user: ...\".",
+                                            "description": "The post this post retweets, with its id, url, text and author username. Null when the post is not a retweet or the serving source does not report the retweeted post. Some sources report only its id and url, without its text or author; name retweetedPost in requireFields to be served only by a source that reports all four. The post's own text is unchanged: on a retweet some sources give it as \"RT @user: ...\".",
                                             "properties": {
                                               "authorUsername": {
                                                 "description": "Username of the account that posted the retweeted post, without the @.",
@@ -338257,6 +338275,10 @@
                       "enum": [
                         "height",
                         "inReplyToId",
+                        "inReplyToUserId",
+                        "inReplyToUsername",
+                        "quotedPost",
+                        "retweetedPost",
                         "videoUrl",
                         "width"
                       ],
@@ -338370,6 +338392,22 @@
                                         "null"
                                       ]
                                     },
+                                    "inReplyToUserId": {
+                                      "description": "Numeric X user id of the account this post directly replies to, as a string, or null when the post is not a reply or the serving source does not report it.",
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ],
+                                      "x-anyapi-source-dependent": true
+                                    },
+                                    "inReplyToUsername": {
+                                      "description": "Username of the account this post directly replies to, without the @, or null when the post is not a reply or the serving source does not report it.",
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ],
+                                      "x-anyapi-source-dependent": true
+                                    },
                                     "lang": {
                                       "description": "Two-letter language code X detected for the post.",
                                       "type": "string"
@@ -338414,11 +338452,71 @@
                                       },
                                       "type": "array"
                                     },
+                                    "quotedPost": {
+                                      "description": "The post this post quotes, with its id, url, text and author username. Null when the post quotes nothing, when it is a retweet (the retweeted post's own quote is not repeated here), or when the serving source does not report the quoted post. Some sources report only its id and url, without its text or author; name quotedPost in requireFields to be served only by a source that reports all four.",
+                                      "properties": {
+                                        "authorUsername": {
+                                          "description": "Username of the account that posted the quoted post, without the @.",
+                                          "type": "string"
+                                        },
+                                        "id": {
+                                          "description": "Id of the quoted post, as a string.",
+                                          "type": "string"
+                                        },
+                                        "text": {
+                                          "description": "Text of the quoted post.",
+                                          "type": "string"
+                                        },
+                                        "url": {
+                                          "description": "Link to the quoted post on X.",
+                                          "type": "string",
+                                          "x-anyapi-domain": [
+                                            "x.com",
+                                            "twitter.com"
+                                          ]
+                                        }
+                                      },
+                                      "type": [
+                                        "object",
+                                        "null"
+                                      ],
+                                      "x-anyapi-source-dependent": true
+                                    },
                                     "quotes": {
                                       "type": "integer"
                                     },
                                     "replies": {
                                       "type": "integer"
+                                    },
+                                    "retweetedPost": {
+                                      "description": "The post this post retweets, with its id, url, text and author username. Null when the post is not a retweet or the serving source does not report the retweeted post. Some sources report only its id and url, without its text or author; name retweetedPost in requireFields to be served only by a source that reports all four. The post's own text is unchanged: on a retweet some sources give it as \"RT @user: ...\".",
+                                      "properties": {
+                                        "authorUsername": {
+                                          "description": "Username of the account that posted the retweeted post, without the @.",
+                                          "type": "string"
+                                        },
+                                        "id": {
+                                          "description": "Id of the retweeted post, as a string.",
+                                          "type": "string"
+                                        },
+                                        "text": {
+                                          "description": "Text of the retweeted post.",
+                                          "type": "string"
+                                        },
+                                        "url": {
+                                          "description": "Link to the retweeted post on X.",
+                                          "type": "string",
+                                          "x-anyapi-domain": [
+                                            "x.com",
+                                            "twitter.com"
+                                          ]
+                                        }
+                                      },
+                                      "type": [
+                                        "object",
+                                        "null"
+                                      ],
+                                      "x-anyapi-source-dependent": true
                                     },
                                     "retweets": {
                                       "type": "integer"
@@ -341182,7 +341280,12 @@
                     "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `isPinned`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a tweet that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge. On a paginated walk it applies to the first page only; later pages stay with the source that page chose, at the price it was quoted.",
                     "items": {
                       "enum": [
-                        "isPinned"
+                        "inReplyToId",
+                        "inReplyToUserId",
+                        "inReplyToUsername",
+                        "isPinned",
+                        "quotedPost",
+                        "retweetedPost"
                       ],
                       "type": "string"
                     },
@@ -341294,6 +341397,30 @@
                                             "type": "string",
                                             "x-anyapi-must-populate": true
                                           },
+                                          "inReplyToId": {
+                                            "description": "Id of the post this post directly replies to, as a string, or null when the post is not a reply or the serving source does not report it.",
+                                            "type": [
+                                              "string",
+                                              "null"
+                                            ],
+                                            "x-anyapi-source-dependent": true
+                                          },
+                                          "inReplyToUserId": {
+                                            "description": "Numeric X user id of the account this post directly replies to, as a string, or null when the post is not a reply or the serving source does not report it.",
+                                            "type": [
+                                              "string",
+                                              "null"
+                                            ],
+                                            "x-anyapi-source-dependent": true
+                                          },
+                                          "inReplyToUsername": {
+                                            "description": "Username of the account this post directly replies to, without the @, or null when the post is not a reply or the serving source does not report it.",
+                                            "type": [
+                                              "string",
+                                              "null"
+                                            ],
+                                            "x-anyapi-source-dependent": true
+                                          },
                                           "isPinned": {
                                             "description": "Whether X marks the post as pinned on the profile, or null when the serving source does not publish it.",
                                             "type": [
@@ -341348,6 +341475,36 @@
                                             },
                                             "type": "array"
                                           },
+                                          "quotedPost": {
+                                            "description": "The post this post quotes, with its id, url, text and author username. Null when the post quotes nothing, when it is a retweet (the retweeted post's own quote is not repeated here), or when the serving source does not report the quoted post. Some sources report only its id and url, without its text or author; name quotedPost in requireFields to be served only by a source that reports all four.",
+                                            "properties": {
+                                              "authorUsername": {
+                                                "description": "Username of the account that posted the quoted post, without the @.",
+                                                "type": "string"
+                                              },
+                                              "id": {
+                                                "description": "Id of the quoted post, as a string.",
+                                                "type": "string"
+                                              },
+                                              "text": {
+                                                "description": "Text of the quoted post.",
+                                                "type": "string"
+                                              },
+                                              "url": {
+                                                "description": "Link to the quoted post on X.",
+                                                "type": "string",
+                                                "x-anyapi-domain": [
+                                                  "x.com",
+                                                  "twitter.com"
+                                                ]
+                                              }
+                                            },
+                                            "type": [
+                                              "object",
+                                              "null"
+                                            ],
+                                            "x-anyapi-source-dependent": true
+                                          },
                                           "quotes": {
                                             "description": "Number of quote posts.",
                                             "type": "integer"
@@ -341355,6 +341512,36 @@
                                           "replies": {
                                             "description": "Number of replies.",
                                             "type": "integer"
+                                          },
+                                          "retweetedPost": {
+                                            "description": "The post this post retweets, with its id, url, text and author username. Null when the post is not a retweet or the serving source does not report the retweeted post. Some sources report only its id and url, without its text or author; name retweetedPost in requireFields to be served only by a source that reports all four. The post's own text is unchanged: on a retweet some sources give it as \"RT @user: ...\".",
+                                            "properties": {
+                                              "authorUsername": {
+                                                "description": "Username of the account that posted the retweeted post, without the @.",
+                                                "type": "string"
+                                              },
+                                              "id": {
+                                                "description": "Id of the retweeted post, as a string.",
+                                                "type": "string"
+                                              },
+                                              "text": {
+                                                "description": "Text of the retweeted post.",
+                                                "type": "string"
+                                              },
+                                              "url": {
+                                                "description": "Link to the retweeted post on X.",
+                                                "type": "string",
+                                                "x-anyapi-domain": [
+                                                  "x.com",
+                                                  "twitter.com"
+                                                ]
+                                              }
+                                            },
+                                            "type": [
+                                              "object",
+                                              "null"
+                                            ],
+                                            "x-anyapi-source-dependent": true
                                           },
                                           "retweets": {
                                             "description": "Number of reposts or retweets.",
@@ -343657,6 +343844,9 @@
                     "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `isPinned`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a post that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge. On a paginated walk it applies to the first page only; later pages stay with the source that page chose, at the price it was quoted.",
                     "items": {
                       "enum": [
+                        "inReplyToId",
+                        "inReplyToUserId",
+                        "inReplyToUsername",
                         "isPinned",
                         "quotedPost",
                         "retweetedPost"
@@ -343777,6 +343967,30 @@
                                             "type": "string",
                                             "x-anyapi-must-populate": true
                                           },
+                                          "inReplyToId": {
+                                            "description": "Id of the post this post directly replies to, as a string, or null when the post is not a reply or the serving source does not report it.",
+                                            "type": [
+                                              "string",
+                                              "null"
+                                            ],
+                                            "x-anyapi-source-dependent": true
+                                          },
+                                          "inReplyToUserId": {
+                                            "description": "Numeric X user id of the account this post directly replies to, as a string, or null when the post is not a reply or the serving source does not report it.",
+                                            "type": [
+                                              "string",
+                                              "null"
+                                            ],
+                                            "x-anyapi-source-dependent": true
+                                          },
+                                          "inReplyToUsername": {
+                                            "description": "Username of the account this post directly replies to, without the @, or null when the post is not a reply or the serving source does not report it.",
+                                            "type": [
+                                              "string",
+                                              "null"
+                                            ],
+                                            "x-anyapi-source-dependent": true
+                                          },
                                           "isPinned": {
                                             "description": "Whether X marks the post as pinned on the profile, or null when the serving source does not publish it.",
                                             "type": [
@@ -343829,7 +344043,7 @@
                                             "type": "array"
                                           },
                                           "quotedPost": {
-                                            "description": "The post this post quotes, with its id, url, text and author username. Null when the post quotes nothing, when it is a retweet (the retweeted post's own quote is not repeated here), or when the serving source does not report the quoted post. Name quotedPost in requireFields to be served only by a source that reports it.",
+                                            "description": "The post this post quotes, with its id, url, text and author username. Null when the post quotes nothing, when it is a retweet (the retweeted post's own quote is not repeated here), or when the serving source does not report the quoted post. Some sources report only its id and url, without its text or author; name quotedPost in requireFields to be served only by a source that reports all four.",
                                             "properties": {
                                               "authorUsername": {
                                                 "description": "Username of the account that posted the quoted post, without the @.",
@@ -343864,7 +344078,7 @@
                                             "type": "integer"
                                           },
                                           "retweetedPost": {
-                                            "description": "The post this post retweets, with its id, url, text and author username. Null when the post is not a retweet or the serving source does not report the retweeted post. Name retweetedPost in requireFields to be served only by a source that reports it. The post's own text is unchanged: on a retweet some sources give it as \"RT @user: ...\".",
+                                            "description": "The post this post retweets, with its id, url, text and author username. Null when the post is not a retweet or the serving source does not report the retweeted post. Some sources report only its id and url, without its text or author; name retweetedPost in requireFields to be served only by a source that reports all four. The post's own text is unchanged: on a retweet some sources give it as \"RT @user: ...\".",
                                             "properties": {
                                               "authorUsername": {
                                                 "description": "Username of the account that posted the retweeted post, without the @.",
@@ -371454,7 +371668,7 @@
     },
     "/v1/run/youtube.search_shorts": {
       "post": {
-        "description": "Search YouTube Shorts by keyword and get matching Shorts (title, views, URL) with cursor pagination as normalized JSON.\n\n**Routing:** 4 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [YouTube Shorts Search pricing and uptime](https://getanyapi.com/api/youtube/search-shorts) - live USD price, lane routing, and measured 30-day uptime. [Every YouTube endpoint](https://getanyapi.com/api/youtube).",
+        "description": "Search YouTube Shorts by keyword and get matching Shorts (title, views, URL) with cursor pagination as normalized JSON.\n\n**Routing:** 5 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [YouTube Shorts Search pricing and uptime](https://getanyapi.com/api/youtube/search-shorts) - live USD price, lane routing, and measured 30-day uptime. [Every YouTube endpoint](https://getanyapi.com/api/youtube).",
         "operationId": "youtube_search_shorts",
         "parameters": [
           {
