@@ -1061,7 +1061,9 @@ export interface TwitterFollowersInput {
   /**
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `bio`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a profile that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge. On a paginated walk it applies to the first page only; later pages stay with the source that page chose, at the price it was quoted.
    */
-  requireFields?: ("bio" | "following" | (string & {}))[];
+  requireFields?: (
+    "bio" | "following" | "listedCount" | "tweets" | (string & {})
+  )[];
   /**
    * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
    */
@@ -1103,6 +1105,10 @@ export interface TwitterFollowersItem {
    */
   id?: string;
   /**
+   * Number of public lists the account appears on. Null when the serving source does not report it.
+   */
+  listedCount?: number | null;
+  /**
    * The account's self-reported location (may be empty).
    */
   location: string;
@@ -1110,6 +1116,10 @@ export interface TwitterFollowersItem {
    * The account's display name. Populated whenever the provider has data for the entity.
    */
   name: string;
+  /**
+   * How many posts this account has published. Null when the serving source does not report it.
+   */
+  tweets?: number | null;
   /**
    * The account's @ handle, without the @ prefix. Populated whenever the provider has data for the entity.
    */
@@ -2264,6 +2274,16 @@ export interface TwitterProfileInput {
    */
   preferLatencyUnderMs?: number;
   /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `likesCount`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be null on a profile that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.
+   */
+  requireFields?: (
+    | "affiliatesCount"
+    | "likesCount"
+    | "listedCount"
+    | "verificationType"
+    | (string & {})
+  )[];
+  /**
    * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
    */
   source?: string[];
@@ -2273,6 +2293,10 @@ export interface TwitterProfileInput {
  * The `data` payload of Twitter Profile (twitter.profile).
  */
 export interface TwitterProfileData {
+  /**
+   * Number of affiliated accounts an organization account lists. Null for an account without affiliates, or when the serving source does not report it.
+   */
+  affiliatesCount?: number | null;
   /**
    * Populated whenever the provider has data for the entity.
    */
@@ -2304,6 +2328,14 @@ export interface TwitterProfileData {
    */
   id?: string;
   /**
+   * Number of posts the account has liked. Null when the serving source does not report it.
+   */
+  likesCount?: number | null;
+  /**
+   * Number of public lists the account appears on. Null when the serving source does not report it.
+   */
+  listedCount?: number | null;
+  /**
    * Location text on the account's profile.
    */
   location?: string;
@@ -2320,6 +2352,10 @@ export interface TwitterProfileData {
    */
   private?: boolean;
   tweets: number;
+  /**
+   * Organization verification X shows on the account, such as Business or Government. Null when the account has none, or when the serving source does not report it.
+   */
+  verificationType?: string | null;
   verified: boolean;
   website: string;
   [extra: string]: unknown;
@@ -2552,7 +2588,16 @@ export interface TwitterRepliesInput {
   /**
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `nextCursor`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. Naming a combination that no single source returns together is refused as invalid input, with no charge. On a paginated walk it applies to the first page only; later pages stay with the source that page chose, at the price it was quoted.
    */
-  requireFields?: ("nextCursor" | (string & {}))[];
+  requireFields?: (
+    | "authorId"
+    | "authorImage"
+    | "authorVerified"
+    | "bookmarkCount"
+    | "lang"
+    | "nextCursor"
+    | "place"
+    | (string & {})
+  )[];
   /**
    * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
    */
@@ -2569,9 +2614,25 @@ export interface TwitterRepliesItem {
    */
   authorHandle?: string;
   /**
+   * Numeric X user id of the reply's author, as a string. Null when the serving source does not report it.
+   */
+  authorId?: string | null;
+  /**
+   * Avatar image URL of the reply's author. Null when the serving source does not report it.
+   */
+  authorImage?: string | null;
+  /**
    * Display name of the reply's author. Empty when the upstream omits it.
    */
   authorName?: string;
+  /**
+   * Whether the reply's author carries an X blue verification badge. Null when the serving source does not report it.
+   */
+  authorVerified?: boolean | null;
+  /**
+   * Number of bookmarks of this reply. Null when the serving source does not report it.
+   */
+  bookmarkCount?: number | null;
   /**
    * Id of the conversation the reply belongs to, as a string.
    */
@@ -2585,6 +2646,10 @@ export interface TwitterRepliesItem {
    */
   id: string;
   /**
+   * Language code X detected for the reply. Null when the serving source does not report it.
+   */
+  lang?: string | null;
+  /**
    * Number of likes on this reply.
    */
   likeCount?: number;
@@ -2592,6 +2657,31 @@ export interface TwitterRepliesItem {
    * Photo, video, and GIF attachments on the post. Empty when the post has none.
    */
   media?: TwitterRepliesMedia[];
+  /**
+   * Place the author tagged on the reply. Null when the reply has no tagged place, or when the serving source does not report it.
+   */
+  place?: {
+    /**
+     * Country name.
+     */
+    country?: string;
+    /**
+     * Two-letter country code.
+     */
+    countryCode?: string;
+    /**
+     * Full name of the place, such as Stockholm, Sweden.
+     */
+    fullName?: string;
+    /**
+     * Short name of the place, such as a city.
+     */
+    name?: string;
+    /**
+     * Kind of place X reports, such as city or country.
+     */
+    placeType?: string;
+  } | null;
   /**
    * Number of quote tweets of this reply.
    */
@@ -2620,6 +2710,10 @@ export interface TwitterRepliesItem {
 }
 
 export interface TwitterRepliesMedia {
+  /**
+   * Length of a video in milliseconds. Absent when the serving source does not report it.
+   */
+  durationMs?: number;
   /**
    * Pixel height of the media item, when the lane reports it.
    */

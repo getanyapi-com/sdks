@@ -232,7 +232,9 @@ class TwitterFollowersInput(TypedDict, total=False):
     """Accepted but does not change the page: every call returns one full native page of followers (up to 200, depending on the source), never trimmed, so follow nextCursor to continue exactly where this response ended. Range: 1 to 100000. Default: 200."""
     preferLatencyUnderMs: NotRequired[int]
     """Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted. Minimum: 1."""
-    requireFields: NotRequired[list[Literal["bio", "following"] | str]]
+    requireFields: NotRequired[
+        list[Literal["bio", "following", "listedCount", "tweets"] | str]
+    ]
     """Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `bio`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a profile that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge. On a paginated walk it applies to the first page only; later pages stay with the source that page chose, at the price it was quoted."""
     source: NotRequired[list[str]]
     """Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`."""
@@ -466,6 +468,13 @@ class TwitterProfileInput(TypedDict, total=False):
     """Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way."""
     preferLatencyUnderMs: NotRequired[int]
     """Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted. Minimum: 1."""
+    requireFields: NotRequired[
+        list[
+            Literal["affiliatesCount", "likesCount", "listedCount", "verificationType"]
+            | str
+        ]
+    ]
+    """Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `likesCount`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be null on a profile that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge."""
     source: NotRequired[list[str]]
     """Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`."""
 
@@ -528,7 +537,20 @@ class TwitterRepliesInput(TypedDict, total=False):
     """Most replies to return (1-40, default 40). Ignored on sources that page: each call returns one full page of up to about 36 replies, never trimmed; follow nextCursor for more. Sources that cannot page return up to `limit` replies in one call with no nextCursor, and per-result ones cost less at lower limits; a source that bills its native page may cost up to the advertised request price. Range: 1 to 40."""
     preferLatencyUnderMs: NotRequired[int]
     """Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted. Minimum: 1."""
-    requireFields: NotRequired[list[Literal["nextCursor"] | str]]
+    requireFields: NotRequired[
+        list[
+            Literal[
+                "authorId",
+                "authorImage",
+                "authorVerified",
+                "bookmarkCount",
+                "lang",
+                "nextCursor",
+                "place",
+            ]
+            | str
+        ]
+    ]
     """Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `nextCursor`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. Naming a combination that no single source returns together is refused as invalid input, with no charge. On a paginated walk it applies to the first page only; later pages stay with the source that page chose, at the price it was quoted."""
     source: NotRequired[list[str]]
     """Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`."""
@@ -1538,11 +1560,20 @@ class TwitterFollowersItem(BaseModel):
     id: str | None = Field(
         default=None, description="Numeric X user id of the account, as a string."
     )
+    listed_count: int | None = Field(
+        default=None,
+        alias="listedCount",
+        description="Number of public lists the account appears on. Null when the serving source does not report it.",
+    )
     location: str = Field(
         description="The account's self-reported location (may be empty)."
     )
     name: str = Field(
         description="The account's display name. Populated whenever the provider has data for the entity."
+    )
+    tweets: int | None = Field(
+        default=None,
+        description="How many posts this account has published. Null when the serving source does not report it.",
     )
     username: str = Field(
         description="The account's @ handle, without the @ prefix. Populated whenever the provider has data for the entity."
@@ -2178,6 +2209,11 @@ class TwitterPlacesPlace(BaseModel):
 class TwitterProfileData(BaseModel):
     model_config = ConfigDict(extra="allow", populate_by_name=True)
 
+    affiliates_count: int | None = Field(
+        default=None,
+        alias="affiliatesCount",
+        description="Number of affiliated accounts an organization account lists. Null for an account without affiliates, or when the serving source does not report it.",
+    )
     avatar_url: str = Field(
         alias="avatarUrl",
         description="Populated whenever the provider has data for the entity.",
@@ -2207,6 +2243,16 @@ class TwitterProfileData(BaseModel):
     id: str | None = Field(
         default=None, description="Numeric X user id of the account, as a string."
     )
+    likes_count: int | None = Field(
+        default=None,
+        alias="likesCount",
+        description="Number of posts the account has liked. Null when the serving source does not report it.",
+    )
+    listed_count: int | None = Field(
+        default=None,
+        alias="listedCount",
+        description="Number of public lists the account appears on. Null when the serving source does not report it.",
+    )
     location: str | None = Field(
         default=None, description="Location text on the account's profile."
     )
@@ -2224,6 +2270,11 @@ class TwitterProfileData(BaseModel):
         default=None, description="Whether the account is protected (private)."
     )
     tweets: int
+    verification_type: str | None = Field(
+        default=None,
+        alias="verificationType",
+        description="Organization verification X shows on the account, such as Business or Government. Null when the account has none, or when the serving source does not report it.",
+    )
     verified: bool
     website: str
 
@@ -2384,10 +2435,30 @@ class TwitterRepliesItem(BaseModel):
         alias="authorHandle",
         description="Screen name / handle of the reply's author, without the @ prefix.",
     )
+    author_id: str | None = Field(
+        default=None,
+        alias="authorId",
+        description="Numeric X user id of the reply's author, as a string. Null when the serving source does not report it.",
+    )
+    author_image: str | None = Field(
+        default=None,
+        alias="authorImage",
+        description="Avatar image URL of the reply's author. Null when the serving source does not report it.",
+    )
     author_name: str | None = Field(
         default=None,
         alias="authorName",
         description="Display name of the reply's author. Empty when the upstream omits it.",
+    )
+    author_verified: bool | None = Field(
+        default=None,
+        alias="authorVerified",
+        description="Whether the reply's author carries an X blue verification badge. Null when the serving source does not report it.",
+    )
+    bookmark_count: int | None = Field(
+        default=None,
+        alias="bookmarkCount",
+        description="Number of bookmarks of this reply. Null when the serving source does not report it.",
     )
     conversation_id: str | None = Field(
         default=None,
@@ -2401,12 +2472,20 @@ class TwitterRepliesItem(BaseModel):
     id: str = Field(
         description="The reply's numeric tweet ID, as a string. Populated whenever the provider has data for the entity."
     )
+    lang: str | None = Field(
+        default=None,
+        description="Language code X detected for the reply. Null when the serving source does not report it.",
+    )
     like_count: int | None = Field(
         default=None, alias="likeCount", description="Number of likes on this reply."
     )
     media: list[TwitterRepliesMedia] | None = Field(
         default=None,
         description="Photo, video, and GIF attachments on the post. Empty when the post has none.",
+    )
+    place: TwitterRepliesPlace | None = Field(
+        default=None,
+        description="Place the author tagged on the reply. Null when the reply has no tagged place, or when the serving source does not report it.",
     )
     quote_count: int | None = Field(
         default=None,
@@ -2437,6 +2516,11 @@ class TwitterRepliesItem(BaseModel):
 class TwitterRepliesMedia(BaseModel):
     model_config = ConfigDict(extra="allow", populate_by_name=True)
 
+    duration_ms: int | None = Field(
+        default=None,
+        alias="durationMs",
+        description="Length of a video in milliseconds. Absent when the serving source does not report it.",
+    )
     height: int | None = Field(
         default=None,
         description="Pixel height of the media item, when the lane reports it.",
@@ -2453,6 +2537,28 @@ class TwitterRepliesMedia(BaseModel):
     width: int | None = Field(
         default=None,
         description="Pixel width of the media item, when the lane reports it.",
+    )
+
+
+class TwitterRepliesPlace(BaseModel):
+    model_config = ConfigDict(extra="allow", populate_by_name=True)
+
+    country: str | None = Field(default=None, description="Country name.")
+    country_code: str | None = Field(
+        default=None, alias="countryCode", description="Two-letter country code."
+    )
+    full_name: str | None = Field(
+        default=None,
+        alias="fullName",
+        description="Full name of the place, such as Stockholm, Sweden.",
+    )
+    name: str | None = Field(
+        default=None, description="Short name of the place, such as a city."
+    )
+    place_type: str | None = Field(
+        default=None,
+        alias="placeType",
+        description="Kind of place X reports, such as city or country.",
     )
 
 
