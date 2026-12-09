@@ -1810,6 +1810,7 @@ export interface InstagramPostInput {
     | "durationSeconds"
     | "hasAudio"
     | "height"
+    | "locationAddress"
     | "locationId"
     | "locationLat"
     | "locationLng"
@@ -1842,6 +1843,10 @@ export interface InstagramPostInput {
 
 export interface InstagramPostCoauthor {
   /**
+   * Profile picture URL of the coauthor account. Absent when the serving source does not report it.
+   */
+  avatarUrl?: string;
+  /**
    * Account display name.
    */
   displayName?: string;
@@ -1861,6 +1866,10 @@ export interface InstagramPostCoauthor {
 }
 
 export interface InstagramPostMedia {
+  /**
+   * Video duration of this item in seconds. Absent on photos, or when the serving source does not report it.
+   */
+  durationSeconds?: number;
   /**
    * Pixel height of the media item, when the lane reports it.
    */
@@ -1982,6 +1991,10 @@ export interface InstagramPostData {
    */
   id: string;
   likes: number;
+  /**
+   * Street address of the place the post is tagged at, as Instagram lists it. Absent when the place lists none. Null when the serving source does not report it.
+   */
+  locationAddress?: string | null;
   /**
    * Instagram id of the tagged place, when the post tags one.
    */
@@ -2341,6 +2354,10 @@ export interface InstagramProfileLatestPost {
   isPinned?: boolean | null;
   likes?: number;
   /**
+   * Street address of the place the post is tagged at, as Instagram lists it. Absent when the place lists none. Null when the serving source does not report it.
+   */
+  locationAddress?: string | null;
+  /**
    * Instagram location id the post is tagged at. Absent when the post has no location. Null when the serving source does not report it.
    */
   locationId?: string | null;
@@ -2409,6 +2426,10 @@ export interface InstagramProfileLatestPost {
 }
 
 export interface InstagramProfileCoauthor {
+  /**
+   * Profile picture URL of the coauthor account. Absent when the serving source does not report it.
+   */
+  avatarUrl?: string;
   /**
    * Account display name.
    */
@@ -2575,6 +2596,7 @@ export interface InstagramProfileContactInput {
    */
   requireFields?: (
     | "bioLinks"
+    | "contactMethod"
     | "followers"
     | "following"
     | "isBusiness"
@@ -2613,6 +2635,10 @@ export interface InstagramProfileContactData {
    * Every link the account publishes in its bio, in the order Instagram returns them. Null when this source does not report them.
    */
   bioLinks?: InstagramProfileContactBioLink[] | null;
+  /**
+   * The contact button Instagram shows on the profile, for example CALL, TEXT, EMAIL, or UNKNOWN. Absent when the account exposes no contact button. Null when the serving source does not report it.
+   */
+  contactMethod?: string | null;
   /**
    * Account display name.
    */
@@ -2852,7 +2878,9 @@ export interface InstagramReelsSearchInput {
   /**
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `saves`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a reel that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge. On a paginated walk it applies to the first page only; later pages stay with the source that page chose, at the price it was quoted.
    */
-  requireFields?: ("reposts" | "saves" | (string & {}))[];
+  requireFields?: (
+    "captionLanguage" | "captionsUrl" | "reposts" | "saves" | (string & {})
+  )[];
   /**
    * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
    */
@@ -2872,6 +2900,15 @@ export interface InstagramReelsSearchReel {
    * Reel caption text. Populated whenever the provider has data for the entity.
    */
   caption: string;
+  /**
+   * Language Instagram detected for the caption, as a code such as en. Absent when Instagram detected none. Null when the serving source does not report it.
+   */
+  captionLanguage?: string | null;
+  /**
+   * Signed link to the reel's auto-generated caption track (SRT). Null when the reel has no caption track, or when the serving source does not report it.
+   * Format: uri.
+   */
+  captionsUrl?: string | null;
   /**
    * Number of comments on the reel.
    */
@@ -3360,6 +3397,10 @@ export interface InstagramSearchHashtagInput {
    */
   preferLatencyUnderMs?: number;
   /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `previewComments`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a post that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge. On a paginated walk it applies to the first page only; later pages stay with the source that page chose, at the price it was quoted.
+   */
+  requireFields?: ("previewComments" | (string & {}))[];
+  /**
    * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
    */
   source?: string[];
@@ -3442,6 +3483,10 @@ export interface InstagramSearchHashtagPost {
    */
   paidPartnership?: boolean | null;
   /**
+   * The few comments Instagram previews under the post, not the full thread (instagram.post_comments lists that). Null when the serving source does not report it.
+   */
+  previewComments?: InstagramSearchHashtagPreviewComment[] | null;
+  /**
    * Instagram product type of the media, for example feed, clips or igtv.
    */
   productType?: string;
@@ -3475,6 +3520,42 @@ export interface InstagramSearchHashtagPost {
    * Format: uri.
    */
   videoUrl?: string;
+  [extra: string]: unknown;
+}
+
+export interface InstagramSearchHashtagPreviewComment {
+  /**
+   * Username of the commenting account, without the leading @.
+   */
+  author: string;
+  /**
+   * Profile picture URL of the commenting account.
+   */
+  avatarUrl?: string;
+  /**
+   * When the comment was posted, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.
+   */
+  createdUtc?: number;
+  /**
+   * Comment id.
+   */
+  id: string;
+  /**
+   * Number of likes on the comment.
+   */
+  likes?: number;
+  /**
+   * Comment text.
+   */
+  text: string;
+  /**
+   * Instagram user id of the commenting account.
+   */
+  userId?: string;
+  /**
+   * Whether the commenting account carries Instagram's verified badge.
+   */
+  verified?: boolean;
   [extra: string]: unknown;
 }
 
@@ -4382,13 +4463,18 @@ export interface InstagramTaggedPostsInput {
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `reshares`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a post that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.
    */
   requireFields?: (
+    | "captionLanguage"
     | "carouselCount"
+    | "countsHidden"
     | "displayName"
+    | "locationAddress"
+    | "locationCity"
     | "media"
     | "reposts"
     | "reshares"
     | "saves"
     | "sponsors"
+    | "totalCount"
     | (string & {})
   )[];
   /**
@@ -4415,6 +4501,10 @@ export interface InstagramTaggedPostsPost {
    */
   caption: string;
   /**
+   * Language Instagram detected for the caption, as a code such as en. Absent when Instagram detected none. Null when the serving source does not report it.
+   */
+  captionLanguage?: string | null;
+  /**
    * Number of slides, present on carousel posts only. Null when the serving source does not report it.
    */
   carouselCount?: number | null;
@@ -4422,6 +4512,10 @@ export interface InstagramTaggedPostsPost {
    * Number of comments on the post.
    */
   comments: number;
+  /**
+   * Whether the author has hidden the like and view counts. Null when the serving source does not report it.
+   */
+  countsHidden?: boolean | null;
   /**
    * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.
    */
@@ -4447,6 +4541,14 @@ export interface InstagramTaggedPostsPost {
    * Number of likes on the post. Null when the source does not report it, including when the owner hides like counts.
    */
   likes: number | null;
+  /**
+   * Street address of the place the post is tagged at, as Instagram lists it. Absent when the place lists none. Null when the serving source does not report it.
+   */
+  locationAddress?: string | null;
+  /**
+   * City of the place the post is tagged at, as Instagram lists it. Absent when the place lists none. Null when the serving source does not report it.
+   */
+  locationCity?: string | null;
   /**
    * Instagram location id the post is tagged at. Absent when the post has no location. Null when the serving source does not report it.
    */
@@ -4526,6 +4628,10 @@ export interface InstagramTaggedPostsPost {
 
 export interface InstagramTaggedPostsMedia {
   /**
+   * Video duration of this item in seconds. Absent on photos, or when the serving source does not report it.
+   */
+  durationSeconds?: number;
+  /**
    * Pixel height of the media item, when the lane reports it.
    */
   height?: number;
@@ -4594,6 +4700,10 @@ export interface InstagramTaggedPostsData {
    * Posts that tag the requested account, newest first. Populated whenever the provider has data for the entity.
    */
   posts: InstagramTaggedPostsPost[];
+  /**
+   * Total number of posts the account is tagged in, as Instagram counts them. Null when the serving source does not report it.
+   */
+  totalCount?: number | null;
 }
 
 /**
@@ -4819,6 +4929,7 @@ export interface InstagramUserPostsInput {
     | "countsHidden"
     | "durationSeconds"
     | "isPinned"
+    | "locationAddress"
     | "locationId"
     | "locationLat"
     | "locationLng"
@@ -4889,6 +5000,10 @@ export interface InstagramUserPostsPost {
    */
   isPinned?: boolean | null;
   likes: number;
+  /**
+   * Street address of the place the post is tagged at, as Instagram lists it. Absent when the place lists none. Null when the serving source does not report it.
+   */
+  locationAddress?: string | null;
   /**
    * Instagram location id the post is tagged at. Absent when the post has no location. Null when the serving source does not report it.
    */
@@ -4962,6 +5077,10 @@ export interface InstagramUserPostsPost {
 }
 
 export interface InstagramUserPostsCoauthor {
+  /**
+   * Profile picture URL of the coauthor account. Absent when the serving source does not report it.
+   */
+  avatarUrl?: string;
   /**
    * Account display name.
    */
@@ -5069,6 +5188,7 @@ export interface InstagramUserReelsInput {
   requireFields?: (
     | "countsHidden"
     | "isPinned"
+    | "locationAddress"
     | "locationId"
     | "locationLat"
     | "locationLng"
@@ -5137,6 +5257,10 @@ export interface InstagramUserReelsReel {
    */
   isPinned?: boolean | null;
   likes: number;
+  /**
+   * Street address of the place the post is tagged at, as Instagram lists it. Absent when the place lists none. Null when the serving source does not report it.
+   */
+  locationAddress?: string | null;
   /**
    * Instagram location id the post is tagged at. Absent when the post has no location. Null when the serving source does not report it.
    */
@@ -5215,6 +5339,10 @@ export interface InstagramUserReelsReel {
 }
 
 export interface InstagramUserReelsCoauthor {
+  /**
+   * Profile picture URL of the coauthor account. Absent when the serving source does not report it.
+   */
+  avatarUrl?: string;
   /**
    * Account display name.
    */
