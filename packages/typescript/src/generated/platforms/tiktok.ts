@@ -1751,6 +1751,7 @@ export interface TiktokProfileVideosInput {
     | "likes"
     | "locationName"
     | "paidPartnership"
+    | "region"
     | "shares"
     | "views"
     | (string & {})
@@ -1824,6 +1825,10 @@ export interface TiktokProfileVideosVideo {
    * Whether the video is labeled as a paid partnership. Null when the serving source does not report it.
    */
   paidPartnership?: boolean | null;
+  /**
+   * Two-letter code of the region the video was posted from, such as US. Absent when the source sends none for the video. Null when the serving source does not report it.
+   */
+  region?: string | null;
   saves?: number;
   /**
    * Share count.
@@ -2035,8 +2040,10 @@ export interface TiktokSearchKeywordInput {
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `nextCursor`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a record that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.
    */
   requireFields?: (
+    | "aiGenerated"
     | "authorFollowers"
     | "authorVerified"
+    | "captionLanguage"
     | "locationName"
     | "nextCursor"
     | (string & {})
@@ -2054,6 +2061,10 @@ export interface TiktokSearchKeywordInput {
 }
 
 export interface TiktokSearchKeywordVideo {
+  /**
+   * Whether TikTok labels the video as AI-generated content. Null when the serving source does not report it.
+   */
+  aiGenerated?: boolean | null;
   /**
    * Username (handle) of the account that posted, without the @ prefix.
    */
@@ -2085,6 +2096,10 @@ export interface TiktokSearchKeywordVideo {
    * Populated whenever the provider has data for the entity.
    */
   caption: string;
+  /**
+   * Language TikTok detected for the caption, as a code such as en. Absent when TikTok could not determine it. Null when the serving source does not report it.
+   */
+  captionLanguage?: string | null;
   comments: number;
   /**
    * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.
@@ -3746,7 +3761,9 @@ export interface TiktokVideoCommentsInput {
   /**
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `authorUserId` or `language`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a comment that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge. On a paginated walk it applies to the first page only; later pages stay with the source that page chose, at the price it was quoted.
    */
-  requireFields?: ("authorUserId" | "language" | (string & {}))[];
+  requireFields?: (
+    "authorRegion" | "authorUserId" | "language" | (string & {})
+  )[];
   /**
    * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
    */
@@ -3770,6 +3787,10 @@ export interface TiktokVideoCommentsComment {
    * Comment author's display name.
    */
   authorName?: string;
+  /**
+   * Two-letter country code TikTok assigns the commenter's account, such as PH. Null when the serving source does not report it.
+   */
+  authorRegion?: string | null;
   /**
    * Comment author's numeric TikTok user id. Null when the serving source does not report it.
    */
@@ -3834,7 +3855,12 @@ export interface TiktokVideoDownloadInput {
   requireFields?: (
     | "authorFollowers"
     | "authorVerified"
+    | "comments"
     | "height"
+    | "likes"
+    | "saves"
+    | "shares"
+    | "views"
     | "watermarkedUrl"
     | "width"
     | (string & {})
@@ -3883,6 +3909,10 @@ export interface TiktokVideoDownloadData {
    */
   caption?: string;
   /**
+   * Number of comments. Some sources round large counts (48.5K instead of 48,536); name `comments` in requireFields to be served only by a source that returns the exact count. Absent when the serving source does not report it.
+   */
+  comments?: number;
+  /**
    * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.
    */
   createdUtc?: number;
@@ -3908,14 +3938,26 @@ export interface TiktokVideoDownloadData {
    */
   image?: string;
   /**
+   * Number of likes. Some sources round large counts (2.9M instead of 2,884,604); name `likes` in requireFields to be served only by a source that returns the exact count. Absent when the serving source does not report it.
+   */
+  likes?: number;
+  /**
    * Two-letter region code the video was published from.
    */
   region?: string;
+  /**
+   * Number of times the video was saved to favorites. Absent when the serving source does not report it.
+   */
+  saves?: number;
   /**
    * Standard-resolution H.264 MP4 without the watermark (often 720p), playable in every browser; the same file as videoUrl when the source has no higher-resolution file. On a photo-mode post, the post's music. Signed and short-lived on the same terms as videoUrl.
    * Format: uri.
    */
   sdVideoUrl?: string;
+  /**
+   * Number of shares. Some sources round large counts (35.9K instead of 35,923); name `shares` in requireFields to be served only by a source that returns the exact count. Absent when the serving source does not report it.
+   */
+  shares?: number;
   /**
    * Credited author of the sound. Populated whenever the provider has data for the entity.
    * Present whenever the upstream returns this record.
@@ -3940,6 +3982,10 @@ export interface TiktokVideoDownloadData {
    * Format: uri.
    */
   videoUrl: string;
+  /**
+   * Number of plays. Some sources round large counts (32.7M instead of 32,736,400); name `views` in requireFields to be served only by a source that returns the exact count. Absent when the serving source does not report it.
+   */
+  views?: number;
   /**
    * Direct MP4 carrying TikTok's watermark and the creator's handle, the same file TikTok's own save button produces. Signed and short-lived on the same terms as videoUrl. Absent when the creator has turned off downloads, because TikTok then publishes no watermarked file. Usually absent on a photo-mode post.
    * Format: uri.

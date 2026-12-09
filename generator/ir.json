@@ -147081,6 +147081,7 @@
                 "likes",
                 "locationName",
                 "paidPartnership",
+                "region",
                 "shares",
                 "views"
               ],
@@ -147242,6 +147243,14 @@
                     "description": "Whether the video is labeled as a paid partnership. Null when the serving source does not report it.",
                     "nullable": true,
                     "default": null
+                  },
+                  "region": {
+                    "kind": "string",
+                    "description": "Two-letter code of the region the video was posted from, such as US. Absent when the source sends none for the video. Null when the serving source does not report it.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
                   },
                   "saves": {
                     "kind": "integer",
@@ -147714,8 +147723,10 @@
             "items": {
               "kind": "string",
               "enum": [
+                "aiGenerated",
                 "authorFollowers",
                 "authorVerified",
+                "captionLanguage",
                 "locationName",
                 "nextCursor"
               ],
@@ -147771,6 +147782,12 @@
               "items": {
                 "kind": "object",
                 "properties": {
+                  "aiGenerated": {
+                    "kind": "boolean",
+                    "description": "Whether TikTok labels the video as AI-generated content. Null when the serving source does not report it.",
+                    "nullable": true,
+                    "default": null
+                  },
                   "author": {
                     "kind": "string",
                     "description": "Username (handle) of the account that posted, without the @ prefix.",
@@ -147816,6 +147833,14 @@
                   "caption": {
                     "kind": "string",
                     "description": "Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "captionLanguage": {
+                    "kind": "string",
+                    "description": "Language TikTok detected for the caption, as a code such as en. Absent when TikTok could not determine it. Null when the serving source does not report it.",
+                    "nullable": true,
                     "enum": null,
                     "default": null,
                     "format": null
@@ -151373,6 +151398,7 @@
             "items": {
               "kind": "string",
               "enum": [
+                "authorRegion",
                 "authorUserId",
                 "language"
               ],
@@ -151432,6 +151458,14 @@
                   "authorName": {
                     "kind": "string",
                     "description": "Comment author's display name.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "authorRegion": {
+                    "kind": "string",
+                    "description": "Two-letter country code TikTok assigns the commenter's account, such as PH. Null when the serving source does not report it.",
+                    "nullable": true,
                     "enum": null,
                     "default": null,
                     "format": null
@@ -151586,7 +151620,12 @@
               "enum": [
                 "authorFollowers",
                 "authorVerified",
+                "comments",
                 "height",
+                "likes",
+                "saves",
+                "shares",
+                "views",
                 "watermarkedUrl",
                 "width"
               ],
@@ -151673,6 +151712,13 @@
               "default": null,
               "format": null
             },
+            "comments": {
+              "kind": "integer",
+              "description": "Number of comments. Some sources round large counts (48.5K instead of 48,536); name `comments` in requireFields to be served only by a source that returns the exact count. Absent when the serving source does not report it.",
+              "minimum": null,
+              "maximum": null,
+              "default": null
+            },
             "createdUtc": {
               "kind": "number",
               "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
@@ -151719,6 +151765,13 @@
               "default": null,
               "format": "uri"
             },
+            "likes": {
+              "kind": "integer",
+              "description": "Number of likes. Some sources round large counts (2.9M instead of 2,884,604); name `likes` in requireFields to be served only by a source that returns the exact count. Absent when the serving source does not report it.",
+              "minimum": null,
+              "maximum": null,
+              "default": null
+            },
             "region": {
               "kind": "string",
               "description": "Two-letter region code the video was published from.",
@@ -151726,12 +151779,26 @@
               "default": null,
               "format": null
             },
+            "saves": {
+              "kind": "integer",
+              "description": "Number of times the video was saved to favorites. Absent when the serving source does not report it.",
+              "minimum": null,
+              "maximum": null,
+              "default": null
+            },
             "sdVideoUrl": {
               "kind": "string",
               "description": "Standard-resolution H.264 MP4 without the watermark (often 720p), playable in every browser; the same file as videoUrl when the source has no higher-resolution file. On a photo-mode post, the post's music. Signed and short-lived on the same terms as videoUrl.",
               "enum": null,
               "default": null,
               "format": "uri"
+            },
+            "shares": {
+              "kind": "integer",
+              "description": "Number of shares. Some sources round large counts (35.9K instead of 35,923); name `shares` in requireFields to be served only by a source that returns the exact count. Absent when the serving source does not report it.",
+              "minimum": null,
+              "maximum": null,
+              "default": null
             },
             "soundAuthor": {
               "kind": "string",
@@ -151767,6 +151834,13 @@
               "enum": null,
               "default": null,
               "format": "uri"
+            },
+            "views": {
+              "kind": "integer",
+              "description": "Number of plays. Some sources round large counts (32.7M instead of 32,736,400); name `views` in requireFields to be served only by a source that returns the exact count. Absent when the serving source does not report it.",
+              "minimum": null,
+              "maximum": null,
+              "default": null
             },
             "watermarkedUrl": {
               "kind": "string",
