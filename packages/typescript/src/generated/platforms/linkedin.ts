@@ -2989,12 +2989,29 @@ export interface LinkedinProfileInput {
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `topSkills` or `workplaceType`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a profile that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.
    */
   requireFields?: (
+    | "authors"
+    | "category"
+    | "companyLogo"
+    | "contributors"
+    | "createdUtc"
+    | "creatorHashtags"
     | "endorsements"
     | "industry"
+    | "interests"
+    | "items"
     | "memberSince"
     | "positions"
+    | "primaryLanguage"
+    | "recipientHeadline"
+    | "recipientName"
+    | "recipientUrl"
+    | "recommendationsGiven"
     | "schoolId"
+    | "schoolLogo"
+    | "similarProfiles"
+    | "text"
     | "topSkills"
+    | "url"
     | "websites"
     | "workplaceType"
     | (string & {})
@@ -3075,6 +3092,10 @@ export interface LinkedinProfileEducation {
    */
   schoolId?: string | null;
   /**
+   * School logo URL. The query string is a signed token, so keep the URL intact. Null when the school has no logo or the serving source does not report it.
+   */
+  schoolLogo?: string | null;
+  /**
    * School LinkedIn URL.
    */
   schoolUrl?: string;
@@ -3094,6 +3115,10 @@ export interface LinkedinProfileExperience {
    * Company LinkedIn URL.
    */
   companyLinkedinUrl?: string;
+  /**
+   * Company logo URL. The query string is a signed token, so keep the URL intact. Null when the company has no logo or the serving source does not report it.
+   */
+  companyLogo?: string | null;
   /**
    * Company name.
    */
@@ -3157,7 +3182,79 @@ export interface LinkedinProfileHonorsAndAward {
   [extra: string]: unknown;
 }
 
+export interface LinkedinProfileInterest {
+  /**
+   * Kind of interest, for example "Top Voices".
+   */
+  category?: string;
+  /**
+   * The people, companies or groups followed in this category.
+   */
+  items?: LinkedinProfileItem[];
+  [extra: string]: unknown;
+}
+
+export interface LinkedinProfileItem {
+  /**
+   * Caption LinkedIn shows, for example "10,364,506 followers".
+   */
+  caption?: string | null;
+  /**
+   * Image URL. The query string is a signed token, so keep the URL intact.
+   */
+  image?: string | null;
+  /**
+   * Name of the person, company or group.
+   */
+  name?: string;
+  /**
+   * Headline or description shown under the name.
+   */
+  subtitle?: string | null;
+  /**
+   * LinkedIn URL of the person, company or group.
+   */
+  url?: string | null;
+  [extra: string]: unknown;
+}
+
+export interface LinkedinProfileProject {
+  /**
+   * People listed as working on the project. Null when the serving source does not report them.
+   */
+  contributors?: LinkedinProfileContributor[] | null;
+  /**
+   * Link the member attached to the project. Null when there is none or the serving source does not report it.
+   */
+  url?: string | null;
+  [extra: string]: unknown;
+}
+
+export interface LinkedinProfileContributor {
+  /**
+   * Profile headline, or null when LinkedIn shows none.
+   */
+  headline?: string | null;
+  /**
+   * Full name.
+   */
+  name?: string;
+  /**
+   * LinkedIn public identifier (the /in/ handle), or null when LinkedIn shows none.
+   */
+  publicIdentifier?: string | null;
+  /**
+   * LinkedIn profile URL, or null when LinkedIn links none.
+   */
+  url?: string | null;
+  [extra: string]: unknown;
+}
+
 export interface LinkedinProfilePublication {
+  /**
+   * Co-authors listed on the publication, the member included. Null when the serving source does not report them.
+   */
+  authors?: LinkedinProfileAuthor[] | null;
   /**
    * Publication description.
    */
@@ -3170,6 +3267,78 @@ export interface LinkedinProfilePublication {
    * Publication title.
    */
   title?: string;
+  /**
+   * Link to the publication. Null when there is none or the serving source does not report it.
+   */
+  url?: string | null;
+  [extra: string]: unknown;
+}
+
+export interface LinkedinProfileAuthor {
+  /**
+   * Profile headline, or null when LinkedIn shows none.
+   */
+  headline?: string | null;
+  /**
+   * Full name.
+   */
+  name?: string;
+  /**
+   * LinkedIn public identifier (the /in/ handle), or null when LinkedIn shows none.
+   */
+  publicIdentifier?: string | null;
+  /**
+   * LinkedIn profile URL, or null when LinkedIn links none.
+   */
+  url?: string | null;
+  [extra: string]: unknown;
+}
+
+export interface LinkedinProfileRecommendationsGiven {
+  /**
+   * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Some sources give only the day, so the time of day is then midnight UTC.
+   */
+  createdUtc?: number | null;
+  /**
+   * Headline of the person recommended.
+   */
+  recipientHeadline?: string | null;
+  /**
+   * Full name of the person recommended.
+   */
+  recipientName?: string;
+  /**
+   * LinkedIn profile URL of the person recommended.
+   */
+  recipientUrl?: string | null;
+  /**
+   * Text of the recommendation.
+   */
+  text?: string | null;
+  [extra: string]: unknown;
+}
+
+export interface LinkedinProfileSimilarProfile {
+  /**
+   * First name.
+   */
+  firstName?: string;
+  /**
+   * Headline or current role, for example "CTO at Anthropic".
+   */
+  headline?: string | null;
+  /**
+   * Last name.
+   */
+  lastName?: string;
+  /**
+   * LinkedIn public identifier (the /in/ handle).
+   */
+  publicIdentifier?: string | null;
+  /**
+   * LinkedIn profile URL.
+   */
+  url?: string | null;
   [extra: string]: unknown;
 }
 
@@ -3226,6 +3395,10 @@ export interface LinkedinProfileData {
    */
   creator?: boolean;
   /**
+   * Hashtags the member lists as the topics they post about in creator mode, for example "#ai". Null when the serving source does not report them.
+   */
+  creatorHashtags?: string[] | null;
+  /**
    * The member's current role(s).
    */
   currentPosition?: LinkedinProfileCurrentPosition[];
@@ -3271,6 +3444,10 @@ export interface LinkedinProfileData {
    */
   influencer?: boolean;
   /**
+   * What the member follows on LinkedIn, grouped by kind as the profile shows it (for example Top Voices, Companies or Groups). Null when the serving source does not report it.
+   */
+  interests?: LinkedinProfileInterest[] | null;
+  /**
    * Languages, as returned by LinkedIn when present.
    */
   languages?: unknown[];
@@ -3309,9 +3486,13 @@ export interface LinkedinProfileData {
    */
   premium?: boolean;
   /**
+   * Language code of the profile's primary language, for example "en". Null when the serving source does not report it.
+   */
+  primaryLanguage?: string | null;
+  /**
    * Projects, as returned by LinkedIn when present.
    */
-  projects?: unknown[];
+  projects?: LinkedinProfileProject[];
   /**
    * LinkedIn public identifier (the /in/ handle).
    */
@@ -3320,6 +3501,14 @@ export interface LinkedinProfileData {
    * Publications.
    */
   publications?: LinkedinProfilePublication[];
+  /**
+   * Recommendations the member has written for other people. Null when the serving source does not report them.
+   */
+  recommendationsGiven?: LinkedinProfileRecommendationsGiven[] | null;
+  /**
+   * Profiles LinkedIn shows beside this one as similar (people also viewed). Null when the serving source does not report them.
+   */
+  similarProfiles?: LinkedinProfileSimilarProfile[] | null;
   /**
    * The member's skills: an object per skill, or a bare skill name when LinkedIn shows no endorsed-skills section.
    */
@@ -4534,6 +4723,7 @@ export interface LinkedinProfileThinInput {
     | "companyLinkedinUrl"
     | "companyName"
     | "connections"
+    | "countryCode"
     | "createdUtc"
     | "current"
     | "currentPosition"
@@ -4680,6 +4870,10 @@ export interface LinkedinProfileThinData {
    * Connections count as LinkedIn's public label shows it, capped at "500+" (for example "8" or "500+"). Null when the serving source does not publish it.
    */
   connections?: string | null;
+  /**
+   * Two-letter country code of the profile owner's location, for example "US". Null when the serving source does not report it.
+   */
+  countryCode?: string | null;
   /**
    * The member's current role as the serving source reports it: one entry, or an empty list when the source returned no current role, which does not always mean the member has none. Null when the serving source does not publish it.
    */
@@ -6281,9 +6475,23 @@ export interface LinkedinSearchPostsInput {
    */
   query: string;
   /**
-   * Deprecated. Every source for this search returns a nextCursor, so this changes nothing about the price or which source serves you; it stays accepted so callers that already send it keep working.
+   * Deprecated. Every source for this search returns a nextCursor, so this changes nothing about the price or which source serves you; it stays accepted so callers that already send it keep working. Name output fields in requireFields instead.
    */
   requireCursor?: boolean;
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `transcript` or `authorFollowers`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a post that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.
+   */
+  requireFields?: (
+    | "authorFollowers"
+    | "images"
+    | "pollOptions"
+    | "pollQuestion"
+    | "pollTotalVotes"
+    | "topComments"
+    | "transcript"
+    | "videoUrl"
+    | (string & {})
+  )[];
   /**
    * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
    */
@@ -6291,6 +6499,10 @@ export interface LinkedinSearchPostsInput {
 }
 
 export interface LinkedinSearchPostsPost {
+  /**
+   * Follower count of the post's author at capture time. Null when the serving source does not report it.
+   */
+  authorFollowers?: number | null;
   /**
    * Display name of the post's author. Empty when the upstream omits it.
    */
@@ -6316,6 +6528,23 @@ export interface LinkedinSearchPostsPost {
    */
   id: string;
   /**
+   * Images attached to the post, a document post's page images included. Null when the serving source does not report them.
+   */
+  images?: LinkedinSearchPostsImage[] | null;
+  /**
+   * Options and public vote counts for an attached poll, empty when the post has no poll. Null when the serving source does not report polls.
+   */
+  pollOptions?: LinkedinSearchPostsPollOption[] | null;
+  /**
+   * Question asked by an attached LinkedIn poll. Null when the post has no poll or the serving source does not report it.
+   */
+  pollQuestion?: string | null;
+  /**
+   * Total votes recorded by the attached poll. Null when the post has no poll or the serving source does not report it.
+   * Range: minimum 0.
+   */
+  pollTotalVotes?: number | null;
+  /**
    * Total number of reactions on the post.
    */
   reactionCount?: number;
@@ -6324,9 +6553,59 @@ export interface LinkedinSearchPostsPost {
    */
   text: string;
   /**
+   * A few of the post's top comments as the serving source returns them, not every comment. Null when the serving source does not report them.
+   */
+  topComments?: LinkedinSearchPostsTopComment[] | null;
+  /**
+   * Transcript of the post's video. Null when the post has no video, no transcript is available, or the serving source does not report it.
+   */
+  transcript?: string | null;
+  /**
    * Canonical URL of the post. Populated whenever the provider has data for the entity.
    */
   url: string;
+  /**
+   * URL of the attached video file, when the post has one. The query string is a signed token, so keep the URL intact. Null when the post has no video or the serving source does not report it.
+   */
+  videoUrl?: string | null;
+  [extra: string]: unknown;
+}
+
+export interface LinkedinSearchPostsImage {
+  /**
+   * URL of an attached image. The query string is a signed token, so keep the URL intact.
+   * Format: uri.
+   */
+  url: string;
+  [extra: string]: unknown;
+}
+
+export interface LinkedinSearchPostsPollOption {
+  /**
+   * Poll option text.
+   */
+  text: string;
+  /**
+   * Votes recorded for this option.
+   * Range: minimum 0.
+   */
+  votes: number;
+  [extra: string]: unknown;
+}
+
+export interface LinkedinSearchPostsTopComment {
+  /**
+   * Display name of the commenter.
+   */
+  authorName?: string;
+  /**
+   * LinkedIn profile URL of the commenter.
+   */
+  authorUrl?: string | null;
+  /**
+   * Text of the comment.
+   */
+  text?: string;
   [extra: string]: unknown;
 }
 

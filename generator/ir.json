@@ -84029,12 +84029,29 @@
             "items": {
               "kind": "string",
               "enum": [
+                "authors",
+                "category",
+                "companyLogo",
+                "contributors",
+                "createdUtc",
+                "creatorHashtags",
                 "endorsements",
                 "industry",
+                "interests",
+                "items",
                 "memberSince",
                 "positions",
+                "primaryLanguage",
+                "recipientHeadline",
+                "recipientName",
+                "recipientUrl",
+                "recommendationsGiven",
                 "schoolId",
+                "schoolLogo",
+                "similarProfiles",
+                "text",
                 "topSkills",
+                "url",
                 "websites",
                 "workplaceType"
               ],
@@ -84152,6 +84169,18 @@
               "description": "Whether the member is in LinkedIn creator mode.",
               "default": null
             },
+            "creatorHashtags": {
+              "kind": "array",
+              "description": "Hashtags the member lists as the topics they post about in creator mode, for example \"#ai\". Null when the serving source does not report them.",
+              "nullable": true,
+              "items": {
+                "kind": "string",
+                "enum": null,
+                "default": null,
+                "format": null
+              },
+              "mustPopulate": false
+            },
             "currentPosition": {
               "kind": "array",
               "description": "The member's current role(s).",
@@ -84248,6 +84277,14 @@
                     "default": null,
                     "format": null
                   },
+                  "schoolLogo": {
+                    "kind": "string",
+                    "description": "School logo URL. The query string is a signed token, so keep the URL intact. Null when the school has no logo or the serving source does not report it.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
                   "schoolUrl": {
                     "kind": "string",
                     "description": "School LinkedIn URL.",
@@ -84286,6 +84323,14 @@
                   "companyLinkedinUrl": {
                     "kind": "string",
                     "description": "Company LinkedIn URL.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "companyLogo": {
+                    "kind": "string",
+                    "description": "Company logo URL. The query string is a signed token, so keep the URL intact. Null when the company has no logo or the serving source does not report it.",
+                    "nullable": true,
                     "enum": null,
                     "default": null,
                     "format": null
@@ -84461,6 +84506,77 @@
               "description": "Whether LinkedIn marks the member as an influencer.",
               "default": null
             },
+            "interests": {
+              "kind": "array",
+              "description": "What the member follows on LinkedIn, grouped by kind as the profile shows it (for example Top Voices, Companies or Groups). Null when the serving source does not report it.",
+              "nullable": true,
+              "items": {
+                "kind": "object",
+                "properties": {
+                  "category": {
+                    "kind": "string",
+                    "description": "Kind of interest, for example \"Top Voices\".",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "items": {
+                    "kind": "array",
+                    "description": "The people, companies or groups followed in this category.",
+                    "items": {
+                      "kind": "object",
+                      "properties": {
+                        "caption": {
+                          "kind": "string",
+                          "description": "Caption LinkedIn shows, for example \"10,364,506 followers\".",
+                          "nullable": true,
+                          "enum": null,
+                          "default": null,
+                          "format": null
+                        },
+                        "image": {
+                          "kind": "string",
+                          "description": "Image URL. The query string is a signed token, so keep the URL intact.",
+                          "nullable": true,
+                          "enum": null,
+                          "default": null,
+                          "format": null
+                        },
+                        "name": {
+                          "kind": "string",
+                          "description": "Name of the person, company or group.",
+                          "enum": null,
+                          "default": null,
+                          "format": null
+                        },
+                        "subtitle": {
+                          "kind": "string",
+                          "description": "Headline or description shown under the name.",
+                          "nullable": true,
+                          "enum": null,
+                          "default": null,
+                          "format": null
+                        },
+                        "url": {
+                          "kind": "string",
+                          "description": "LinkedIn URL of the person, company or group.",
+                          "nullable": true,
+                          "enum": null,
+                          "default": null,
+                          "format": null
+                        }
+                      },
+                      "required": [],
+                      "open": true
+                    },
+                    "mustPopulate": false
+                  }
+                },
+                "required": [],
+                "open": true
+              },
+              "mustPopulate": false
+            },
             "languages": {
               "kind": "array",
               "description": "Languages, as returned by LinkedIn when present.",
@@ -84523,11 +84639,75 @@
               "description": "Whether the member has LinkedIn Premium.",
               "default": null
             },
+            "primaryLanguage": {
+              "kind": "string",
+              "description": "Language code of the profile's primary language, for example \"en\". Null when the serving source does not report it.",
+              "nullable": true,
+              "enum": null,
+              "default": null,
+              "format": null
+            },
             "projects": {
               "kind": "array",
               "description": "Projects, as returned by LinkedIn when present.",
               "items": {
-                "kind": "unknown"
+                "kind": "object",
+                "properties": {
+                  "contributors": {
+                    "kind": "array",
+                    "description": "People listed as working on the project. Null when the serving source does not report them.",
+                    "nullable": true,
+                    "items": {
+                      "kind": "object",
+                      "properties": {
+                        "headline": {
+                          "kind": "string",
+                          "description": "Profile headline, or null when LinkedIn shows none.",
+                          "nullable": true,
+                          "enum": null,
+                          "default": null,
+                          "format": null
+                        },
+                        "name": {
+                          "kind": "string",
+                          "description": "Full name.",
+                          "enum": null,
+                          "default": null,
+                          "format": null
+                        },
+                        "publicIdentifier": {
+                          "kind": "string",
+                          "description": "LinkedIn public identifier (the /in/ handle), or null when LinkedIn shows none.",
+                          "nullable": true,
+                          "enum": null,
+                          "default": null,
+                          "format": null
+                        },
+                        "url": {
+                          "kind": "string",
+                          "description": "LinkedIn profile URL, or null when LinkedIn links none.",
+                          "nullable": true,
+                          "enum": null,
+                          "default": null,
+                          "format": null
+                        }
+                      },
+                      "required": [],
+                      "open": true
+                    },
+                    "mustPopulate": false
+                  },
+                  "url": {
+                    "kind": "string",
+                    "description": "Link the member attached to the project. Null when there is none or the serving source does not report it.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  }
+                },
+                "required": [],
+                "open": true
               },
               "mustPopulate": false
             },
@@ -84544,6 +84724,50 @@
               "items": {
                 "kind": "object",
                 "properties": {
+                  "authors": {
+                    "kind": "array",
+                    "description": "Co-authors listed on the publication, the member included. Null when the serving source does not report them.",
+                    "nullable": true,
+                    "items": {
+                      "kind": "object",
+                      "properties": {
+                        "headline": {
+                          "kind": "string",
+                          "description": "Profile headline, or null when LinkedIn shows none.",
+                          "nullable": true,
+                          "enum": null,
+                          "default": null,
+                          "format": null
+                        },
+                        "name": {
+                          "kind": "string",
+                          "description": "Full name.",
+                          "enum": null,
+                          "default": null,
+                          "format": null
+                        },
+                        "publicIdentifier": {
+                          "kind": "string",
+                          "description": "LinkedIn public identifier (the /in/ handle), or null when LinkedIn shows none.",
+                          "nullable": true,
+                          "enum": null,
+                          "default": null,
+                          "format": null
+                        },
+                        "url": {
+                          "kind": "string",
+                          "description": "LinkedIn profile URL, or null when LinkedIn links none.",
+                          "nullable": true,
+                          "enum": null,
+                          "default": null,
+                          "format": null
+                        }
+                      },
+                      "required": [],
+                      "open": true
+                    },
+                    "mustPopulate": false
+                  },
                   "description": {
                     "kind": "string",
                     "description": "Publication description.",
@@ -84562,6 +84786,117 @@
                   "title": {
                     "kind": "string",
                     "description": "Publication title.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "url": {
+                    "kind": "string",
+                    "description": "Link to the publication. Null when there is none or the serving source does not report it.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  }
+                },
+                "required": [],
+                "open": true
+              },
+              "mustPopulate": false
+            },
+            "recommendationsGiven": {
+              "kind": "array",
+              "description": "Recommendations the member has written for other people. Null when the serving source does not report them.",
+              "nullable": true,
+              "items": {
+                "kind": "object",
+                "properties": {
+                  "createdUtc": {
+                    "kind": "number",
+                    "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Some sources give only the day, so the time of day is then midnight UTC.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "recipientHeadline": {
+                    "kind": "string",
+                    "description": "Headline of the person recommended.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "recipientName": {
+                    "kind": "string",
+                    "description": "Full name of the person recommended.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "recipientUrl": {
+                    "kind": "string",
+                    "description": "LinkedIn profile URL of the person recommended.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "text": {
+                    "kind": "string",
+                    "description": "Text of the recommendation.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  }
+                },
+                "required": [],
+                "open": true
+              },
+              "mustPopulate": false
+            },
+            "similarProfiles": {
+              "kind": "array",
+              "description": "Profiles LinkedIn shows beside this one as similar (people also viewed). Null when the serving source does not report them.",
+              "nullable": true,
+              "items": {
+                "kind": "object",
+                "properties": {
+                  "firstName": {
+                    "kind": "string",
+                    "description": "First name.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "headline": {
+                    "kind": "string",
+                    "description": "Headline or current role, for example \"CTO at Anthropic\".",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "lastName": {
+                    "kind": "string",
+                    "description": "Last name.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "publicIdentifier": {
+                    "kind": "string",
+                    "description": "LinkedIn public identifier (the /in/ handle).",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "url": {
+                    "kind": "string",
+                    "description": "LinkedIn profile URL.",
+                    "nullable": true,
                     "enum": null,
                     "default": null,
                     "format": null
@@ -86745,6 +87080,7 @@
                 "companyLinkedinUrl",
                 "companyName",
                 "connections",
+                "countryCode",
                 "createdUtc",
                 "current",
                 "currentPosition",
@@ -86843,6 +87179,14 @@
             "connections": {
               "kind": "string",
               "description": "Connections count as LinkedIn's public label shows it, capped at \"500+\" (for example \"8\" or \"500+\"). Null when the serving source does not publish it.",
+              "nullable": true,
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "countryCode": {
+              "kind": "string",
+              "description": "Two-letter country code of the profile owner's location, for example \"US\". Null when the serving source does not report it.",
               "nullable": true,
               "enum": null,
               "default": null,
@@ -89365,8 +89709,28 @@
           },
           "requireCursor": {
             "kind": "boolean",
-            "description": "Deprecated. Every source for this search returns a nextCursor, so this changes nothing about the price or which source serves you; it stays accepted so callers that already send it keep working.",
+            "description": "Deprecated. Every source for this search returns a nextCursor, so this changes nothing about the price or which source serves you; it stays accepted so callers that already send it keep working. Name output fields in requireFields instead.",
             "default": null
+          },
+          "requireFields": {
+            "kind": "array",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `transcript` or `authorFollowers`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a post that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.",
+            "items": {
+              "kind": "string",
+              "enum": [
+                "authorFollowers",
+                "images",
+                "pollOptions",
+                "pollQuestion",
+                "pollTotalVotes",
+                "topComments",
+                "transcript",
+                "videoUrl"
+              ],
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
           },
           "source": {
             "kind": "array",
@@ -89404,6 +89768,14 @@
               "items": {
                 "kind": "object",
                 "properties": {
+                  "authorFollowers": {
+                    "kind": "integer",
+                    "description": "Follower count of the post's author at capture time. Null when the serving source does not report it.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
                   "authorName": {
                     "kind": "string",
                     "description": "Display name of the post's author. Empty when the upstream omits it.",
@@ -89446,6 +89818,74 @@
                     "default": null,
                     "format": null
                   },
+                  "images": {
+                    "kind": "array",
+                    "description": "Images attached to the post, a document post's page images included. Null when the serving source does not report them.",
+                    "nullable": true,
+                    "items": {
+                      "kind": "object",
+                      "properties": {
+                        "url": {
+                          "kind": "string",
+                          "description": "URL of an attached image. The query string is a signed token, so keep the URL intact.",
+                          "enum": null,
+                          "default": null,
+                          "format": "uri"
+                        }
+                      },
+                      "required": [
+                        "url"
+                      ],
+                      "open": true
+                    },
+                    "mustPopulate": false
+                  },
+                  "pollOptions": {
+                    "kind": "array",
+                    "description": "Options and public vote counts for an attached poll, empty when the post has no poll. Null when the serving source does not report polls.",
+                    "nullable": true,
+                    "items": {
+                      "kind": "object",
+                      "properties": {
+                        "text": {
+                          "kind": "string",
+                          "description": "Poll option text.",
+                          "enum": null,
+                          "default": null,
+                          "format": null
+                        },
+                        "votes": {
+                          "kind": "integer",
+                          "description": "Votes recorded for this option.",
+                          "minimum": 0,
+                          "maximum": null,
+                          "default": null
+                        }
+                      },
+                      "required": [
+                        "text",
+                        "votes"
+                      ],
+                      "open": true
+                    },
+                    "mustPopulate": false
+                  },
+                  "pollQuestion": {
+                    "kind": "string",
+                    "description": "Question asked by an attached LinkedIn poll. Null when the post has no poll or the serving source does not report it.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "pollTotalVotes": {
+                    "kind": "integer",
+                    "description": "Total votes recorded by the attached poll. Null when the post has no poll or the serving source does not report it.",
+                    "nullable": true,
+                    "minimum": 0,
+                    "maximum": null,
+                    "default": null
+                  },
                   "reactionCount": {
                     "kind": "integer",
                     "description": "Total number of reactions on the post.",
@@ -89460,9 +89900,60 @@
                     "default": null,
                     "format": null
                   },
+                  "topComments": {
+                    "kind": "array",
+                    "description": "A few of the post's top comments as the serving source returns them, not every comment. Null when the serving source does not report them.",
+                    "nullable": true,
+                    "items": {
+                      "kind": "object",
+                      "properties": {
+                        "authorName": {
+                          "kind": "string",
+                          "description": "Display name of the commenter.",
+                          "enum": null,
+                          "default": null,
+                          "format": null
+                        },
+                        "authorUrl": {
+                          "kind": "string",
+                          "description": "LinkedIn profile URL of the commenter.",
+                          "nullable": true,
+                          "enum": null,
+                          "default": null,
+                          "format": null
+                        },
+                        "text": {
+                          "kind": "string",
+                          "description": "Text of the comment.",
+                          "enum": null,
+                          "default": null,
+                          "format": null
+                        }
+                      },
+                      "required": [],
+                      "open": true
+                    },
+                    "mustPopulate": false
+                  },
+                  "transcript": {
+                    "kind": "string",
+                    "description": "Transcript of the post's video. Null when the post has no video, no transcript is available, or the serving source does not report it.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
                   "url": {
                     "kind": "string",
                     "description": "Canonical URL of the post. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "videoUrl": {
+                    "kind": "string",
+                    "description": "URL of the attached video file, when the post has one. The query string is a signed token, so keep the URL intact. Null when the post has no video or the serving source does not report it.",
+                    "nullable": true,
                     "enum": null,
                     "default": null,
                     "format": null

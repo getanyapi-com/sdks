@@ -89232,7 +89232,7 @@
     },
     "/v1/run/facebook.page_contact": {
       "post": {
-        "description": "Look up a Facebook Page's public contact details (email, phone, website, and address) by page URL or ID.\n\n**Routing:** 3 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Page Contact Info pricing and uptime](https://getanyapi.com/api/facebook/page-contact) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
+        "description": "Look up a Facebook Page's public contact details (email, phone, website, and address) by page URL or ID.\n\n**Routing:** 4 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Page Contact Info pricing and uptime](https://getanyapi.com/api/facebook/page-contact) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
         "operationId": "facebook_page_contact",
         "parameters": [
           {
@@ -93113,7 +93113,7 @@
     },
     "/v1/run/facebook.profile": {
       "post": {
-        "description": "Fetch a Facebook page's public profile (likes, followers, category, about) by URL or handle.\n\n**Routing:** 2 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Profile pricing and uptime](https://getanyapi.com/api/facebook/profile) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
+        "description": "Fetch a Facebook page's public profile (likes, followers, category, about) by URL or handle.\n\n**Routing:** 3 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Profile pricing and uptime](https://getanyapi.com/api/facebook/profile) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
         "operationId": "facebook_profile",
         "parameters": [
           {
@@ -145260,7 +145260,7 @@
     },
     "/v1/run/instagram.post": {
       "post": {
-        "description": "Fetch a single Instagram post or reel by URL (media URLs, like count, owner, type) as normalized JSON. Turn on hostVideo to also get the post's video on a hosted MP4 link that plays without an Instagram session, charged as an extra on top of the price. If you want the spoken words as well, instagram.reel_transcript transcribes the same reel.\n\n**Routing:** 8 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Post pricing and uptime](https://getanyapi.com/api/instagram/post) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
+        "description": "Fetch a single Instagram post or reel by URL (media URLs, like count, owner, type) as normalized JSON. Turn on hostVideo to also get the post's video on a hosted MP4 link that plays without an Instagram session, charged as an extra on top of the price. If you want the spoken words as well, instagram.reel_transcript transcribes the same reel.\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Post pricing and uptime](https://getanyapi.com/api/instagram/post) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
         "operationId": "instagram_post",
         "parameters": [
           {
@@ -147127,7 +147127,7 @@
     },
     "/v1/run/instagram.profile": {
       "post": {
-        "description": "Get an Instagram profile and user info by username: followers, following, post count, bio, links, and verified status for any public account.\n\n**Routing:** 10 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Profile pricing and uptime](https://getanyapi.com/api/instagram/profile) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
+        "description": "Get an Instagram profile and user info by username: followers, following, post count, bio, links, and verified status for any public account.\n\n**Routing:** 9 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Profile pricing and uptime](https://getanyapi.com/api/instagram/profile) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
         "operationId": "instagram_profile",
         "parameters": [
           {
@@ -159222,7 +159222,7 @@
     },
     "/v1/run/instagram.user_posts": {
       "post": {
-        "description": "Get an Instagram user's posts by username: recent posts and reels with captions, like counts, and comment counts.\n\n**Routing:** 10 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram User Posts pricing and uptime](https://getanyapi.com/api/instagram/user-posts) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
+        "description": "Get an Instagram user's posts by username: recent posts and reels with captions, like counts, and comment counts.\n\n**Routing:** 9 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram User Posts pricing and uptime](https://getanyapi.com/api/instagram/user-posts) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
         "operationId": "instagram_user_posts",
         "parameters": [
           {
@@ -177474,7 +177474,7 @@
     },
     "/v1/run/linkedin.profile": {
       "post": {
-        "description": "Get a LinkedIn profile by URL: name, headline, location, current job, full work experience, education, and skills for any LinkedIn member.\n\n**Routing:** 5 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Profile pricing and uptime](https://getanyapi.com/api/linkedin/profile) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
+        "description": "Get a LinkedIn profile by URL: name, headline, location, current job, full work experience, education, and skills for any LinkedIn member.\n\n**Routing:** 6 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Profile pricing and uptime](https://getanyapi.com/api/linkedin/profile) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
         "operationId": "linkedin_profile",
         "parameters": [
           {
@@ -177570,12 +177570,29 @@
                     "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `topSkills` or `workplaceType`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a profile that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.",
                     "items": {
                       "enum": [
+                        "authors",
+                        "category",
+                        "companyLogo",
+                        "contributors",
+                        "createdUtc",
+                        "creatorHashtags",
                         "endorsements",
                         "industry",
+                        "interests",
+                        "items",
                         "memberSince",
                         "positions",
+                        "primaryLanguage",
+                        "recipientHeadline",
+                        "recipientName",
+                        "recipientUrl",
+                        "recommendationsGiven",
                         "schoolId",
+                        "schoolLogo",
+                        "similarProfiles",
+                        "text",
                         "topSkills",
+                        "url",
                         "websites",
                         "workplaceType"
                       ],
@@ -177696,6 +177713,17 @@
                                       "description": "Whether the member is in LinkedIn creator mode.",
                                       "type": "boolean"
                                     },
+                                    "creatorHashtags": {
+                                      "description": "Hashtags the member lists as the topics they post about in creator mode, for example \"#ai\". Null when the serving source does not report them.",
+                                      "items": {
+                                        "type": "string"
+                                      },
+                                      "type": [
+                                        "array",
+                                        "null"
+                                      ],
+                                      "x-anyapi-source-dependent": true
+                                    },
                                     "currentPosition": {
                                       "description": "The member's current role(s).",
                                       "items": {
@@ -177757,6 +177785,15 @@
                                               "null"
                                             ]
                                           },
+                                          "schoolLogo": {
+                                            "description": "School logo URL. The query string is a signed token, so keep the URL intact. Null when the school has no logo or the serving source does not report it.",
+                                            "type": [
+                                              "string",
+                                              "null"
+                                            ],
+                                            "x-anyapi-domain": "licdn.com",
+                                            "x-anyapi-source-dependent": true
+                                          },
                                           "schoolUrl": {
                                             "description": "School LinkedIn URL.",
                                             "type": "string",
@@ -177786,6 +177823,15 @@
                                             "description": "Company LinkedIn URL.",
                                             "type": "string",
                                             "x-anyapi-domain": "linkedin.com"
+                                          },
+                                          "companyLogo": {
+                                            "description": "Company logo URL. The query string is a signed token, so keep the URL intact. Null when the company has no logo or the serving source does not report it.",
+                                            "type": [
+                                              "string",
+                                              "null"
+                                            ],
+                                            "x-anyapi-domain": "licdn.com",
+                                            "x-anyapi-source-dependent": true
                                           },
                                           "companyName": {
                                             "description": "Company name.",
@@ -177905,6 +177951,66 @@
                                       "description": "Whether LinkedIn marks the member as an influencer.",
                                       "type": "boolean"
                                     },
+                                    "interests": {
+                                      "description": "What the member follows on LinkedIn, grouped by kind as the profile shows it (for example Top Voices, Companies or Groups). Null when the serving source does not report it.",
+                                      "items": {
+                                        "properties": {
+                                          "category": {
+                                            "description": "Kind of interest, for example \"Top Voices\".",
+                                            "type": "string"
+                                          },
+                                          "items": {
+                                            "description": "The people, companies or groups followed in this category.",
+                                            "items": {
+                                              "properties": {
+                                                "caption": {
+                                                  "description": "Caption LinkedIn shows, for example \"10,364,506 followers\".",
+                                                  "type": [
+                                                    "string",
+                                                    "null"
+                                                  ]
+                                                },
+                                                "image": {
+                                                  "description": "Image URL. The query string is a signed token, so keep the URL intact.",
+                                                  "type": [
+                                                    "string",
+                                                    "null"
+                                                  ],
+                                                  "x-anyapi-domain": "licdn.com"
+                                                },
+                                                "name": {
+                                                  "description": "Name of the person, company or group.",
+                                                  "type": "string"
+                                                },
+                                                "subtitle": {
+                                                  "description": "Headline or description shown under the name.",
+                                                  "type": [
+                                                    "string",
+                                                    "null"
+                                                  ]
+                                                },
+                                                "url": {
+                                                  "description": "LinkedIn URL of the person, company or group.",
+                                                  "type": [
+                                                    "string",
+                                                    "null"
+                                                  ],
+                                                  "x-anyapi-domain": "linkedin.com"
+                                                }
+                                              },
+                                              "type": "object"
+                                            },
+                                            "type": "array"
+                                          }
+                                        },
+                                        "type": "object"
+                                      },
+                                      "type": [
+                                        "array",
+                                        "null"
+                                      ],
+                                      "x-anyapi-source-dependent": true
+                                    },
                                     "languages": {
                                       "description": "Languages, as returned by LinkedIn when present.",
                                       "items": {},
@@ -177951,9 +178057,67 @@
                                       "description": "Whether the member has LinkedIn Premium.",
                                       "type": "boolean"
                                     },
+                                    "primaryLanguage": {
+                                      "description": "Language code of the profile's primary language, for example \"en\". Null when the serving source does not report it.",
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ],
+                                      "x-anyapi-source-dependent": true
+                                    },
                                     "projects": {
                                       "description": "Projects, as returned by LinkedIn when present.",
-                                      "items": {},
+                                      "items": {
+                                        "properties": {
+                                          "contributors": {
+                                            "description": "People listed as working on the project. Null when the serving source does not report them.",
+                                            "items": {
+                                              "properties": {
+                                                "headline": {
+                                                  "description": "Profile headline, or null when LinkedIn shows none.",
+                                                  "type": [
+                                                    "string",
+                                                    "null"
+                                                  ]
+                                                },
+                                                "name": {
+                                                  "description": "Full name.",
+                                                  "type": "string"
+                                                },
+                                                "publicIdentifier": {
+                                                  "description": "LinkedIn public identifier (the /in/ handle), or null when LinkedIn shows none.",
+                                                  "type": [
+                                                    "string",
+                                                    "null"
+                                                  ]
+                                                },
+                                                "url": {
+                                                  "description": "LinkedIn profile URL, or null when LinkedIn links none.",
+                                                  "type": [
+                                                    "string",
+                                                    "null"
+                                                  ],
+                                                  "x-anyapi-domain": "linkedin.com"
+                                                }
+                                              },
+                                              "type": "object"
+                                            },
+                                            "type": [
+                                              "array",
+                                              "null"
+                                            ],
+                                            "x-anyapi-source-dependent": true
+                                          },
+                                          "url": {
+                                            "description": "Link the member attached to the project. Null when there is none or the serving source does not report it.",
+                                            "type": [
+                                              "string",
+                                              "null"
+                                            ],
+                                            "x-anyapi-source-dependent": true
+                                          }
+                                        }
+                                      },
                                       "type": "array"
                                     },
                                     "publicIdentifier": {
@@ -177964,6 +178128,45 @@
                                       "description": "Publications.",
                                       "items": {
                                         "properties": {
+                                          "authors": {
+                                            "description": "Co-authors listed on the publication, the member included. Null when the serving source does not report them.",
+                                            "items": {
+                                              "properties": {
+                                                "headline": {
+                                                  "description": "Profile headline, or null when LinkedIn shows none.",
+                                                  "type": [
+                                                    "string",
+                                                    "null"
+                                                  ]
+                                                },
+                                                "name": {
+                                                  "description": "Full name.",
+                                                  "type": "string"
+                                                },
+                                                "publicIdentifier": {
+                                                  "description": "LinkedIn public identifier (the /in/ handle), or null when LinkedIn shows none.",
+                                                  "type": [
+                                                    "string",
+                                                    "null"
+                                                  ]
+                                                },
+                                                "url": {
+                                                  "description": "LinkedIn profile URL, or null when LinkedIn links none.",
+                                                  "type": [
+                                                    "string",
+                                                    "null"
+                                                  ],
+                                                  "x-anyapi-domain": "linkedin.com"
+                                                }
+                                              },
+                                              "type": "object"
+                                            },
+                                            "type": [
+                                              "array",
+                                              "null"
+                                            ],
+                                            "x-anyapi-source-dependent": true
+                                          },
                                           "description": {
                                             "description": "Publication description.",
                                             "type": [
@@ -177978,11 +178181,108 @@
                                           "title": {
                                             "description": "Publication title.",
                                             "type": "string"
+                                          },
+                                          "url": {
+                                            "description": "Link to the publication. Null when there is none or the serving source does not report it.",
+                                            "type": [
+                                              "string",
+                                              "null"
+                                            ],
+                                            "x-anyapi-source-dependent": true
                                           }
                                         },
                                         "type": "object"
                                       },
                                       "type": "array"
+                                    },
+                                    "recommendationsGiven": {
+                                      "description": "Recommendations the member has written for other people. Null when the serving source does not report them.",
+                                      "items": {
+                                        "properties": {
+                                          "createdUtc": {
+                                            "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Some sources give only the day, so the time of day is then midnight UTC.",
+                                            "type": [
+                                              "number",
+                                              "null"
+                                            ]
+                                          },
+                                          "recipientHeadline": {
+                                            "description": "Headline of the person recommended.",
+                                            "type": [
+                                              "string",
+                                              "null"
+                                            ]
+                                          },
+                                          "recipientName": {
+                                            "description": "Full name of the person recommended.",
+                                            "type": "string"
+                                          },
+                                          "recipientUrl": {
+                                            "description": "LinkedIn profile URL of the person recommended.",
+                                            "type": [
+                                              "string",
+                                              "null"
+                                            ],
+                                            "x-anyapi-domain": "linkedin.com"
+                                          },
+                                          "text": {
+                                            "description": "Text of the recommendation.",
+                                            "type": [
+                                              "string",
+                                              "null"
+                                            ]
+                                          }
+                                        },
+                                        "type": "object"
+                                      },
+                                      "type": [
+                                        "array",
+                                        "null"
+                                      ],
+                                      "x-anyapi-source-dependent": true
+                                    },
+                                    "similarProfiles": {
+                                      "description": "Profiles LinkedIn shows beside this one as similar (people also viewed). Null when the serving source does not report them.",
+                                      "items": {
+                                        "properties": {
+                                          "firstName": {
+                                            "description": "First name.",
+                                            "type": "string"
+                                          },
+                                          "headline": {
+                                            "description": "Headline or current role, for example \"CTO at Anthropic\".",
+                                            "type": [
+                                              "string",
+                                              "null"
+                                            ]
+                                          },
+                                          "lastName": {
+                                            "description": "Last name.",
+                                            "type": "string"
+                                          },
+                                          "publicIdentifier": {
+                                            "description": "LinkedIn public identifier (the /in/ handle).",
+                                            "type": [
+                                              "string",
+                                              "null"
+                                            ]
+                                          },
+                                          "url": {
+                                            "description": "LinkedIn profile URL.",
+                                            "type": [
+                                              "string",
+                                              "null"
+                                            ],
+                                            "x-anyapi-domain": "linkedin.com"
+                                          }
+                                        },
+                                        "type": "object"
+                                      },
+                                      "type": [
+                                        "array",
+                                        "null"
+                                      ],
+                                      "x-anyapi-source-dependent": true
                                     },
                                     "skills": {
                                       "description": "The member's skills: an object per skill, or a bare skill name when LinkedIn shows no endorsed-skills section.",
@@ -179018,7 +179318,7 @@
     },
     "/v1/run/linkedin.profile_posts_full": {
       "post": {
-        "description": "Fetch recent public LinkedIn profile posts with enriched author, engagement, article, newsletter, media, annotation, repost, and social activity details.\n\n**Routing:** 3 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Profile Posts (full) pricing and uptime](https://getanyapi.com/api/linkedin/profile-posts-full) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
+        "description": "Fetch recent public LinkedIn profile posts with enriched author, engagement, article, newsletter, media, annotation, repost, and social activity details.\n\n**Routing:** 2 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Profile Posts (full) pricing and uptime](https://getanyapi.com/api/linkedin/profile-posts-full) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
         "operationId": "linkedin_profile_posts_full",
         "parameters": [
           {
@@ -181426,6 +181726,7 @@
                         "companyLinkedinUrl",
                         "companyName",
                         "connections",
+                        "countryCode",
                         "createdUtc",
                         "current",
                         "currentPosition",
@@ -181545,6 +181846,14 @@
                                         "string",
                                         "null"
                                       ]
+                                    },
+                                    "countryCode": {
+                                      "description": "Two-letter country code of the profile owner's location, for example \"US\". Null when the serving source does not report it.",
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ],
+                                      "x-anyapi-source-dependent": true
                                     },
                                     "currentPosition": {
                                       "description": "The member's current role as the serving source reports it: one entry, or an empty list when the source returned no current role, which does not always mean the member has none. Null when the serving source does not publish it.",
@@ -185626,8 +185935,26 @@
                   },
                   "requireCursor": {
                     "deprecated": true,
-                    "description": "Deprecated. Every source for this search returns a nextCursor, so this changes nothing about the price or which source serves you; it stays accepted so callers that already send it keep working.",
+                    "description": "Deprecated. Every source for this search returns a nextCursor, so this changes nothing about the price or which source serves you; it stays accepted so callers that already send it keep working. Name output fields in requireFields instead.",
                     "type": "boolean"
+                  },
+                  "requireFields": {
+                    "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `transcript` or `authorFollowers`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a post that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.",
+                    "items": {
+                      "enum": [
+                        "authorFollowers",
+                        "images",
+                        "pollOptions",
+                        "pollQuestion",
+                        "pollTotalVotes",
+                        "topComments",
+                        "transcript",
+                        "videoUrl"
+                      ],
+                      "type": "string"
+                    },
+                    "type": "array",
+                    "uniqueItems": true
                   },
                   "source": {
                     "description": "Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.",
@@ -185696,6 +186023,14 @@
                                       "description": "Posts matching the search query. Populated whenever the provider has data for the entity.",
                                       "items": {
                                         "properties": {
+                                          "authorFollowers": {
+                                            "description": "Follower count of the post's author at capture time. Null when the serving source does not report it.",
+                                            "type": [
+                                              "integer",
+                                              "null"
+                                            ],
+                                            "x-anyapi-source-dependent": true
+                                          },
                                           "authorName": {
                                             "description": "Display name of the post's author. Empty when the upstream omits it.",
                                             "type": "string"
@@ -185724,6 +186059,71 @@
                                             "type": "string",
                                             "x-anyapi-must-populate": true
                                           },
+                                          "images": {
+                                            "description": "Images attached to the post, a document post's page images included. Null when the serving source does not report them.",
+                                            "items": {
+                                              "properties": {
+                                                "url": {
+                                                  "description": "URL of an attached image. The query string is a signed token, so keep the URL intact.",
+                                                  "format": "uri",
+                                                  "type": "string",
+                                                  "x-anyapi-domain": "licdn.com"
+                                                }
+                                              },
+                                              "required": [
+                                                "url"
+                                              ],
+                                              "type": "object"
+                                            },
+                                            "type": [
+                                              "array",
+                                              "null"
+                                            ],
+                                            "x-anyapi-source-dependent": true
+                                          },
+                                          "pollOptions": {
+                                            "description": "Options and public vote counts for an attached poll, empty when the post has no poll. Null when the serving source does not report polls.",
+                                            "items": {
+                                              "properties": {
+                                                "text": {
+                                                  "description": "Poll option text.",
+                                                  "type": "string"
+                                                },
+                                                "votes": {
+                                                  "description": "Votes recorded for this option.",
+                                                  "minimum": 0,
+                                                  "type": "integer"
+                                                }
+                                              },
+                                              "required": [
+                                                "text",
+                                                "votes"
+                                              ],
+                                              "type": "object"
+                                            },
+                                            "type": [
+                                              "array",
+                                              "null"
+                                            ],
+                                            "x-anyapi-source-dependent": true
+                                          },
+                                          "pollQuestion": {
+                                            "description": "Question asked by an attached LinkedIn poll. Null when the post has no poll or the serving source does not report it.",
+                                            "type": [
+                                              "string",
+                                              "null"
+                                            ],
+                                            "x-anyapi-source-dependent": true
+                                          },
+                                          "pollTotalVotes": {
+                                            "description": "Total votes recorded by the attached poll. Null when the post has no poll or the serving source does not report it.",
+                                            "minimum": 0,
+                                            "type": [
+                                              "integer",
+                                              "null"
+                                            ],
+                                            "x-anyapi-source-dependent": true
+                                          },
                                           "reactionCount": {
                                             "description": "Total number of reactions on the post.",
                                             "type": "integer"
@@ -185733,11 +186133,57 @@
                                             "type": "string",
                                             "x-anyapi-must-populate": true
                                           },
+                                          "topComments": {
+                                            "description": "A few of the post's top comments as the serving source returns them, not every comment. Null when the serving source does not report them.",
+                                            "items": {
+                                              "properties": {
+                                                "authorName": {
+                                                  "description": "Display name of the commenter.",
+                                                  "type": "string"
+                                                },
+                                                "authorUrl": {
+                                                  "description": "LinkedIn profile URL of the commenter.",
+                                                  "type": [
+                                                    "string",
+                                                    "null"
+                                                  ],
+                                                  "x-anyapi-domain": "linkedin.com"
+                                                },
+                                                "text": {
+                                                  "description": "Text of the comment.",
+                                                  "type": "string"
+                                                }
+                                              },
+                                              "type": "object"
+                                            },
+                                            "type": [
+                                              "array",
+                                              "null"
+                                            ],
+                                            "x-anyapi-source-dependent": true
+                                          },
+                                          "transcript": {
+                                            "description": "Transcript of the post's video. Null when the post has no video, no transcript is available, or the serving source does not report it.",
+                                            "type": [
+                                              "string",
+                                              "null"
+                                            ],
+                                            "x-anyapi-source-dependent": true
+                                          },
                                           "url": {
                                             "description": "Canonical URL of the post. Populated whenever the provider has data for the entity.",
                                             "type": "string",
                                             "x-anyapi-domain": "linkedin.com",
                                             "x-anyapi-must-populate": true
+                                          },
+                                          "videoUrl": {
+                                            "description": "URL of the attached video file, when the post has one. The query string is a signed token, so keep the URL intact. Null when the post has no video or the serving source does not report it.",
+                                            "type": [
+                                              "string",
+                                              "null"
+                                            ],
+                                            "x-anyapi-domain": "licdn.com",
+                                            "x-anyapi-source-dependent": true
                                           }
                                         },
                                         "required": [
@@ -191836,7 +192282,7 @@
     },
     "/v1/run/maps.place": {
       "post": {
-        "description": "Look up a place on Google Maps by name or search query (optionally scoped to a location) and get the best-matching place with available address, contact, rating, and coordinate details as normalized JSON.\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Google Maps Place Lookup pricing and uptime](https://getanyapi.com/api/maps/place) - live USD price, lane routing, and measured 30-day uptime. [Every Maps endpoint](https://getanyapi.com/api/maps).",
+        "description": "Look up a place on Google Maps by name or search query (optionally scoped to a location) and get the best-matching place with available address, contact, rating, and coordinate details as normalized JSON.\n\n**Routing:** 8 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Google Maps Place Lookup pricing and uptime](https://getanyapi.com/api/maps/place) - live USD price, lane routing, and measured 30-day uptime. [Every Maps endpoint](https://getanyapi.com/api/maps).",
         "operationId": "maps_place",
         "parameters": [
           {
@@ -294570,7 +295016,7 @@
     },
     "/v1/run/tiktok.profile_videos": {
       "post": {
-        "description": "Get a TikTok user's videos by username: a creator's recent videos with view, like, and comment counts.\n\n**Routing:** 8 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [TikTok Profile Videos pricing and uptime](https://getanyapi.com/api/tiktok/profile-videos) - live USD price, lane routing, and measured 30-day uptime. [Every TikTok endpoint](https://getanyapi.com/api/tiktok).",
+        "description": "Get a TikTok user's videos by username: a creator's recent videos with view, like, and comment counts.\n\n**Routing:** 9 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [TikTok Profile Videos pricing and uptime](https://getanyapi.com/api/tiktok/profile-videos) - live USD price, lane routing, and measured 30-day uptime. [Every TikTok endpoint](https://getanyapi.com/api/tiktok).",
         "operationId": "tiktok_profile_videos",
         "parameters": [
           {
@@ -333985,7 +334431,7 @@
     },
     "/v1/run/twitter.search": {
       "post": {
-        "description": "Search X (Twitter) with full advanced-search syntax (operators like from:, since:, until:, min_faves: work inline in the query) and get structured tweets with text, author, engagement, and cursor pagination. Every call returns one full native page of about 20 tweets; follow nextCursor for more.\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [X / Twitter Search pricing and uptime](https://getanyapi.com/api/x-twitter/search) - live USD price, lane routing, and measured 30-day uptime. [Every X (Twitter) endpoint](https://getanyapi.com/api/x-twitter).",
+        "description": "Search X (Twitter) with full advanced-search syntax (operators like from:, since:, until:, min_faves: work inline in the query) and get structured tweets with text, author, engagement, and cursor pagination. Every call returns one full native page of about 20 tweets; follow nextCursor for more.\n\n**Routing:** 6 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [X / Twitter Search pricing and uptime](https://getanyapi.com/api/x-twitter/search) - live USD price, lane routing, and measured 30-day uptime. [Every X (Twitter) endpoint](https://getanyapi.com/api/x-twitter).",
         "operationId": "twitter_search",
         "parameters": [
           {
@@ -335948,7 +336394,7 @@
     },
     "/v1/run/twitter.search_users": {
       "post": {
-        "description": "Search X (Twitter) accounts by keyword - the People tab of X search. Matches handles, display names, and profile bios, and returns normalized profile records with follower, following, and post counts plus cursor pagination. Use twitter.search for posts.\n\n**Routing:** 3 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [X / Twitter User Search pricing and uptime](https://getanyapi.com/api/x-twitter/search-users) - live USD price, lane routing, and measured 30-day uptime. [Every X (Twitter) endpoint](https://getanyapi.com/api/x-twitter).",
+        "description": "Search X (Twitter) accounts by keyword - the People tab of X search. Matches handles, display names, and profile bios, and returns normalized profile records with follower, following, and post counts plus cursor pagination. Use twitter.search for posts.\n\n**Routing:** 4 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [X / Twitter User Search pricing and uptime](https://getanyapi.com/api/x-twitter/search-users) - live USD price, lane routing, and measured 30-day uptime. [Every X (Twitter) endpoint](https://getanyapi.com/api/x-twitter).",
         "operationId": "twitter_search_users",
         "parameters": [
           {
@@ -337701,7 +338147,7 @@
     },
     "/v1/run/twitter.thread": {
       "post": {
-        "description": "Resolve the linear self-thread containing an X (Twitter) post, from its root through the author's linked continuations. This excludes replies from other users.\n\n**Routing:** 6 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [X / Twitter Tweet Thread pricing and uptime](https://getanyapi.com/api/x-twitter/thread) - live USD price, lane routing, and measured 30-day uptime. [Every X (Twitter) endpoint](https://getanyapi.com/api/x-twitter).",
+        "description": "Resolve the linear self-thread containing an X (Twitter) post, from its root through the author's linked continuations. This excludes replies from other users.\n\n**Routing:** 5 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [X / Twitter Tweet Thread pricing and uptime](https://getanyapi.com/api/x-twitter/thread) - live USD price, lane routing, and measured 30-day uptime. [Every X (Twitter) endpoint](https://getanyapi.com/api/x-twitter).",
         "operationId": "twitter_thread",
         "parameters": [
           {
@@ -344984,7 +345430,7 @@
     },
     "/v1/run/twitter.user_tweets": {
       "post": {
-        "description": "Get the tweets and replies authored by an X (Twitter) account, with engagement, views, language, and cursor pagination. Every call returns one full native page of about 20 tweets; follow nextCursor for more.\n\n**Routing:** 8 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [X / Twitter User Tweets and Replies pricing and uptime](https://getanyapi.com/api/x-twitter/user-tweets) - live USD price, lane routing, and measured 30-day uptime. [Every X (Twitter) endpoint](https://getanyapi.com/api/x-twitter).",
+        "description": "Get the tweets and replies authored by an X (Twitter) account, with engagement, views, language, and cursor pagination. Every call returns one full native page of about 20 tweets; follow nextCursor for more.\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [X / Twitter User Tweets and Replies pricing and uptime](https://getanyapi.com/api/x-twitter/user-tweets) - live USD price, lane routing, and measured 30-day uptime. [Every X (Twitter) endpoint](https://getanyapi.com/api/x-twitter).",
         "operationId": "twitter_user_tweets",
         "parameters": [
           {
@@ -353411,7 +353857,7 @@
     },
     "/v1/run/web.scrape": {
       "post": {
-        "description": "Scrape any URL into clean Markdown: a web page's content as LLM-ready Markdown or HTML, with title and metadata.\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Scrape Markdown pricing and uptime](https://getanyapi.com/api/web/scrape) - live USD price, lane routing, and measured 30-day uptime. [Every Web endpoint](https://getanyapi.com/api/web).",
+        "description": "Scrape any URL into clean Markdown: a web page's content as LLM-ready Markdown or HTML, with title and metadata.\n\n**Routing:** 8 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Scrape Markdown pricing and uptime](https://getanyapi.com/api/web/scrape) - live USD price, lane routing, and measured 30-day uptime. [Every Web endpoint](https://getanyapi.com/api/web).",
         "operationId": "web_scrape",
         "parameters": [
           {
@@ -374441,7 +374887,7 @@
     },
     "/v1/run/youtube.video": {
       "post": {
-        "description": "Fetch a YouTube video or Short's metadata (title, channel, views, likes, duration, publish date) by URL or ID.\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [YouTube Video pricing and uptime](https://getanyapi.com/api/youtube/video) - live USD price, lane routing, and measured 30-day uptime. [Every YouTube endpoint](https://getanyapi.com/api/youtube).",
+        "description": "Fetch a YouTube video or Short's metadata (title, channel, views, likes, duration, publish date) by URL or ID.\n\n**Routing:** 8 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [YouTube Video pricing and uptime](https://getanyapi.com/api/youtube/video) - live USD price, lane routing, and measured 30-day uptime. [Every YouTube endpoint](https://getanyapi.com/api/youtube).",
         "operationId": "youtube_video",
         "parameters": [
           {
