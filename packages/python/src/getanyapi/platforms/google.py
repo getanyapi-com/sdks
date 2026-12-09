@@ -321,7 +321,17 @@ class GoogleSearchInput(TypedDict, total=False):
     """Deprecated: send page instead; requireFields does not replace it. Serves the request only from a source that returns a nextCursor for it. Some sources return none for a query restricted with site:, so for such a query this can pick a dearer source."""
     requireFields: NotRequired[
         list[
-            Literal["peopleAlsoAsk", "publishedUtc", "question", "relatedSearches"]
+            Literal[
+                "aiOverview",
+                "currency",
+                "peopleAlsoAsk",
+                "price",
+                "publishedUtc",
+                "question",
+                "relatedSearches",
+                "sitelinks",
+                "sourceName",
+            ]
             | str
         ]
     ]
@@ -1046,6 +1056,11 @@ class GoogleScholarResult(BaseModel):
 class GoogleSearchData(BaseModel):
     model_config = ConfigDict(populate_by_name=True)
 
+    ai_overview: str | None = Field(
+        default=None,
+        alias="aiOverview",
+        description="Google's AI Overview text for the query. Absent when Google showed none or the source that answered does not report it; name aiOverview in requireFields to be served only by a source that reports it.",
+    )
     next_cursor: str | None = Field(
         default=None,
         alias="nextCursor",
@@ -1076,21 +1091,45 @@ class GoogleSearchPeopleAlsoAsk(BaseModel):
 class GoogleSearchResult(BaseModel):
     model_config = ConfigDict(extra="allow", populate_by_name=True)
 
+    currency: str | None = Field(
+        default=None,
+        description='Currency symbol or code of price as Google shows it, e.g. "$". null when there is no price or the source that answered cannot report it.',
+    )
     link: str = Field(
         description="The result's destination URL. When Google withholds the destination this is a Google redirect link (google.com/goto?url=...), which google.resolve_links turns into the destination URL. Populated whenever the provider has data for the entity."
     )
     position: int
+    price: float | None = Field(
+        default=None,
+        description="Price Google shows on the result, in currency. null when Google shows none or the source that answered cannot report it. Name price in requireFields to be served only by a source that reports it.",
+    )
     published_utc: int | None = Field(
         default=None,
         alias="publishedUtc",
         description='Page date Google shows for the result. UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. null when Google shows no date, shows only a relative age such as "3 days ago", or the source that answered cannot report it. Name publishedUtc in requireFields to be served only by a source that reports it.',
     )
+    sitelinks: list[GoogleSearchSitelink] | None = Field(
+        default=None,
+        description="Links Google shows under the result into the same site. An empty array means Google showed none; null means the source that answered cannot report them. Name sitelinks in requireFields to be served only by a source that reports them.",
+    )
     snippet: str = Field(
         description="Populated whenever the provider has data for the entity."
+    )
+    source_name: str | None = Field(
+        default=None,
+        alias="sourceName",
+        description="The site or publisher name Google shows above the result, e.g. The New York Times. null when the source that answered cannot report it. Name sourceName in requireFields to be served only by a source that reports it.",
     )
     title: str = Field(
         description="Populated whenever the provider has data for the entity."
     )
+
+
+class GoogleSearchSitelink(BaseModel):
+    model_config = ConfigDict(extra="allow")
+
+    link: str = Field(description="The sitelink's URL.")
+    title: str = Field(description="The sitelink's text.")
 
 
 class GoogleSearch100Data(BaseModel):

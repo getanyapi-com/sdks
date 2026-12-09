@@ -122,6 +122,7 @@ class MapsPlaceInput(TypedDict, total=False):
                 "state",
                 "street",
                 "temporarilyClosed",
+                "timezone",
             ]
             | str
         ]
@@ -660,6 +661,10 @@ class MapsPlaceItem(BaseModel):
         default=None,
         alias="temporarilyClosed",
         description="Whether the place is temporarily closed. Absent when the source that answered does not report it; name temporarilyClosed in requireFields to be served only by a source that does.",
+    )
+    timezone: str | None = Field(
+        default=None,
+        description="IANA time zone of the place, e.g. America/Los_Angeles. Absent when the source that answered does not report it; name timezone in requireFields to be served only by a source that does.",
     )
     url: str = Field(
         description="Google Maps URL for the place. Populated whenever the provider has data for the entity."

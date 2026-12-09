@@ -57211,10 +57211,15 @@
             "items": {
               "kind": "string",
               "enum": [
+                "aiOverview",
+                "currency",
                 "peopleAlsoAsk",
+                "price",
                 "publishedUtc",
                 "question",
-                "relatedSearches"
+                "relatedSearches",
+                "sitelinks",
+                "sourceName"
               ],
               "default": null,
               "format": null
@@ -57256,6 +57261,13 @@
         "data": {
           "kind": "object",
           "properties": {
+            "aiOverview": {
+              "kind": "string",
+              "description": "Google's AI Overview text for the query. Absent when Google showed none or the source that answered does not report it; name aiOverview in requireFields to be served only by a source that reports it.",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
             "nextCursor": {
               "kind": "string",
               "description": "Opaque cursor for the next page of results. Pass it back as cursor to continue. Null when the source that answered has no more results, or cannot continue this search (some sources on a query restricted with site:); send page for the next page instead.",
@@ -57310,6 +57322,14 @@
               "items": {
                 "kind": "object",
                 "properties": {
+                  "currency": {
+                    "kind": "string",
+                    "description": "Currency symbol or code of price as Google shows it, e.g. \"$\". null when there is no price or the source that answered cannot report it.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
                   "link": {
                     "kind": "string",
                     "description": "The result's destination URL. When Google withholds the destination this is a Google redirect link (google.com/goto?url=...), which google.resolve_links turns into the destination URL. Populated whenever the provider has data for the entity.",
@@ -57323,6 +57343,14 @@
                     "maximum": null,
                     "default": null
                   },
+                  "price": {
+                    "kind": "number",
+                    "description": "Price Google shows on the result, in currency. null when Google shows none or the source that answered cannot report it. Name price in requireFields to be served only by a source that reports it.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
                   "publishedUtc": {
                     "kind": "integer",
                     "description": "Page date Google shows for the result. UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. null when Google shows no date, shows only a relative age such as \"3 days ago\", or the source that answered cannot report it. Name publishedUtc in requireFields to be served only by a source that reports it.",
@@ -57331,9 +57359,47 @@
                     "maximum": null,
                     "default": null
                   },
+                  "sitelinks": {
+                    "kind": "array",
+                    "description": "Links Google shows under the result into the same site. An empty array means Google showed none; null means the source that answered cannot report them. Name sitelinks in requireFields to be served only by a source that reports them.",
+                    "nullable": true,
+                    "items": {
+                      "kind": "object",
+                      "properties": {
+                        "link": {
+                          "kind": "string",
+                          "description": "The sitelink's URL.",
+                          "enum": null,
+                          "default": null,
+                          "format": null
+                        },
+                        "title": {
+                          "kind": "string",
+                          "description": "The sitelink's text.",
+                          "enum": null,
+                          "default": null,
+                          "format": null
+                        }
+                      },
+                      "required": [
+                        "title",
+                        "link"
+                      ],
+                      "open": true
+                    },
+                    "mustPopulate": false
+                  },
                   "snippet": {
                     "kind": "string",
                     "description": "Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "sourceName": {
+                    "kind": "string",
+                    "description": "The site or publisher name Google shows above the result, e.g. The New York Times. null when the source that answered cannot report it. Name sourceName in requireFields to be served only by a source that reports it.",
+                    "nullable": true,
                     "enum": null,
                     "default": null,
                     "format": null
@@ -93150,7 +93216,8 @@
                 "priceLevel",
                 "state",
                 "street",
-                "temporarilyClosed"
+                "temporarilyClosed",
+                "timezone"
               ],
               "default": null,
               "format": null
@@ -93362,6 +93429,13 @@
                     "kind": "boolean",
                     "description": "Whether the place is temporarily closed. Absent when the source that answered does not report it; name temporarilyClosed in requireFields to be served only by a source that does.",
                     "default": null
+                  },
+                  "timezone": {
+                    "kind": "string",
+                    "description": "IANA time zone of the place, e.g. America/Los_Angeles. Absent when the source that answered does not report it; name timezone in requireFields to be served only by a source that does.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
                   },
                   "url": {
                     "kind": "string",
@@ -174109,6 +174183,7 @@
             "items": {
               "kind": "string",
               "enum": [
+                "contentType",
                 "statusCode"
               ],
               "default": null,
@@ -174152,6 +174227,13 @@
         "data": {
           "kind": "object",
           "properties": {
+            "contentType": {
+              "kind": "string",
+              "description": "The Content-Type the website answered with, as it sent it, such as text/html or application/pdf; a charset may follow. Absent when the source that answered does not report it; name `contentType` in requireFields to be served only by a source that does.",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
             "description": {
               "kind": "string",
               "description": "The page meta description.",
@@ -182687,7 +182769,9 @@
             "items": {
               "kind": "string",
               "enum": [
-                "isAutoGenerated"
+                "availableLanguages",
+                "isAutoGenerated",
+                "name"
               ],
               "default": null,
               "format": null
@@ -182721,6 +182805,42 @@
         "data": {
           "kind": "object",
           "properties": {
+            "availableLanguages": {
+              "kind": "array",
+              "description": "Every transcript track YouTube lists for the video, uploaded and automatic, in the source's order. A language can appear twice, once uploaded and once automatic. Null when the source that answered does not report the list; name availableLanguages in requireFields to be served only by a source that does.",
+              "nullable": true,
+              "items": {
+                "kind": "object",
+                "properties": {
+                  "isAutoGenerated": {
+                    "kind": "boolean",
+                    "description": "Whether the track is automatic speech recognition (true) or uploaded captions (false). Null when the source that answered does not report it.",
+                    "nullable": true,
+                    "default": null
+                  },
+                  "language": {
+                    "kind": "string",
+                    "description": "Language code of the track, e.g. en or pt-BR.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "name": {
+                    "kind": "string",
+                    "description": "YouTube's display name for the track, e.g. English (auto-generated). Null when the source that answered does not report it.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  }
+                },
+                "required": [
+                  "language"
+                ],
+                "open": true
+              },
+              "mustPopulate": false
+            },
             "isAutoGenerated": {
               "kind": "boolean",
               "description": "Whether the returned transcript is YouTube's automatic speech recognition (true) or captions uploaded by the creator (false). Null when the source that answered does not report it; name isAutoGenerated in requireFields to be served only by a source that does.",

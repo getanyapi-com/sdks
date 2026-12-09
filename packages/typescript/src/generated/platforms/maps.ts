@@ -492,6 +492,7 @@ export interface MapsPlaceInput {
     | "state"
     | "street"
     | "temporarilyClosed"
+    | "timezone"
     | (string & {})
   )[];
   /**
@@ -598,6 +599,10 @@ export interface MapsPlaceItem {
    * Whether the place is temporarily closed. Absent when the source that answered does not report it; name temporarilyClosed in requireFields to be served only by a source that does.
    */
   temporarilyClosed?: boolean;
+  /**
+   * IANA time zone of the place, e.g. America/Los_Angeles. Absent when the source that answered does not report it; name timezone in requireFields to be served only by a source that does.
+   */
+  timezone?: string;
   /**
    * Google Maps URL for the place. Populated whenever the provider has data for the entity.
    */

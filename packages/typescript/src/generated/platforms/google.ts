@@ -1335,10 +1335,15 @@ export interface GoogleSearchInput {
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `relatedSearches` or `publishedUtc`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a search or a result that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.
    */
   requireFields?: (
+    | "aiOverview"
+    | "currency"
     | "peopleAlsoAsk"
+    | "price"
     | "publishedUtc"
     | "question"
     | "relatedSearches"
+    | "sitelinks"
+    | "sourceName"
     | (string & {})
   )[];
   /**
@@ -1362,20 +1367,48 @@ export interface GoogleSearchPeopleAlsoAsk {
 
 export interface GoogleSearchResult {
   /**
+   * Currency symbol or code of price as Google shows it, e.g. "$". null when there is no price or the source that answered cannot report it.
+   */
+  currency?: string | null;
+  /**
    * The result's destination URL. When Google withholds the destination this is a Google redirect link (google.com/goto?url=...), which google.resolve_links turns into the destination URL. Populated whenever the provider has data for the entity.
    */
   link: string;
   position: number;
   /**
+   * Price Google shows on the result, in currency. null when Google shows none or the source that answered cannot report it. Name price in requireFields to be served only by a source that reports it.
+   */
+  price?: number | null;
+  /**
    * Page date Google shows for the result. UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. null when Google shows no date, shows only a relative age such as "3 days ago", or the source that answered cannot report it. Name publishedUtc in requireFields to be served only by a source that reports it.
    */
   publishedUtc?: number | null;
+  /**
+   * Links Google shows under the result into the same site. An empty array means Google showed none; null means the source that answered cannot report them. Name sitelinks in requireFields to be served only by a source that reports them.
+   */
+  sitelinks?: GoogleSearchSitelink[] | null;
   /**
    * Populated whenever the provider has data for the entity.
    */
   snippet: string;
   /**
+   * The site or publisher name Google shows above the result, e.g. The New York Times. null when the source that answered cannot report it. Name sourceName in requireFields to be served only by a source that reports it.
+   */
+  sourceName?: string | null;
+  /**
    * Populated whenever the provider has data for the entity.
+   */
+  title: string;
+  [extra: string]: unknown;
+}
+
+export interface GoogleSearchSitelink {
+  /**
+   * The sitelink's URL.
+   */
+  link: string;
+  /**
+   * The sitelink's text.
    */
   title: string;
   [extra: string]: unknown;
@@ -1385,6 +1418,10 @@ export interface GoogleSearchResult {
  * The `data` payload of Google Search (google.search).
  */
 export interface GoogleSearchData {
+  /**
+   * Google's AI Overview text for the query. Absent when Google showed none or the source that answered does not report it; name aiOverview in requireFields to be served only by a source that reports it.
+   */
+  aiOverview?: string;
   /**
    * Opaque cursor for the next page of results. Pass it back as cursor to continue. Null when the source that answered has no more results, or cannot continue this search (some sources on a query restricted with site:); send page for the next page instead.
    */
