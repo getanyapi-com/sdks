@@ -2990,9 +2990,12 @@ export interface LinkedinProfileInput {
    */
   requireFields?: (
     | "endorsements"
+    | "industry"
+    | "memberSince"
     | "positions"
     | "schoolId"
     | "topSkills"
+    | "websites"
     | "workplaceType"
     | (string & {})
   )[];
@@ -3260,6 +3263,10 @@ export interface LinkedinProfileData {
    */
   id?: string;
   /**
+   * Industry the member lists on their profile, for example "Research". Sources name some industries differently ("Research" or "Research Services"). Null when the member lists none or the serving source does not report it.
+   */
+  industry?: string | null;
+  /**
    * Whether LinkedIn marks the member as an influencer.
    */
   influencer?: boolean;
@@ -3275,6 +3282,20 @@ export interface LinkedinProfileData {
    * Location of the profile owner.
    */
   location?: string;
+  /**
+   * Year and month the member joined LinkedIn. Null when the serving source does not report it.
+   */
+  memberSince?: {
+    /**
+     * Month the member joined LinkedIn, 1 for January.
+     * Range: minimum 1, maximum 12.
+     */
+    month?: number;
+    /**
+     * Year the member joined LinkedIn.
+     */
+    year?: number;
+  } | null;
   /**
    * Whether the member is open to work.
    */
@@ -3319,6 +3340,10 @@ export interface LinkedinProfileData {
    * Whether the profile is identity-verified.
    */
   verified?: boolean;
+  /**
+   * Websites the member lists on their profile. Null when the member lists none or the serving source does not report them.
+   */
+  websites?: string[] | null;
   [extra: string]: unknown;
 }
 

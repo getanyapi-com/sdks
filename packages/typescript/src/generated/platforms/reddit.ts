@@ -761,7 +761,13 @@ export interface RedditSearchInput {
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `nextCursor` or `media`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. Name `nextCursor` only if you will fetch more than the first page: when you leave it out, a cheaper source that cannot paginate may serve the request, and its nextCursor is null, so there is no next page to ask for. A named field can still be absent on a post that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge. On a paginated walk it applies to the first page only; later pages stay with the source that page chose, at the price it was quoted.
    */
   requireFields?: (
-    "isArchived" | "isLocked" | "media" | "nextCursor" | (string & {})
+    | "flair"
+    | "isArchived"
+    | "isLocked"
+    | "media"
+    | "nextCursor"
+    | "upvoteRatio"
+    | (string & {})
   )[];
   /**
    * Result sort order.
@@ -793,6 +799,10 @@ export interface RedditSearchPost {
    */
   createdUtc: number;
   /**
+   * The post's flair label as the community shows it, for example "Discussion". A flair with an emoji carries the emoji's code, as in ":hardware: Need Help!". Absent when the post has no flair or the source that served this request does not report it.
+   */
+  flair?: string;
+  /**
    * Reddit post ID (base-36, without the t3_ prefix). Populated whenever the provider has data for the entity.
    */
   id: string;
@@ -805,7 +815,7 @@ export interface RedditSearchPost {
    */
   isLocked?: boolean;
   /**
-   * Photo, video, and GIF attachments on the post. Empty when the post has none.
+   * Photo, video, and GIF attachments on the post: one photo per gallery image, at full size where the source gives it, and a video's playable file in videoUrl. Empty when the post has none.
    */
   media?: RedditSearchMedia[];
   /**
@@ -836,6 +846,10 @@ export interface RedditSearchPost {
    * Post title. Populated whenever the provider has data for the entity.
    */
   title: string;
+  /**
+   * Share of votes on the post that are upvotes, between 0 and 1. Absent when the source that served this request does not report it.
+   */
+  upvoteRatio?: number;
   /**
    * The post's destination link: the external URL for a link post, the media URL for an image, gallery or video post, or the thread URL for a text post. On a crosspost a source may give the original post's destination, its thread, its media file or its gallery page. Some sources give a video post's thread URL instead of its v.redd.it link. A text post that also carries an image may give either its thread URL or the image URL. permalink always holds this post's own thread. Populated whenever the provider has data for the entity.
    */
@@ -1159,6 +1173,7 @@ export interface RedditSubredditPostsInput {
     | "authorId"
     | "isArchived"
     | "isLocked"
+    | "media"
     | "nsfw"
     | "upvoteRatio"
     | (string & {})
@@ -1210,6 +1225,10 @@ export interface RedditSubredditPostsPost {
    */
   isLocked?: boolean;
   /**
+   * Photo, video, and GIF attachments on the post: one photo per gallery image, at full size where the source gives it, and a video's playable file in videoUrl. Empty when the post has none. Some sources give only an image post's image, with no gallery images or video files; name media in requireFields to be served by a source that gives them. Absent when the source that served this request does not report it.
+   */
+  media?: RedditSubredditPostsMedia[];
+  /**
    * Whether the post is marked not-safe-for-work.
    */
   nsfw?: boolean;
@@ -1245,6 +1264,26 @@ export interface RedditSubredditPostsPost {
    * The post's destination link: the external URL for a link post, the media URL for an image, gallery or video post, or the thread URL for a text post. On a crosspost a source may give the original post's destination, its thread, its media file or its gallery page. Some sources give a video post's thread URL instead of its v.redd.it link. A text post that also carries an image may give either its thread URL or the image URL. permalink always holds this post's own thread. Populated whenever the provider has data for the entity.
    */
   url: string;
+  [extra: string]: unknown;
+}
+
+export interface RedditSubredditPostsMedia {
+  height?: number;
+  /**
+   * One of photo, video, or gif.
+   */
+  type: string;
+  /**
+   * Image URL. For a video or GIF this is the poster/thumbnail frame.
+   * Format: uri.
+   */
+  url: string;
+  /**
+   * Playable video file URL. Present only for video and gif items.
+   * Format: uri.
+   */
+  videoUrl?: string;
+  width?: number;
   [extra: string]: unknown;
 }
 

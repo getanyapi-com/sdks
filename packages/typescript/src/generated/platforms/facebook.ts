@@ -2530,12 +2530,16 @@ export interface FacebookPostInput {
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `videoUrl` or `views`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a post that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.
    */
   requireFields?: (
+    | "audioId"
+    | "authorHandle"
     | "authorImage"
+    | "authorUrl"
     | "authorVerified"
     | "durationSeconds"
     | "feedbackId"
     | "reactions"
     | "sharedPostText"
+    | "soundTitle"
     | "videoUrl"
     | "views"
     | (string & {})
@@ -2555,6 +2559,14 @@ export interface FacebookPostInput {
  */
 export interface FacebookPostData {
   /**
+   * Facebook id of the audio track on the post. Null when the post has no audio track or the serving source does not report it.
+   */
+  audioId?: string | null;
+  /**
+   * Facebook username of the page or profile that posted, the name in its facebook.com/<username> address. Null when the account has no username or the serving source does not report it.
+   */
+  authorHandle?: string | null;
+  /**
    * Numeric Facebook id of the page or profile that posted.
    */
   authorId?: string;
@@ -2566,6 +2578,10 @@ export interface FacebookPostData {
    * Display name of the page or profile that posted.
    */
   authorName?: string;
+  /**
+   * Facebook profile or page URL of the account that posted. Null when the serving source does not report it.
+   */
+  authorUrl?: string | null;
   /**
    * Whether the posting page or profile carries a Facebook verification badge.
    */
@@ -2630,6 +2646,10 @@ export interface FacebookPostData {
    */
   sharedPostText?: string | null;
   shares: number;
+  /**
+   * Name of the audio track on the post, for example "Nike · Original audio" for the creator's own audio. Null when the post has no audio track or the serving source does not report it.
+   */
+  soundTitle?: string | null;
   /**
    * Text of the post. On a post that shares another post, some sources return the shared post's text here instead of the words its author added; name `sharedPostText` in `requireFields` to be served by a source that returns the author's own words here and the shared post's text in `sharedPostText`. Populated whenever the provider has data for the entity.
    */
@@ -3162,11 +3182,15 @@ export interface FacebookProfileReelsInput {
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `feedbackId` or `authorVerified`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a reel that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.
    */
   requireFields?: (
+    | "audioId"
+    | "authorHandle"
+    | "authorUrl"
     | "authorVerified"
     | "comments"
     | "feedbackId"
     | "likes"
     | "shares"
+    | "soundTitle"
     | "videoUrl"
     | (string & {})
   )[];
@@ -3182,6 +3206,14 @@ export interface FacebookProfileReelsInput {
 
 export interface FacebookProfileReelsReel {
   /**
+   * Facebook id of the audio track on the reel. Null when the reel has no audio track or the serving source does not report it.
+   */
+  audioId?: string | null;
+  /**
+   * Facebook username of the page or profile that posted the reel, the name in its facebook.com/<username> address. Null when the account has no username or the serving source does not report it.
+   */
+  authorHandle?: string | null;
+  /**
    * Numeric Facebook id of the page or profile that posted the reel, as a string.
    */
   authorId?: string;
@@ -3193,6 +3225,10 @@ export interface FacebookProfileReelsReel {
    * Display name of the page or profile that posted the reel.
    */
   authorName?: string;
+  /**
+   * Facebook profile or page URL of the account that posted the reel. Null when the serving source does not report it.
+   */
+  authorUrl?: string | null;
   /**
    * Whether the posting page or profile carries a Facebook verification badge.
    */
@@ -3229,6 +3265,10 @@ export interface FacebookProfileReelsReel {
    * Number of times the reel was shared. Null when this source does not report it.
    */
   shares?: number | null;
+  /**
+   * Name of the audio track on the reel, for example "Nike · Original audio" for the creator's own audio. Null when the reel has no audio track or the serving source does not report it.
+   */
+  soundTitle?: string | null;
   /**
    * URL of the reel thumbnail image. Populated whenever the provider has data for the entity.
    */

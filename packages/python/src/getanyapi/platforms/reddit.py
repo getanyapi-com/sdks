@@ -172,7 +172,12 @@ class RedditSearchInput(TypedDict, total=False):
     query: Required[str]
     """Free-text search across all of Reddit. The words are searched exactly as given: Reddit's default spelling correction is not applied. Reddit's field operators are supported inside the string: subreddit:<name> to scope to one subreddit, author:<user>, title:<text>, selftext:<text>, self:yes|no, nsfw:yes|no, and boolean AND/OR/NOT. To restrict to a single subreddit you can use subreddit:<name> here, or use the reddit.subreddit_posts SKU for a plain subreddit listing."""
     requireFields: NotRequired[
-        list[Literal["isArchived", "isLocked", "media", "nextCursor"] | str]
+        list[
+            Literal[
+                "flair", "isArchived", "isLocked", "media", "nextCursor", "upvoteRatio"
+            ]
+            | str
+        ]
     ]
     """Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `nextCursor` or `media`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. Name `nextCursor` only if you will fetch more than the first page: when you leave it out, a cheaper source that cannot paginate may serve the request, and its nextCursor is null, so there is no next page to ask for. A named field can still be absent on a post that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge. On a paginated walk it applies to the first page only; later pages stay with the source that page chose, at the price it was quoted."""
     sort: NotRequired[Literal["relevance", "hot", "top", "new", "comments"]]
@@ -256,7 +261,12 @@ class RedditSubredditPostsInput(TypedDict, total=False):
     preferLatencyUnderMs: NotRequired[int]
     """Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted. Minimum: 1."""
     requireFields: NotRequired[
-        list[Literal["authorId", "isArchived", "isLocked", "nsfw", "upvoteRatio"] | str]
+        list[
+            Literal[
+                "authorId", "isArchived", "isLocked", "media", "nsfw", "upvoteRatio"
+            ]
+            | str
+        ]
     ]
     """Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `isArchived`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a post that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge. On a paginated walk it applies to the first page only; later pages stay with the source that page chose, at the price it was quoted."""
     sort: NotRequired[Literal["hot", "new", "top"]]
@@ -818,6 +828,10 @@ class RedditSearchPost(BaseModel):
         alias="createdUtc",
         description="UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
     )
+    flair: str | None = Field(
+        default=None,
+        description='The post\'s flair label as the community shows it, for example "Discussion". A flair with an emoji carries the emoji\'s code, as in ":hardware: Need Help!". Absent when the post has no flair or the source that served this request does not report it.',
+    )
     id: str = Field(
         description="Reddit post ID (base-36, without the t3_ prefix). Populated whenever the provider has data for the entity."
     )
@@ -833,7 +847,7 @@ class RedditSearchPost(BaseModel):
     )
     media: list[RedditSearchMedia] | None = Field(
         default=None,
-        description="Photo, video, and GIF attachments on the post. Empty when the post has none.",
+        description="Photo, video, and GIF attachments on the post: one photo per gallery image, at full size where the source gives it, and a video's playable file in videoUrl. Empty when the post has none.",
     )
     nsfw: bool | None = Field(
         default=None, description="Whether the post is marked not-safe-for-work."
@@ -854,6 +868,11 @@ class RedditSearchPost(BaseModel):
     )
     title: str = Field(
         description="Post title. Populated whenever the provider has data for the entity."
+    )
+    upvote_ratio: float | None = Field(
+        default=None,
+        alias="upvoteRatio",
+        description="Share of votes on the post that are upvotes, between 0 and 1. Absent when the source that served this request does not report it.",
     )
     url: str = Field(
         description="The post's destination link: the external URL for a link post, the media URL for an image, gallery or video post, or the thread URL for a text post. On a crosspost a source may give the original post's destination, its thread, its media file or its gallery page. Some sources give a video post's thread URL instead of its v.redd.it link. A text post that also carries an image may give either its thread URL or the image URL. permalink always holds this post's own thread. Populated whenever the provider has data for the entity."
@@ -1040,6 +1059,10 @@ class RedditSubredditPostsPost(BaseModel):
         alias="isLocked",
         description="True when a moderator has locked the thread, which blocks new comments. Absent when the source that served this request does not report it, which means unknown rather than false.",
     )
+    media: list[RedditSubredditPostsMedia] | None = Field(
+        default=None,
+        description="Photo, video, and GIF attachments on the post: one photo per gallery image, at full size where the source gives it, and a video's playable file in videoUrl. Empty when the post has none. Some sources give only an image post's image, with no gallery images or video files; name media in requireFields to be served by a source that gives them. Absent when the source that served this request does not report it.",
+    )
     nsfw: bool | None = Field(
         default=None, description="Whether the post is marked not-safe-for-work."
     )
@@ -1068,6 +1091,22 @@ class RedditSubredditPostsPost(BaseModel):
     url: str = Field(
         description="The post's destination link: the external URL for a link post, the media URL for an image, gallery or video post, or the thread URL for a text post. On a crosspost a source may give the original post's destination, its thread, its media file or its gallery page. Some sources give a video post's thread URL instead of its v.redd.it link. A text post that also carries an image may give either its thread URL or the image URL. permalink always holds this post's own thread. Populated whenever the provider has data for the entity."
     )
+
+
+class RedditSubredditPostsMedia(BaseModel):
+    model_config = ConfigDict(extra="allow", populate_by_name=True)
+
+    height: int | None = None
+    type_: str = Field(alias="type", description="One of photo, video, or gif.")
+    url: str = Field(
+        description="Image URL. For a video or GIF this is the poster/thumbnail frame."
+    )
+    video_url: str | None = Field(
+        default=None,
+        alias="videoUrl",
+        description="Playable video file URL. Present only for video and gif items.",
+    )
+    width: int | None = None
 
 
 class RedditSubredditRulesData(BaseModel):

@@ -426,12 +426,16 @@ class FacebookPostInput(TypedDict, total=False):
     requireFields: NotRequired[
         list[
             Literal[
+                "audioId",
+                "authorHandle",
                 "authorImage",
+                "authorUrl",
                 "authorVerified",
                 "durationSeconds",
                 "feedbackId",
                 "reactions",
                 "sharedPostText",
+                "soundTitle",
                 "videoUrl",
                 "views",
             ]
@@ -550,11 +554,15 @@ class FacebookProfileReelsInput(TypedDict, total=False):
     requireFields: NotRequired[
         list[
             Literal[
+                "audioId",
+                "authorHandle",
+                "authorUrl",
                 "authorVerified",
                 "comments",
                 "feedbackId",
                 "likes",
                 "shares",
+                "soundTitle",
                 "videoUrl",
             ]
             | str
@@ -2257,6 +2265,16 @@ class FacebookPhotosPhoto(BaseModel):
 class FacebookPostData(BaseModel):
     model_config = ConfigDict(extra="allow", populate_by_name=True)
 
+    audio_id: str | None = Field(
+        default=None,
+        alias="audioId",
+        description="Facebook id of the audio track on the post. Null when the post has no audio track or the serving source does not report it.",
+    )
+    author_handle: str | None = Field(
+        default=None,
+        alias="authorHandle",
+        description="Facebook username of the page or profile that posted, the name in its facebook.com/<username> address. Null when the account has no username or the serving source does not report it.",
+    )
     author_id: str | None = Field(
         default=None,
         alias="authorId",
@@ -2271,6 +2289,11 @@ class FacebookPostData(BaseModel):
         default=None,
         alias="authorName",
         description="Display name of the page or profile that posted.",
+    )
+    author_url: str | None = Field(
+        default=None,
+        alias="authorUrl",
+        description="Facebook profile or page URL of the account that posted. Null when the serving source does not report it.",
     )
     author_verified: bool | None = Field(
         default=None,
@@ -2310,6 +2333,11 @@ class FacebookPostData(BaseModel):
         description="Text of the post this post shares. Null when the post shares nothing, when the shared post has no readable text, or when the serving source does not report it. To be served by a source that reports it, name `sharedPostText` in `requireFields`.",
     )
     shares: int
+    sound_title: str | None = Field(
+        default=None,
+        alias="soundTitle",
+        description='Name of the audio track on the post, for example "Nike · Original audio" for the creator\'s own audio. Null when the post has no audio track or the serving source does not report it.',
+    )
     text: str = Field(
         description="Text of the post. On a post that shares another post, some sources return the shared post's text here instead of the words its author added; name `sharedPostText` in `requireFields` to be served by a source that returns the author's own words here and the shared post's text in `sharedPostText`. Populated whenever the provider has data for the entity."
     )
@@ -2626,6 +2654,16 @@ class FacebookProfileReelsData(BaseModel):
 class FacebookProfileReelsReel(BaseModel):
     model_config = ConfigDict(extra="allow", populate_by_name=True)
 
+    audio_id: str | None = Field(
+        default=None,
+        alias="audioId",
+        description="Facebook id of the audio track on the reel. Null when the reel has no audio track or the serving source does not report it.",
+    )
+    author_handle: str | None = Field(
+        default=None,
+        alias="authorHandle",
+        description="Facebook username of the page or profile that posted the reel, the name in its facebook.com/<username> address. Null when the account has no username or the serving source does not report it.",
+    )
     author_id: str | None = Field(
         default=None,
         alias="authorId",
@@ -2640,6 +2678,11 @@ class FacebookProfileReelsReel(BaseModel):
         default=None,
         alias="authorName",
         description="Display name of the page or profile that posted the reel.",
+    )
+    author_url: str | None = Field(
+        default=None,
+        alias="authorUrl",
+        description="Facebook profile or page URL of the account that posted the reel. Null when the serving source does not report it.",
     )
     author_verified: bool | None = Field(
         default=None,
@@ -2677,6 +2720,11 @@ class FacebookProfileReelsReel(BaseModel):
     shares: int | None = Field(
         default=None,
         description="Number of times the reel was shared. Null when this source does not report it.",
+    )
+    sound_title: str | None = Field(
+        default=None,
+        alias="soundTitle",
+        description='Name of the audio track on the reel, for example "Nike · Original audio" for the creator\'s own audio. Null when the reel has no audio track or the serving source does not report it.',
     )
     thumbnail: str = Field(
         description="URL of the reel thumbnail image. Populated whenever the provider has data for the entity."
