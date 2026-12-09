@@ -597,7 +597,17 @@ class TwitterSearchInput(TypedDict, total=False):
     requireFields: NotRequired[
         list[
             Literal[
-                "inReplyToUserId", "inReplyToUsername", "quotedPost", "retweetedPost"
+                "authorBio",
+                "authorCreatedUtc",
+                "authorFollowing",
+                "authorLocation",
+                "authorTweetCount",
+                "authorVerificationType",
+                "inReplyToUserId",
+                "inReplyToUsername",
+                "quotedPost",
+                "retweetedPost",
+                "source",
             ]
             | str
         ]
@@ -2634,10 +2644,25 @@ class TwitterSearchData(BaseModel):
 class TwitterSearchItem(BaseModel):
     model_config = ConfigDict(extra="allow", populate_by_name=True)
 
+    author_bio: str | None = Field(
+        default=None,
+        alias="authorBio",
+        description="Profile bio of the account that posted. Null when the account shows none or the serving source does not report it.",
+    )
+    author_created_utc: float | None = Field(
+        default=None,
+        alias="authorCreatedUtc",
+        description="UTC epoch timestamp in seconds (Unix time) the posting account was created. Multiply by 1000 for a JS Date in milliseconds. Null when the serving source does not report it.",
+    )
     author_followers: int | None = Field(
         default=None,
         alias="authorFollowers",
         description="Follower count of the account that posted.",
+    )
+    author_following: int | None = Field(
+        default=None,
+        alias="authorFollowing",
+        description="How many accounts the posting account follows. Null when the serving source does not report it.",
     )
     author_id: str | None = Field(
         default=None,
@@ -2649,15 +2674,30 @@ class TwitterSearchItem(BaseModel):
         alias="authorImage",
         description="Avatar image URL of the account that posted.",
     )
+    author_location: str | None = Field(
+        default=None,
+        alias="authorLocation",
+        description="Location text on the posting account's profile. Null when the account shows none or the serving source does not report it.",
+    )
     author_name: str | None = Field(
         default=None,
         alias="authorName",
         description="Populated whenever the provider has data for the entity. Present whenever the upstream returns this record.",
     )
+    author_tweet_count: int | None = Field(
+        default=None,
+        alias="authorTweetCount",
+        description="How many posts the posting account has made. Null when the serving source does not report it.",
+    )
     author_username: str | None = Field(
         default=None,
         alias="authorUsername",
         description="Populated whenever the provider has data for the entity. Present whenever the upstream returns this record.",
+    )
+    author_verification_type: str | None = Field(
+        default=None,
+        alias="authorVerificationType",
+        description="Kind of verification the posting account holds, such as Business or Government. Null when it holds none of these or the serving source does not report it.",
     )
     author_verified: bool | None = Field(default=None, alias="authorVerified")
     bookmark_count: int | None = Field(default=None, alias="bookmarkCount")
@@ -2696,14 +2736,18 @@ class TwitterSearchItem(BaseModel):
     quoted_post: TwitterSearchQuotedPost | None = Field(
         default=None,
         alias="quotedPost",
-        description="The post this post quotes, with its id, url, text and author username. Null when the post quotes nothing, when it is a retweet (the retweeted post's own quote is not repeated here), or when the serving source does not report the quoted post. Some sources report only its id and url, without its text or author; name quotedPost in requireFields to be served only by a source that reports all four.",
+        description="The post this post quotes, with its id, url, text and author username, and where the serving source reports them its author name, creation time, engagement counts and media. Null when the post quotes nothing, when it is a retweet (the retweeted post's own quote is not repeated here), or when the serving source does not report the quoted post. Some sources report only its id and url, without its text or author; name quotedPost in requireFields to be served only by a source that reports all four.",
     )
     reply_count: int | None = Field(default=None, alias="replyCount")
     retweet_count: int | None = Field(default=None, alias="retweetCount")
     retweeted_post: TwitterSearchRetweetedPost | None = Field(
         default=None,
         alias="retweetedPost",
-        description='The post this post retweets, with its id, url, text and author username. Null when the post is not a retweet or the serving source does not report the retweeted post. Some sources report only its id and url, without its text or author; name retweetedPost in requireFields to be served only by a source that reports all four. The post\'s own text is unchanged: on a retweet some sources give it as "RT @user: ...".',
+        description='The post this post retweets, with its id, url, text and author username, and where the serving source reports them its author name, creation time, engagement counts and media. Null when the post is not a retweet or the serving source does not report the retweeted post. Some sources report only its id and url, without its text or author; name retweetedPost in requireFields to be served only by a source that reports all four. The post\'s own text is unchanged: on a retweet some sources give it as "RT @user: ...".',
+    )
+    source: str | None = Field(
+        default=None,
+        description='Client the post was sent from, e.g. "Twitter Web App". Null when the serving source does not report it.',
     )
     text: str = Field(
         description="Populated whenever the provider has data for the entity."
@@ -2721,6 +2765,11 @@ class TwitterSearchItem(BaseModel):
 class TwitterSearchMedia(BaseModel):
     model_config = ConfigDict(extra="allow", populate_by_name=True)
 
+    duration_ms: int | None = Field(
+        default=None,
+        alias="durationMs",
+        description="Length of the video in milliseconds. Present only for videos whose source reports it.",
+    )
     height: int | None = Field(
         default=None,
         description="Pixel height of the media item, when the lane reports it.",
@@ -2743,32 +2792,108 @@ class TwitterSearchMedia(BaseModel):
 class TwitterSearchQuotedPost(BaseModel):
     model_config = ConfigDict(extra="allow", populate_by_name=True)
 
+    author_name: str | None = Field(
+        default=None,
+        alias="authorName",
+        description="Display name of the account that posted the quoted post.",
+    )
     author_username: str | None = Field(
         default=None,
         alias="authorUsername",
         description="Username of the account that posted the quoted post, without the @.",
     )
+    bookmark_count: int | None = Field(
+        default=None,
+        alias="bookmarkCount",
+        description="Bookmark count of the quoted post.",
+    )
+    created_utc: float | None = Field(
+        default=None,
+        alias="createdUtc",
+        description="UTC epoch timestamp in seconds (Unix time) the quoted post was created. Multiply by 1000 for a JS Date in milliseconds.",
+    )
     id: str | None = Field(
         default=None, description="Id of the quoted post, as a string."
     )
+    like_count: int | None = Field(
+        default=None, alias="likeCount", description="Like count of the quoted post."
+    )
+    media: list[TwitterSearchMedia] | None = Field(
+        default=None,
+        description="Photo, video, and GIF attachments on the quoted post.",
+    )
+    quote_count: int | None = Field(
+        default=None, alias="quoteCount", description="Quote count of the quoted post."
+    )
+    reply_count: int | None = Field(
+        default=None, alias="replyCount", description="Reply count of the quoted post."
+    )
+    retweet_count: int | None = Field(
+        default=None,
+        alias="retweetCount",
+        description="Retweet count of the quoted post.",
+    )
     text: str | None = Field(default=None, description="Text of the quoted post.")
     url: str | None = Field(default=None, description="Link to the quoted post on X.")
+    view_count: int | None = Field(
+        default=None, alias="viewCount", description="View count of the quoted post."
+    )
 
 
 class TwitterSearchRetweetedPost(BaseModel):
     model_config = ConfigDict(extra="allow", populate_by_name=True)
 
+    author_name: str | None = Field(
+        default=None,
+        alias="authorName",
+        description="Display name of the account that posted the retweeted post.",
+    )
     author_username: str | None = Field(
         default=None,
         alias="authorUsername",
         description="Username of the account that posted the retweeted post, without the @.",
     )
+    bookmark_count: int | None = Field(
+        default=None,
+        alias="bookmarkCount",
+        description="Bookmark count of the retweeted post.",
+    )
+    created_utc: float | None = Field(
+        default=None,
+        alias="createdUtc",
+        description="UTC epoch timestamp in seconds (Unix time) the retweeted post was created. Multiply by 1000 for a JS Date in milliseconds.",
+    )
     id: str | None = Field(
         default=None, description="Id of the retweeted post, as a string."
+    )
+    like_count: int | None = Field(
+        default=None, alias="likeCount", description="Like count of the retweeted post."
+    )
+    media: list[TwitterSearchMedia] | None = Field(
+        default=None,
+        description="Photo, video, and GIF attachments on the retweeted post.",
+    )
+    quote_count: int | None = Field(
+        default=None,
+        alias="quoteCount",
+        description="Quote count of the retweeted post.",
+    )
+    reply_count: int | None = Field(
+        default=None,
+        alias="replyCount",
+        description="Reply count of the retweeted post.",
+    )
+    retweet_count: int | None = Field(
+        default=None,
+        alias="retweetCount",
+        description="Retweet count of the retweeted post.",
     )
     text: str | None = Field(default=None, description="Text of the retweeted post.")
     url: str | None = Field(
         default=None, description="Link to the retweeted post on X."
+    )
+    view_count: int | None = Field(
+        default=None, alias="viewCount", description="View count of the retweeted post."
     )
 
 

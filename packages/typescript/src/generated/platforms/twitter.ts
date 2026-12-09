@@ -2885,10 +2885,17 @@ export interface TwitterSearchInput {
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `quotedPost`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a post that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge. On a paginated walk it applies to the first page only; later pages stay with the source that page chose, at the price it was quoted.
    */
   requireFields?: (
+    | "authorBio"
+    | "authorCreatedUtc"
+    | "authorFollowing"
+    | "authorLocation"
+    | "authorTweetCount"
+    | "authorVerificationType"
     | "inReplyToUserId"
     | "inReplyToUsername"
     | "quotedPost"
     | "retweetedPost"
+    | "source"
     | (string & {})
   )[];
   /**
@@ -2899,9 +2906,21 @@ export interface TwitterSearchInput {
 
 export interface TwitterSearchItem {
   /**
+   * Profile bio of the account that posted. Null when the account shows none or the serving source does not report it.
+   */
+  authorBio?: string | null;
+  /**
+   * UTC epoch timestamp in seconds (Unix time) the posting account was created. Multiply by 1000 for a JS Date in milliseconds. Null when the serving source does not report it.
+   */
+  authorCreatedUtc?: number | null;
+  /**
    * Follower count of the account that posted.
    */
   authorFollowers?: number;
+  /**
+   * How many accounts the posting account follows. Null when the serving source does not report it.
+   */
+  authorFollowing?: number | null;
   /**
    * Numeric X user id of the account that posted, as a string.
    */
@@ -2911,15 +2930,27 @@ export interface TwitterSearchItem {
    */
   authorImage?: string;
   /**
+   * Location text on the posting account's profile. Null when the account shows none or the serving source does not report it.
+   */
+  authorLocation?: string | null;
+  /**
    * Populated whenever the provider has data for the entity.
    * Present whenever the upstream returns this record.
    */
   authorName?: string;
   /**
+   * How many posts the posting account has made. Null when the serving source does not report it.
+   */
+  authorTweetCount?: number | null;
+  /**
    * Populated whenever the provider has data for the entity.
    * Present whenever the upstream returns this record.
    */
   authorUsername?: string;
+  /**
+   * Kind of verification the posting account holds, such as Business or Government. Null when it holds none of these or the serving source does not report it.
+   */
+  authorVerificationType?: string | null;
   authorVerified?: boolean;
   bookmarkCount?: number;
   conversationId?: string;
@@ -2953,17 +2984,49 @@ export interface TwitterSearchItem {
   media?: TwitterSearchMedia[];
   quoteCount?: number;
   /**
-   * The post this post quotes, with its id, url, text and author username. Null when the post quotes nothing, when it is a retweet (the retweeted post's own quote is not repeated here), or when the serving source does not report the quoted post. Some sources report only its id and url, without its text or author; name quotedPost in requireFields to be served only by a source that reports all four.
+   * The post this post quotes, with its id, url, text and author username, and where the serving source reports them its author name, creation time, engagement counts and media. Null when the post quotes nothing, when it is a retweet (the retweeted post's own quote is not repeated here), or when the serving source does not report the quoted post. Some sources report only its id and url, without its text or author; name quotedPost in requireFields to be served only by a source that reports all four.
    */
   quotedPost?: {
+    /**
+     * Display name of the account that posted the quoted post.
+     */
+    authorName?: string;
     /**
      * Username of the account that posted the quoted post, without the @.
      */
     authorUsername?: string;
     /**
+     * Bookmark count of the quoted post.
+     */
+    bookmarkCount?: number;
+    /**
+     * UTC epoch timestamp in seconds (Unix time) the quoted post was created. Multiply by 1000 for a JS Date in milliseconds.
+     */
+    createdUtc?: number;
+    /**
      * Id of the quoted post, as a string.
      */
     id?: string;
+    /**
+     * Like count of the quoted post.
+     */
+    likeCount?: number;
+    /**
+     * Photo, video, and GIF attachments on the quoted post.
+     */
+    media?: TwitterSearchMedia[];
+    /**
+     * Quote count of the quoted post.
+     */
+    quoteCount?: number;
+    /**
+     * Reply count of the quoted post.
+     */
+    replyCount?: number;
+    /**
+     * Retweet count of the quoted post.
+     */
+    retweetCount?: number;
     /**
      * Text of the quoted post.
      */
@@ -2972,21 +3035,57 @@ export interface TwitterSearchItem {
      * Link to the quoted post on X.
      */
     url?: string;
+    /**
+     * View count of the quoted post.
+     */
+    viewCount?: number;
   } | null;
   replyCount?: number;
   retweetCount?: number;
   /**
-   * The post this post retweets, with its id, url, text and author username. Null when the post is not a retweet or the serving source does not report the retweeted post. Some sources report only its id and url, without its text or author; name retweetedPost in requireFields to be served only by a source that reports all four. The post's own text is unchanged: on a retweet some sources give it as "RT @user: ...".
+   * The post this post retweets, with its id, url, text and author username, and where the serving source reports them its author name, creation time, engagement counts and media. Null when the post is not a retweet or the serving source does not report the retweeted post. Some sources report only its id and url, without its text or author; name retweetedPost in requireFields to be served only by a source that reports all four. The post's own text is unchanged: on a retweet some sources give it as "RT @user: ...".
    */
   retweetedPost?: {
+    /**
+     * Display name of the account that posted the retweeted post.
+     */
+    authorName?: string;
     /**
      * Username of the account that posted the retweeted post, without the @.
      */
     authorUsername?: string;
     /**
+     * Bookmark count of the retweeted post.
+     */
+    bookmarkCount?: number;
+    /**
+     * UTC epoch timestamp in seconds (Unix time) the retweeted post was created. Multiply by 1000 for a JS Date in milliseconds.
+     */
+    createdUtc?: number;
+    /**
      * Id of the retweeted post, as a string.
      */
     id?: string;
+    /**
+     * Like count of the retweeted post.
+     */
+    likeCount?: number;
+    /**
+     * Photo, video, and GIF attachments on the retweeted post.
+     */
+    media?: TwitterSearchMedia[];
+    /**
+     * Quote count of the retweeted post.
+     */
+    quoteCount?: number;
+    /**
+     * Reply count of the retweeted post.
+     */
+    replyCount?: number;
+    /**
+     * Retweet count of the retweeted post.
+     */
+    retweetCount?: number;
     /**
      * Text of the retweeted post.
      */
@@ -2995,7 +3094,15 @@ export interface TwitterSearchItem {
      * Link to the retweeted post on X.
      */
     url?: string;
+    /**
+     * View count of the retweeted post.
+     */
+    viewCount?: number;
   } | null;
+  /**
+   * Client the post was sent from, e.g. "Twitter Web App". Null when the serving source does not report it.
+   */
+  source?: string | null;
   /**
    * Populated whenever the provider has data for the entity.
    */
@@ -3012,6 +3119,10 @@ export interface TwitterSearchItem {
 }
 
 export interface TwitterSearchMedia {
+  /**
+   * Length of the video in milliseconds. Present only for videos whose source reports it.
+   */
+  durationMs?: number;
   /**
    * Pixel height of the media item, when the lane reports it.
    */
