@@ -94163,7 +94163,7 @@
     },
     "/v1/run/facebook.profile_posts": {
       "post": {
-        "description": "List a Facebook page's recent posts by URL or page id with cursor pagination (text, author, publication time, permalink).\n\n**Routing:** 6 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Profile Posts pricing and uptime](https://getanyapi.com/api/facebook/profile-posts) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
+        "description": "List a Facebook page's recent posts by URL or page id with cursor pagination (text, author, publication time, permalink).\n\n**Routing:** 5 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Profile Posts pricing and uptime](https://getanyapi.com/api/facebook/profile-posts) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
         "operationId": "facebook_profile_posts",
         "parameters": [
           {
@@ -119701,6 +119701,17 @@
                     "description": "News search query; supports operators like '-', 'OR', and 'site:' (e.g. bitcoin site:cnn.com).",
                     "type": "string"
                   },
+                  "requireFields": {
+                    "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `authors`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on an article that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.",
+                    "items": {
+                      "enum": [
+                        "authors"
+                      ],
+                      "type": "string"
+                    },
+                    "type": "array",
+                    "uniqueItems": true
+                  },
                   "source": {
                     "description": "Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.",
                     "items": {
@@ -119766,6 +119777,17 @@
                                       "description": "Article records: headline, source name, article link, and publish time. Populated whenever the provider has data for the entity.",
                                       "items": {
                                         "properties": {
+                                          "authors": {
+                                            "description": "Names of the article's authors as Google News credits them. Null when Google News credits no author or the source that answered does not report authors. Name authors in requireFields to be served only by a source that reports them.",
+                                            "items": {
+                                              "type": "string"
+                                            },
+                                            "type": [
+                                              "array",
+                                              "null"
+                                            ],
+                                            "x-anyapi-source-dependent": true
+                                          },
                                           "createdUtc": {
                                             "description": "UTC epoch timestamp in seconds (Unix time). Some sources only show a relative age such as \"4 days ago\", so the value is estimated from it and can be off by up to the label's unit (a day, a week, a month). Multiply by 1000 for a JS Date in milliseconds. Populated whenever the provider has data for the entity.",
                                             "type": "number",
@@ -121792,8 +121814,22 @@
                   },
                   "requireCursor": {
                     "deprecated": true,
-                    "description": "Deprecated: send page instead. Serves the request only from a source that returns a nextCursor for it. Some sources return none for a query restricted with site:, so for such a query this can pick a dearer source.",
+                    "description": "Deprecated: send page instead; requireFields does not replace it. Serves the request only from a source that returns a nextCursor for it. Some sources return none for a query restricted with site:, so for such a query this can pick a dearer source.",
                     "type": "boolean"
+                  },
+                  "requireFields": {
+                    "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `relatedSearches` or `publishedUtc`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a search or a result that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.",
+                    "items": {
+                      "enum": [
+                        "peopleAlsoAsk",
+                        "publishedUtc",
+                        "question",
+                        "relatedSearches"
+                      ],
+                      "type": "string"
+                    },
+                    "type": "array",
+                    "uniqueItems": true
                   },
                   "source": {
                     "description": "Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`. On this endpoint, a source marked `byName` in `lanes` serves only requests that name it in `source`: a request that does not name it is never answered by it, even when every other source fails, except a next page continuing a cursor it issued. Its results can differ from the other sources', so name it after testing it.",
@@ -121875,8 +121911,39 @@
                                         "null"
                                       ]
                                     },
+                                    "peopleAlsoAsk": {
+                                      "description": "Google's People also ask questions. An empty array means Google showed none; null means the source that answered cannot report them. Name peopleAlsoAsk in requireFields to be served only by a source that reports them.",
+                                      "items": {
+                                        "properties": {
+                                          "question": {
+                                            "description": "The question.",
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "question"
+                                        ],
+                                        "type": "object"
+                                      },
+                                      "type": [
+                                        "array",
+                                        "null"
+                                      ],
+                                      "x-anyapi-source-dependent": true
+                                    },
                                     "query": {
                                       "type": "string"
+                                    },
+                                    "relatedSearches": {
+                                      "description": "Google's related searches for the query. An empty array means Google showed none; null means the source that answered cannot report them. Name relatedSearches in requireFields to be served only by a source that reports them.",
+                                      "items": {
+                                        "type": "string"
+                                      },
+                                      "type": [
+                                        "array",
+                                        "null"
+                                      ],
+                                      "x-anyapi-source-dependent": true
                                     },
                                     "results": {
                                       "description": "Populated whenever the provider has data for the entity.",
@@ -121889,6 +121956,14 @@
                                           },
                                           "position": {
                                             "type": "integer"
+                                          },
+                                          "publishedUtc": {
+                                            "description": "Page date Google shows for the result. UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. null when Google shows no date, shows only a relative age such as \"3 days ago\", or the source that answered cannot report it. Name publishedUtc in requireFields to be served only by a source that reports it.",
+                                            "type": [
+                                              "integer",
+                                              "null"
+                                            ],
+                                            "x-anyapi-source-dependent": true
                                           },
                                           "snippet": {
                                             "description": "Populated whenever the provider has data for the entity.",
@@ -121937,7 +122012,8 @@
                             "data"
                           ],
                           "title": "Google search output",
-                          "type": "object"
+                          "type": "object",
+                          "x-anyapi-result-list": "results"
                         },
                         {
                           "type": "null"
@@ -137288,7 +137364,7 @@
     },
     "/v1/run/instagram.basic_profile": {
       "post": {
-        "description": "Fetch an Instagram account's core public profile fields (followers, posts, bio, verification) by user id.\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Basic Profile pricing and uptime](https://getanyapi.com/api/instagram/basic-profile) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
+        "description": "Fetch an Instagram account's core public profile fields (followers, posts, bio, verification) by user id.\n\n**Routing:** 8 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Basic Profile pricing and uptime](https://getanyapi.com/api/instagram/basic-profile) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
         "operationId": "instagram_basic_profile",
         "parameters": [
           {
@@ -145048,7 +145124,7 @@
     },
     "/v1/run/instagram.post": {
       "post": {
-        "description": "Fetch a single Instagram post or reel by URL (media URLs, like count, owner, type) as normalized JSON. Turn on hostVideo to also get the post's video on a hosted MP4 link that plays without an Instagram session, charged as an extra on top of the price. If you want the spoken words as well, instagram.reel_transcript transcribes the same reel.\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Post pricing and uptime](https://getanyapi.com/api/instagram/post) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
+        "description": "Fetch a single Instagram post or reel by URL (media URLs, like count, owner, type) as normalized JSON. Turn on hostVideo to also get the post's video on a hosted MP4 link that plays without an Instagram session, charged as an extra on top of the price. If you want the spoken words as well, instagram.reel_transcript transcribes the same reel.\n\n**Routing:** 8 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Post pricing and uptime](https://getanyapi.com/api/instagram/post) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
         "operationId": "instagram_post",
         "parameters": [
           {
@@ -145865,7 +145941,7 @@
     },
     "/v1/run/instagram.post_comments": {
       "post": {
-        "description": "Get Instagram comments: list the comments on an Instagram post or reel by URL, with text, author, and likes.\n\n**Routing:** 9 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Post Comments pricing and uptime](https://getanyapi.com/api/instagram/post-comments) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
+        "description": "Get Instagram comments: list the comments on an Instagram post or reel by URL, with text, author, and likes.\n\n**Routing:** 10 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Post Comments pricing and uptime](https://getanyapi.com/api/instagram/post-comments) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
         "operationId": "instagram_post_comments",
         "parameters": [
           {
@@ -146915,7 +146991,7 @@
     },
     "/v1/run/instagram.profile": {
       "post": {
-        "description": "Get an Instagram profile and user info by username: followers, following, post count, bio, links, and verified status for any public account.\n\n**Routing:** 9 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Profile pricing and uptime](https://getanyapi.com/api/instagram/profile) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
+        "description": "Get an Instagram profile and user info by username: followers, following, post count, bio, links, and verified status for any public account.\n\n**Routing:** 10 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Profile pricing and uptime](https://getanyapi.com/api/instagram/profile) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
         "operationId": "instagram_profile",
         "parameters": [
           {
@@ -149637,7 +149713,7 @@
     },
     "/v1/run/instagram.search": {
       "post": {
-        "description": "Search Instagram for user profiles by keyword and get matching accounts with handles, names, and links.\n\n**Routing:** one lane serves this API today, so a failed attempt has nowhere to fail over to. Payment outcome follows the selected rail's settlement policy.\n\n**Catalog:** [Instagram Search pricing and uptime](https://getanyapi.com/api/instagram/search) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
+        "description": "Search Instagram for user profiles by keyword and get matching accounts with handles, names, and links.\n\n**Routing:** 2 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Search pricing and uptime](https://getanyapi.com/api/instagram/search) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
         "operationId": "instagram_search",
         "parameters": [
           {
@@ -159010,7 +159086,7 @@
     },
     "/v1/run/instagram.user_posts": {
       "post": {
-        "description": "Get an Instagram user's posts by username: recent posts and reels with captions, like counts, and comment counts.\n\n**Routing:** 8 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram User Posts pricing and uptime](https://getanyapi.com/api/instagram/user-posts) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
+        "description": "Get an Instagram user's posts by username: recent posts and reels with captions, like counts, and comment counts.\n\n**Routing:** 9 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram User Posts pricing and uptime](https://getanyapi.com/api/instagram/user-posts) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
         "operationId": "instagram_user_posts",
         "parameters": [
           {
@@ -186549,7 +186625,7 @@
     },
     "/v1/run/linkedin.search_profiles": {
       "post": {
-        "description": "Search LinkedIn profiles by keyword with optional location and job-title filters. Each match returns a full profile record: name, headline, location, current position, work experience, education, and skills, plus the profile URL, handle, and id. For a cheaper name/headline/URL-only search use linkedin.search_profiles_thin; add emails with linkedin.search_profiles_email.\n\n**Routing:** one lane serves this API today, so a failed attempt has nowhere to fail over to. Payment outcome follows the selected rail's settlement policy.\n\n**Catalog:** [LinkedIn Profile Search pricing and uptime](https://getanyapi.com/api/linkedin/search-profiles) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
+        "description": "Search LinkedIn profiles by keyword with optional location and job-title filters. Each match returns a full profile record: name, headline, location, current position, work experience, education, and skills, plus the profile URL, handle, and id. For a cheaper name/headline/URL-only search use linkedin.search_profiles_thin; add emails with linkedin.search_profiles_email.\n\n**Routing:** 2 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Profile Search pricing and uptime](https://getanyapi.com/api/linkedin/search-profiles) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
         "operationId": "linkedin_search_profiles",
         "parameters": [
           {
@@ -191712,7 +191788,9 @@
                     "items": {
                       "enum": [
                         "city",
+                        "claimed",
                         "countryCode",
+                        "description",
                         "image",
                         "neighborhood",
                         "permanentlyClosed",
@@ -191720,7 +191798,8 @@
                         "postalCode",
                         "priceLevel",
                         "state",
-                        "street"
+                        "street",
+                        "temporarilyClosed"
                       ],
                       "type": "string"
                     },
@@ -191815,9 +191894,19 @@
                                           "city": {
                                             "type": "string"
                                           },
+                                          "claimed": {
+                                            "description": "Whether the business owner has claimed the listing on Google. Absent when the source that answered does not report it; name claimed in requireFields to be served only by a source that does.",
+                                            "type": "boolean",
+                                            "x-anyapi-source-dependent": true
+                                          },
                                           "countryCode": {
                                             "description": "Two-letter country code.",
                                             "type": "string"
+                                          },
+                                          "description": {
+                                            "description": "Google's one-line description of the place. Absent when Google shows none or the source that answered does not report it.",
+                                            "type": "string",
+                                            "x-anyapi-source-dependent": true
                                           },
                                           "hours": {
                                             "description": "Opening hours by day: each element is an object with the day name and its hours.",
@@ -191891,6 +191980,11 @@
                                           "street": {
                                             "description": "Street portion of the address.",
                                             "type": "string"
+                                          },
+                                          "temporarilyClosed": {
+                                            "description": "Whether the place is temporarily closed. Absent when the source that answered does not report it; name temporarilyClosed in requireFields to be served only by a source that does.",
+                                            "type": "boolean",
+                                            "x-anyapi-source-dependent": true
                                           },
                                           "url": {
                                             "description": "Google Maps URL for the place. Populated whenever the provider has data for the entity.",
@@ -352484,7 +352578,7 @@
     },
     "/v1/run/web.scrape": {
       "post": {
-        "description": "Scrape any URL into clean Markdown: a web page's content as LLM-ready Markdown or HTML, with title and metadata.\n\n**Routing:** 6 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Scrape Markdown pricing and uptime](https://getanyapi.com/api/web/scrape) - live USD price, lane routing, and measured 30-day uptime. [Every Web endpoint](https://getanyapi.com/api/web).",
+        "description": "Scrape any URL into clean Markdown: a web page's content as LLM-ready Markdown or HTML, with title and metadata.\n\n**Routing:** 5 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Scrape Markdown pricing and uptime](https://getanyapi.com/api/web/scrape) - live USD price, lane routing, and measured 30-day uptime. [Every Web endpoint](https://getanyapi.com/api/web).",
         "operationId": "web_scrape",
         "parameters": [
           {
@@ -370440,6 +370534,7 @@
                       "enum": [
                         "authorAvatarUrl",
                         "authorId",
+                        "authorUrl",
                         "nextCursor"
                       ],
                       "type": "string"
@@ -370543,6 +370638,12 @@
                                           "authorId": {
                                             "description": "YouTube channel ID of the publishing channel.",
                                             "type": "string"
+                                          },
+                                          "authorUrl": {
+                                            "description": "URL of the publishing channel, by its @handle or by its channel ID depending on the source that answered, tracking query parameters stripped. Absent when that source does not report it; name authorUrl in requireFields to be served only by a source that does.",
+                                            "type": "string",
+                                            "x-anyapi-domain": "youtube.com",
+                                            "x-anyapi-source-dependent": true
                                           },
                                           "channel": {
                                             "description": "Populated whenever the provider has data for the entity.",
@@ -373615,7 +373716,8 @@
                       "enum": [
                         "authorAvatarUrl",
                         "comments",
-                        "description"
+                        "description",
+                        "isShort"
                       ],
                       "type": "string"
                     },
@@ -373734,6 +373836,11 @@
                                         "youtube.com",
                                         "lh3.googleusercontent.com"
                                       ]
+                                    },
+                                    "isShort": {
+                                      "description": "Whether the video is a YouTube Short. Absent when the source that answered does not report it; name isShort in requireFields to be served only by a source that does.",
+                                      "type": "boolean",
+                                      "x-anyapi-source-dependent": true
                                     },
                                     "keywords": {
                                       "description": "Keywords the uploader tagged the video with.",
@@ -375252,6 +375359,17 @@
                     "minimum": 1,
                     "type": "integer"
                   },
+                  "requireFields": {
+                    "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `isAutoGenerated`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a transcript that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.",
+                    "items": {
+                      "enum": [
+                        "isAutoGenerated"
+                      ],
+                      "type": "string"
+                    },
+                    "type": "array",
+                    "uniqueItems": true
+                  },
                   "source": {
                     "description": "Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.",
                     "items": {
@@ -375308,6 +375426,14 @@
                                 },
                                 {
                                   "properties": {
+                                    "isAutoGenerated": {
+                                      "description": "Whether the returned transcript is YouTube's automatic speech recognition (true) or captions uploaded by the creator (false). Null when the source that answered does not report it; name isAutoGenerated in requireFields to be served only by a source that does.",
+                                      "type": [
+                                        "boolean",
+                                        "null"
+                                      ],
+                                      "x-anyapi-source-dependent": true
+                                    },
                                     "language": {
                                       "description": "Populated whenever the provider has data for the entity.",
                                       "type": "string",

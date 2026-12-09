@@ -480,7 +480,9 @@ export interface MapsPlaceInput {
    */
   requireFields?: (
     | "city"
+    | "claimed"
     | "countryCode"
+    | "description"
     | "image"
     | "neighborhood"
     | "permanentlyClosed"
@@ -489,6 +491,7 @@ export interface MapsPlaceInput {
     | "priceLevel"
     | "state"
     | "street"
+    | "temporarilyClosed"
     | (string & {})
   )[];
   /**
@@ -519,9 +522,17 @@ export interface MapsPlaceItem {
   category?: string;
   city?: string;
   /**
+   * Whether the business owner has claimed the listing on Google. Absent when the source that answered does not report it; name claimed in requireFields to be served only by a source that does.
+   */
+  claimed?: boolean;
+  /**
    * Two-letter country code.
    */
   countryCode?: string;
+  /**
+   * Google's one-line description of the place. Absent when Google shows none or the source that answered does not report it.
+   */
+  description?: string;
   /**
    * Opening hours by day: each element is an object with the day name and its hours.
    */
@@ -583,6 +594,10 @@ export interface MapsPlaceItem {
    * Street portion of the address.
    */
   street?: string;
+  /**
+   * Whether the place is temporarily closed. Absent when the source that answered does not report it; name temporarilyClosed in requireFields to be served only by a source that does.
+   */
+  temporarilyClosed?: boolean;
   /**
    * Google Maps URL for the place. Populated whenever the provider has data for the entity.
    */

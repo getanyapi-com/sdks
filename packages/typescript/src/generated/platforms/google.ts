@@ -975,6 +975,10 @@ export interface GoogleNewsInput {
    */
   query: string;
   /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `authors`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on an article that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.
+   */
+  requireFields?: ("authors" | (string & {}))[];
+  /**
    * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
    */
   source?: string[];
@@ -985,6 +989,10 @@ export interface GoogleNewsInput {
 }
 
 export interface GoogleNewsItem {
+  /**
+   * Names of the article's authors as Google News credits them. Null when Google News credits no author or the source that answered does not report authors. Name authors in requireFields to be served only by a source that reports them.
+   */
+  authors?: string[] | null;
   /**
    * UTC epoch timestamp in seconds (Unix time). Some sources only show a relative age such as "4 days ago", so the value is estimated from it and can be off by up to the label's unit (a day, a week, a month). Multiply by 1000 for a JS Date in milliseconds. Populated whenever the provider has data for the entity.
    * Present whenever the upstream returns this record.
@@ -1320,9 +1328,19 @@ export interface GoogleSearchInput {
    */
   query: string;
   /**
-   * Deprecated: send page instead. Serves the request only from a source that returns a nextCursor for it. Some sources return none for a query restricted with site:, so for such a query this can pick a dearer source.
+   * Deprecated: send page instead; requireFields does not replace it. Serves the request only from a source that returns a nextCursor for it. Some sources return none for a query restricted with site:, so for such a query this can pick a dearer source.
    */
   requireCursor?: boolean;
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `relatedSearches` or `publishedUtc`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a search or a result that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.
+   */
+  requireFields?: (
+    | "peopleAlsoAsk"
+    | "publishedUtc"
+    | "question"
+    | "relatedSearches"
+    | (string & {})
+  )[];
   /**
    * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`. On this endpoint, a source marked `byName` in `lanes` serves only requests that name it in `source`: a request that does not name it is never answered by it, even when every other source fails, except a next page continuing a cursor it issued. Its results can differ from the other sources', so name it after testing it.
    */
@@ -1334,12 +1352,24 @@ export interface GoogleSearchInput {
   timeframe?: "1h" | "1d" | "7d" | "1y" | "all";
 }
 
+export interface GoogleSearchPeopleAlsoAsk {
+  /**
+   * The question.
+   */
+  question: string;
+  [extra: string]: unknown;
+}
+
 export interface GoogleSearchResult {
   /**
    * The result's destination URL. When Google withholds the destination this is a Google redirect link (google.com/goto?url=...), which google.resolve_links turns into the destination URL. Populated whenever the provider has data for the entity.
    */
   link: string;
   position: number;
+  /**
+   * Page date Google shows for the result. UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. null when Google shows no date, shows only a relative age such as "3 days ago", or the source that answered cannot report it. Name publishedUtc in requireFields to be served only by a source that reports it.
+   */
+  publishedUtc?: number | null;
   /**
    * Populated whenever the provider has data for the entity.
    */
@@ -1359,7 +1389,15 @@ export interface GoogleSearchData {
    * Opaque cursor for the next page of results. Pass it back as cursor to continue. Null when the source that answered has no more results, or cannot continue this search (some sources on a query restricted with site:); send page for the next page instead.
    */
   nextCursor?: string | null;
+  /**
+   * Google's People also ask questions. An empty array means Google showed none; null means the source that answered cannot report them. Name peopleAlsoAsk in requireFields to be served only by a source that reports them.
+   */
+  peopleAlsoAsk?: GoogleSearchPeopleAlsoAsk[] | null;
   query: string;
+  /**
+   * Google's related searches for the query. An empty array means Google showed none; null means the source that answered cannot report them. Name relatedSearches in requireFields to be served only by a source that reports them.
+   */
+  relatedSearches?: string[] | null;
   /**
    * Populated whenever the provider has data for the entity.
    */
@@ -1988,12 +2026,12 @@ export class GoogleNamespace {
   iterSearch(
     input: GoogleSearchInput,
     options?: RequestOptions,
-  ): Paginator<GoogleSearchResult, RunResult<GoogleSearchData>> {
-    return paginate<GoogleSearchResult, RunResult<GoogleSearchData>>(
+  ): Paginator<GoogleSearchPeopleAlsoAsk, RunResult<GoogleSearchData>> {
+    return paginate<GoogleSearchPeopleAlsoAsk, RunResult<GoogleSearchData>>(
       this._core,
       "google.search",
       input as unknown as Record<string, unknown>,
-      "results",
+      "peopleAlsoAsk",
       false,
       options,
     );

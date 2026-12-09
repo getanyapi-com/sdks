@@ -110,7 +110,9 @@ class MapsPlaceInput(TypedDict, total=False):
         list[
             Literal[
                 "city",
+                "claimed",
                 "countryCode",
+                "description",
                 "image",
                 "neighborhood",
                 "permanentlyClosed",
@@ -119,6 +121,7 @@ class MapsPlaceInput(TypedDict, total=False):
                 "priceLevel",
                 "state",
                 "street",
+                "temporarilyClosed",
             ]
             | str
         ]
@@ -595,8 +598,16 @@ class MapsPlaceItem(BaseModel):
         description="Primary Google Maps category (e.g. Coffee shop). Populated whenever the provider has data for the entity. Present whenever the upstream returns this record.",
     )
     city: str | None = None
+    claimed: bool | None = Field(
+        default=None,
+        description="Whether the business owner has claimed the listing on Google. Absent when the source that answered does not report it; name claimed in requireFields to be served only by a source that does.",
+    )
     country_code: str | None = Field(
         default=None, alias="countryCode", description="Two-letter country code."
+    )
+    description: str | None = Field(
+        default=None,
+        description="Google's one-line description of the place. Absent when Google shows none or the source that answered does not report it.",
     )
     hours: list[MapsPlaceHour] | None = Field(
         default=None,
@@ -644,6 +655,11 @@ class MapsPlaceItem(BaseModel):
     state: str | None = Field(default=None, description="State or region name.")
     street: str | None = Field(
         default=None, description="Street portion of the address."
+    )
+    temporarily_closed: bool | None = Field(
+        default=None,
+        alias="temporarilyClosed",
+        description="Whether the place is temporarily closed. Absent when the source that answered does not report it; name temporarilyClosed in requireFields to be served only by a source that does.",
     )
     url: str = Field(
         description="Google Maps URL for the place. Populated whenever the provider has data for the entity."
