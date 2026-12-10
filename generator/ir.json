@@ -13282,8 +13282,8 @@
       "outputTypeName": "BookingSearchData",
       "example": {
         "adults": 2,
-        "checkIn": "2027-01-08",
-        "checkOut": "2027-01-10",
+        "checkIn": "2027-01-09",
+        "checkOut": "2027-01-11",
         "limit": 3,
         "query": "New York"
       },
@@ -59472,8 +59472,8 @@
       "inputTypeName": "GoogleFlightsCalendarInput",
       "outputTypeName": "GoogleFlightsCalendarData",
       "example": {
-        "departureDateFrom": "2027-01-08",
-        "departureDateTo": "2027-02-06",
+        "departureDateFrom": "2027-01-09",
+        "departureDateTo": "2027-02-07",
         "destination": "LHR",
         "origin": "JFK"
       },
@@ -59757,7 +59757,7 @@
       "inputTypeName": "GoogleFlightsSearchInput",
       "outputTypeName": "GoogleFlightsSearchData",
       "example": {
-        "departureDate": "2027-01-08",
+        "departureDate": "2027-01-09",
         "destination": "LHR",
         "origin": "JFK"
       },
@@ -60152,8 +60152,8 @@
       "inputTypeName": "GoogleHotelsDetailsInput",
       "outputTypeName": "GoogleHotelsDetailsData",
       "example": {
-        "checkIn": "2027-01-08",
-        "checkOut": "2027-01-10",
+        "checkIn": "2027-01-09",
+        "checkOut": "2027-01-11",
         "country": "us",
         "propertyToken": "ChcImaG28Zbom8uuARoKL20vMDNncTd2NBAB"
       },
@@ -60744,8 +60744,8 @@
       "inputTypeName": "GoogleHotelsSearchInput",
       "outputTypeName": "GoogleHotelsSearchData",
       "example": {
-        "checkIn": "2027-01-08",
-        "checkOut": "2027-01-10",
+        "checkIn": "2027-01-09",
+        "checkOut": "2027-01-11",
         "country": "us",
         "query": "hotels near times square new york"
       },
@@ -118709,180 +118709,6 @@
       }
     },
     {
-      "slug": "reddit.comment_replies",
-      "platform": "reddit",
-      "action": "comment_replies",
-      "operationId": "reddit_comment_replies",
-      "name": "Reddit Comment Replies",
-      "category": "social",
-      "description": "List the replies under one Reddit comment, by the comment's permalink: text, author, score, time and depth.",
-      "tsNamespace": "reddit",
-      "tsMethod": "commentReplies",
-      "tsIterMethod": null,
-      "pyNamespace": "reddit",
-      "pyMethod": "comment_replies",
-      "pyIterMethod": null,
-      "inputTypeName": "RedditCommentRepliesInput",
-      "outputTypeName": "RedditCommentRepliesData",
-      "example": {
-        "url": "https://www.reddit.com/r/pics/comments/1xwxo1e/comment/19sogasefdc5g/"
-      },
-      "input": {
-        "kind": "object",
-        "properties": {
-          "allowFallbacks": {
-            "kind": "boolean",
-            "description": "Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
-            "default": true
-          },
-          "ignoreSources": {
-            "kind": "array",
-            "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
-            "items": {
-              "kind": "string",
-              "enum": null,
-              "default": null,
-              "format": null
-            },
-            "mustPopulate": false
-          },
-          "preferLatencyUnderMs": {
-            "kind": "integer",
-            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
-            "minimum": 1,
-            "maximum": null,
-            "default": null
-          },
-          "source": {
-            "kind": "array",
-            "description": "Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.",
-            "items": {
-              "kind": "string",
-              "enum": null,
-              "default": null,
-              "format": null
-            },
-            "mustPopulate": false
-          },
-          "url": {
-            "kind": "string",
-            "description": "Reddit comment permalink, e.g. \"https://www.reddit.com/r/pics/comments/1xwxo1e/comment/19sogasefdc5g/\".",
-            "enum": null,
-            "default": null,
-            "format": null
-          }
-        },
-        "required": [
-          "url"
-        ],
-        "open": false
-      },
-      "output": {
-        "envelope": "found-data",
-        "data": {
-          "kind": "object",
-          "properties": {
-            "replies": {
-              "kind": "array",
-              "description": "Replies under the comment, in Reddit's order. Populated whenever the provider has data for the entity.",
-              "items": {
-                "kind": "object",
-                "properties": {
-                  "author": {
-                    "kind": "string",
-                    "description": "Commenter's username. Null or [deleted] when the account is gone. Populated whenever the provider has data for the entity.",
-                    "nullable": true,
-                    "enum": null,
-                    "default": null,
-                    "format": null
-                  },
-                  "body": {
-                    "kind": "string",
-                    "description": "Comment text. Populated whenever the provider has data for the entity.",
-                    "enum": null,
-                    "default": null,
-                    "format": null
-                  },
-                  "createdUtc": {
-                    "kind": "number",
-                    "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Populated whenever the provider has data for the entity.",
-                    "nullable": true,
-                    "minimum": null,
-                    "maximum": null,
-                    "default": null
-                  },
-                  "depth": {
-                    "kind": "integer",
-                    "description": "How deep the reply sits under the comment: 1 for a direct reply.",
-                    "nullable": true,
-                    "minimum": null,
-                    "maximum": null,
-                    "default": null
-                  },
-                  "id": {
-                    "kind": "string",
-                    "description": "Comment ID (without the t1_ prefix). Populated whenever the provider has data for the entity.",
-                    "enum": null,
-                    "default": null,
-                    "format": null
-                  },
-                  "parentId": {
-                    "kind": "string",
-                    "description": "ID of the comment this one replies to; null for a top-level comment or when this source does not report it.",
-                    "nullable": true,
-                    "enum": null,
-                    "default": null,
-                    "format": null
-                  },
-                  "score": {
-                    "kind": "integer",
-                    "description": "Score (upvotes minus downvotes) as Reddit shows it.",
-                    "nullable": true,
-                    "minimum": null,
-                    "maximum": null,
-                    "default": null
-                  },
-                  "url": {
-                    "kind": "string",
-                    "description": "The comment's permalink. Null when this source does not report it.",
-                    "nullable": true,
-                    "enum": null,
-                    "default": null,
-                    "format": null
-                  }
-                },
-                "required": [
-                  "id",
-                  "body"
-                ],
-                "open": true,
-                "mustPopulate": [
-                  "author",
-                  "body",
-                  "createdUtc",
-                  "id"
-                ]
-              },
-              "mustPopulate": true
-            }
-          },
-          "required": [
-            "replies"
-          ],
-          "open": false,
-          "mustPopulate": [
-            "replies"
-          ]
-        }
-      },
-      "pagination": {
-        "paginated": false,
-        "itemsField": null,
-        "cursorInputField": null,
-        "nextCursorField": null
-      }
-    },
-    {
       "slug": "reddit.popular_posts",
       "platform": "reddit",
       "action": "popular_posts",
@@ -173037,8 +172863,8 @@
       "outputTypeName": "VrboListingData",
       "example": {
         "adults": 2,
-        "checkIn": "2027-01-08",
-        "checkOut": "2027-01-11",
+        "checkIn": "2027-01-09",
+        "checkOut": "2027-01-12",
         "propertyId": "69764328"
       },
       "input": {
@@ -173805,8 +173631,8 @@
       "outputTypeName": "VrboSearchData",
       "example": {
         "adults": 2,
-        "checkIn": "2027-01-08",
-        "checkOut": "2027-01-11",
+        "checkIn": "2027-01-09",
+        "checkOut": "2027-01-12",
         "location": "Lake Tahoe"
       },
       "input": {
