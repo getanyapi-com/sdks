@@ -6988,6 +6988,24 @@
     "items": 1,
     "replayed": false
   },
+  "reddit.comment_replies": {
+    "output": {
+      "found": true,
+      "data": {
+        "replies": [
+          {
+            "id": "sample",
+            "body": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
   "reddit.popular_posts": {
     "output": {
       "found": true,

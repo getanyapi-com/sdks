@@ -835,6 +835,8 @@ import type {
   RedditAvatarInput,
   RedditCommentData,
   RedditCommentInput,
+  RedditCommentRepliesData,
+  RedditCommentRepliesInput,
   RedditPopularPostsData,
   RedditPopularPostsInput,
   RedditPostCommentsData,
@@ -3215,6 +3217,11 @@ export interface SkuMap {
     input: RedditCommentInput;
     data: RedditCommentData;
     result: RunResult<RedditCommentData>;
+  };
+  "reddit.comment_replies": {
+    input: RedditCommentRepliesInput;
+    data: RedditCommentRepliesData;
+    result: RunResult<RedditCommentRepliesData>;
   };
   "reddit.popular_posts": {
     input: RedditPopularPostsInput;
