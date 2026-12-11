@@ -11961,6 +11961,25 @@
     "items": 1,
     "replayed": false
   },
+  "youtube.video_download": {
+    "output": {
+      "found": true,
+      "data": {
+        "videoUrl": "sample",
+        "durationSeconds": 1,
+        "quality": "sample",
+        "width": 1,
+        "height": 1,
+        "fileSizeBytes": 1,
+        "expiresUtc": 1.5,
+        "_extra": "passthrough"
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
   "youtube.video_sponsors": {
     "output": {
       "found": true,

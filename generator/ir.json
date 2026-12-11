@@ -13282,8 +13282,8 @@
       "outputTypeName": "BookingSearchData",
       "example": {
         "adults": 2,
-        "checkIn": "2027-01-09",
-        "checkOut": "2027-01-11",
+        "checkIn": "2027-01-10",
+        "checkOut": "2027-01-12",
         "limit": 3,
         "query": "New York"
       },
@@ -59472,8 +59472,8 @@
       "inputTypeName": "GoogleFlightsCalendarInput",
       "outputTypeName": "GoogleFlightsCalendarData",
       "example": {
-        "departureDateFrom": "2027-01-09",
-        "departureDateTo": "2027-02-07",
+        "departureDateFrom": "2027-01-10",
+        "departureDateTo": "2027-02-08",
         "destination": "LHR",
         "origin": "JFK"
       },
@@ -59757,7 +59757,7 @@
       "inputTypeName": "GoogleFlightsSearchInput",
       "outputTypeName": "GoogleFlightsSearchData",
       "example": {
-        "departureDate": "2027-01-09",
+        "departureDate": "2027-01-10",
         "destination": "LHR",
         "origin": "JFK"
       },
@@ -60152,8 +60152,8 @@
       "inputTypeName": "GoogleHotelsDetailsInput",
       "outputTypeName": "GoogleHotelsDetailsData",
       "example": {
-        "checkIn": "2027-01-09",
-        "checkOut": "2027-01-11",
+        "checkIn": "2027-01-10",
+        "checkOut": "2027-01-12",
         "country": "us",
         "propertyToken": "ChcImaG28Zbom8uuARoKL20vMDNncTd2NBAB"
       },
@@ -60744,8 +60744,8 @@
       "inputTypeName": "GoogleHotelsSearchInput",
       "outputTypeName": "GoogleHotelsSearchData",
       "example": {
-        "checkIn": "2027-01-09",
-        "checkOut": "2027-01-11",
+        "checkIn": "2027-01-10",
+        "checkOut": "2027-01-12",
         "country": "us",
         "query": "hotels near times square new york"
       },
@@ -173052,8 +173052,8 @@
       "outputTypeName": "VrboListingData",
       "example": {
         "adults": 2,
-        "checkIn": "2027-01-09",
-        "checkOut": "2027-01-12",
+        "checkIn": "2027-01-10",
+        "checkOut": "2027-01-13",
         "propertyId": "69764328"
       },
       "input": {
@@ -173820,8 +173820,8 @@
       "outputTypeName": "VrboSearchData",
       "example": {
         "adults": 2,
-        "checkIn": "2027-01-09",
-        "checkOut": "2027-01-12",
+        "checkIn": "2027-01-10",
+        "checkOut": "2027-01-13",
         "location": "Lake Tahoe"
       },
       "input": {
@@ -184704,6 +184704,163 @@
         "itemsField": "comments",
         "cursorInputField": "cursor",
         "nextCursorField": "nextCursor"
+      }
+    },
+    {
+      "slug": "youtube.video_download",
+      "platform": "youtube",
+      "action": "video_download",
+      "operationId": "youtube_video_download",
+      "name": "YouTube Video Download",
+      "category": "video",
+      "description": "Download one YouTube video or Short as an MP4 file (H.264 video with AAC audio) at the quality you choose, 360p, 480p, 720p or 1080p, and get a link to the file that works with no API key for 3 days. Any length works. The price is per minute of video at the quality you choose, metered by the second on the video's length plus one second, plus a small amount per call; the video's length is looked up first, so the call is refused with no charge when it would cost more than your maxCost, and a live stream or a premiere that has not aired yet is refused with no charge too. A download takes from a few seconds to a few minutes, so the call returns a request id with a link that collects the file when it is ready.",
+      "tsNamespace": "youtube",
+      "tsMethod": "videoDownload",
+      "tsIterMethod": null,
+      "pyNamespace": "youtube",
+      "pyMethod": "video_download",
+      "pyIterMethod": null,
+      "inputTypeName": "YoutubeVideoDownloadInput",
+      "outputTypeName": "YoutubeVideoDownloadData",
+      "example": {
+        "quality": "360p",
+        "url": "https://www.youtube.com/shorts/_ak28Nr7JAU"
+      },
+      "input": {
+        "kind": "object",
+        "properties": {
+          "allowFallbacks": {
+            "kind": "boolean",
+            "description": "Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
+            "default": true
+          },
+          "ignoreSources": {
+            "kind": "array",
+            "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
+          "preferLatencyUnderMs": {
+            "kind": "integer",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+            "minimum": 1,
+            "maximum": null,
+            "default": null
+          },
+          "quality": {
+            "kind": "string",
+            "description": "The video quality to download, which also sets the price per minute of video. A video uploaded below the quality you ask for comes back at its own best quality; width and height in the answer report what you got.",
+            "enum": [
+              "360p",
+              "480p",
+              "720p",
+              "1080p"
+            ],
+            "default": null,
+            "format": null
+          },
+          "source": {
+            "kind": "array",
+            "description": "Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
+          "url": {
+            "kind": "string",
+            "description": "Full URL of one YouTube video or Short (youtube.com/watch?v=..., youtube.com/shorts/..., or youtu.be/...). A live stream or a premiere that has not aired yet has no length to download and is refused with no charge.",
+            "enum": null,
+            "default": null,
+            "format": null
+          }
+        },
+        "required": [
+          "url",
+          "quality"
+        ],
+        "open": false
+      },
+      "output": {
+        "envelope": "found-data",
+        "data": {
+          "kind": "object",
+          "properties": {
+            "durationSeconds": {
+              "kind": "integer",
+              "description": "Length of the video in seconds, the figure the charge is computed from.",
+              "minimum": null,
+              "maximum": null,
+              "default": null
+            },
+            "expiresUtc": {
+              "kind": "number",
+              "description": "UTC epoch timestamp in seconds (Unix time) after which videoUrl stops working. Multiply by 1000 for a JS Date in milliseconds.",
+              "minimum": null,
+              "maximum": null,
+              "default": null
+            },
+            "fileSizeBytes": {
+              "kind": "integer",
+              "description": "Size of the MP4 file in bytes.",
+              "minimum": null,
+              "maximum": null,
+              "default": null
+            },
+            "height": {
+              "kind": "integer",
+              "description": "Height in pixels of the video in the file, read from the file itself.",
+              "minimum": null,
+              "maximum": null,
+              "default": null
+            },
+            "quality": {
+              "kind": "string",
+              "description": "The quality you asked for.",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "videoUrl": {
+              "kind": "string",
+              "description": "Link to the MP4 file (H.264 video with AAC audio). It plays and downloads with no API key, until expiresUtc.",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "width": {
+              "kind": "integer",
+              "description": "Width in pixels of the video in the file, read from the file itself. A vertical Short is narrower than it is tall.",
+              "minimum": null,
+              "maximum": null,
+              "default": null
+            }
+          },
+          "required": [
+            "videoUrl",
+            "durationSeconds",
+            "quality",
+            "width",
+            "height",
+            "fileSizeBytes",
+            "expiresUtc"
+          ],
+          "open": true
+        }
+      },
+      "pagination": {
+        "paginated": false,
+        "itemsField": null,
+        "cursorInputField": null,
+        "nextCursorField": null
       }
     },
     {

@@ -1402,6 +1402,8 @@ import type {
   YoutubeVideoCommentsData,
   YoutubeVideoCommentsInput,
   YoutubeVideoData,
+  YoutubeVideoDownloadData,
+  YoutubeVideoDownloadInput,
   YoutubeVideoInput,
   YoutubeVideoSponsorsData,
   YoutubeVideoSponsorsInput,
@@ -4467,6 +4469,11 @@ export interface SkuMap {
     input: YoutubeVideoCommentsInput;
     data: YoutubeVideoCommentsData;
     result: RunResult<YoutubeVideoCommentsData>;
+  };
+  "youtube.video_download": {
+    input: YoutubeVideoDownloadInput;
+    data: YoutubeVideoDownloadData;
+    result: RunResult<YoutubeVideoDownloadData>;
   };
   "youtube.video_sponsors": {
     input: YoutubeVideoSponsorsInput;
