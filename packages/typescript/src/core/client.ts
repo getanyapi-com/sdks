@@ -14,6 +14,7 @@ import {
   validateIdempotencyKey,
 } from "./idempotency.js";
 import { mapProfile, type ProfileResponse } from "./account.js";
+import { withUserAgent } from "./user-agent.js";
 import {
   mapCatalogDetail,
   mapCatalogList,
@@ -601,7 +602,7 @@ export class AnyAPI implements ClientCore {
       accept202?: boolean;
     },
   ): Promise<T> {
-    const headers: Record<string, string> = {
+    let headers: Record<string, string> = {
       Accept: "application/json",
     };
     if (opts.body !== undefined) {
@@ -611,6 +612,7 @@ export class AnyAPI implements ClientCore {
       headers["Authorization"] = `Bearer ${this.apiKey}`;
     }
     Object.assign(headers, opts.headers);
+    headers = withUserAgent(headers);
     const billedPost = method === "POST" && opts.body !== undefined;
     if (billedPost && this.idempotency === "auto") {
       const key = opts.idempotencyKey ?? generateIdempotencyKey();

@@ -378,6 +378,10 @@ Wire behavior (FROZEN):
 - Headers: `Authorization: Bearer <apiKey>`, `Content-Type: application/json`,
   `Accept: application/json`, and, unless client idempotency is `"off"`, exactly one
   `Idempotency-Key: <key>`. (Bearer is the canonical scheme; `X-API-Key` is NOT sent.)
+- Every request the SDK sends, runs, request polling, discovery, account, and agent signup,
+  carries exactly one `User-Agent`: `getanyapi-ts/<version>` or `getanyapi-py/<version>`, the
+  package version the release bump writes. A caller-supplied User-Agent wins under any casing
+  (TypeScript: request headers; Python: the `http_client`'s own headers, httpx's default aside).
 - Automatic idempotency is enabled by default. Each billed POST gets a fresh key, built once before
   its retry loop and reused by every internal attempt for that logical call. A request-level
   `options.idempotencyKey` overrides the generated key. Client option `idempotency: "off"` is a

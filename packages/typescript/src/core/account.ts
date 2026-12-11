@@ -12,6 +12,7 @@ import type {
   AgentSignupOptions,
   AgentSignupResult,
 } from "./types.js";
+import { withUserAgent } from "./user-agent.js";
 
 const DEFAULT_BASE_URL = "https://api.getanyapi.com";
 
@@ -74,10 +75,10 @@ export async function agentSignup(
   try {
     response = await fetchImpl(`${base}/agent/signup`, {
       method: "POST",
-      headers: {
+      headers: withUserAgent({
         "Content-Type": "application/json",
         Accept: "application/json",
-      },
+      }),
       body: JSON.stringify(body),
     });
   } catch (err) {
