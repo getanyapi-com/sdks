@@ -139,14 +139,14 @@ const OUTPUT_NOT_RETAINED =
  * Return the data payload when found, or throw ResultNotFoundError when the upstream had no
  * matching entity. Narrows Output<T> to T.
  *
- * Two overloads: a found-data RunResult may be empty (throws when found is false); a bare
- * result always carries its data (returns output directly).
+ * Put RunResult first: it also matches BareRunResult<Output<T>>, which would infer
+ * the entire envelope instead of the data payload. Bare results return output directly.
  *
  * Either shape throws AnyAPIError when `output` is null: an idempotent replay can outlive
  * its stored payload, and the caller must not receive `null` typed as T. See SPEC 2.3.
  */
-export function unwrap<T>(result: BareRunResult<T>): T;
 export function unwrap<T>(result: RunResult<T>): T;
+export function unwrap<T>(result: BareRunResult<T>): T;
 export function unwrap<T>(result: RunResult<T> | BareRunResult<T>): T {
   const output = (result as { output: unknown }).output;
   // A metadata-only replay: the run happened and was not re-billed, but the payload is gone.
