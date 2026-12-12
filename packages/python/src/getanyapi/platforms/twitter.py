@@ -1914,7 +1914,7 @@ class TwitterHighlightsTweet(BaseModel):
     )
     media: list[TwitterHighlightsMedia] | None = Field(
         default=None,
-        description="Photo, video, and GIF attachments on the post. Empty when the post has none.",
+        description="Photo, video, and GIF attachments on the post. Empty when the post has none. An attachment the serving source returns with no image or video address is left out.",
     )
     quotes: int | None = Field(
         default=None,
@@ -2592,7 +2592,7 @@ class TwitterRepliesItem(BaseModel):
     )
     media: list[TwitterRepliesMedia] | None = Field(
         default=None,
-        description="Photo, video, and GIF attachments on the post. Empty when the post has none.",
+        description="Photo, video, and GIF attachments on the post. Empty when the post has none. An attachment the serving source returns with no image or video address is left out.",
     )
     place: TwitterRepliesPlace | None = Field(
         default=None,
@@ -2831,7 +2831,7 @@ class TwitterSearchItem(BaseModel):
     like_count: int | None = Field(default=None, alias="likeCount")
     media: list[TwitterSearchMedia] | None = Field(
         default=None,
-        description="Photo, video, and GIF attachments on the post. Empty when the post has none.",
+        description="Photo, video, and GIF attachments on the post. Empty when the post has none. An attachment the serving source returns with no image or video address is left out.",
     )
     quote_count: int | None = Field(default=None, alias="quoteCount")
     quoted_post: TwitterSearchQuotedPost | None = Field(
@@ -3407,7 +3407,7 @@ class TwitterThreadTweet(BaseModel):
     )
     media: list[TwitterThreadMedia] | None = Field(
         default=None,
-        description="Photo, video, and GIF attachments on the post. Empty when the post has none.",
+        description="Photo, video, and GIF attachments on the post. Empty when the post has none. An attachment the serving source returns with no image or video address is left out.",
     )
     quote_count: int | None = Field(
         default=None, alias="quoteCount", description="Quote count of the post."
@@ -3604,7 +3604,7 @@ class TwitterTweetData(BaseModel):
     likes: int
     media: list[TwitterTweetMedia] | None = Field(
         default=None,
-        description="Photo, video, and GIF attachments on the post. Empty when the post has none.",
+        description="Photo, video, and GIF attachments on the post. Empty when the post has none. An attachment the serving source returns with no image or video address is left out.",
     )
     quoted_post: TwitterTweetQuotedPost | None = Field(
         default=None,
@@ -4041,7 +4041,7 @@ class TwitterUserMediaTweet(BaseModel):
     )
     media: list[TwitterUserMediaMedia] | None = Field(
         default=None,
-        description="Photo, video, and GIF attachments on the post. Empty when the post has none.",
+        description="Photo, video, and GIF attachments on the post. Empty when the post has none. An attachment the serving source returns with no image or video address is left out.",
     )
     quotes: int | None = Field(
         default=None,
@@ -4171,7 +4171,7 @@ class TwitterUserPostsTweet(BaseModel):
     likes: int = Field(description="Number of likes.")
     media: list[TwitterUserPostsMedia] | None = Field(
         default=None,
-        description="Photo, video, and GIF attachments on the post. Empty when the post has none.",
+        description="Photo, video, and GIF attachments on the post. Empty when the post has none. An attachment the serving source returns with no image or video address is left out.",
     )
     quoted_post: TwitterUserPostsQuotedPost | None = Field(
         default=None,
@@ -4382,7 +4382,7 @@ class TwitterUserRepliesTweet(BaseModel):
     )
     media: list[TwitterUserRepliesMedia] | None = Field(
         default=None,
-        description="Photo, video, and GIF attachments on the post. Empty when the post has none.",
+        description="Photo, video, and GIF attachments on the post. Empty when the post has none. An attachment the serving source returns with no image or video address is left out.",
     )
     quotes: int | None = Field(
         default=None,
@@ -4690,7 +4690,7 @@ class TwitterUserTweetsTweet(BaseModel):
     likes: int
     media: list[TwitterUserTweetsMedia] | None = Field(
         default=None,
-        description="Photo, video, and GIF attachments on the post. Empty when the post has none.",
+        description="Photo, video, and GIF attachments on the post. Empty when the post has none. An attachment the serving source returns with no image or video address is left out.",
     )
     quoted_post: TwitterUserTweetsQuotedPost | None = Field(
         default=None,

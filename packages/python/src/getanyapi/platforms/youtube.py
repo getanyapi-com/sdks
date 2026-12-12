@@ -1151,7 +1151,7 @@ class YoutubeRelatedVideosData(BaseModel):
         description="Cursor for the next page; pass it back as cursor. Null when there are no more results.",
     )
     videos: list[YoutubeRelatedVideosVideo] = Field(
-        description="One page of related videos, about 20, in YouTube's order. Populated whenever the provider has data for the entity."
+        description="One page of related videos in YouTube's order, excluding the separate Shorts shelf. Videos without a channel name keep their place. Populated whenever the provider has data for the entity."
     )
 
 
@@ -1163,8 +1163,8 @@ class YoutubeRelatedVideosVideo(BaseModel):
         alias="authorId",
         description="The channel's YouTube channel ID. Null when the source does not report it.",
     )
-    channel: str = Field(
-        description="Name of the channel that published the video. Populated whenever the provider has data for the entity."
+    channel: str | None = Field(
+        description="Name of the channel that published the video. The key is always present and its value is null when the name is unavailable."
     )
     created_utc: float | None = Field(
         default=None,
@@ -2266,8 +2266,8 @@ class YoutubeNamespace:
     ) -> RunResult[YoutubeRelatedVideosData]:
         """YouTube Related Videos
 
-        List the videos YouTube recommends next to a video (title, channel, views,
-        length, publish time) by video URL.
+        List the videos YouTube recommends for a video or Short URL, in YouTube's
+        order. Results exclude the separate Shorts shelf.
 
         Example:
             res = client.youtube.related_videos(url="https://www.youtube.com/watch?v=dQw4w9WgXcQ")
@@ -3118,8 +3118,8 @@ class AsyncYoutubeNamespace:
     ) -> RunResult[YoutubeRelatedVideosData]:
         """YouTube Related Videos
 
-        List the videos YouTube recommends next to a video (title, channel, views,
-        length, publish time) by video URL.
+        List the videos YouTube recommends for a video or Short URL, in YouTube's
+        order. Results exclude the separate Shorts shelf.
 
         Example:
             res = client.youtube.related_videos(url="https://www.youtube.com/watch?v=dQw4w9WgXcQ")

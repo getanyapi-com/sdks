@@ -1609,7 +1609,7 @@ export interface TwitterHighlightsTweet {
    */
   likes?: number | null;
   /**
-   * Photo, video, and GIF attachments on the post. Empty when the post has none.
+   * Photo, video, and GIF attachments on the post. Empty when the post has none. An attachment the serving source returns with no image or video address is left out.
    */
   media?: TwitterHighlightsMedia[];
   /**
@@ -2799,7 +2799,7 @@ export interface TwitterRepliesItem {
    */
   likeCount?: number;
   /**
-   * Photo, video, and GIF attachments on the post. Empty when the post has none.
+   * Photo, video, and GIF attachments on the post. Empty when the post has none. An attachment the serving source returns with no image or video address is left out.
    */
   media?: TwitterRepliesMedia[];
   /**
@@ -3134,7 +3134,7 @@ export interface TwitterSearchItem {
   lang?: string;
   likeCount?: number;
   /**
-   * Photo, video, and GIF attachments on the post. Empty when the post has none.
+   * Photo, video, and GIF attachments on the post. Empty when the post has none. An attachment the serving source returns with no image or video address is left out.
    */
   media?: TwitterSearchMedia[];
   quoteCount?: number;
@@ -3935,7 +3935,7 @@ export interface TwitterThreadTweet {
    */
   likeCount?: number;
   /**
-   * Photo, video, and GIF attachments on the post. Empty when the post has none.
+   * Photo, video, and GIF attachments on the post. Empty when the post has none. An attachment the serving source returns with no image or video address is left out.
    */
   media?: TwitterThreadMedia[];
   /**
@@ -4409,7 +4409,7 @@ export interface TwitterTweetData {
   lang?: string;
   likes: number;
   /**
-   * Photo, video, and GIF attachments on the post. Empty when the post has none.
+   * Photo, video, and GIF attachments on the post. Empty when the post has none. An attachment the serving source returns with no image or video address is left out.
    */
   media?: TwitterTweetMedia[];
   /**
@@ -4951,7 +4951,7 @@ export interface TwitterUserMediaTweet {
    */
   likes?: number | null;
   /**
-   * Photo, video, and GIF attachments on the post. Empty when the post has none.
+   * Photo, video, and GIF attachments on the post. Empty when the post has none. An attachment the serving source returns with no image or video address is left out.
    */
   media?: TwitterUserMediaMedia[];
   /**
@@ -5137,7 +5137,7 @@ export interface TwitterUserPostsTweet {
    */
   likes: number;
   /**
-   * Photo, video, and GIF attachments on the post. Empty when the post has none.
+   * Photo, video, and GIF attachments on the post. Empty when the post has none. An attachment the serving source returns with no image or video address is left out.
    */
   media?: TwitterUserPostsMedia[];
   /**
@@ -5411,7 +5411,7 @@ export interface TwitterUserRepliesTweet {
    */
   likes?: number | null;
   /**
-   * Photo, video, and GIF attachments on the post. Empty when the post has none.
+   * Photo, video, and GIF attachments on the post. Empty when the post has none. An attachment the serving source returns with no image or video address is left out.
    */
   media?: TwitterUserRepliesMedia[];
   /**
@@ -5851,7 +5851,7 @@ export interface TwitterUserTweetsTweet {
   lang?: string;
   likes: number;
   /**
-   * Photo, video, and GIF attachments on the post. Empty when the post has none.
+   * Photo, video, and GIF attachments on the post. Empty when the post has none. An attachment the serving source returns with no image or video address is left out.
    */
   media?: TwitterUserTweetsMedia[];
   /**

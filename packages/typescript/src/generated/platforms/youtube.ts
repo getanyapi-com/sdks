@@ -1185,9 +1185,9 @@ export interface YoutubeRelatedVideosVideo {
    */
   authorId?: string | null;
   /**
-   * Name of the channel that published the video. Populated whenever the provider has data for the entity.
+   * Name of the channel that published the video. The key is always present and its value is null when the name is unavailable.
    */
-  channel: string;
+  channel: string | null;
   /**
    * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Estimated from the relative publish time, so it can be off by up to that label's unit (a day, a month, a year).
    */
@@ -1232,7 +1232,7 @@ export interface YoutubeRelatedVideosData {
    */
   nextCursor?: string | null;
   /**
-   * One page of related videos, about 20, in YouTube's order. Populated whenever the provider has data for the entity.
+   * One page of related videos in YouTube's order, excluding the separate Shorts shelf. Videos without a channel name keep their place. Populated whenever the provider has data for the entity.
    */
   videos: YoutubeRelatedVideosVideo[];
 }
@@ -2827,7 +2827,7 @@ export class YoutubeNamespace {
   /**
    * YouTube Related Videos
    *
-   * List the videos YouTube recommends next to a video (title, channel, views, length, publish time) by video URL.
+   * List the videos YouTube recommends for a video or Short URL, in YouTube's order. Results exclude the separate Shorts shelf.
    *
    * @example
    * const res = await client.youtube.relatedVideos({ url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ" });
