@@ -192,7 +192,7 @@ export class BookingNamespace {
    * Search Booking.com stays by destination and dates with optional guest and room occupancy and get hotel results (name, price, review score, location) as normalized JSON.
    *
    * @example
-   * const res = await client.booking.search({ query: "New York", adults: 2, checkIn: "2027-01-10", checkOut: "2027-01-12", limit: 3 });
+   * const res = await client.booking.search({ query: "New York", adults: 2, checkIn: "2027-01-11", checkOut: "2027-01-13", limit: 3 });
    */
   search(
     input: BookingSearchInput,
