@@ -58,8 +58,9 @@ try {
   writeFileSync(
     join(tmp, "src", "consumer.ts"),
     [
-      'import { AnyAPI } from "@getanyapi/sdk";',
-      'import type { RunResult } from "@getanyapi/sdk";',
+      'import { AnyAPI, unwrap } from "@getanyapi/sdk";',
+      'import type { BareRunResult, RunResult } from "@getanyapi/sdk";',
+      "declare const bare: BareRunResult<{ sample: boolean }>;",
       "",
       "async function main(): Promise<void> {",
       '  const client = new AnyAPI({ apiKey: "k" });',
@@ -81,6 +82,11 @@ try {
       "    void search.output.data.posts;",
       "    void search.output.data.nextCursor;",
       "  }",
+      "  void unwrap(rev).items;",
+      "  void unwrap(search).posts;",
+      "  // @ts-expect-error - unwrap returns the typed payload, not the envelope.",
+      "  void unwrap(search).found;",
+      "  void unwrap(bare).sample;",
       "",
       "  // (b) a bogus-input call for a known slug must be a compile error.",
       "  // @ts-expect-error - `product` is required and `bogus` is not a valid field.",
