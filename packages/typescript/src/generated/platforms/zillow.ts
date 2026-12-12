@@ -25,7 +25,7 @@ export interface ZillowAgentInput {
    */
   preferLatencyUnderMs?: number;
   /**
-   * Optional; omit it and routing is unchanged, with the cheapest source serving. Choose `best_value` to prefer the source with the lowest price per correct answer in its published benchmark, or `best_quality` to prefer the source with the highest published benchmark score, which may choose a dearer source even for a small score difference. This can raise your price: when a dearer source scores better, you are quoted and charged its price. Sources without a current benchmark are tried last, and the request is never refused for lacking one. Cannot be combined with `preferLatencyUnderMs`. Has no effect on an API without a benchmark, and on a paginated walk applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Choose `best_value` to prefer the source with the lowest price per quality-weighted benchmark score, or `best_quality` to prefer the source with the highest published benchmark score, which may choose a dearer source even for a small score difference. This can raise your price: when a dearer source scores better, you are quoted and charged its price. Sources without a current benchmark are tried last, and the request is never refused for lacking one. Cannot be combined with `preferLatencyUnderMs`. Has no effect on an API without a benchmark, and on a paginated walk applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
    * One of: best_value, best_quality.
    */
   preferQuality?: "best_value" | "best_quality";
@@ -125,10 +125,14 @@ export interface ZillowPropertyInput {
    */
   preferLatencyUnderMs?: number;
   /**
-   * Optional; omit it and routing is unchanged, with the cheapest source serving. Choose `best_value` to prefer the source with the lowest price per correct answer in its published benchmark, or `best_quality` to prefer the source with the highest published benchmark score, which may choose a dearer source even for a small score difference. This can raise your price: when a dearer source scores better, you are quoted and charged its price. Sources without a current benchmark are tried last, and the request is never refused for lacking one. Cannot be combined with `preferLatencyUnderMs`. Has no effect on an API without a benchmark, and on a paginated walk applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Choose `best_value` to prefer the source with the lowest price per quality-weighted benchmark score, or `best_quality` to prefer the source with the highest published benchmark score, which may choose a dearer source even for a small score difference. This can raise your price: when a dearer source scores better, you are quoted and charged its price. Sources without a current benchmark are tried last, and the request is never refused for lacking one. Cannot be combined with `preferLatencyUnderMs`. Has no effect on an API without a benchmark, and on a paginated walk applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
    * One of: best_value, best_quality.
    */
   preferQuality?: "best_value" | "best_quality";
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `monthlyHoaFee`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be null on a property that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.
+   */
+  requireFields?: ("monthlyHoaFee" | (string & {}))[];
   /**
    * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
    */
@@ -145,6 +149,19 @@ export interface ZillowPropertyItem {
    */
   addressLine?: string;
   /**
+   * Listing agent. Both members are null when the listing names no agent.
+   */
+  agent?: {
+    /**
+     * Listing agent's name.
+     */
+    name?: string | null;
+    /**
+     * Listing agent's phone number.
+     */
+    phone?: string | null;
+  };
+  /**
    * Number of bathrooms.
    */
   baths?: number;
@@ -152,6 +169,19 @@ export interface ZillowPropertyItem {
    * Number of bedrooms.
    */
   beds?: number;
+  /**
+   * Listing brokerage. Both members are null when the listing names none.
+   */
+  broker?: {
+    /**
+     * Brokerage name.
+     */
+    name?: string | null;
+    /**
+     * Brokerage phone number.
+     */
+    phone?: string | null;
+  };
   /**
    * City the property is in.
    */
@@ -177,6 +207,47 @@ export interface ZillowPropertyItem {
    */
   description?: string;
   /**
+   * Home facts and features from the listing. Each list is null when the listing does not state it.
+   */
+  facts?: {
+    /**
+     * Included appliances.
+     */
+    appliances?: string[] | null;
+    /**
+     * Cooling systems.
+     */
+    cooling?: string[] | null;
+    /**
+     * Exterior features.
+     */
+    exteriorFeatures?: string[] | null;
+    /**
+     * Flooring types.
+     */
+    flooring?: string[] | null;
+    /**
+     * Number of garage parking spaces, or null when the listing does not state it.
+     */
+    garageSpaces?: number | null;
+    /**
+     * Heating systems.
+     */
+    heating?: string[] | null;
+    /**
+     * Interior features.
+     */
+    interiorFeatures?: string[] | null;
+    /**
+     * Parking features, such as Attached or Driveway.
+     */
+    parkingFeatures?: string[] | null;
+    /**
+     * Number of stories, or null when the listing does not state it.
+     */
+    stories?: number | null;
+  };
+  /**
    * Listing status (e.g. FOR_SALE, RECENTLY_SOLD, OTHER).
    */
   homeStatus?: string;
@@ -201,9 +272,25 @@ export interface ZillowPropertyItem {
    */
   longitude?: number;
   /**
+   * Lot size as Zillow states it, in the unit named by lotSizeUnit, or null when the listing has no lot size.
+   */
+  lotSize?: number | null;
+  /**
+   * Unit of lotSize as the listing names it, such as sqft. Null when the listing names no unit.
+   */
+  lotSizeUnit?: string | null;
+  /**
    * Name of the multiple listing service the listing came from.
    */
   mlsName?: string;
+  /**
+   * Monthly homeowners association fee, or null when the listing shows none or the serving source does not report it.
+   */
+  monthlyHoaFee?: number | null;
+  /**
+   * Homes near the property that Zillow shows on the listing.
+   */
+  nearbyHomes?: ZillowPropertyNearbyHome[];
   /**
    * Postal (ZIP) code of the property.
    */
@@ -213,6 +300,14 @@ export interface ZillowPropertyItem {
    */
   price?: number;
   /**
+   * Listing and sale events, newest first.
+   */
+  priceHistory?: ZillowPropertyPriceHistory[];
+  /**
+   * Listed price per square foot of living area, or null when Zillow shows none.
+   */
+  pricePerSqft?: number | null;
+  /**
    * Annual property tax rate as a percentage.
    */
   propertyTaxRate?: number;
@@ -220,6 +315,10 @@ export interface ZillowPropertyItem {
    * Zillow estimated monthly rent, or null when Zillow shows no rent Zestimate for the property.
    */
   rentZestimate?: number | null;
+  /**
+   * Schools near the property.
+   */
+  schools?: ZillowPropertySchool[];
   /**
    * Interior living area in square feet.
    */
@@ -229,6 +328,18 @@ export interface ZillowPropertyItem {
    */
   state?: string;
   /**
+   * Annual property tax amount in the listing currency, or null when none is published.
+   */
+  taxAnnualAmount?: number | null;
+  /**
+   * Latest value the county tax authority assessed the property at, or null when none is published.
+   */
+  taxAssessedValue?: number | null;
+  /**
+   * Yearly property tax records, newest first.
+   */
+  taxHistory?: ZillowPropertyTaxHistory[];
+  /**
    * Street address line used as the property title.
    */
   title?: string;
@@ -236,6 +347,10 @@ export interface ZillowPropertyItem {
    * Canonical Zillow property detail page URL. Populated whenever the provider has data for the entity.
    */
   url: string;
+  /**
+   * Year the home was built, or null when the listing does not state it.
+   */
+  yearBuilt?: number | null;
   /**
    * Zillow estimated market value, or null when Zillow shows no Zestimate for the property.
    */
@@ -252,6 +367,138 @@ export interface ZillowPropertyImage {
    * Photo URL.
    */
   url?: string;
+  [extra: string]: unknown;
+}
+
+export interface ZillowPropertyNearbyHome {
+  /**
+   * Street address line.
+   */
+  addressLine?: string | null;
+  /**
+   * Number of bathrooms.
+   */
+  baths?: number | null;
+  /**
+   * Number of bedrooms.
+   */
+  beds?: number | null;
+  /**
+   * City.
+   */
+  city?: string | null;
+  /**
+   * Listing status (e.g. FOR_SALE, FOR_RENT, SOLD, OTHER).
+   */
+  homeStatus?: string | null;
+  /**
+   * Home type (e.g. SINGLE_FAMILY, CONDO).
+   */
+  homeType?: string | null;
+  /**
+   * Photo URL of the nearby home.
+   */
+  image?: string | null;
+  /**
+   * Postal (ZIP) code.
+   */
+  postalCode?: string | null;
+  /**
+   * Price Zillow shows for the home (list price, or an estimate when it is not listed).
+   */
+  price?: number | null;
+  /**
+   * Interior living area in square feet.
+   */
+  sqft?: number | null;
+  /**
+   * Two-letter state code.
+   */
+  state?: string | null;
+  /**
+   * Zillow property detail page URL of the nearby home, or null when the serving source does not give it.
+   */
+  url?: string | null;
+  /**
+   * Zillow property id (zpid) of the nearby home.
+   */
+  zpid?: string | null;
+  [extra: string]: unknown;
+}
+
+export interface ZillowPropertyPriceHistory {
+  /**
+   * What happened, such as Listed for sale, Price change or Sold.
+   */
+  event?: string | null;
+  /**
+   * Date of the event. UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.
+   */
+  eventUtc?: number | null;
+  /**
+   * Price at the event in the listing currency.
+   */
+  price?: number | null;
+  /**
+   * Change from the previous price as a fraction (-0.05 is a 5% cut).
+   */
+  priceChangeRate?: number | null;
+  /**
+   * Price per square foot at the event.
+   */
+  pricePerSqft?: number | null;
+  /**
+   * Who reported the event, such as the listing's multiple listing service.
+   */
+  source?: string | null;
+  [extra: string]: unknown;
+}
+
+export interface ZillowPropertySchool {
+  /**
+   * Distance from the property in miles.
+   */
+  distance?: number | null;
+  /**
+   * Grades the school serves, such as PK-5.
+   */
+  grades?: string | null;
+  /**
+   * URL of the school's rating page.
+   */
+  link?: string | null;
+  /**
+   * School name.
+   */
+  name?: string | null;
+  /**
+   * School rating out of 10, or null when the school is unrated.
+   */
+  rating?: number | null;
+  [extra: string]: unknown;
+}
+
+export interface ZillowPropertyTaxHistory {
+  /**
+   * Date Zillow gives the tax record; its UTC year is the tax year. UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.
+   */
+  assessedUtc?: number | null;
+  /**
+   * Change in tax paid from the year before as a fraction.
+   */
+  taxIncreaseRate?: number | null;
+  /**
+   * Property tax paid that year, or null when none is published.
+   */
+  taxPaid?: number | null;
+  /**
+   * Assessed value that year.
+   */
+  value?: number | null;
+  /**
+   * Change in assessed value from the year before as a fraction.
+   */
+  valueIncreaseRate?: number | null;
   [extra: string]: unknown;
 }
 
@@ -381,7 +628,7 @@ export interface ZillowSearchInput {
    */
   preferLatencyUnderMs?: number;
   /**
-   * Optional; omit it and routing is unchanged, with the cheapest source serving. Choose `best_value` to prefer the source with the lowest price per correct answer in its published benchmark, or `best_quality` to prefer the source with the highest published benchmark score, which may choose a dearer source even for a small score difference. This can raise your price: when a dearer source scores better, you are quoted and charged its price. Sources without a current benchmark are tried last, and the request is never refused for lacking one. Cannot be combined with `preferLatencyUnderMs`. Has no effect on an API without a benchmark, and on a paginated walk applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Choose `best_value` to prefer the source with the lowest price per quality-weighted benchmark score, or `best_quality` to prefer the source with the highest published benchmark score, which may choose a dearer source even for a small score difference. This can raise your price: when a dearer source scores better, you are quoted and charged its price. Sources without a current benchmark are tried last, and the request is never refused for lacking one. Cannot be combined with `preferLatencyUnderMs`. Has no effect on an API without a benchmark, and on a paginated walk applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
    * One of: best_value, best_quality.
    */
   preferQuality?: "best_value" | "best_quality";
@@ -551,7 +798,7 @@ export class ZillowNamespace {
   /**
    * Zillow Property
    *
-   * Fetch full details for a single Zillow property listing by URL (price, facts and features, photos, and price/tax history).
+   * Fetch full details for a single Zillow property listing by URL: price, facts and features, photos, price and tax history, schools, listing agent and nearby homes.
    *
    * @example
    * const res = await client.zillow.property({ url: "https://www.zillow.com/homedetails/4510-Secure-Ln-Austin-TX-78725/83126034_zpid/" });
