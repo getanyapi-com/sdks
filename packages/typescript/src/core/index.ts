@@ -21,6 +21,8 @@ export type {
   CatalogOptions,
   FlatPricingOffer,
   LinearPricingOffer,
+  RateOffer,
+  FilePrice,
   PricingOffer,
   DiscoveryPricing,
   DiscoveryExecutionMode,
