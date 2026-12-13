@@ -760,7 +760,7 @@ export interface MapsReviewsInput {
    */
   limit?: number;
   /**
-   * The Google Maps place ID to fetch reviews for (e.g. ChIJj61dQgK6j4AR4GeTYWZsKWw).
+   * Google Maps place ID (e.g. ChIJN1t_tDeuEmsRUsoyG83frY4) or decimal CID as a string (e.g. 10281119596374313554). Fewer sources support CIDs, so some filters and output fields may be unavailable.
    */
   placeId: string;
   /**
@@ -847,7 +847,7 @@ export interface MapsReviewsItem {
    */
   ownerResponseAt?: string;
   /**
-   * Google Maps place id the review belongs to. Echoes the requested placeId; a lane that does not repeat it per review omits it.
+   * Google Maps place ID for the reviewed business, when available. If you send a decimal CID, this can be the corresponding Google place ID rather than the CID.
    */
   placeId?: string;
   /**

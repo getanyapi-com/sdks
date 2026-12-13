@@ -397,6 +397,8 @@ import type {
   GithubRepositoryIssuesInput,
   GithubRepositoryReadmeData,
   GithubRepositoryReadmeInput,
+  GithubRepositoryReleasesData,
+  GithubRepositoryReleasesInput,
   GithubSearchIssuesData,
   GithubSearchIssuesInput,
   GithubTrendingDevelopersData,
@@ -813,6 +815,8 @@ import type {
 import type {
   PlaystoreAppData,
   PlaystoreAppInput,
+  PlaystorePublisherAppsData,
+  PlaystorePublisherAppsInput,
   PlaystoreReviewsData,
   PlaystoreReviewsInput,
   PlaystoreSearchData,
@@ -1177,6 +1181,10 @@ import type {
   TruthsocialUserPostsData,
   TruthsocialUserPostsInput,
 } from "./platforms/truthsocial.js";
+import type {
+  TwitchChannelVideosData,
+  TwitchChannelVideosInput,
+} from "./platforms/twitch.js";
 import type {
   TwitterAccountStatusData,
   TwitterAccountStatusInput,
@@ -2265,6 +2273,11 @@ export interface SkuMap {
     data: GithubRepositoryReadmeData;
     result: RunResult<GithubRepositoryReadmeData>;
   };
+  "github.repository_releases": {
+    input: GithubRepositoryReleasesInput;
+    data: GithubRepositoryReleasesData;
+    result: RunResult<GithubRepositoryReleasesData>;
+  };
   "github.search_issues": {
     input: GithubSearchIssuesInput;
     data: GithubSearchIssuesData;
@@ -3185,6 +3198,11 @@ export interface SkuMap {
     data: PlaystoreAppData;
     result: RunResult<PlaystoreAppData>;
   };
+  "playstore.publisher_apps": {
+    input: PlaystorePublisherAppsInput;
+    data: PlaystorePublisherAppsData;
+    result: RunResult<PlaystorePublisherAppsData>;
+  };
   "playstore.reviews": {
     input: PlaystoreReviewsInput;
     data: PlaystoreReviewsData;
@@ -3959,6 +3977,11 @@ export interface SkuMap {
     input: TruthsocialUserPostsInput;
     data: TruthsocialUserPostsData;
     result: RunResult<TruthsocialUserPostsData>;
+  };
+  "twitch.channel_videos": {
+    input: TwitchChannelVideosInput;
+    data: TwitchChannelVideosData;
+    result: RunResult<TwitchChannelVideosData>;
   };
   "twitter.account_status": {
     input: TwitterAccountStatusInput;

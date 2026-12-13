@@ -3259,6 +3259,41 @@
     "items": 1,
     "replayed": false
   },
+  "github.repository_releases": {
+    "output": {
+      "found": true,
+      "data": {
+        "hasMore": true,
+        "releases": [
+          {
+            "id": "sample",
+            "tagName": "sample",
+            "name": "sample",
+            "url": "sample",
+            "body": "sample",
+            "draft": true,
+            "prerelease": true,
+            "createdUtc": 1.5,
+            "assets": [
+              {
+                "name": "sample",
+                "downloadUrl": "sample",
+                "contentType": "sample",
+                "sizeBytes": 1,
+                "downloads": 1,
+                "_extra": "passthrough"
+              }
+            ],
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
   "github.search_issues": {
     "output": {
       "found": true,
@@ -6869,6 +6904,33 @@
     "items": 1,
     "replayed": false
   },
+  "playstore.publisher_apps": {
+    "output": {
+      "found": true,
+      "data": {
+        "developerId": "sample",
+        "items": [
+          {
+            "rank": 1,
+            "appId": "sample",
+            "title": "sample",
+            "url": "https://example.com/x",
+            "developer": "sample",
+            "category": "sample",
+            "contentRating": "sample",
+            "description": "sample",
+            "image": "https://example.com/x",
+            "_extra": "passthrough"
+          }
+        ],
+        "nextCursor": "sample"
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
   "playstore.reviews": {
     "output": {
       "found": true,
@@ -9995,6 +10057,43 @@
             "comments": 1,
             "shares": 1,
             "createdUtc": 1.5,
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "twitch.channel_videos": {
+    "output": {
+      "found": true,
+      "data": {
+        "page": 1,
+        "nextPage": 1,
+        "windowStartUtc": 1,
+        "windowEndUtc": 1,
+        "videos": [
+          {
+            "id": "sample",
+            "url": "sample",
+            "title": "sample",
+            "broadcastType": "sample",
+            "createdUtc": 1,
+            "publishedUtc": 1,
+            "views": 1,
+            "durationSeconds": 1,
+            "image": "sample",
+            "animatedPreviewUrl": "sample",
+            "broadcasterId": "sample",
+            "broadcasterLogin": "sample",
+            "broadcasterDisplayName": "sample",
+            "broadcasterImage": "sample",
+            "creatorId": "sample",
+            "creatorLogin": "sample",
+            "creatorDisplayName": "sample",
             "_extra": "passthrough"
           }
         ]

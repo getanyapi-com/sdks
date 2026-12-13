@@ -13782,8 +13782,8 @@
       "outputTypeName": "BookingSearchData",
       "example": {
         "adults": 2,
-        "checkIn": "2027-01-11",
-        "checkOut": "2027-01-13",
+        "checkIn": "2027-01-12",
+        "checkOut": "2027-01-14",
         "limit": 3,
         "query": "New York"
       },
@@ -52266,6 +52266,260 @@
       }
     },
     {
+      "slug": "github.repository_releases",
+      "platform": "github",
+      "action": "repository_releases",
+      "operationId": "github_repository_releases",
+      "name": "GitHub Repository Releases",
+      "category": "data",
+      "description": "List releases of a public GitHub repository by URL, with version tags, release notes, publication dates and downloadable assets.",
+      "tsNamespace": "github",
+      "tsMethod": "repositoryReleases",
+      "tsIterMethod": null,
+      "pyNamespace": "github",
+      "pyMethod": "repository_releases",
+      "pyIterMethod": null,
+      "inputTypeName": "GithubRepositoryReleasesInput",
+      "outputTypeName": "GithubRepositoryReleasesData",
+      "example": {
+        "url": "https://github.com/cli/cli"
+      },
+      "input": {
+        "kind": "object",
+        "properties": {
+          "allowFallbacks": {
+            "kind": "boolean",
+            "description": "Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
+            "default": true
+          },
+          "ignoreSources": {
+            "kind": "array",
+            "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
+          "limit": {
+            "kind": "integer",
+            "description": "Releases per page. Keep this value the same when requesting subsequent pages.",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 100
+          },
+          "page": {
+            "kind": "integer",
+            "description": "Page number, starting at 1. Request the next page while hasMore is true.",
+            "minimum": 1,
+            "maximum": 1000,
+            "default": 1
+          },
+          "preferLatencyUnderMs": {
+            "kind": "integer",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+            "minimum": 1,
+            "maximum": null,
+            "default": null
+          },
+          "preferQuality": {
+            "kind": "string",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Choose `best_value` to prefer the source with the lowest price per quality-weighted benchmark score, or `best_quality` to prefer the source with the highest published benchmark score, which may choose a dearer source even for a small score difference. This can raise your price: when a dearer source scores better, you are quoted and charged its price. Sources without a current benchmark are tried last, and the request is never refused for lacking one. Cannot be combined with `preferLatencyUnderMs`. Has no effect on an API without a benchmark, and on a paginated walk applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+            "enum": [
+              "best_value",
+              "best_quality"
+            ],
+            "default": null,
+            "format": null
+          },
+          "source": {
+            "kind": "array",
+            "description": "Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
+          "url": {
+            "kind": "string",
+            "description": "Public GitHub repository URL, e.g. https://github.com/cli/cli.",
+            "enum": null,
+            "default": null,
+            "format": null
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "open": false
+      },
+      "output": {
+        "envelope": "found-data",
+        "data": {
+          "kind": "object",
+          "properties": {
+            "hasMore": {
+              "kind": "boolean",
+              "description": "Whether another page of releases is available.",
+              "default": null
+            },
+            "releases": {
+              "kind": "array",
+              "description": "Releases in GitHub order, including prereleases. Tags without a release are excluded. Populated whenever the provider has data for the entity.",
+              "items": {
+                "kind": "object",
+                "properties": {
+                  "assets": {
+                    "kind": "array",
+                    "description": "Files attached to the release. Empty when no files were uploaded. Populated whenever the provider has data for the entity.",
+                    "items": {
+                      "kind": "object",
+                      "properties": {
+                        "contentType": {
+                          "kind": "string",
+                          "description": "Media type of the file.",
+                          "enum": null,
+                          "default": null,
+                          "format": null
+                        },
+                        "downloadUrl": {
+                          "kind": "string",
+                          "description": "Direct download URL for the file.",
+                          "enum": null,
+                          "default": null,
+                          "format": null
+                        },
+                        "downloads": {
+                          "kind": "integer",
+                          "description": "Number of downloads reported by GitHub.",
+                          "minimum": null,
+                          "maximum": null,
+                          "default": null
+                        },
+                        "name": {
+                          "kind": "string",
+                          "description": "File name.",
+                          "enum": null,
+                          "default": null,
+                          "format": null
+                        },
+                        "sizeBytes": {
+                          "kind": "integer",
+                          "description": "File size in bytes.",
+                          "minimum": null,
+                          "maximum": null,
+                          "default": null
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "downloadUrl",
+                        "contentType",
+                        "sizeBytes",
+                        "downloads"
+                      ],
+                      "open": true
+                    },
+                    "mustPopulate": true
+                  },
+                  "body": {
+                    "kind": "string",
+                    "description": "Release notes in Markdown, or null if none were provided. Populated whenever the provider has data for the entity.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "createdUtc": {
+                    "kind": "number",
+                    "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. When GitHub published the release.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "draft": {
+                    "kind": "boolean",
+                    "description": "Whether the release is a draft.",
+                    "default": null
+                  },
+                  "id": {
+                    "kind": "string",
+                    "description": "GitHub release ID.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "name": {
+                    "kind": "string",
+                    "description": "Release title, or null if untitled.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "prerelease": {
+                    "kind": "boolean",
+                    "description": "Whether the release is marked as a prerelease.",
+                    "default": null
+                  },
+                  "tagName": {
+                    "kind": "string",
+                    "description": "Git tag for the release, e.g. v2.43.1.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "url": {
+                    "kind": "string",
+                    "description": "GitHub page for the release.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  }
+                },
+                "required": [
+                  "id",
+                  "tagName",
+                  "name",
+                  "url",
+                  "body",
+                  "draft",
+                  "prerelease",
+                  "createdUtc",
+                  "assets"
+                ],
+                "open": true,
+                "mustPopulate": [
+                  "assets",
+                  "body"
+                ]
+              },
+              "mustPopulate": true
+            }
+          },
+          "required": [
+            "hasMore",
+            "releases"
+          ],
+          "open": false,
+          "mustPopulate": [
+            "releases"
+          ]
+        }
+      },
+      "pagination": {
+        "paginated": false,
+        "itemsField": null,
+        "cursorInputField": null,
+        "nextCursorField": null
+      }
+    },
+    {
       "slug": "github.search_issues",
       "platform": "github",
       "action": "search_issues",
@@ -61527,8 +61781,8 @@
       "inputTypeName": "GoogleFlightsCalendarInput",
       "outputTypeName": "GoogleFlightsCalendarData",
       "example": {
-        "departureDateFrom": "2027-01-11",
-        "departureDateTo": "2027-02-09",
+        "departureDateFrom": "2027-01-12",
+        "departureDateTo": "2027-02-10",
         "destination": "LHR",
         "origin": "JFK"
       },
@@ -61822,7 +62076,7 @@
       "inputTypeName": "GoogleFlightsSearchInput",
       "outputTypeName": "GoogleFlightsSearchData",
       "example": {
-        "departureDate": "2027-01-11",
+        "departureDate": "2027-01-12",
         "destination": "LHR",
         "origin": "JFK"
       },
@@ -62227,8 +62481,8 @@
       "inputTypeName": "GoogleHotelsDetailsInput",
       "outputTypeName": "GoogleHotelsDetailsData",
       "example": {
-        "checkIn": "2027-01-11",
-        "checkOut": "2027-01-13",
+        "checkIn": "2027-01-12",
+        "checkOut": "2027-01-14",
         "country": "us",
         "propertyToken": "ChcImaG28Zbom8uuARoKL20vMDNncTd2NBAB"
       },
@@ -62829,8 +63083,8 @@
       "inputTypeName": "GoogleHotelsSearchInput",
       "outputTypeName": "GoogleHotelsSearchData",
       "example": {
-        "checkIn": "2027-01-11",
-        "checkOut": "2027-01-13",
+        "checkIn": "2027-01-12",
+        "checkOut": "2027-01-14",
         "country": "us",
         "query": "hotels near times square new york"
       },
@@ -97603,7 +97857,7 @@
           },
           "placeId": {
             "kind": "string",
-            "description": "The Google Maps place ID to fetch reviews for (e.g. ChIJj61dQgK6j4AR4GeTYWZsKWw).",
+            "description": "Google Maps place ID (e.g. ChIJN1t_tDeuEmsRUsoyG83frY4) or decimal CID as a string (e.g. 10281119596374313554). Fewer sources support CIDs, so some filters and output fields may be unavailable.",
             "enum": null,
             "default": null,
             "format": null
@@ -97766,7 +98020,7 @@
                   },
                   "placeId": {
                     "kind": "string",
-                    "description": "Google Maps place id the review belongs to. Echoes the requested placeId; a lane that does not repeat it per review omits it.",
+                    "description": "Google Maps place ID for the reviewed business, when available. If you send a decimal CID, this can be the corresponding Google place ID rather than the CID.",
                     "enum": null,
                     "default": null,
                     "format": null
@@ -119907,6 +120161,391 @@
         "itemsField": null,
         "cursorInputField": null,
         "nextCursorField": null
+      }
+    },
+    {
+      "slug": "playstore.publisher_apps",
+      "platform": "playstore",
+      "action": "publisher_apps",
+      "operationId": "playstore_publisher_apps",
+      "name": "Google Play Publisher Apps",
+      "category": "shop",
+      "description": "List a developer's Android apps on the US Google Play Store in English by numeric publisher ID. Get package names, ratings, installs, prices and screenshots, one page at a time.",
+      "tsNamespace": "playstore",
+      "tsMethod": "publisherApps",
+      "tsIterMethod": "iterPublisherApps",
+      "pyNamespace": "playstore",
+      "pyMethod": "publisher_apps",
+      "pyIterMethod": "iter_publisher_apps",
+      "inputTypeName": "PlaystorePublisherAppsInput",
+      "outputTypeName": "PlaystorePublisherAppsData",
+      "example": {
+        "developerId": "4837874412965097235",
+        "limit": 20
+      },
+      "input": {
+        "kind": "object",
+        "properties": {
+          "allowFallbacks": {
+            "kind": "boolean",
+            "description": "Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
+            "default": true
+          },
+          "cursor": {
+            "kind": "string",
+            "description": "Pass nextCursor from the previous response with the same developerId and limit. Omit for the first page.",
+            "enum": null,
+            "default": null,
+            "format": null
+          },
+          "developerId": {
+            "kind": "string",
+            "description": "Numeric publisher ID from the id parameter of a Google Play developer page (for example, 4837874412965097235 for Playdigious). Send it as a string to preserve every digit.",
+            "enum": null,
+            "default": null,
+            "format": null
+          },
+          "ignoreSources": {
+            "kind": "array",
+            "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
+          "limit": {
+            "kind": "integer",
+            "description": "Apps to request per page (1 to 50, default 50).",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 50
+          },
+          "preferLatencyUnderMs": {
+            "kind": "integer",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+            "minimum": 1,
+            "maximum": null,
+            "default": null
+          },
+          "preferQuality": {
+            "kind": "string",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Choose `best_value` to prefer the source with the lowest price per quality-weighted benchmark score, or `best_quality` to prefer the source with the highest published benchmark score, which may choose a dearer source even for a small score difference. This can raise your price: when a dearer source scores better, you are quoted and charged its price. Sources without a current benchmark are tried last, and the request is never refused for lacking one. Cannot be combined with `preferLatencyUnderMs`. Has no effect on an API without a benchmark, and on a paginated walk applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+            "enum": [
+              "best_value",
+              "best_quality"
+            ],
+            "default": null,
+            "format": null
+          },
+          "source": {
+            "kind": "array",
+            "description": "Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          }
+        },
+        "required": [
+          "developerId"
+        ],
+        "open": false
+      },
+      "output": {
+        "envelope": "found-data",
+        "data": {
+          "kind": "object",
+          "properties": {
+            "developer": {
+              "kind": "string",
+              "description": "Publisher name from the page header. Later pages can omit the header, but each app still lists its developer.",
+              "nullable": true,
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "developerCoverImage": {
+              "kind": "string",
+              "description": "Publisher cover image URL.",
+              "nullable": true,
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "developerDescription": {
+              "kind": "string",
+              "description": "Publisher introduction from the page header.",
+              "nullable": true,
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "developerId": {
+              "kind": "string",
+              "description": "Numeric Google Play publisher ID.",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "developerImage": {
+              "kind": "string",
+              "description": "Publisher icon URL.",
+              "nullable": true,
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "developerUrl": {
+              "kind": "string",
+              "description": "Google Play publisher page URL.",
+              "nullable": true,
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "items": {
+              "kind": "array",
+              "description": "Apps and games in Google Play listing order. Populated whenever the provider has data for the entity.",
+              "items": {
+                "kind": "object",
+                "properties": {
+                  "appId": {
+                    "kind": "string",
+                    "description": "Android package name. Use it with playstore.app for the full listing. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "category": {
+                    "kind": "string",
+                    "description": "Google Play category.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "contentDescriptors": {
+                    "kind": "string",
+                    "description": "Content warnings that accompany the age rating.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "contentRating": {
+                    "kind": "string",
+                    "description": "Age rating, for example Everyone 10+.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "currency": {
+                    "kind": "string",
+                    "description": "ISO 4217 currency code of the listed price.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "description": {
+                    "kind": "string",
+                    "description": "App description from Google Play.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "developer": {
+                    "kind": "string",
+                    "description": "Developer name on this app's listing. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "headerImage": {
+                    "kind": "string",
+                    "description": "App feature graphic URL.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "image": {
+                    "kind": "string",
+                    "description": "App icon URL.",
+                    "enum": null,
+                    "default": null,
+                    "format": "uri"
+                  },
+                  "inAppPurchaseRange": {
+                    "kind": "string",
+                    "description": "Price or price range for in-app purchases as shown.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "installs": {
+                    "kind": "string",
+                    "description": "Install bracket as shown on Google Play, for example 500,000+.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "interactiveElements": {
+                    "kind": "string",
+                    "description": "Interactive features listed with the rating, such as in-game purchases.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "isFree": {
+                    "kind": "boolean",
+                    "description": "Whether the app is free to install.",
+                    "nullable": true,
+                    "default": null
+                  },
+                  "originalPrice": {
+                    "kind": "number",
+                    "description": "Price in USD before a discount, when shown.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "originalPriceText": {
+                    "kind": "string",
+                    "description": "Original price as displayed before a discount.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "price": {
+                    "kind": "number",
+                    "description": "Price to install in USD, zero for a free app.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "priceMicros": {
+                    "kind": "integer",
+                    "description": "Price to install in millionths of a US dollar.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "priceText": {
+                    "kind": "string",
+                    "description": "Price as displayed, often absent on free apps.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "rank": {
+                    "kind": "integer",
+                    "description": "Position reported for this app on the page.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "rating": {
+                    "kind": "number",
+                    "description": "Average star rating out of 5, when rated.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "ratingText": {
+                    "kind": "string",
+                    "description": "Rounded star rating as displayed.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "screenshots": {
+                    "kind": "array",
+                    "description": "Screenshot URLs in listing order.",
+                    "nullable": true,
+                    "items": {
+                      "kind": "string",
+                      "enum": null,
+                      "default": null,
+                      "format": null
+                    },
+                    "mustPopulate": false
+                  },
+                  "title": {
+                    "kind": "string",
+                    "description": "App name. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "url": {
+                    "kind": "string",
+                    "description": "Google Play app page URL.",
+                    "enum": null,
+                    "default": null,
+                    "format": "uri"
+                  }
+                },
+                "required": [
+                  "rank",
+                  "appId",
+                  "title",
+                  "url",
+                  "developer",
+                  "category",
+                  "contentRating",
+                  "description",
+                  "image"
+                ],
+                "open": true,
+                "mustPopulate": [
+                  "appId",
+                  "developer",
+                  "title"
+                ]
+              },
+              "mustPopulate": true
+            },
+            "nextCursor": {
+              "kind": "string",
+              "description": "Pass this value as cursor to get the next page. Null after the last page.",
+              "nullable": true,
+              "enum": null,
+              "default": null,
+              "format": null
+            }
+          },
+          "required": [
+            "developerId",
+            "items",
+            "nextCursor"
+          ],
+          "open": false,
+          "mustPopulate": [
+            "items"
+          ]
+        }
+      },
+      "pagination": {
+        "paginated": true,
+        "itemsField": "items",
+        "cursorInputField": "cursor",
+        "nextCursorField": "nextCursor"
       }
     },
     {
@@ -164807,6 +165446,327 @@
       }
     },
     {
+      "slug": "twitch.channel_videos",
+      "platform": "twitch",
+      "action": "channel_videos",
+      "operationId": "twitch_channel_videos",
+      "name": "Twitch Channel Videos",
+      "category": "video",
+      "description": "List a Twitch channel's past broadcasts, highlights and uploads by login, newest first. Get up to 100 videos per page with views, duration, game, broadcaster and video creator.",
+      "tsNamespace": "twitch",
+      "tsMethod": "channelVideos",
+      "tsIterMethod": null,
+      "pyNamespace": "twitch",
+      "pyMethod": "channel_videos",
+      "pyIterMethod": null,
+      "inputTypeName": "TwitchChannelVideosInput",
+      "outputTypeName": "TwitchChannelVideosData",
+      "example": {
+        "handle": "ninja"
+      },
+      "input": {
+        "kind": "object",
+        "properties": {
+          "allowFallbacks": {
+            "kind": "boolean",
+            "description": "Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
+            "default": true
+          },
+          "handle": {
+            "kind": "string",
+            "description": "Public Twitch channel login, such as ninja. Use the name from the channel URL without an @ sign.",
+            "enum": null,
+            "default": null,
+            "format": null
+          },
+          "ignoreSources": {
+            "kind": "array",
+            "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
+          "limit": {
+            "kind": "integer",
+            "description": "Videos per page, up to 100. The price is the same for every page size.",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 100
+          },
+          "page": {
+            "kind": "integer",
+            "description": "Page number, starting at 1. Pass the previous response's nextPage and keep limit the same. Only the newest 1,000 videos are available.",
+            "minimum": 1,
+            "maximum": 1000,
+            "default": 1
+          },
+          "preferLatencyUnderMs": {
+            "kind": "integer",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+            "minimum": 1,
+            "maximum": null,
+            "default": null
+          },
+          "preferQuality": {
+            "kind": "string",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Choose `best_value` to prefer the source with the lowest price per quality-weighted benchmark score, or `best_quality` to prefer the source with the highest published benchmark score, which may choose a dearer source even for a small score difference. This can raise your price: when a dearer source scores better, you are quoted and charged its price. Sources without a current benchmark are tried last, and the request is never refused for lacking one. Cannot be combined with `preferLatencyUnderMs`. Has no effect on an API without a benchmark, and on a paginated walk applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+            "enum": [
+              "best_value",
+              "best_quality"
+            ],
+            "default": null,
+            "format": null
+          },
+          "source": {
+            "kind": "array",
+            "description": "Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          }
+        },
+        "required": [
+          "handle"
+        ],
+        "open": false
+      },
+      "output": {
+        "envelope": "found-data",
+        "data": {
+          "kind": "object",
+          "properties": {
+            "nextPage": {
+              "kind": "integer",
+              "description": "Pass this number as page with the same login and limit to continue. Null when no next page is reported.",
+              "nullable": true,
+              "minimum": null,
+              "maximum": null,
+              "default": null
+            },
+            "page": {
+              "kind": "integer",
+              "description": "Current page number, starting at 1.",
+              "minimum": null,
+              "maximum": null,
+              "default": null
+            },
+            "videos": {
+              "kind": "array",
+              "description": "Channel videos, newest first. Populated whenever the provider has data for the entity.",
+              "items": {
+                "kind": "object",
+                "properties": {
+                  "animatedPreviewUrl": {
+                    "kind": "string",
+                    "description": "URL of the image strip Twitch uses to preview the video.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "broadcastType": {
+                    "kind": "string",
+                    "description": "Twitch video type, such as ARCHIVE for a past broadcast or HIGHLIGHT for a highlight.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "broadcasterDisplayName": {
+                    "kind": "string",
+                    "description": "Display name of the broadcaster.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "broadcasterId": {
+                    "kind": "string",
+                    "description": "ID of the channel that hosts the video.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "broadcasterImage": {
+                    "kind": "string",
+                    "description": "Profile image URL of the broadcaster.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "broadcasterLogin": {
+                    "kind": "string",
+                    "description": "Login of the channel that hosts the video.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "createdUtc": {
+                    "kind": "integer",
+                    "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "creatorDisplayName": {
+                    "kind": "string",
+                    "description": "Display name of the video creator.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "creatorId": {
+                    "kind": "string",
+                    "description": "ID of the account that created the video.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "creatorLogin": {
+                    "kind": "string",
+                    "description": "Login of the video creator, who may differ from the broadcaster on a highlight.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "description": {
+                    "kind": "string",
+                    "description": "Video description, if available.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "durationSeconds": {
+                    "kind": "integer",
+                    "description": "Video duration in seconds.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "gameId": {
+                    "kind": "string",
+                    "description": "Twitch game or category ID, if assigned.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "gameName": {
+                    "kind": "string",
+                    "description": "Game or category name, such as Just Chatting, if assigned.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "id": {
+                    "kind": "string",
+                    "description": "Twitch video ID.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "image": {
+                    "kind": "string",
+                    "description": "Video thumbnail URL.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "publishedUtc": {
+                    "kind": "integer",
+                    "description": "Publication time as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "title": {
+                    "kind": "string",
+                    "description": "Video title.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "url": {
+                    "kind": "string",
+                    "description": "Twitch video permalink.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "views": {
+                    "kind": "integer",
+                    "description": "Number of views of the video.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  }
+                },
+                "required": [
+                  "id",
+                  "url",
+                  "title",
+                  "broadcastType",
+                  "createdUtc",
+                  "publishedUtc",
+                  "views",
+                  "durationSeconds",
+                  "image",
+                  "animatedPreviewUrl",
+                  "broadcasterId",
+                  "broadcasterLogin",
+                  "broadcasterDisplayName",
+                  "broadcasterImage",
+                  "creatorId",
+                  "creatorLogin",
+                  "creatorDisplayName"
+                ],
+                "open": true
+              },
+              "mustPopulate": true
+            },
+            "windowEndUtc": {
+              "kind": "integer",
+              "description": "UTC epoch timestamp in seconds (Unix time) at midnight on the last day covered by this page. Multiply by 1000 for a JS Date in milliseconds.",
+              "minimum": null,
+              "maximum": null,
+              "default": null
+            },
+            "windowStartUtc": {
+              "kind": "integer",
+              "description": "UTC epoch timestamp in seconds (Unix time) at midnight on the first day covered by this page. Multiply by 1000 for a JS Date in milliseconds.",
+              "minimum": null,
+              "maximum": null,
+              "default": null
+            }
+          },
+          "required": [
+            "page",
+            "nextPage",
+            "windowStartUtc",
+            "windowEndUtc",
+            "videos"
+          ],
+          "open": false,
+          "mustPopulate": [
+            "videos"
+          ]
+        }
+      },
+      "pagination": {
+        "paginated": false,
+        "itemsField": null,
+        "cursorInputField": null,
+        "nextCursorField": null
+      }
+    },
+    {
       "slug": "twitter.account_status",
       "platform": "twitter",
       "action": "account_status",
@@ -178607,8 +179567,8 @@
       "outputTypeName": "VrboListingData",
       "example": {
         "adults": 2,
-        "checkIn": "2027-01-11",
-        "checkOut": "2027-01-14",
+        "checkIn": "2027-01-12",
+        "checkOut": "2027-01-15",
         "propertyId": "69764328"
       },
       "input": {
@@ -179385,8 +180345,8 @@
       "outputTypeName": "VrboSearchData",
       "example": {
         "adults": 2,
-        "checkIn": "2027-01-11",
-        "checkOut": "2027-01-14",
+        "checkIn": "2027-01-12",
+        "checkOut": "2027-01-15",
         "location": "Lake Tahoe"
       },
       "input": {

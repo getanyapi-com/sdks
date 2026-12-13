@@ -2,9 +2,11 @@
 
 import type {
   ClientCore,
+  Paginator,
   RequestOptions,
   RunResult,
 } from "../../core/index.js";
+import { paginate } from "../../core/index.js";
 
 /**
  * Input for Google Play App Details (playstore.app).
@@ -392,6 +394,189 @@ export interface PlaystoreAppData {
 }
 
 /**
+ * Input for Google Play Publisher Apps (playstore.publisher_apps).
+ */
+export interface PlaystorePublisherAppsInput {
+  /**
+   * Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.
+   * Default: true.
+   */
+  allowFallbacks?: boolean;
+  /**
+   * Pass nextCursor from the previous response with the same developerId and limit. Omit for the first page.
+   */
+  cursor?: string;
+  /**
+   * Numeric publisher ID from the id parameter of a Google Play developer page (for example, 4837874412965097235 for Playdigious). Send it as a string to preserve every digit.
+   */
+  developerId: string;
+  /**
+   * Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.
+   */
+  ignoreSources?: string[];
+  /**
+   * Apps to request per page (1 to 50, default 50).
+   * Range: minimum 1, maximum 50.
+   * Default: 50.
+   */
+  limit?: number;
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
+   * Range: minimum 1.
+   */
+  preferLatencyUnderMs?: number;
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Choose `best_value` to prefer the source with the lowest price per quality-weighted benchmark score, or `best_quality` to prefer the source with the highest published benchmark score, which may choose a dearer source even for a small score difference. This can raise your price: when a dearer source scores better, you are quoted and charged its price. Sources without a current benchmark are tried last, and the request is never refused for lacking one. Cannot be combined with `preferLatencyUnderMs`. Has no effect on an API without a benchmark, and on a paginated walk applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
+   * One of: best_value, best_quality.
+   */
+  preferQuality?: "best_value" | "best_quality";
+  /**
+   * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
+   */
+  source?: string[];
+}
+
+export interface PlaystorePublisherAppsItem {
+  /**
+   * Android package name. Use it with playstore.app for the full listing. Populated whenever the provider has data for the entity.
+   */
+  appId: string;
+  /**
+   * Google Play category.
+   */
+  category: string;
+  /**
+   * Content warnings that accompany the age rating.
+   */
+  contentDescriptors?: string | null;
+  /**
+   * Age rating, for example Everyone 10+.
+   */
+  contentRating: string;
+  /**
+   * ISO 4217 currency code of the listed price.
+   */
+  currency?: string | null;
+  /**
+   * App description from Google Play.
+   */
+  description: string;
+  /**
+   * Developer name on this app's listing. Populated whenever the provider has data for the entity.
+   */
+  developer: string;
+  /**
+   * App feature graphic URL.
+   */
+  headerImage?: string | null;
+  /**
+   * App icon URL.
+   * Format: uri.
+   */
+  image: string;
+  /**
+   * Price or price range for in-app purchases as shown.
+   */
+  inAppPurchaseRange?: string | null;
+  /**
+   * Install bracket as shown on Google Play, for example 500,000+.
+   */
+  installs?: string | null;
+  /**
+   * Interactive features listed with the rating, such as in-game purchases.
+   */
+  interactiveElements?: string | null;
+  /**
+   * Whether the app is free to install.
+   */
+  isFree?: boolean | null;
+  /**
+   * Price in USD before a discount, when shown.
+   */
+  originalPrice?: number | null;
+  /**
+   * Original price as displayed before a discount.
+   */
+  originalPriceText?: string | null;
+  /**
+   * Price to install in USD, zero for a free app.
+   */
+  price?: number | null;
+  /**
+   * Price to install in millionths of a US dollar.
+   */
+  priceMicros?: number | null;
+  /**
+   * Price as displayed, often absent on free apps.
+   */
+  priceText?: string | null;
+  /**
+   * Position reported for this app on the page.
+   */
+  rank: number;
+  /**
+   * Average star rating out of 5, when rated.
+   */
+  rating?: number | null;
+  /**
+   * Rounded star rating as displayed.
+   */
+  ratingText?: string | null;
+  /**
+   * Screenshot URLs in listing order.
+   */
+  screenshots?: string[] | null;
+  /**
+   * App name. Populated whenever the provider has data for the entity.
+   */
+  title: string;
+  /**
+   * Google Play app page URL.
+   * Format: uri.
+   */
+  url: string;
+  [extra: string]: unknown;
+}
+
+/**
+ * The `data` payload of Google Play Publisher Apps (playstore.publisher_apps).
+ */
+export interface PlaystorePublisherAppsData {
+  /**
+   * Publisher name from the page header. Later pages can omit the header, but each app still lists its developer.
+   */
+  developer?: string | null;
+  /**
+   * Publisher cover image URL.
+   */
+  developerCoverImage?: string | null;
+  /**
+   * Publisher introduction from the page header.
+   */
+  developerDescription?: string | null;
+  /**
+   * Numeric Google Play publisher ID.
+   */
+  developerId: string;
+  /**
+   * Publisher icon URL.
+   */
+  developerImage?: string | null;
+  /**
+   * Google Play publisher page URL.
+   */
+  developerUrl?: string | null;
+  /**
+   * Apps and games in Google Play listing order. Populated whenever the provider has data for the entity.
+   */
+  items: PlaystorePublisherAppsItem[];
+  /**
+   * Pass this value as cursor to get the next page. Null after the last page.
+   */
+  nextCursor: string | null;
+}
+
+/**
  * Input for Google Play Reviews (playstore.reviews).
  */
 export interface PlaystoreReviewsInput {
@@ -710,6 +895,47 @@ export class PlaystoreNamespace {
     options?: RequestOptions,
   ): Promise<RunResult<PlaystoreAppData>> {
     return this._core.run("playstore.app", input, options);
+  }
+
+  /**
+   * Google Play Publisher Apps
+   *
+   * List a developer's Android apps on the US Google Play Store in English by numeric publisher ID. Get package names, ratings, installs, prices and screenshots, one page at a time.
+   *
+   * @example
+   * const res = await client.playstore.publisherApps({ developerId: "4837874412965097235", limit: 20 });
+   */
+  publisherApps(
+    input: PlaystorePublisherAppsInput,
+    options?: RequestOptions,
+  ): Promise<RunResult<PlaystorePublisherAppsData>> {
+    return this._core.run("playstore.publisher_apps", input, options);
+  }
+
+  /**
+   * Iterate every result of Google Play Publisher Apps across pages.
+   *
+   * Yields items directly; call `.pages()` on the return value to walk whole
+   * result pages instead (each carries its own costUsd).
+   */
+  iterPublisherApps(
+    input: PlaystorePublisherAppsInput,
+    options?: RequestOptions,
+  ): Paginator<
+    PlaystorePublisherAppsItem,
+    RunResult<PlaystorePublisherAppsData>
+  > {
+    return paginate<
+      PlaystorePublisherAppsItem,
+      RunResult<PlaystorePublisherAppsData>
+    >(
+      this._core,
+      "playstore.publisher_apps",
+      input as unknown as Record<string, unknown>,
+      "items",
+      false,
+      options,
+    );
   }
 
   /**

@@ -98,6 +98,7 @@ export * from "./platforms/tiktok_shop.js";
 export * from "./platforms/tripadvisor.js";
 export * from "./platforms/trustpilot.js";
 export * from "./platforms/truthsocial.js";
+export * from "./platforms/twitch.js";
 export * from "./platforms/twitter.js";
 export * from "./platforms/unsplash.js";
 export * from "./platforms/upwork.js";

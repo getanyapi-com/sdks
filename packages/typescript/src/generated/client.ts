@@ -97,6 +97,7 @@ import { TiktokShopNamespace } from "./platforms/tiktok_shop.js";
 import { TripadvisorNamespace } from "./platforms/tripadvisor.js";
 import { TrustpilotNamespace } from "./platforms/trustpilot.js";
 import { TruthsocialNamespace } from "./platforms/truthsocial.js";
+import { TwitchNamespace } from "./platforms/twitch.js";
 import { TwitterNamespace } from "./platforms/twitter.js";
 import { UnsplashNamespace } from "./platforms/unsplash.js";
 import { UpworkNamespace } from "./platforms/upwork.js";
@@ -955,6 +956,15 @@ export class AnyAPI extends AnyAPIBase {
     return (this._namespaces["truthsocial"] ??= new TruthsocialNamespace(
       this._core,
     )) as TruthsocialNamespace;
+  }
+
+  /**
+   * Typed methods for the twitch platform.
+   */
+  get twitch(): TwitchNamespace {
+    return (this._namespaces["twitch"] ??= new TwitchNamespace(
+      this._core,
+    )) as TwitchNamespace;
   }
 
   /**
