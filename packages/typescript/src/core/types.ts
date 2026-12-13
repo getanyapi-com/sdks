@@ -239,6 +239,21 @@ export interface CatalogOptions {
   category?: string;
 }
 
+/** The per-unit USD price at each value of one input field, and how units are billed. */
+export interface RateOffer {
+  field: string;
+  perUnitUsd: Record<string, number>;
+  billedUnit: string;
+  billedPerUnit: number;
+  addedBilledUnits: number;
+}
+
+/** An alternative file charge; the call pays the lower of this and the offer's maximum. */
+export interface FilePrice {
+  baseUsd: number;
+  perGbUsd: number;
+}
+
 /** A fixed per-request discovery offer. */
 export interface FlatPricingOffer {
   model: "flat";
@@ -247,6 +262,7 @@ export interface FlatPricingOffer {
   maxUsd: number;
   /** The same maximum quoted per 1,000 requests, as published by the gateway. */
   maxPer1kUsd: number;
+  filePrice?: FilePrice;
 }
 
 /** A capped base-plus-unit discovery offer. */
@@ -259,6 +275,8 @@ export interface LinearPricingOffer {
   maxUsd: number;
   /** The same maximum quoted per 1,000 requests, as published by the gateway. */
   maxPer1kUsd: number;
+  rates?: RateOffer;
+  filePrice?: FilePrice;
 }
 
 export type PricingOffer = FlatPricingOffer | LinearPricingOffer;

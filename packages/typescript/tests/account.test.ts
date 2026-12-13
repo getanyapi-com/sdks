@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { AnyAPI, NotFoundError, agentSignup } from "../src/index.js";
+import type { FilePrice, RateOffer } from "../src/index.js";
 import { mockFetch } from "./helpers.js";
 
 type MutableRecord = Record<string, unknown>;
@@ -274,6 +275,44 @@ describe("per-1,000-request pricing", () => {
     await expect(new AnyAPI({ apiKey: "k", fetch }).catalog()).rejects.toThrow(
       message,
     );
+  });
+});
+
+describe("offer rates and file price", () => {
+  // Live youtube.video_download offer plus the filePrice the gateway is adding.
+  const rates = {
+    field: "quality",
+    perUnitUsd: { "1080p": 0.04184, "360p": 0.00348, "480p": 0.00603, "720p": 0.02379 },
+    billedUnit: "video second",
+    billedPerUnit: 60,
+    addedBilledUnits: 1,
+  };
+  const filePrice = { baseUsd: 0.00219, perGbUsd: 0.12 };
+  const offer: MutableOffer = {
+    model: "linear",
+    unit: "video minute",
+    baseUsd: 0.00219,
+    perUnitUsd: 0.00348,
+    maxUsd: 30.12769,
+    maxPer1kUsd: 30127.69,
+    rates,
+    filePrice,
+  };
+
+  it("reads rates and filePrice as typed fields and keeps offers without them", async () => {
+    const api = clone(linearApi);
+    api.pricing = { ...api.pricing, from: clone(offer) };
+    const { fetch } = mockFetch([{ body: { apis: [api] } }]);
+    const [entry] = await new AnyAPI({ apiKey: "k", fetch }).catalog();
+    const from = entry!.pricing.from;
+    if (from.model !== "linear") throw new Error("expected a linear offer");
+    const typedRates: RateOffer | undefined = from.rates;
+    const typedFile: FilePrice | undefined = from.filePrice;
+    expect(typedRates).toEqual(rates);
+    expect(typedFile).toEqual(filePrice);
+    const lane = entry!.lanes[0]!.pricing;
+    expect(lane.filePrice).toBeUndefined();
+    expect("rates" in lane).toBe(false);
   });
 });
 

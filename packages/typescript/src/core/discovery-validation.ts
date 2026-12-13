@@ -7,9 +7,11 @@ import type {
   DiscoveryLatency,
   DiscoveryPricing,
   DiscoverySource,
+  FilePrice,
   HighlightField,
   LaneHealth,
   PricingOffer,
+  RateOffer,
 } from "./types.js";
 
 export function malformed(path: string): never {
@@ -107,6 +109,32 @@ export function boundedNumberField(
   return value;
 }
 
+function parseRates(value: unknown, path: string): RateOffer {
+  const raw = record(value, path);
+  const perUnit = record(raw["perUnitUsd"], `${path}.perUnitUsd`);
+  const perUnitUsd = Object.fromEntries(
+    Object.keys(perUnit).map((key) => [
+      key,
+      numberField(perUnit, key, `${path}.perUnitUsd`),
+    ]),
+  );
+  return {
+    field: stringField(raw, "field", path),
+    perUnitUsd,
+    billedUnit: stringField(raw, "billedUnit", path),
+    billedPerUnit: integerField(raw, "billedPerUnit", path),
+    addedBilledUnits: integerField(raw, "addedBilledUnits", path),
+  };
+}
+
+function parseFilePrice(value: unknown, path: string): FilePrice {
+  const raw = record(value, path);
+  return {
+    baseUsd: numberField(raw, "baseUsd", path),
+    perGbUsd: numberField(raw, "perGbUsd", path),
+  };
+}
+
 function parseOffer(value: unknown, path: string): PricingOffer {
   const raw = record(value, path);
   const model = stringField(raw, "model", path);
@@ -114,21 +142,27 @@ function parseOffer(value: unknown, path: string): PricingOffer {
   const maxUsd = numberField(raw, "maxUsd", path);
   // Read the gateway's published per-1,000-request rate; never multiply maxUsd by 1000.
   const maxPer1kUsd = numberField(raw, "maxPer1kUsd", path);
+  let offer: PricingOffer;
   if (model === "flat") {
-    return unit === "request"
-      ? { model, unit, maxUsd, maxPer1kUsd }
-      : malformed(path);
+    if (unit !== "request") return malformed(path);
+    offer = { model, unit, maxUsd, maxPer1kUsd };
+  } else {
+    if (model !== "linear") return malformed(`${path}.model`);
+    if (unit.length === 0) return malformed(`${path}.unit`);
+    offer = {
+      model,
+      unit,
+      baseUsd: numberField(raw, "baseUsd", path),
+      perUnitUsd: numberField(raw, "perUnitUsd", path),
+      maxUsd,
+      maxPer1kUsd,
+    };
+    if (raw["rates"] !== undefined)
+      offer.rates = parseRates(raw["rates"], `${path}.rates`);
   }
-  if (model !== "linear") return malformed(`${path}.model`);
-  if (unit.length === 0) return malformed(`${path}.unit`);
-  return {
-    model,
-    unit,
-    baseUsd: numberField(raw, "baseUsd", path),
-    perUnitUsd: numberField(raw, "perUnitUsd", path),
-    maxUsd,
-    maxPer1kUsd,
-  };
+  if (raw["filePrice"] !== undefined)
+    offer.filePrice = parseFilePrice(raw["filePrice"], `${path}.filePrice`);
+  return offer;
 }
 
 export function parsePricing(value: unknown, path: string): DiscoveryPricing {
