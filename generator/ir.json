@@ -95947,6 +95947,371 @@
       }
     },
     {
+      "slug": "linkedin.web_search_posts",
+      "platform": "linkedin",
+      "action": "web_search_posts",
+      "operationId": "linkedin_web_search_posts",
+      "name": "LinkedIn Post Web Search",
+      "category": "social",
+      "description": "Search public LinkedIn posts by keyword through web search results: text, link, author, engagement, publish date, top comments, video and transcript. Results are the posts a search engine has indexed, not LinkedIn's own post search, and work best with English keywords. For LinkedIn's own post search, use linkedin.search_posts.",
+      "tsNamespace": "linkedin",
+      "tsMethod": "webSearchPosts",
+      "tsIterMethod": "iterWebSearchPosts",
+      "pyNamespace": "linkedin",
+      "pyMethod": "web_search_posts",
+      "pyIterMethod": "iter_web_search_posts",
+      "inputTypeName": "LinkedinWebSearchPostsInput",
+      "outputTypeName": "LinkedinWebSearchPostsData",
+      "example": {
+        "datePosted": "last-week",
+        "query": "hiring"
+      },
+      "input": {
+        "kind": "object",
+        "properties": {
+          "allowFallbacks": {
+            "kind": "boolean",
+            "description": "Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
+            "default": true
+          },
+          "cursor": {
+            "kind": "string",
+            "description": "Pagination cursor from a previous response.",
+            "enum": null,
+            "default": null,
+            "format": null
+          },
+          "datePosted": {
+            "kind": "string",
+            "description": "Filter by recency. One of last-hour, last-day, last-week, last-month, last-year.",
+            "enum": [
+              "last-hour",
+              "last-day",
+              "last-week",
+              "last-month",
+              "last-year"
+            ],
+            "default": null,
+            "format": null
+          },
+          "ignoreSources": {
+            "kind": "array",
+            "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
+          "preferLatencyUnderMs": {
+            "kind": "integer",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+            "minimum": 1,
+            "maximum": null,
+            "default": null
+          },
+          "preferQuality": {
+            "kind": "string",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Choose `best_value` to prefer the source with the lowest price per quality-weighted benchmark score, or `best_quality` to prefer the source with the highest published benchmark score, which may choose a dearer source even for a small score difference. This can raise your price: when a dearer source scores better, you are quoted and charged its price. Sources without a current benchmark are tried last, and the request is never refused for lacking one. Cannot be combined with `preferLatencyUnderMs`. Has no effect on an API without a benchmark, and on a paginated walk applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+            "enum": [
+              "best_value",
+              "best_quality"
+            ],
+            "default": null,
+            "format": null
+          },
+          "query": {
+            "kind": "string",
+            "description": "The post search query.",
+            "enum": null,
+            "default": null,
+            "format": null
+          },
+          "requireCursor": {
+            "kind": "boolean",
+            "description": "Deprecated. Every source for this search returns a nextCursor, so this changes nothing about the price or which source serves you; it stays accepted so callers that already send it keep working. Name output fields in requireFields instead.",
+            "default": null
+          },
+          "requireFields": {
+            "kind": "array",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `transcript` or `authorFollowers`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a post that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.",
+            "items": {
+              "kind": "string",
+              "enum": [
+                "authorFollowers",
+                "images",
+                "topComments",
+                "transcript",
+                "videoUrl"
+              ],
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
+          "source": {
+            "kind": "array",
+            "description": "Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "open": false
+      },
+      "output": {
+        "envelope": "found-data",
+        "data": {
+          "kind": "object",
+          "properties": {
+            "nextCursor": {
+              "kind": "string",
+              "description": "Opaque cursor for the next page of posts, or null when this lane has no more. Pass it back as cursor to continue.",
+              "nullable": true,
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "posts": {
+              "kind": "array",
+              "description": "Posts matching the search query. Populated whenever the provider has data for the entity.",
+              "items": {
+                "kind": "object",
+                "properties": {
+                  "authorFollowers": {
+                    "kind": "integer",
+                    "description": "Follower count of the post's author at capture time. Null when the serving source does not report it.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "authorName": {
+                    "kind": "string",
+                    "description": "Display name of the post's author. Empty when the upstream omits it.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "authorUrl": {
+                    "kind": "string",
+                    "description": "Canonical profile URL of the post's author, with tracking query params stripped. Empty when the upstream omits it.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "avatarUrl": {
+                    "kind": "string",
+                    "description": "URL of the post author's profile avatar image.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "commentCount": {
+                    "kind": "integer",
+                    "description": "Total number of comments on the post.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "createdUtc": {
+                    "kind": "number",
+                    "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Populated whenever the provider has data for the entity.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "id": {
+                    "kind": "string",
+                    "description": "The post's LinkedIn activity ID, as a string. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "images": {
+                    "kind": "array",
+                    "description": "Images attached to the post, a document post's page images included. Null when the serving source does not report them.",
+                    "nullable": true,
+                    "items": {
+                      "kind": "object",
+                      "properties": {
+                        "url": {
+                          "kind": "string",
+                          "description": "URL of an attached image. The query string is a signed token, so keep the URL intact.",
+                          "enum": null,
+                          "default": null,
+                          "format": "uri"
+                        }
+                      },
+                      "required": [
+                        "url"
+                      ],
+                      "open": true
+                    },
+                    "mustPopulate": false
+                  },
+                  "pollOptions": {
+                    "kind": "array",
+                    "description": "Options and public vote counts for an attached poll, empty when the post has no poll. Null when the serving source does not report polls.",
+                    "nullable": true,
+                    "items": {
+                      "kind": "object",
+                      "properties": {
+                        "text": {
+                          "kind": "string",
+                          "description": "Poll option text.",
+                          "enum": null,
+                          "default": null,
+                          "format": null
+                        },
+                        "votes": {
+                          "kind": "integer",
+                          "description": "Votes recorded for this option.",
+                          "minimum": 0,
+                          "maximum": null,
+                          "default": null
+                        }
+                      },
+                      "required": [
+                        "text",
+                        "votes"
+                      ],
+                      "open": true
+                    },
+                    "mustPopulate": false
+                  },
+                  "pollQuestion": {
+                    "kind": "string",
+                    "description": "Question asked by an attached LinkedIn poll. Null when the post has no poll or the serving source does not report it.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "pollTotalVotes": {
+                    "kind": "integer",
+                    "description": "Total votes recorded by the attached poll. Null when the post has no poll or the serving source does not report it.",
+                    "nullable": true,
+                    "minimum": 0,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "reactionCount": {
+                    "kind": "integer",
+                    "description": "Total number of reactions on the post.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "text": {
+                    "kind": "string",
+                    "description": "Text content of the post. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "topComments": {
+                    "kind": "array",
+                    "description": "A few of the post's top comments as the serving source returns them, not every comment. Null when the serving source does not report them.",
+                    "nullable": true,
+                    "items": {
+                      "kind": "object",
+                      "properties": {
+                        "authorName": {
+                          "kind": "string",
+                          "description": "Display name of the commenter.",
+                          "enum": null,
+                          "default": null,
+                          "format": null
+                        },
+                        "authorUrl": {
+                          "kind": "string",
+                          "description": "LinkedIn profile URL of the commenter.",
+                          "nullable": true,
+                          "enum": null,
+                          "default": null,
+                          "format": null
+                        },
+                        "text": {
+                          "kind": "string",
+                          "description": "Text of the comment.",
+                          "enum": null,
+                          "default": null,
+                          "format": null
+                        }
+                      },
+                      "required": [],
+                      "open": true
+                    },
+                    "mustPopulate": false
+                  },
+                  "transcript": {
+                    "kind": "string",
+                    "description": "Transcript of the post's video. Null when the post has no video, no transcript is available, or the serving source does not report it.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "url": {
+                    "kind": "string",
+                    "description": "Canonical URL of the post. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "videoUrl": {
+                    "kind": "string",
+                    "description": "URL of the attached video file, when the post has one. The query string is a signed token, so keep the URL intact. Null when the post has no video or the serving source does not report it.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  }
+                },
+                "required": [
+                  "id",
+                  "url",
+                  "text",
+                  "createdUtc"
+                ],
+                "open": true,
+                "mustPopulate": [
+                  "createdUtc",
+                  "id",
+                  "text",
+                  "url"
+                ]
+              },
+              "mustPopulate": true
+            }
+          },
+          "required": [
+            "posts"
+          ],
+          "open": false,
+          "mustPopulate": [
+            "posts"
+          ]
+        }
+      },
+      "pagination": {
+        "paginated": true,
+        "itemsField": "posts",
+        "cursorInputField": "cursor",
+        "nextCursorField": "nextCursor"
+      }
+    },
+    {
       "slug": "linktree.profile",
       "platform": "linktree",
       "action": "profile",

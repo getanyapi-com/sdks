@@ -8074,6 +8074,189 @@ export interface LinkedinSearchServicesData {
 }
 
 /**
+ * Input for LinkedIn Post Web Search (linkedin.web_search_posts).
+ */
+export interface LinkedinWebSearchPostsInput {
+  /**
+   * Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.
+   * Default: true.
+   */
+  allowFallbacks?: boolean;
+  /**
+   * Pagination cursor from a previous response.
+   */
+  cursor?: string;
+  /**
+   * Filter by recency. One of last-hour, last-day, last-week, last-month, last-year.
+   * One of: last-hour, last-day, last-week, last-month, last-year.
+   */
+  datePosted?:
+    "last-hour" | "last-day" | "last-week" | "last-month" | "last-year";
+  /**
+   * Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.
+   */
+  ignoreSources?: string[];
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
+   * Range: minimum 1.
+   */
+  preferLatencyUnderMs?: number;
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Choose `best_value` to prefer the source with the lowest price per quality-weighted benchmark score, or `best_quality` to prefer the source with the highest published benchmark score, which may choose a dearer source even for a small score difference. This can raise your price: when a dearer source scores better, you are quoted and charged its price. Sources without a current benchmark are tried last, and the request is never refused for lacking one. Cannot be combined with `preferLatencyUnderMs`. Has no effect on an API without a benchmark, and on a paginated walk applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
+   * One of: best_value, best_quality.
+   */
+  preferQuality?: "best_value" | "best_quality";
+  /**
+   * The post search query.
+   */
+  query: string;
+  /**
+   * Deprecated. Every source for this search returns a nextCursor, so this changes nothing about the price or which source serves you; it stays accepted so callers that already send it keep working. Name output fields in requireFields instead.
+   */
+  requireCursor?: boolean;
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `transcript` or `authorFollowers`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a post that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.
+   */
+  requireFields?: (
+    | "authorFollowers"
+    | "images"
+    | "topComments"
+    | "transcript"
+    | "videoUrl"
+    | (string & {})
+  )[];
+  /**
+   * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
+   */
+  source?: string[];
+}
+
+export interface LinkedinWebSearchPostsPost {
+  /**
+   * Follower count of the post's author at capture time. Null when the serving source does not report it.
+   */
+  authorFollowers?: number | null;
+  /**
+   * Display name of the post's author. Empty when the upstream omits it.
+   */
+  authorName?: string;
+  /**
+   * Canonical profile URL of the post's author, with tracking query params stripped. Empty when the upstream omits it.
+   */
+  authorUrl?: string;
+  /**
+   * URL of the post author's profile avatar image.
+   */
+  avatarUrl?: string;
+  /**
+   * Total number of comments on the post.
+   */
+  commentCount?: number;
+  /**
+   * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Populated whenever the provider has data for the entity.
+   */
+  createdUtc: number;
+  /**
+   * The post's LinkedIn activity ID, as a string. Populated whenever the provider has data for the entity.
+   */
+  id: string;
+  /**
+   * Images attached to the post, a document post's page images included. Null when the serving source does not report them.
+   */
+  images?: LinkedinWebSearchPostsImage[] | null;
+  /**
+   * Options and public vote counts for an attached poll, empty when the post has no poll. Null when the serving source does not report polls.
+   */
+  pollOptions?: LinkedinWebSearchPostsPollOption[] | null;
+  /**
+   * Question asked by an attached LinkedIn poll. Null when the post has no poll or the serving source does not report it.
+   */
+  pollQuestion?: string | null;
+  /**
+   * Total votes recorded by the attached poll. Null when the post has no poll or the serving source does not report it.
+   * Range: minimum 0.
+   */
+  pollTotalVotes?: number | null;
+  /**
+   * Total number of reactions on the post.
+   */
+  reactionCount?: number;
+  /**
+   * Text content of the post. Populated whenever the provider has data for the entity.
+   */
+  text: string;
+  /**
+   * A few of the post's top comments as the serving source returns them, not every comment. Null when the serving source does not report them.
+   */
+  topComments?: LinkedinWebSearchPostsTopComment[] | null;
+  /**
+   * Transcript of the post's video. Null when the post has no video, no transcript is available, or the serving source does not report it.
+   */
+  transcript?: string | null;
+  /**
+   * Canonical URL of the post. Populated whenever the provider has data for the entity.
+   */
+  url: string;
+  /**
+   * URL of the attached video file, when the post has one. The query string is a signed token, so keep the URL intact. Null when the post has no video or the serving source does not report it.
+   */
+  videoUrl?: string | null;
+  [extra: string]: unknown;
+}
+
+export interface LinkedinWebSearchPostsImage {
+  /**
+   * URL of an attached image. The query string is a signed token, so keep the URL intact.
+   * Format: uri.
+   */
+  url: string;
+  [extra: string]: unknown;
+}
+
+export interface LinkedinWebSearchPostsPollOption {
+  /**
+   * Poll option text.
+   */
+  text: string;
+  /**
+   * Votes recorded for this option.
+   * Range: minimum 0.
+   */
+  votes: number;
+  [extra: string]: unknown;
+}
+
+export interface LinkedinWebSearchPostsTopComment {
+  /**
+   * Display name of the commenter.
+   */
+  authorName?: string;
+  /**
+   * LinkedIn profile URL of the commenter.
+   */
+  authorUrl?: string | null;
+  /**
+   * Text of the comment.
+   */
+  text?: string;
+  [extra: string]: unknown;
+}
+
+/**
+ * The `data` payload of LinkedIn Post Web Search (linkedin.web_search_posts).
+ */
+export interface LinkedinWebSearchPostsData {
+  /**
+   * Opaque cursor for the next page of posts, or null when this lane has no more. Pass it back as cursor to continue.
+   */
+  nextCursor?: string | null;
+  /**
+   * Posts matching the search query. Populated whenever the provider has data for the entity.
+   */
+  posts: LinkedinWebSearchPostsPost[];
+}
+
+/**
  * Typed methods for the linkedin platform. Attached to the AnyAPI client as
  * `client.linkedin`.
  */
@@ -8794,5 +8977,46 @@ export class LinkedinNamespace {
     options?: RequestOptions,
   ): Promise<RunResult<LinkedinSearchServicesData>> {
     return this._core.run("linkedin.search_services", input, options);
+  }
+
+  /**
+   * LinkedIn Post Web Search
+   *
+   * Search public LinkedIn posts by keyword through web search results: text, link, author, engagement, publish date, top comments, video and transcript. Results are the posts a search engine has indexed, not LinkedIn's own post search, and work best with English keywords. For LinkedIn's own post search, use linkedin.search_posts.
+   *
+   * @example
+   * const res = await client.linkedin.webSearchPosts({ query: "hiring", datePosted: "last-week" });
+   */
+  webSearchPosts(
+    input: LinkedinWebSearchPostsInput,
+    options?: RequestOptions,
+  ): Promise<RunResult<LinkedinWebSearchPostsData>> {
+    return this._core.run("linkedin.web_search_posts", input, options);
+  }
+
+  /**
+   * Iterate every result of LinkedIn Post Web Search across pages.
+   *
+   * Yields items directly; call `.pages()` on the return value to walk whole
+   * result pages instead (each carries its own costUsd).
+   */
+  iterWebSearchPosts(
+    input: LinkedinWebSearchPostsInput,
+    options?: RequestOptions,
+  ): Paginator<
+    LinkedinWebSearchPostsPost,
+    RunResult<LinkedinWebSearchPostsData>
+  > {
+    return paginate<
+      LinkedinWebSearchPostsPost,
+      RunResult<LinkedinWebSearchPostsData>
+    >(
+      this._core,
+      "linkedin.web_search_posts",
+      input as unknown as Record<string, unknown>,
+      "posts",
+      false,
+      options,
+    );
   }
 }

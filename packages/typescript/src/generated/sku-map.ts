@@ -699,6 +699,8 @@ import type {
   LinkedinSearchProfilesThinInput,
   LinkedinSearchServicesData,
   LinkedinSearchServicesInput,
+  LinkedinWebSearchPostsData,
+  LinkedinWebSearchPostsInput,
 } from "./platforms/linkedin.js";
 import type {
   LinktreeProfileData,
@@ -2972,6 +2974,11 @@ export interface SkuMap {
     input: LinkedinSearchServicesInput;
     data: LinkedinSearchServicesData;
     result: RunResult<LinkedinSearchServicesData>;
+  };
+  "linkedin.web_search_posts": {
+    input: LinkedinWebSearchPostsInput;
+    data: LinkedinWebSearchPostsData;
+    result: RunResult<LinkedinWebSearchPostsData>;
   };
   "linktree.profile": {
     input: LinktreeProfileInput;

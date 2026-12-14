@@ -6118,6 +6118,26 @@
     "items": 1,
     "replayed": false
   },
+  "linkedin.web_search_posts": {
+    "output": {
+      "found": true,
+      "data": {
+        "posts": [
+          {
+            "id": "sample",
+            "url": "sample",
+            "text": "sample",
+            "createdUtc": 1.5,
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
   "linktree.profile": {
     "output": {
       "found": true,
