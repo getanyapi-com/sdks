@@ -152629,11 +152629,15 @@
           },
           "requireFields": {
             "kind": "array",
-            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `authorFollowers`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a post that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `authorFollowers`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a post that genuinely lacks it. A source that returns only a rounded value for a count, such as 1.6M views reported as 1600000, does not count as returning it. Naming a combination that no single source returns together is refused as invalid input, with no charge.",
             "items": {
               "kind": "string",
               "enum": [
                 "authorFollowers",
+                "comments",
+                "likes",
+                "shares",
+                "views",
                 "watermarkedImage"
               ],
               "default": null,
@@ -152672,7 +152676,7 @@
           "properties": {
             "authorFollowers": {
               "kind": "integer",
-              "description": "The author's follower count at the time of the request. Null when the serving source does not report it.",
+              "description": "The author's follower count at the time of the request. Null when the serving source does not report it. Some sources round it for large accounts; name it in requireFields when you need the exact count.",
               "nullable": true,
               "minimum": null,
               "maximum": null,
@@ -152715,7 +152719,7 @@
             },
             "comments": {
               "kind": "integer",
-              "description": "Comment count.",
+              "description": "Comment count. Exact on some sources; others report the rounded figure TikTok shows on the web for counts of 10,000 or more (1,643,868 as 1600000). Name it in requireFields when you need the exact count.",
               "minimum": null,
               "maximum": null,
               "default": null
@@ -152792,7 +152796,7 @@
             },
             "likes": {
               "kind": "integer",
-              "description": "Like count.",
+              "description": "Like count. Exact on some sources; others report the rounded figure TikTok shows on the web for counts of 10,000 or more (1,643,868 as 1600000). Name it in requireFields when you need the exact count.",
               "minimum": null,
               "maximum": null,
               "default": null
@@ -152813,7 +152817,7 @@
             },
             "shares": {
               "kind": "integer",
-              "description": "Share count.",
+              "description": "Share count. Exact on some sources; others report the rounded figure TikTok shows on the web for counts of 10,000 or more (1,643,868 as 1600000). Name it in requireFields when you need the exact count.",
               "minimum": null,
               "maximum": null,
               "default": null
@@ -152848,7 +152852,7 @@
             },
             "views": {
               "kind": "integer",
-              "description": "View count.",
+              "description": "View count. Exact on some sources; others report the rounded figure TikTok shows on the web for counts of 10,000 or more (1,643,868 as 1600000). Name it in requireFields when you need the exact count.",
               "minimum": null,
               "maximum": null,
               "default": null
@@ -152929,7 +152933,7 @@
           },
           "limit": {
             "kind": "integer",
-            "description": "Maximum items to return in one page.",
+            "description": "Requested page size (1-30, default 20). Some sources ignore it: each call then returns one full page of up to 30 videos, never trimmed; follow nextCursor for more.",
             "minimum": 1,
             "maximum": 30,
             "default": 20
@@ -153761,7 +153765,7 @@
           },
           "limit": {
             "kind": "integer",
-            "description": "Maximum items to return in one page.",
+            "description": "Requested page size (1-30, default 20). Some sources ignore it: each call then returns one full page of up to 30 playlists, never trimmed; follow nextCursor for more.",
             "minimum": 1,
             "maximum": 30,
             "default": 20
@@ -154062,7 +154066,7 @@
           },
           "limit": {
             "kind": "integer",
-            "description": "Maximum items to return in one page.",
+            "description": "Requested page size (1-30, default 30). Some sources ignore it: each call then returns one full page of up to 30 reposts, never trimmed; follow nextCursor for more.",
             "minimum": 1,
             "maximum": 30,
             "default": 30
@@ -190874,6 +190878,19 @@
             ],
             "default": null,
             "format": null
+          },
+          "requireFields": {
+            "kind": "array",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `authorHandle`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. Naming a combination that no single source returns together is refused as invalid input, with no charge. On a paginated walk it applies to the first page only; later pages stay with the source that page chose, at the price it was quoted.",
+            "items": {
+              "kind": "string",
+              "enum": [
+                "authorHandle"
+              ],
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
           },
           "source": {
             "kind": "array",

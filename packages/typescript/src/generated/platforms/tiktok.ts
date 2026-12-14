@@ -1012,9 +1012,17 @@ export interface TiktokPhotosInput {
    */
   preferQuality?: "best_value" | "best_quality";
   /**
-   * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `authorFollowers`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a post that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `authorFollowers`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a post that genuinely lacks it. A source that returns only a rounded value for a count, such as 1.6M views reported as 1600000, does not count as returning it. Naming a combination that no single source returns together is refused as invalid input, with no charge.
    */
-  requireFields?: ("authorFollowers" | "watermarkedImage" | (string & {}))[];
+  requireFields?: (
+    | "authorFollowers"
+    | "comments"
+    | "likes"
+    | "shares"
+    | "views"
+    | "watermarkedImage"
+    | (string & {})
+  )[];
   /**
    * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
    */
@@ -1052,7 +1060,7 @@ export interface TiktokPhotosImage {
  */
 export interface TiktokPhotosData {
   /**
-   * The author's follower count at the time of the request. Null when the serving source does not report it.
+   * The author's follower count at the time of the request. Null when the serving source does not report it. Some sources round it for large accounts; name it in requireFields when you need the exact count.
    */
   authorFollowers?: number | null;
   /**
@@ -1076,7 +1084,7 @@ export interface TiktokPhotosData {
    */
   caption?: string;
   /**
-   * Comment count.
+   * Comment count. Exact on some sources; others report the rounded figure TikTok shows on the web for counts of 10,000 or more (1,643,868 as 1600000). Name it in requireFields when you need the exact count.
    */
   comments?: number;
   /**
@@ -1096,7 +1104,7 @@ export interface TiktokPhotosData {
    */
   images: TiktokPhotosImage[];
   /**
-   * Like count.
+   * Like count. Exact on some sources; others report the rounded figure TikTok shows on the web for counts of 10,000 or more (1,643,868 as 1600000). Name it in requireFields when you need the exact count.
    */
   likes?: number;
   /**
@@ -1108,7 +1116,7 @@ export interface TiktokPhotosData {
    */
   saves?: number;
   /**
-   * Share count.
+   * Share count. Exact on some sources; others report the rounded figure TikTok shows on the web for counts of 10,000 or more (1,643,868 as 1600000). Name it in requireFields when you need the exact count.
    */
   shares?: number;
   /**
@@ -1131,7 +1139,7 @@ export interface TiktokPhotosData {
    */
   url?: string;
   /**
-   * View count.
+   * View count. Exact on some sources; others report the rounded figure TikTok shows on the web for counts of 10,000 or more (1,643,868 as 1600000). Name it in requireFields when you need the exact count.
    */
   views?: number;
 }
@@ -1158,7 +1166,7 @@ export interface TiktokPlaylistVideosInput {
    */
   ignoreSources?: string[];
   /**
-   * Maximum items to return in one page.
+   * Requested page size (1-30, default 20). Some sources ignore it: each call then returns one full page of up to 30 videos, never trimmed; follow nextCursor for more.
    * Range: minimum 1, maximum 30.
    * Default: 20.
    */
@@ -1537,7 +1545,7 @@ export interface TiktokProfilePlaylistsInput {
    */
   ignoreSources?: string[];
   /**
-   * Maximum items to return in one page.
+   * Requested page size (1-30, default 20). Some sources ignore it: each call then returns one full page of up to 30 playlists, never trimmed; follow nextCursor for more.
    * Range: minimum 1, maximum 30.
    * Default: 20.
    */
@@ -1667,7 +1675,7 @@ export interface TiktokProfileRepostsInput {
    */
   ignoreSources?: string[];
   /**
-   * Maximum items to return in one page.
+   * Requested page size (1-30, default 30). Some sources ignore it: each call then returns one full page of up to 30 reposts, never trimmed; follow nextCursor for more.
    * Range: minimum 1, maximum 30.
    * Default: 30.
    */
