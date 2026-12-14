@@ -13782,8 +13782,8 @@
       "outputTypeName": "BookingSearchData",
       "example": {
         "adults": 2,
-        "checkIn": "2027-01-12",
-        "checkOut": "2027-01-14",
+        "checkIn": "2027-01-13",
+        "checkOut": "2027-01-15",
         "limit": 3,
         "query": "New York"
       },
@@ -61781,8 +61781,8 @@
       "inputTypeName": "GoogleFlightsCalendarInput",
       "outputTypeName": "GoogleFlightsCalendarData",
       "example": {
-        "departureDateFrom": "2027-01-12",
-        "departureDateTo": "2027-02-10",
+        "departureDateFrom": "2027-01-13",
+        "departureDateTo": "2027-02-11",
         "destination": "LHR",
         "origin": "JFK"
       },
@@ -62076,7 +62076,7 @@
       "inputTypeName": "GoogleFlightsSearchInput",
       "outputTypeName": "GoogleFlightsSearchData",
       "example": {
-        "departureDate": "2027-01-12",
+        "departureDate": "2027-01-13",
         "destination": "LHR",
         "origin": "JFK"
       },
@@ -62481,8 +62481,8 @@
       "inputTypeName": "GoogleHotelsDetailsInput",
       "outputTypeName": "GoogleHotelsDetailsData",
       "example": {
-        "checkIn": "2027-01-12",
-        "checkOut": "2027-01-14",
+        "checkIn": "2027-01-13",
+        "checkOut": "2027-01-15",
         "country": "us",
         "propertyToken": "ChcImaG28Zbom8uuARoKL20vMDNncTd2NBAB"
       },
@@ -63083,8 +63083,8 @@
       "inputTypeName": "GoogleHotelsSearchInput",
       "outputTypeName": "GoogleHotelsSearchData",
       "example": {
-        "checkIn": "2027-01-12",
-        "checkOut": "2027-01-14",
+        "checkIn": "2027-01-13",
+        "checkOut": "2027-01-15",
         "country": "us",
         "query": "hotels near times square new york"
       },
@@ -93156,7 +93156,7 @@
       "operationId": "linkedin_search_posts",
       "name": "LinkedIn Post Search",
       "category": "social",
-      "description": "Search public LinkedIn posts by keyword (text, link, publish date). Results come from search-engine matches over public LinkedIn posts and work best with English keywords.",
+      "description": "Search public LinkedIn posts by keyword with LinkedIn's own post search: text, link, author, engagement and publish date. For web search results with top comments, video links and transcripts, use linkedin.web_search_posts.",
       "tsNamespace": "linkedin",
       "tsMethod": "searchPosts",
       "tsIterMethod": "iterSearchPosts",
@@ -93239,7 +93239,7 @@
           },
           "requireFields": {
             "kind": "array",
-            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `transcript` or `authorFollowers`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a post that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `images` or `authorFollowers`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a post that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.",
             "items": {
               "kind": "string",
               "enum": [
@@ -93247,10 +93247,7 @@
                 "images",
                 "pollOptions",
                 "pollQuestion",
-                "pollTotalVotes",
-                "topComments",
-                "transcript",
-                "videoUrl"
+                "pollTotalVotes"
               ],
               "default": null,
               "format": null
@@ -179567,8 +179564,8 @@
       "outputTypeName": "VrboListingData",
       "example": {
         "adults": 2,
-        "checkIn": "2027-01-12",
-        "checkOut": "2027-01-15",
+        "checkIn": "2027-01-13",
+        "checkOut": "2027-01-16",
         "propertyId": "69764328"
       },
       "input": {
@@ -180345,8 +180342,8 @@
       "outputTypeName": "VrboSearchData",
       "example": {
         "adults": 2,
-        "checkIn": "2027-01-12",
-        "checkOut": "2027-01-15",
+        "checkIn": "2027-01-13",
+        "checkOut": "2027-01-16",
         "location": "Lake Tahoe"
       },
       "input": {
@@ -191738,7 +191735,7 @@
       "operationId": "youtube_video_download",
       "name": "YouTube Video Download",
       "category": "video",
-      "description": "Download one YouTube video or Short as an MP4 file (H.264 video with AAC audio) at the quality you choose, 360p, 480p, 720p or 1080p, and get a link to the file that works with no API key for 3 days. Any length works. The price is per minute of video at the quality you choose, metered by the second on the video's length plus one second, plus a small amount per call. That is the most a download costs, and some downloads are charged less. The video's length is looked up first, so the call is refused with no charge when it would cost more than your maxCost, and a live stream or a premiere that has not aired yet is refused with no charge too. A download takes from a few seconds to a few minutes, so the call returns a request id with a link that collects the file when it is ready.",
+      "description": "Download one YouTube video or Short as an MP4 file (H.264 video with AAC audio) at the quality you choose, 360p, 480p, 720p or 1080p, and get a link to the file that works with no API key for 3 days. When YouTube has no H.264 file of the video at that quality, you get the nearest quality it has, which can be higher or lower; quality, width and height in the answer report what you got. Videos an hour long work. The price is a small amount per call plus an amount per GB of the file you get, never more than a maximum per minute of video at the quality you choose, metered by the second on the video's length plus one second. The video's length is looked up first, so the call is refused with no charge when its maximum is more than your maxCost, and a live stream or a premiere that has not aired yet is refused with no charge too. A download takes from a few seconds to a few minutes, so the call returns a request id with a link that collects the file when it is ready.",
       "tsNamespace": "youtube",
       "tsMethod": "videoDownload",
       "tsIterMethod": null,
@@ -191789,7 +191786,7 @@
           },
           "quality": {
             "kind": "string",
-            "description": "The video quality to download, which also sets the price per minute of video. A video uploaded below the quality you ask for comes back at its own best quality; width and height in the answer report what you got.",
+            "description": "The video quality to download, which also sets the maximum price per minute of video. When YouTube has no H.264 file of the video at this quality, the nearest quality it has comes back instead, which can be higher or lower; quality, width and height in the answer report what you got.",
             "enum": [
               "360p",
               "480p",
@@ -191831,7 +191828,7 @@
           "properties": {
             "durationSeconds": {
               "kind": "integer",
-              "description": "Length of the video in seconds, the figure the charge is computed from.",
+              "description": "Length of the video in seconds, the figure the maximum charge is computed from.",
               "minimum": null,
               "maximum": null,
               "default": null
@@ -191859,7 +191856,7 @@
             },
             "quality": {
               "kind": "string",
-              "description": "The quality you asked for.",
+              "description": "The quality of the file you got: the one you asked for, or the nearest one YouTube has in H.264 when it has no H.264 file at that quality.",
               "enum": null,
               "default": null,
               "format": null

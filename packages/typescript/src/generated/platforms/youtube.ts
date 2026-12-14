@@ -2032,7 +2032,7 @@ export interface YoutubeVideoDownloadInput {
    */
   preferQuality?: "best_value" | "best_quality";
   /**
-   * The video quality to download, which also sets the price per minute of video. A video uploaded below the quality you ask for comes back at its own best quality; width and height in the answer report what you got.
+   * The video quality to download, which also sets the maximum price per minute of video. When YouTube has no H.264 file of the video at this quality, the nearest quality it has comes back instead, which can be higher or lower; quality, width and height in the answer report what you got.
    * One of: 360p, 480p, 720p, 1080p.
    */
   quality: "360p" | "480p" | "720p" | "1080p";
@@ -2051,7 +2051,7 @@ export interface YoutubeVideoDownloadInput {
  */
 export interface YoutubeVideoDownloadData {
   /**
-   * Length of the video in seconds, the figure the charge is computed from.
+   * Length of the video in seconds, the figure the maximum charge is computed from.
    */
   durationSeconds: number;
   /**
@@ -2067,7 +2067,7 @@ export interface YoutubeVideoDownloadData {
    */
   height: number;
   /**
-   * The quality you asked for.
+   * The quality of the file you got: the one you asked for, or the nearest one YouTube has in H.264 when it has no H.264 file at that quality.
    */
   quality: string;
   /**
@@ -3103,7 +3103,7 @@ export class YoutubeNamespace {
   /**
    * YouTube Video Download
    *
-   * Download one YouTube video or Short as an MP4 file (H.264 video with AAC audio) at the quality you choose, 360p, 480p, 720p or 1080p, and get a link to the file that works with no API key for 3 days. Any length works. The price is per minute of video at the quality you choose, metered by the second on the video's length plus one second, plus a small amount per call. That is the most a download costs, and some downloads are charged less. The video's length is looked up first, so the call is refused with no charge when it would cost more than your maxCost, and a live stream or a premiere that has not aired yet is refused with no charge too. A download takes from a few seconds to a few minutes, so the call returns a request id with a link that collects the file when it is ready.
+   * Download one YouTube video or Short as an MP4 file (H.264 video with AAC audio) at the quality you choose, 360p, 480p, 720p or 1080p, and get a link to the file that works with no API key for 3 days. When YouTube has no H.264 file of the video at that quality, you get the nearest quality it has, which can be higher or lower; quality, width and height in the answer report what you got. Videos an hour long work. The price is a small amount per call plus an amount per GB of the file you get, never more than a maximum per minute of video at the quality you choose, metered by the second on the video's length plus one second. The video's length is looked up first, so the call is refused with no charge when its maximum is more than your maxCost, and a live stream or a premiere that has not aired yet is refused with no charge too. A download takes from a few seconds to a few minutes, so the call returns a request id with a link that collects the file when it is ready.
    *
    * @example
    * const res = await client.youtube.videoDownload({ quality: "360p", url: "https://www.youtube.com/shorts/_ak28Nr7JAU" });

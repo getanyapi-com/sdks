@@ -6639,7 +6639,7 @@ export interface LinkedinSearchPostsInput {
    */
   requireCursor?: boolean;
   /**
-   * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `transcript` or `authorFollowers`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a post that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `images` or `authorFollowers`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a post that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.
    */
   requireFields?: (
     | "authorFollowers"
@@ -6647,9 +6647,6 @@ export interface LinkedinSearchPostsInput {
     | "pollOptions"
     | "pollQuestion"
     | "pollTotalVotes"
-    | "topComments"
-    | "transcript"
-    | "videoUrl"
     | (string & {})
   )[];
   /**
@@ -8663,7 +8660,7 @@ export class LinkedinNamespace {
   /**
    * LinkedIn Post Search
    *
-   * Search public LinkedIn posts by keyword (text, link, publish date). Results come from search-engine matches over public LinkedIn posts and work best with English keywords.
+   * Search public LinkedIn posts by keyword with LinkedIn's own post search: text, link, author, engagement and publish date. For web search results with top comments, video links and transcripts, use linkedin.web_search_posts.
    *
    * @example
    * const res = await client.linkedin.searchPosts({ query: "hiring", datePosted: "last-week" });
