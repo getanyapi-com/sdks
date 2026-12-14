@@ -3178,6 +3178,7 @@ export interface InstagramSearchInput {
   /**
    * Maximum number of results to return (1-20, default 20).
    * Range: minimum 1, maximum 20.
+   * Default: 20.
    */
   limit?: number;
   /**
