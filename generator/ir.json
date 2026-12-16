@@ -13782,8 +13782,8 @@
       "outputTypeName": "BookingSearchData",
       "example": {
         "adults": 2,
-        "checkIn": "2027-01-14",
-        "checkOut": "2027-01-16",
+        "checkIn": "2027-01-15",
+        "checkOut": "2027-01-17",
         "limit": 3,
         "query": "New York"
       },
@@ -61781,8 +61781,8 @@
       "inputTypeName": "GoogleFlightsCalendarInput",
       "outputTypeName": "GoogleFlightsCalendarData",
       "example": {
-        "departureDateFrom": "2027-01-14",
-        "departureDateTo": "2027-02-12",
+        "departureDateFrom": "2027-01-15",
+        "departureDateTo": "2027-02-13",
         "destination": "LHR",
         "origin": "JFK"
       },
@@ -62076,7 +62076,7 @@
       "inputTypeName": "GoogleFlightsSearchInput",
       "outputTypeName": "GoogleFlightsSearchData",
       "example": {
-        "departureDate": "2027-01-14",
+        "departureDate": "2027-01-15",
         "destination": "LHR",
         "origin": "JFK"
       },
@@ -62481,8 +62481,8 @@
       "inputTypeName": "GoogleHotelsDetailsInput",
       "outputTypeName": "GoogleHotelsDetailsData",
       "example": {
-        "checkIn": "2027-01-14",
-        "checkOut": "2027-01-16",
+        "checkIn": "2027-01-15",
+        "checkOut": "2027-01-17",
         "country": "us",
         "propertyToken": "ChcImaG28Zbom8uuARoKL20vMDNncTd2NBAB"
       },
@@ -63083,8 +63083,8 @@
       "inputTypeName": "GoogleHotelsSearchInput",
       "outputTypeName": "GoogleHotelsSearchData",
       "example": {
-        "checkIn": "2027-01-14",
-        "checkOut": "2027-01-16",
+        "checkIn": "2027-01-15",
+        "checkOut": "2027-01-17",
         "country": "us",
         "query": "hotels near times square new york"
       },
@@ -66253,6 +66253,7 @@
             "items": {
               "kind": "string",
               "enum": [
+                "facebookViews",
                 "locationId",
                 "locationLat",
                 "locationLng",
@@ -66354,6 +66355,22 @@
                     "maximum": null,
                     "default": null
                   },
+                  "facebookLikes": {
+                    "kind": "integer",
+                    "description": "Likes of the reel on Facebook when it is cross-posted there, as the serving source reports them; a large count may be capped rather than exact. Null when it is not cross-posted to Facebook or the serving source does not report it.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "facebookViews": {
+                    "kind": "integer",
+                    "description": "Plays of the reel on Facebook when it is cross-posted there. Null when it is not cross-posted to Facebook or the serving source does not report it.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
                   "handle": {
                     "kind": "string",
                     "description": "Populated whenever the provider has data for the entity.",
@@ -66443,6 +66460,7 @@
                   },
                   "plays": {
                     "kind": "integer",
+                    "description": "Instagram's own play count for the reel, without the Facebook plays of a cross-posted reel. This is not the view count Instagram's app shows, which can be much smaller; instagram.post returns that figure as displayedViews.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -68411,6 +68429,8 @@
               "enum": [
                 "audioId",
                 "coauthors",
+                "facebookLikes",
+                "facebookViews",
                 "locationId",
                 "locationLat",
                 "locationLng",
@@ -68538,6 +68558,22 @@
                   "durationSeconds": {
                     "kind": "number",
                     "description": "Video duration in seconds. Absent on photo posts.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "facebookLikes": {
+                    "kind": "integer",
+                    "description": "Likes of the post on Facebook when it is cross-posted there, as the serving source reports them; a large count may be capped rather than exact. Null when it is not cross-posted to Facebook or the serving source does not report it.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "facebookViews": {
+                    "kind": "integer",
+                    "description": "Plays of the post on Facebook when it is cross-posted there. Null when it is not cross-posted to Facebook or the serving source does not report it.",
+                    "nullable": true,
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -68748,7 +68784,7 @@
                   },
                   "views": {
                     "kind": "integer",
-                    "description": "Play count. Present on video posts.",
+                    "description": "Instagram's own play count for the post, without the Facebook plays of a cross-posted reel. This is not the view count Instagram's app shows, which can be much smaller; instagram.post returns that figure as displayedViews. Present on video posts.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -70049,7 +70085,10 @@
                 "carouselCount",
                 "coauthors",
                 "countsHidden",
+                "displayedViews",
                 "durationSeconds",
+                "facebookLikes",
+                "facebookViews",
                 "hasAudio",
                 "height",
                 "locationAddress",
@@ -70234,6 +70273,14 @@
               "default": null,
               "format": null
             },
+            "displayedViews": {
+              "kind": "integer",
+              "description": "The view count Instagram's app shows on the reel or video, which can be much smaller than plays. Null on a photo, or when the serving source does not report it.",
+              "nullable": true,
+              "minimum": null,
+              "maximum": null,
+              "default": null
+            },
             "durationSeconds": {
               "kind": "number",
               "description": "Video duration in seconds. Null on a photo, or when this source does not report it.",
@@ -70245,6 +70292,22 @@
             "expiresUtc": {
               "kind": "integer",
               "description": "When `hostedUrl` stops working, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Present only when the request set `hostVideo` to true.",
+              "minimum": null,
+              "maximum": null,
+              "default": null
+            },
+            "facebookLikes": {
+              "kind": "integer",
+              "description": "Likes of the reel on Facebook when it is cross-posted there, as the serving source reports them; a large count may be capped rather than exact. Null when it is not cross-posted to Facebook or the serving source does not report it.",
+              "nullable": true,
+              "minimum": null,
+              "maximum": null,
+              "default": null
+            },
+            "facebookViews": {
+              "kind": "integer",
+              "description": "Plays of the reel on Facebook when it is cross-posted there. Null when it is not cross-posted to Facebook or the serving source does not report it.",
+              "nullable": true,
               "minimum": null,
               "maximum": null,
               "default": null
@@ -70407,7 +70470,8 @@
             },
             "plays": {
               "kind": "integer",
-              "description": "Number of plays of the reel or video. Absent when Instagram does not expose a play count for this media, and on lanes that cannot serve it.",
+              "description": "Instagram's own play count for the reel or video, without the Facebook plays of a cross-posted reel. This is not the view count Instagram's app shows, which can be much smaller and is displayedViews. Absent when Instagram does not expose a play count for this media. Null or absent when the serving source does not report it.",
+              "nullable": true,
               "minimum": null,
               "maximum": null,
               "default": null
@@ -71288,6 +71352,22 @@
                     "maximum": null,
                     "default": null
                   },
+                  "facebookLikes": {
+                    "kind": "integer",
+                    "description": "Likes of the post on Facebook when it is cross-posted there, as the serving source reports them; a large count may be capped rather than exact. Null when it is not cross-posted to Facebook or the serving source does not report it.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "facebookViews": {
+                    "kind": "integer",
+                    "description": "Plays of the post on Facebook when it is cross-posted there. Null when it is not cross-posted to Facebook or the serving source does not report it.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
                   "hashtags": {
                     "kind": "array",
                     "description": "Hashtags carried in the caption, each including its leading #.",
@@ -71521,7 +71601,7 @@
                   },
                   "views": {
                     "kind": "integer",
-                    "description": "Play count, present on video posts and reels only.",
+                    "description": "Instagram's own play count for the post, without the Facebook plays of a cross-posted reel. This is not the view count Instagram's app shows, which can be much smaller; instagram.post returns that figure as displayedViews. Present on video posts and reels only.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -72244,6 +72324,8 @@
               "enum": [
                 "captionLanguage",
                 "captionsUrl",
+                "facebookLikes",
+                "facebookViews",
                 "reposts",
                 "saves"
               ],
@@ -72355,6 +72437,22 @@
                   "durationSeconds": {
                     "kind": "number",
                     "description": "Reel duration in seconds.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "facebookLikes": {
+                    "kind": "integer",
+                    "description": "Likes of the reel on Facebook when it is cross-posted there, as the serving source reports them; a large count may be capped rather than exact. Null when it is not cross-posted to Facebook or the serving source does not report it.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "facebookViews": {
+                    "kind": "integer",
+                    "description": "Plays of the reel on Facebook when it is cross-posted there. Null when it is not cross-posted to Facebook or the serving source does not report it.",
+                    "nullable": true,
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -72530,7 +72628,7 @@
                   },
                   "views": {
                     "kind": "integer",
-                    "description": "Play count of the reel.",
+                    "description": "Instagram's own play count for the reel, without the Facebook plays of a cross-posted reel. This is not the view count Instagram's app shows, which can be much smaller; instagram.post returns that figure as displayedViews.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -75755,6 +75853,8 @@
                 "carouselCount",
                 "countsHidden",
                 "displayName",
+                "facebookLikes",
+                "facebookViews",
                 "locationAddress",
                 "locationCity",
                 "media",
@@ -75881,6 +75981,22 @@
                   "durationSeconds": {
                     "kind": "number",
                     "description": "Video length in seconds, present on video posts and reels only.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "facebookLikes": {
+                    "kind": "integer",
+                    "description": "Likes of the post on Facebook when it is cross-posted there, as the serving source reports them; a large count may be capped rather than exact. Null when it is not cross-posted to Facebook or the serving source does not report it.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "facebookViews": {
+                    "kind": "integer",
+                    "description": "Plays of the post on Facebook when it is cross-posted there. Null when it is not cross-posted to Facebook or the serving source does not report it.",
+                    "nullable": true,
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -76168,7 +76284,7 @@
                   },
                   "views": {
                     "kind": "integer",
-                    "description": "Number of views on the post, when the upstream reports one.",
+                    "description": "Instagram's own play count for the post, without the Facebook plays of a cross-posted reel. This is not the view count Instagram's app shows, which can be much smaller; instagram.post returns that figure as displayedViews. Absent when the serving source does not report one.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -76753,6 +76869,8 @@
                 "coauthors",
                 "countsHidden",
                 "durationSeconds",
+                "facebookLikes",
+                "facebookViews",
                 "isPinned",
                 "locationAddress",
                 "locationId",
@@ -76914,6 +77032,22 @@
                   "durationSeconds": {
                     "kind": "number",
                     "description": "Video duration in seconds. Absent on photo posts.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "facebookLikes": {
+                    "kind": "integer",
+                    "description": "Likes of the post on Facebook when it is cross-posted there, as the serving source reports them; a large count may be capped rather than exact. Null when it is not cross-posted to Facebook or the serving source does not report it.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "facebookViews": {
+                    "kind": "integer",
+                    "description": "Plays of the post on Facebook when it is cross-posted there. Null when it is not cross-posted to Facebook or the serving source does not report it.",
+                    "nullable": true,
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -77152,7 +77286,7 @@
                   },
                   "views": {
                     "kind": "integer",
-                    "description": "Play count, present on video posts and reels only.",
+                    "description": "Instagram's own play count for the post, without the Facebook plays of a cross-posted reel. This is not the view count Instagram's app shows, which can be much smaller; instagram.post returns that figure as displayedViews. Present on video posts and reels only.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -77274,6 +77408,9 @@
               "kind": "string",
               "enum": [
                 "countsHidden",
+                "displayedViews",
+                "facebookLikes",
+                "facebookViews",
                 "isPinned",
                 "locationAddress",
                 "locationId",
@@ -77423,9 +77560,33 @@
                     "default": null,
                     "format": null
                   },
+                  "displayedViews": {
+                    "kind": "integer",
+                    "description": "The view count Instagram's app shows on the reels tab, which can be much smaller than views. Null when the serving source does not report it; none of AnyAPI's own sources do.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
                   "durationSeconds": {
                     "kind": "number",
                     "description": "Reel duration in seconds.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "facebookLikes": {
+                    "kind": "integer",
+                    "description": "Likes of the reel on Facebook when it is cross-posted there, as the serving source reports them; a large count may be capped rather than exact. Null when it is not cross-posted to Facebook or the serving source does not report it.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "facebookViews": {
+                    "kind": "integer",
+                    "description": "Plays of the reel on Facebook when it is cross-posted there. Null when it is not cross-posted to Facebook or the serving source does not report it.",
+                    "nullable": true,
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -77679,6 +77840,7 @@
                   },
                   "views": {
                     "kind": "integer",
+                    "description": "Instagram's own play count for the reel, without the Facebook plays of a cross-posted reel. This is not the view count Instagram's app shows, which can be much smaller; displayedViews holds that figure when the serving source reports it.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -77794,6 +77956,19 @@
             ],
             "default": null,
             "format": null
+          },
+          "requireFields": {
+            "kind": "array",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `facebookLikes`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a reel that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.",
+            "items": {
+              "kind": "string",
+              "enum": [
+                "facebookLikes"
+              ],
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
           },
           "source": {
             "kind": "array",
@@ -77943,7 +78118,7 @@
                   },
                   "facebookLikes": {
                     "kind": "integer",
-                    "description": "Likes of the reel on Facebook when it is cross-posted there. Null when the reel is not cross-posted to Facebook.",
+                    "description": "Likes of the reel on Facebook when it is cross-posted there, as the serving source reports them; a large count may be capped rather than exact. Null when the reel is not cross-posted to Facebook.",
                     "nullable": true,
                     "minimum": null,
                     "maximum": null,
@@ -78205,7 +78380,7 @@
                   },
                   "views": {
                     "kind": "integer",
-                    "description": "Instagram plays of the reel, excluding Facebook plays of a cross-posted reel.",
+                    "description": "Instagram's own play count for the reel, without the Facebook plays of a cross-posted reel. This is not the view count Instagram's app shows, which can be much smaller; instagram.post returns that figure as displayedViews.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -78314,6 +78489,19 @@
             ],
             "default": null,
             "format": null
+          },
+          "requireFields": {
+            "kind": "array",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `facebookLikes`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a post that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.",
+            "items": {
+              "kind": "string",
+              "enum": [
+                "facebookLikes"
+              ],
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
           },
           "source": {
             "kind": "array",
@@ -78484,6 +78672,22 @@
                   "createdUtc": {
                     "kind": "number",
                     "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "facebookLikes": {
+                    "kind": "integer",
+                    "description": "Likes of the post on Facebook when it is cross-posted there, as the serving source reports them; a large count may be capped rather than exact. Null when it is not cross-posted to Facebook or the serving source does not report it.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "facebookViews": {
+                    "kind": "integer",
+                    "description": "Plays of the post on Facebook when it is cross-posted there. Null when it is not cross-posted to Facebook or the serving source does not report it.",
+                    "nullable": true,
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -78676,7 +78880,7 @@
                   },
                   "views": {
                     "kind": "integer",
-                    "description": "Play count, present on video posts and reels only.",
+                    "description": "Instagram's own play count for the post, without the Facebook plays of a cross-posted reel. This is not the view count Instagram's app shows, which can be much smaller; instagram.post returns that figure as displayedViews. Present on video posts and reels only.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -179918,8 +180122,8 @@
       "outputTypeName": "VrboListingData",
       "example": {
         "adults": 2,
-        "checkIn": "2027-01-14",
-        "checkOut": "2027-01-17",
+        "checkIn": "2027-01-15",
+        "checkOut": "2027-01-18",
         "propertyId": "69764328"
       },
       "input": {
@@ -180696,8 +180900,8 @@
       "outputTypeName": "VrboSearchData",
       "example": {
         "adults": 2,
-        "checkIn": "2027-01-14",
-        "checkOut": "2027-01-17",
+        "checkIn": "2027-01-15",
+        "checkOut": "2027-01-18",
         "location": "Lake Tahoe"
       },
       "input": {

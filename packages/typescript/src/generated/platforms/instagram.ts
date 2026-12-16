@@ -104,6 +104,7 @@ export interface InstagramAudioReelsInput {
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `reshares`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a reel that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.
    */
   requireFields?: (
+    | "facebookViews"
     | "locationId"
     | "locationLat"
     | "locationLng"
@@ -143,6 +144,14 @@ export interface InstagramAudioReelsReel {
    * Reel duration in seconds.
    */
   durationSeconds?: number;
+  /**
+   * Likes of the reel on Facebook when it is cross-posted there, as the serving source reports them; a large count may be capped rather than exact. Null when it is not cross-posted to Facebook or the serving source does not report it.
+   */
+  facebookLikes?: number | null;
+  /**
+   * Plays of the reel on Facebook when it is cross-posted there. Null when it is not cross-posted to Facebook or the serving source does not report it.
+   */
+  facebookViews?: number | null;
   /**
    * Populated whenever the provider has data for the entity.
    */
@@ -186,6 +195,9 @@ export interface InstagramAudioReelsReel {
    * Whether the post is tagged as a paid partnership. Null when this source does not report it.
    */
   paidPartnership?: boolean | null;
+  /**
+   * Instagram's own play count for the reel, without the Facebook plays of a cross-posted reel. This is not the view count Instagram's app shows, which can be much smaller; instagram.post returns that figure as displayedViews.
+   */
   plays: number;
   /**
    * Instagram's own surface label for the post, such as feed, clips or carousel_container. Null when this source does not report it.
@@ -1080,6 +1092,8 @@ export interface InstagramHashtagTopPostsInput {
   requireFields?: (
     | "audioId"
     | "coauthors"
+    | "facebookLikes"
+    | "facebookViews"
     | "locationId"
     | "locationLat"
     | "locationLng"
@@ -1129,6 +1143,14 @@ export interface InstagramHashtagTopPostsPost {
    * Video duration in seconds. Absent on photo posts.
    */
   durationSeconds?: number;
+  /**
+   * Likes of the post on Facebook when it is cross-posted there, as the serving source reports them; a large count may be capped rather than exact. Null when it is not cross-posted to Facebook or the serving source does not report it.
+   */
+  facebookLikes?: number | null;
+  /**
+   * Plays of the post on Facebook when it is cross-posted there. Null when it is not cross-posted to Facebook or the serving source does not report it.
+   */
+  facebookViews?: number | null;
   /**
    * Hashtags carried in the caption, each including its leading #. Populated whenever the provider has data for the entity.
    * Present whenever the upstream returns this record.
@@ -1208,7 +1230,7 @@ export interface InstagramHashtagTopPostsPost {
    */
   verified?: boolean;
   /**
-   * Play count. Present on video posts.
+   * Instagram's own play count for the post, without the Facebook plays of a cross-posted reel. This is not the view count Instagram's app shows, which can be much smaller; instagram.post returns that figure as displayedViews. Present on video posts.
    */
   views?: number;
   [extra: string]: unknown;
@@ -1892,7 +1914,10 @@ export interface InstagramPostInput {
     | "carouselCount"
     | "coauthors"
     | "countsHidden"
+    | "displayedViews"
     | "durationSeconds"
+    | "facebookLikes"
+    | "facebookViews"
     | "hasAudio"
     | "height"
     | "locationAddress"
@@ -2050,6 +2075,10 @@ export interface InstagramPostData {
    */
   displayUrl: string;
   /**
+   * The view count Instagram's app shows on the reel or video, which can be much smaller than plays. Null on a photo, or when the serving source does not report it.
+   */
+  displayedViews?: number | null;
+  /**
    * Video duration in seconds. Null on a photo, or when this source does not report it.
    */
   durationSeconds?: number | null;
@@ -2057,6 +2086,14 @@ export interface InstagramPostData {
    * When `hostedUrl` stops working, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Present only when the request set `hostVideo` to true.
    */
   expiresUtc?: number;
+  /**
+   * Likes of the reel on Facebook when it is cross-posted there, as the serving source reports them; a large count may be capped rather than exact. Null when it is not cross-posted to Facebook or the serving source does not report it.
+   */
+  facebookLikes?: number | null;
+  /**
+   * Plays of the reel on Facebook when it is cross-posted there. Null when it is not cross-posted to Facebook or the serving source does not report it.
+   */
+  facebookViews?: number | null;
   /**
    * True when the media carries an audio track.
    */
@@ -2113,9 +2150,9 @@ export interface InstagramPostData {
    */
   paidPartnership?: boolean | null;
   /**
-   * Number of plays of the reel or video. Absent when Instagram does not expose a play count for this media, and on lanes that cannot serve it.
+   * Instagram's own play count for the reel or video, without the Facebook plays of a cross-posted reel. This is not the view count Instagram's app shows, which can be much smaller and is displayedViews. Absent when Instagram does not expose a play count for this media. Null or absent when the serving source does not report it.
    */
-  plays?: number;
+  plays?: number | null;
   /**
    * Instagram product type of the media, for example feed, clips or igtv.
    */
@@ -2441,6 +2478,14 @@ export interface InstagramProfileLatestPost {
    */
   durationSeconds?: number;
   /**
+   * Likes of the post on Facebook when it is cross-posted there, as the serving source reports them; a large count may be capped rather than exact. Null when it is not cross-posted to Facebook or the serving source does not report it.
+   */
+  facebookLikes?: number | null;
+  /**
+   * Plays of the post on Facebook when it is cross-posted there. Null when it is not cross-posted to Facebook or the serving source does not report it.
+   */
+  facebookViews?: number | null;
+  /**
    * Hashtags carried in the caption, each including its leading #.
    */
   hashtags?: string[];
@@ -2519,7 +2564,7 @@ export interface InstagramProfileLatestPost {
    */
   verified?: boolean;
   /**
-   * Play count, present on video posts and reels only.
+   * Instagram's own play count for the post, without the Facebook plays of a cross-posted reel. This is not the view count Instagram's app shows, which can be much smaller; instagram.post returns that figure as displayedViews. Present on video posts and reels only.
    */
   views?: number;
   [extra: string]: unknown;
@@ -2994,7 +3039,13 @@ export interface InstagramReelsSearchInput {
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `saves`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a reel that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge. On a paginated walk it applies to the first page only; later pages stay with the source that page chose, at the price it was quoted.
    */
   requireFields?: (
-    "captionLanguage" | "captionsUrl" | "reposts" | "saves" | (string & {})
+    | "captionLanguage"
+    | "captionsUrl"
+    | "facebookLikes"
+    | "facebookViews"
+    | "reposts"
+    | "saves"
+    | (string & {})
   )[];
   /**
    * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
@@ -3044,6 +3095,14 @@ export interface InstagramReelsSearchReel {
    * Reel duration in seconds.
    */
   durationSeconds: number;
+  /**
+   * Likes of the reel on Facebook when it is cross-posted there, as the serving source reports them; a large count may be capped rather than exact. Null when it is not cross-posted to Facebook or the serving source does not report it.
+   */
+  facebookLikes?: number | null;
+  /**
+   * Plays of the reel on Facebook when it is cross-posted there. Null when it is not cross-posted to Facebook or the serving source does not report it.
+   */
+  facebookViews?: number | null;
   /**
    * True when the reel carries an audio track.
    */
@@ -3142,7 +3201,7 @@ export interface InstagramReelsSearchReel {
    */
   videoUrl?: string;
   /**
-   * Play count of the reel.
+   * Instagram's own play count for the reel, without the Facebook plays of a cross-posted reel. This is not the view count Instagram's app shows, which can be much smaller; instagram.post returns that figure as displayedViews.
    */
   views?: number;
   [extra: string]: unknown;
@@ -4654,6 +4713,8 @@ export interface InstagramTaggedPostsInput {
     | "carouselCount"
     | "countsHidden"
     | "displayName"
+    | "facebookLikes"
+    | "facebookViews"
     | "locationAddress"
     | "locationCity"
     | "media"
@@ -4715,6 +4776,14 @@ export interface InstagramTaggedPostsPost {
    * Video length in seconds, present on video posts and reels only.
    */
   durationSeconds?: number;
+  /**
+   * Likes of the post on Facebook when it is cross-posted there, as the serving source reports them; a large count may be capped rather than exact. Null when it is not cross-posted to Facebook or the serving source does not report it.
+   */
+  facebookLikes?: number | null;
+  /**
+   * Plays of the post on Facebook when it is cross-posted there. Null when it is not cross-posted to Facebook or the serving source does not report it.
+   */
+  facebookViews?: number | null;
   /**
    * Hashtags carried in the caption, each including its leading #. Populated whenever the provider has data for the entity.
    * Present whenever the upstream returns this record.
@@ -4807,7 +4876,7 @@ export interface InstagramTaggedPostsPost {
    */
   verified?: boolean;
   /**
-   * Number of views on the post, when the upstream reports one.
+   * Instagram's own play count for the post, without the Facebook plays of a cross-posted reel. This is not the view count Instagram's app shows, which can be much smaller; instagram.post returns that figure as displayedViews. Absent when the serving source does not report one.
    */
   views?: number;
   [extra: string]: unknown;
@@ -5131,6 +5200,8 @@ export interface InstagramUserPostsInput {
     | "coauthors"
     | "countsHidden"
     | "durationSeconds"
+    | "facebookLikes"
+    | "facebookViews"
     | "isPinned"
     | "locationAddress"
     | "locationId"
@@ -5189,6 +5260,14 @@ export interface InstagramUserPostsPost {
    * Video duration in seconds. Absent on photo posts.
    */
   durationSeconds?: number;
+  /**
+   * Likes of the post on Facebook when it is cross-posted there, as the serving source reports them; a large count may be capped rather than exact. Null when it is not cross-posted to Facebook or the serving source does not report it.
+   */
+  facebookLikes?: number | null;
+  /**
+   * Plays of the post on Facebook when it is cross-posted there. Null when it is not cross-posted to Facebook or the serving source does not report it.
+   */
+  facebookViews?: number | null;
   /**
    * Hashtags carried in the caption, each including its leading #. Populated whenever the provider has data for the entity.
    * Present whenever the upstream returns this record.
@@ -5273,7 +5352,7 @@ export interface InstagramUserPostsPost {
    */
   verified: boolean;
   /**
-   * Play count, present on video posts and reels only.
+   * Instagram's own play count for the post, without the Facebook plays of a cross-posted reel. This is not the view count Instagram's app shows, which can be much smaller; instagram.post returns that figure as displayedViews. Present on video posts and reels only.
    */
   views?: number;
   [extra: string]: unknown;
@@ -5395,6 +5474,9 @@ export interface InstagramUserReelsInput {
    */
   requireFields?: (
     | "countsHidden"
+    | "displayedViews"
+    | "facebookLikes"
+    | "facebookViews"
     | "isPinned"
     | "locationAddress"
     | "locationId"
@@ -5448,9 +5530,21 @@ export interface InstagramUserReelsReel {
    */
   displayName?: string;
   /**
+   * The view count Instagram's app shows on the reels tab, which can be much smaller than views. Null when the serving source does not report it; none of AnyAPI's own sources do.
+   */
+  displayedViews?: number | null;
+  /**
    * Reel duration in seconds.
    */
   durationSeconds: number;
+  /**
+   * Likes of the reel on Facebook when it is cross-posted there, as the serving source reports them; a large count may be capped rather than exact. Null when it is not cross-posted to Facebook or the serving source does not report it.
+   */
+  facebookLikes?: number | null;
+  /**
+   * Plays of the reel on Facebook when it is cross-posted there. Null when it is not cross-posted to Facebook or the serving source does not report it.
+   */
+  facebookViews?: number | null;
   /**
    * Hashtags carried in the caption, each including its leading #. Populated whenever the provider has data for the entity.
    * Present whenever the upstream returns this record.
@@ -5542,6 +5636,9 @@ export interface InstagramUserReelsReel {
    * True when the posting account is verified.
    */
   verified: boolean;
+  /**
+   * Instagram's own play count for the reel, without the Facebook plays of a cross-posted reel. This is not the view count Instagram's app shows, which can be much smaller; displayedViews holds that figure when the serving source reports it.
+   */
   views: number;
   [extra: string]: unknown;
 }
@@ -5658,6 +5755,10 @@ export interface InstagramUserReelsLoggedInInput {
    */
   preferQuality?: "best_value" | "best_quality";
   /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `facebookLikes`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a reel that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.
+   */
+  requireFields?: ("facebookLikes" | (string & {}))[];
+  /**
    * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
    */
   source?: string[];
@@ -5710,7 +5811,7 @@ export interface InstagramUserReelsLoggedInReel {
    */
   facebookComments?: number | null;
   /**
-   * Likes of the reel on Facebook when it is cross-posted there. Null when the reel is not cross-posted to Facebook.
+   * Likes of the reel on Facebook when it is cross-posted there, as the serving source reports them; a large count may be capped rather than exact. Null when the reel is not cross-posted to Facebook.
    */
   facebookLikes?: number | null;
   /**
@@ -5812,7 +5913,7 @@ export interface InstagramUserReelsLoggedInReel {
    */
   verified: boolean;
   /**
-   * Instagram plays of the reel, excluding Facebook plays of a cross-posted reel.
+   * Instagram's own play count for the reel, without the Facebook plays of a cross-posted reel. This is not the view count Instagram's app shows, which can be much smaller; instagram.post returns that figure as displayedViews.
    */
   views: number;
   [extra: string]: unknown;
@@ -5922,6 +6023,10 @@ export interface InstagramUserRepostsInput {
    */
   preferQuality?: "best_value" | "best_quality";
   /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `facebookLikes`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a post that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.
+   */
+  requireFields?: ("facebookLikes" | (string & {}))[];
+  /**
    * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.
    */
   source?: string[];
@@ -5993,6 +6098,14 @@ export interface InstagramUserRepostsPost {
    * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.
    */
   createdUtc: number;
+  /**
+   * Likes of the post on Facebook when it is cross-posted there, as the serving source reports them; a large count may be capped rather than exact. Null when it is not cross-posted to Facebook or the serving source does not report it.
+   */
+  facebookLikes?: number | null;
+  /**
+   * Plays of the post on Facebook when it is cross-posted there. Null when it is not cross-posted to Facebook or the serving source does not report it.
+   */
+  facebookViews?: number | null;
   /**
    * Whether the video carries an audio track.
    */
@@ -6088,7 +6201,7 @@ export interface InstagramUserRepostsPost {
    */
   videoUrl?: string;
   /**
-   * Play count, present on video posts and reels only.
+   * Instagram's own play count for the post, without the Facebook plays of a cross-posted reel. This is not the view count Instagram's app shows, which can be much smaller; instagram.post returns that figure as displayedViews. Present on video posts and reels only.
    */
   views?: number;
   /**
