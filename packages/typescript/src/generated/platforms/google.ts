@@ -1373,7 +1373,7 @@ export interface GoogleSearchInput {
    */
   ignoreSources?: string[];
   /**
-   * Page size to ask for. Google returns about 10 organic results per page and stopped honoring larger counts in September 2025, so a limit above 10 still returns about 10. Some sources return their whole page of about 10 whatever limit says: a page is never trimmed after the call, so nextCursor always continues exactly where this response ended. To go deeper, send page (about 10 results per page, each billed as a request) or use google.search_100, which returns up to 100 ranked results in a single call for one flat charge and is cheaper past roughly 20 results. Price is flat per request.
+   * Page size to ask for. Google returns about 10 organic results per page and stopped honoring larger counts in September 2025, so a limit above 10 still returns about 10. Some sources return their whole page of about 10 whatever limit says: a page is never trimmed after the call, so nextCursor always continues exactly where this response ended. To go deeper, send page (about 10 results per page, each billed as a request) or use google.search_100, which returns up to about 30 ranked results (Google's first three pages) in a single call for one charge. Price is flat per request.
    * Range: minimum 1, maximum 100.
    * Default: 10.
    */
@@ -1521,7 +1521,7 @@ export interface GoogleSearchData {
 }
 
 /**
- * Input for Google Search Top 100 (google.search_100).
+ * Input for Google Search Top 30 (google.search_100).
  */
 export interface GoogleSearch100Input {
   /**
@@ -1593,7 +1593,7 @@ export interface GoogleSearch100Result {
 }
 
 /**
- * The `data` payload of Google Search Top 100 (google.search_100).
+ * The `data` payload of Google Search Top 30 (google.search_100).
  */
 export interface GoogleSearch100Data {
   /**
@@ -2174,9 +2174,9 @@ export class GoogleNamespace {
   }
 
   /**
-   * Google Search Top 100
+   * Google Search Top 30
    *
-   * Run a Google web search and get up to 100 ranked organic results in one call, with true absolute positions rather than per-page numbering. One charge per call whatever the depth, which normally makes it cheaper than paging google.search past roughly 20 results; when the backup source has to answer, the call costs more. It reads ten pages of Google to build the list, so a call can take up to about five minutes - use google.search when you want the first page back in a second.
+   * Run a Google web search and get up to about 30 ranked organic results in one call, with true absolute positions rather than per-page numbering. Google now requires sign-in from page 4 of its results, so this reads its first three pages and results stop around position 30. One charge per call; when the backup source has to answer, the call costs more. It is slower than google.search, so use google.search when you want the first page back in a second.
    *
    * @example
    * const res = await client.google.search100({ query: "best crm software", gl: "us", hl: "en" });
