@@ -175691,7 +175691,8 @@
             },
             "conversationId": {
               "kind": "string",
-              "description": "Id of the conversation the post belongs to, as a string.",
+              "description": "Id of the conversation the post belongs to, as a string: on a reply, the id of the post the conversation started with. Null when the serving source does not report it.",
+              "nullable": true,
               "enum": null,
               "default": null,
               "format": null
@@ -178896,7 +178897,8 @@
                   },
                   "conversationId": {
                     "kind": "string",
-                    "description": "Id of the conversation the post belongs to, as a string.",
+                    "description": "Id of the conversation the post belongs to, as a string: on a reply, the id of the post the conversation started with. Null when the serving source does not report it.",
+                    "nullable": true,
                     "enum": null,
                     "default": null,
                     "format": null

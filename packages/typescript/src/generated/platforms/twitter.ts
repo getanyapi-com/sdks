@@ -4380,9 +4380,9 @@ export interface TwitterTweetData {
   authorVerified?: boolean;
   bookmarks: number;
   /**
-   * Id of the conversation the post belongs to, as a string.
+   * Id of the conversation the post belongs to, as a string: on a reply, the id of the post the conversation started with. Null when the serving source does not report it.
    */
-  conversationId?: string;
+  conversationId?: string | null;
   /**
    * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Populated whenever the provider has data for the entity.
    */
@@ -5820,9 +5820,9 @@ export interface TwitterUserTweetsTweet {
   authorName?: string;
   bookmarks: number;
   /**
-   * Id of the conversation the post belongs to, as a string.
+   * Id of the conversation the post belongs to, as a string: on a reply, the id of the post the conversation started with. Null when the serving source does not report it.
    */
-  conversationId?: string;
+  conversationId?: string | null;
   /**
    * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Populated whenever the provider has data for the entity.
    */
