@@ -327,8 +327,6 @@ class GoogleSearchInput(TypedDict, total=False):
     """Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price. Default: true."""
     autocorrect: NotRequired[bool]
     """Toggle Google spelling autocorrect (default true). Set false to search the exact query without correction."""
-    cursor: NotRequired[str]
-    """Deprecated: send page instead. A token from an earlier response's nextCursor continues on the source that issued it; page is ignored when cursor is sent alongside it. A token issued for a query restricted with site: may be refused; repeat the request with page instead."""
     gl: NotRequired[str]
     """Two-letter country code for result localization (e.g. us, gb, de). Default: us."""
     hl: NotRequired[str]
@@ -336,19 +334,17 @@ class GoogleSearchInput(TypedDict, total=False):
     ignoreSources: NotRequired[list[str]]
     """Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way."""
     limit: NotRequired[int]
-    """Page size to ask for. Google returns about 10 organic results per page and stopped honoring larger counts in September 2025, so a limit above 10 still returns about 10. Some sources return their whole page of about 10 whatever limit says: a page is never trimmed after the call, so nextCursor always continues exactly where this response ended. To go deeper, send page (about 10 results per page, each billed as a request) or use google.search_100, which returns up to about 30 ranked results (Google's first three pages) in a single call for one charge. Price is flat per request. Range: 1 to 100. Default: 10."""
+    """Page size to ask for. Google returns about 10 organic results per page and stopped honoring larger counts in September 2025, so a limit above 10 still returns about 10. Some sources return their whole page of about 10 whatever limit says: a page is never trimmed after the call. To go deeper, send page (about 10 results per page, each billed as a request) or use google.search_100, which returns up to about 30 ranked results (Google's first three pages) in a single call for one charge. Price is flat per request. Range: 1 to 100. Default: 10."""
     location: NotRequired[str]
     """Fine-grained location to localize results to, more specific than the country-level gl. Send it as an Active Canonical Name from Google's geo-target list: place, then each parent region, then country, with no space after each comma, e.g. 'New York,New York,United States', 'Austin,Texas,United States', 'London,England,United Kingdom'. Common variations are translated to that name when they point to exactly one place: spaces after commas, missing accents, a US state abbreviation ('Orlando, FL, United States'), or a skipped region ('Sydney, Australia'). A value that names no place, or more than one, is rejected rather than quietly searched from somewhere else."""
     page: NotRequired[int]
-    """Which page of about 10 organic results to return, starting at 1. Send page 2, 3, ... to walk deeper; each page is billed as one request. Past page 1, a query restricted with site: is served only by sources that keep the restriction on later pages. Replaces cursor. Minimum: 1. Default: 1."""
+    """Which page of about 10 organic results to return, starting at 1. Send page 2, 3, ... to walk deeper; each page is billed as one request. Past page 1, a query restricted with site: is served only by sources that keep the restriction on later pages. Minimum: 1. Default: 1."""
     preferLatencyUnderMs: NotRequired[int]
     """Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted. Minimum: 1."""
     preferQuality: NotRequired[Literal["best_value", "best_quality"]]
     """Optional; omit it and routing is unchanged, with the cheapest source serving. Choose `best_value` to prefer the source with the lowest price per quality-weighted benchmark score, or `best_quality` to prefer the source with the highest published benchmark score, which may choose a dearer source even for a small score difference. This can raise your price: when a dearer source scores better, you are quoted and charged its price. Sources without a current benchmark are tried last, and the request is never refused for lacking one. Cannot be combined with `preferLatencyUnderMs`. Has no effect on an API without a benchmark, and on a paginated walk applies to the first page only: later pages stay with the source that page chose, at the price it was quoted."""
     query: Required[str]
     """The Google search query."""
-    requireCursor: NotRequired[bool]
-    """Deprecated: send page instead; requireFields does not replace it. Serves the request only from a source that returns a nextCursor for it. Some sources return none for a query restricted with site:, so for such a query this can pick a dearer source."""
     requireDirectLinks: NotRequired[bool]
     """Optional, default false: the cheapest source serves, and its results may include Google redirect links (google.com/goto) in place of the destination URL. Set true to receive only direct destination URLs. This can raise the price you are quoted and charged, because only sources that return direct links may serve, and the request is refused with no charge if every source returns redirect links."""
     requireFields: NotRequired[
@@ -1101,11 +1097,6 @@ class GoogleSearchData(BaseModel):
         alias="aiOverview",
         description="Google's AI Overview text for the query. Absent when Google showed none or the source that answered does not report it; name aiOverview in requireFields to be served only by a source that reports it.",
     )
-    next_cursor: str | None = Field(
-        default=None,
-        alias="nextCursor",
-        description="Opaque cursor for the next page of results. Pass it back as cursor to continue. Null when the source that answered has no more results, or cannot continue this search (some sources on a query restricted with site:); send page for the next page instead.",
-    )
     people_also_ask: list[GoogleSearchPeopleAlsoAsk] | None = Field(
         default=None,
         alias="peopleAlsoAsk",
@@ -1635,29 +1626,6 @@ class GoogleNamespace:
         )
         return parse_run_result(raw, GoogleSearchData)
 
-    def iter_search(
-        self,
-        *,
-        options: RequestOptions | None = None,
-        **input: Unpack[GoogleSearchInput],
-    ) -> Paginator[GoogleSearchPeopleAlsoAsk, GoogleSearchData]:
-        """Iterate Google Search results, following pagination cursors.
-
-        Yields validated `GoogleSearchPeopleAlsoAsk` items from the `peopleAlsoAsk` field of
-        each page. Use `.pages()` on the returned paginator to walk whole
-        `RunResult` pages.
-        """
-        return paginate(
-            self._client,
-            "google.search",
-            dict(input),
-            "peopleAlsoAsk",
-            item_model=GoogleSearchPeopleAlsoAsk,
-            data_model=GoogleSearchData,
-            bare=False,
-            options=options,
-        )
-
     def search_100(
         self,
         *,
@@ -2074,29 +2042,6 @@ class AsyncGoogleNamespace:
             "google.search", dict(input), options
         )
         return parse_run_result(raw, GoogleSearchData)
-
-    def iter_search(
-        self,
-        *,
-        options: RequestOptions | None = None,
-        **input: Unpack[GoogleSearchInput],
-    ) -> AsyncPaginator[GoogleSearchPeopleAlsoAsk, GoogleSearchData]:
-        """Iterate Google Search results, following pagination cursors.
-
-        Yields validated `GoogleSearchPeopleAlsoAsk` items from the `peopleAlsoAsk` field of
-        each page. Use `.pages()` on the returned paginator to walk whole
-        `RunResult` pages.
-        """
-        return apaginate(
-            self._client,
-            "google.search",
-            dict(input),
-            "peopleAlsoAsk",
-            item_model=GoogleSearchPeopleAlsoAsk,
-            data_model=GoogleSearchData,
-            bare=False,
-            options=options,
-        )
 
     async def search_100(
         self,

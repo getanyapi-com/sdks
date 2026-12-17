@@ -59384,10 +59384,10 @@
       "description": "Search Google and get the organic search results (SERP): title, link, snippet, and position for each result, about 10 per page.",
       "tsNamespace": "google",
       "tsMethod": "search",
-      "tsIterMethod": "iterSearch",
+      "tsIterMethod": null,
       "pyNamespace": "google",
       "pyMethod": "search",
-      "pyIterMethod": "iter_search",
+      "pyIterMethod": null,
       "inputTypeName": "GoogleSearchInput",
       "outputTypeName": "GoogleSearchData",
       "example": {
@@ -59408,13 +59408,6 @@
             "kind": "boolean",
             "description": "Toggle Google spelling autocorrect (default true). Set false to search the exact query without correction.",
             "default": null
-          },
-          "cursor": {
-            "kind": "string",
-            "description": "Deprecated: send page instead. A token from an earlier response's nextCursor continues on the source that issued it; page is ignored when cursor is sent alongside it. A token issued for a query restricted with site: may be refused; repeat the request with page instead.",
-            "enum": null,
-            "default": null,
-            "format": null
           },
           "gl": {
             "kind": "string",
@@ -59443,7 +59436,7 @@
           },
           "limit": {
             "kind": "integer",
-            "description": "Page size to ask for. Google returns about 10 organic results per page and stopped honoring larger counts in September 2025, so a limit above 10 still returns about 10. Some sources return their whole page of about 10 whatever limit says: a page is never trimmed after the call, so nextCursor always continues exactly where this response ended. To go deeper, send page (about 10 results per page, each billed as a request) or use google.search_100, which returns up to about 30 ranked results (Google's first three pages) in a single call for one charge. Price is flat per request.",
+            "description": "Page size to ask for. Google returns about 10 organic results per page and stopped honoring larger counts in September 2025, so a limit above 10 still returns about 10. Some sources return their whole page of about 10 whatever limit says: a page is never trimmed after the call. To go deeper, send page (about 10 results per page, each billed as a request) or use google.search_100, which returns up to about 30 ranked results (Google's first three pages) in a single call for one charge. Price is flat per request.",
             "minimum": 1,
             "maximum": 100,
             "default": 10
@@ -59457,7 +59450,7 @@
           },
           "page": {
             "kind": "integer",
-            "description": "Which page of about 10 organic results to return, starting at 1. Send page 2, 3, ... to walk deeper; each page is billed as one request. Past page 1, a query restricted with site: is served only by sources that keep the restriction on later pages. Replaces cursor.",
+            "description": "Which page of about 10 organic results to return, starting at 1. Send page 2, 3, ... to walk deeper; each page is billed as one request. Past page 1, a query restricted with site: is served only by sources that keep the restriction on later pages.",
             "minimum": 1,
             "maximum": null,
             "default": 1
@@ -59485,11 +59478,6 @@
             "enum": null,
             "default": null,
             "format": null
-          },
-          "requireCursor": {
-            "kind": "boolean",
-            "description": "Deprecated: send page instead; requireFields does not replace it. Serves the request only from a source that returns a nextCursor for it. Some sources return none for a query restricted with site:, so for such a query this can pick a dearer source.",
-            "default": null
           },
           "requireDirectLinks": {
             "kind": "boolean",
@@ -59555,14 +59543,6 @@
             "aiOverview": {
               "kind": "string",
               "description": "Google's AI Overview text for the query. Absent when Google showed none or the source that answered does not report it; name aiOverview in requireFields to be served only by a source that reports it.",
-              "enum": null,
-              "default": null,
-              "format": null
-            },
-            "nextCursor": {
-              "kind": "string",
-              "description": "Opaque cursor for the next page of results. Pass it back as cursor to continue. Null when the source that answered has no more results, or cannot continue this search (some sources on a query restricted with site:); send page for the next page instead.",
-              "nullable": true,
               "enum": null,
               "default": null,
               "format": null
@@ -59730,10 +59710,10 @@
         }
       },
       "pagination": {
-        "paginated": true,
-        "itemsField": "peopleAlsoAsk",
-        "cursorInputField": "cursor",
-        "nextCursorField": "nextCursor"
+        "paginated": false,
+        "itemsField": null,
+        "cursorInputField": null,
+        "nextCursorField": null
       }
     },
     {

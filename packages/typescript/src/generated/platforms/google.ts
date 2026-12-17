@@ -1355,10 +1355,6 @@ export interface GoogleSearchInput {
    */
   autocorrect?: boolean;
   /**
-   * Deprecated: send page instead. A token from an earlier response's nextCursor continues on the source that issued it; page is ignored when cursor is sent alongside it. A token issued for a query restricted with site: may be refused; repeat the request with page instead.
-   */
-  cursor?: string;
-  /**
    * Two-letter country code for result localization (e.g. us, gb, de).
    * Default: us.
    */
@@ -1373,7 +1369,7 @@ export interface GoogleSearchInput {
    */
   ignoreSources?: string[];
   /**
-   * Page size to ask for. Google returns about 10 organic results per page and stopped honoring larger counts in September 2025, so a limit above 10 still returns about 10. Some sources return their whole page of about 10 whatever limit says: a page is never trimmed after the call, so nextCursor always continues exactly where this response ended. To go deeper, send page (about 10 results per page, each billed as a request) or use google.search_100, which returns up to about 30 ranked results (Google's first three pages) in a single call for one charge. Price is flat per request.
+   * Page size to ask for. Google returns about 10 organic results per page and stopped honoring larger counts in September 2025, so a limit above 10 still returns about 10. Some sources return their whole page of about 10 whatever limit says: a page is never trimmed after the call. To go deeper, send page (about 10 results per page, each billed as a request) or use google.search_100, which returns up to about 30 ranked results (Google's first three pages) in a single call for one charge. Price is flat per request.
    * Range: minimum 1, maximum 100.
    * Default: 10.
    */
@@ -1383,7 +1379,7 @@ export interface GoogleSearchInput {
    */
   location?: string;
   /**
-   * Which page of about 10 organic results to return, starting at 1. Send page 2, 3, ... to walk deeper; each page is billed as one request. Past page 1, a query restricted with site: is served only by sources that keep the restriction on later pages. Replaces cursor.
+   * Which page of about 10 organic results to return, starting at 1. Send page 2, 3, ... to walk deeper; each page is billed as one request. Past page 1, a query restricted with site: is served only by sources that keep the restriction on later pages.
    * Range: minimum 1.
    * Default: 1.
    */
@@ -1402,10 +1398,6 @@ export interface GoogleSearchInput {
    * The Google search query.
    */
   query: string;
-  /**
-   * Deprecated: send page instead; requireFields does not replace it. Serves the request only from a source that returns a nextCursor for it. Some sources return none for a query restricted with site:, so for such a query this can pick a dearer source.
-   */
-  requireCursor?: boolean;
   /**
    * Optional, default false: the cheapest source serves, and its results may include Google redirect links (google.com/goto) in place of the destination URL. Set true to receive only direct destination URLs. This can raise the price you are quoted and charged, because only sources that return direct links may serve, and the request is refused with no charge if every source returns redirect links.
    */
@@ -1501,10 +1493,6 @@ export interface GoogleSearchData {
    * Google's AI Overview text for the query. Absent when Google showed none or the source that answered does not report it; name aiOverview in requireFields to be served only by a source that reports it.
    */
   aiOverview?: string;
-  /**
-   * Opaque cursor for the next page of results. Pass it back as cursor to continue. Null when the source that answered has no more results, or cannot continue this search (some sources on a query restricted with site:); send page for the next page instead.
-   */
-  nextCursor?: string | null;
   /**
    * Google's People also ask questions. An empty array means Google showed none; null means the source that answered cannot report them. Name peopleAlsoAsk in requireFields to be served only by a source that reports them.
    */
@@ -2151,26 +2139,6 @@ export class GoogleNamespace {
     options?: RequestOptions,
   ): Promise<RunResult<GoogleSearchData>> {
     return this._core.run("google.search", input, options);
-  }
-
-  /**
-   * Iterate every result of Google Search across pages.
-   *
-   * Yields items directly; call `.pages()` on the return value to walk whole
-   * result pages instead (each carries its own costUsd).
-   */
-  iterSearch(
-    input: GoogleSearchInput,
-    options?: RequestOptions,
-  ): Paginator<GoogleSearchPeopleAlsoAsk, RunResult<GoogleSearchData>> {
-    return paginate<GoogleSearchPeopleAlsoAsk, RunResult<GoogleSearchData>>(
-      this._core,
-      "google.search",
-      input as unknown as Record<string, unknown>,
-      "peopleAlsoAsk",
-      false,
-      options,
-    );
   }
 
   /**
