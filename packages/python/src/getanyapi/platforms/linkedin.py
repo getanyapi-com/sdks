@@ -78,7 +78,7 @@ class LinkedinAdsSearchInput(TypedDict, total=False):
     keyword: NotRequired[str]
     """Keyword term for the ad search."""
     pages: NotRequired[int]
-    """Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price. Range: 1 to 1."""
+    """Omit for one page at the standard per-page price with nextCursor when available. Send pages: 1 for one final page without nextCursor. This unlocks first-page-only sources, full failover, more capacity and any lower single-page price. Send pages: 2 through 10 with a wallet balance to fetch up to that many pages in one final call without nextCursor. The call stops when results end. You pay only for billable pages returned, at the applicable per-page price including any multi-page discount. Range: 1 to 10."""
     paginationToken: NotRequired[str]
     """Legacy pagination alias. Prefer `cursor`; omit both fields for the first page."""
     preferLatencyUnderMs: NotRequired[int]
@@ -388,7 +388,7 @@ class LinkedinJobsInput(TypedDict, total=False):
     location: NotRequired[str]
     """City, region, or country to search within (e.g. United States, San Francisco)."""
     pages: NotRequired[int]
-    """Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price. Range: 1 to 1."""
+    """Omit for one page at the standard per-page price with nextCursor when available. Send pages: 1 for one final page without nextCursor. This unlocks first-page-only sources, full failover, more capacity and any lower single-page price. Send pages: 2 through 10 with a wallet balance to fetch up to that many pages in one final call without nextCursor. The call stops when results end. You pay only for billable pages returned, at the applicable per-page price including any multi-page discount. Range: 1 to 10."""
     postedLimit: NotRequired[Literal["1h", "24h", "week", "month"]]
     """Only jobs posted within this window (past hour, 24 hours, week, or month)."""
     preferLatencyUnderMs: NotRequired[int]
@@ -441,7 +441,7 @@ class LinkedinJobsThinInput(TypedDict, total=False):
     location: NotRequired[str]
     """City, region, or country to search within."""
     pages: NotRequired[int]
-    """Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price. Range: 1 to 1."""
+    """Omit for one page at the standard per-page price with nextCursor when available. Send pages: 1 for one final page without nextCursor. This unlocks first-page-only sources, full failover, more capacity and any lower single-page price. Send pages: 2 through 10 with a wallet balance to fetch up to that many pages in one final call without nextCursor. The call stops when results end. You pay only for billable pages returned, at the applicable per-page price including any multi-page discount. Range: 1 to 10."""
     postedLimit: NotRequired[Literal["24h", "week", "month"]]
     """Only jobs posted within this window (past 24 hours, week, or month)."""
     preferLatencyUnderMs: NotRequired[int]
@@ -629,7 +629,7 @@ class LinkedinProfilePostsFullInput(TypedDict, total=False):
     limit: NotRequired[int]
     """Most posts to return (1-100, default 10). Ignored on sources that page: each call returns one full page of 50 posts; follow nextCursor for more. Sources that cannot page return up to `limit` posts in one call with no nextCursor. Range: 1 to 100. Default: 10."""
     pages: NotRequired[int]
-    """Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price. Range: 1 to 1."""
+    """Omit for one page at the standard per-page price with nextCursor when available. Send pages: 1 for one final page without nextCursor. This unlocks first-page-only sources, full failover, more capacity and any lower single-page price. Send pages: 2 through 10 with a wallet balance to fetch up to that many pages in one final call without nextCursor. The call stops when results end. You pay only for billable pages returned, at the applicable per-page price including any multi-page discount. Range: 1 to 10."""
     postedLimit: NotRequired[
         Literal["any", "1h", "24h", "week", "month", "3months", "6months", "year"]
     ]
@@ -660,7 +660,7 @@ class LinkedinProfilePostsThinInput(TypedDict, total=False):
     limit: NotRequired[int]
     """Most posts to return (10-100, default 10). Ignored on sources that page: each call returns one full page of 50 posts; follow nextCursor for more. Sources that cannot page return up to `limit` posts in one call with no nextCursor. Range: 10 to 100. Default: 10."""
     pages: NotRequired[int]
-    """Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price. Range: 1 to 1."""
+    """Omit for one page at the standard per-page price with nextCursor when available. Send pages: 1 for one final page without nextCursor. This unlocks first-page-only sources, full failover, more capacity and any lower single-page price. Send pages: 2 through 10 with a wallet balance to fetch up to that many pages in one final call without nextCursor. The call stops when results end. You pay only for billable pages returned, at the applicable per-page price including any multi-page discount. Range: 1 to 10."""
     preferLatencyUnderMs: NotRequired[int]
     """Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted. Minimum: 1."""
     preferQuality: NotRequired[Literal["best_value", "best_quality"]]
@@ -1874,7 +1874,7 @@ class LinkedinSearchPostsInput(TypedDict, total=False):
     ignoreSources: NotRequired[list[str]]
     """Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way."""
     pages: NotRequired[int]
-    """Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price. Range: 1 to 1."""
+    """Omit for one page at the standard per-page price with nextCursor when available. Send pages: 1 for one final page without nextCursor. This unlocks first-page-only sources, full failover, more capacity and any lower single-page price. Send pages: 2 through 10 with a wallet balance to fetch up to that many pages in one final call without nextCursor. The call stops when results end. You pay only for billable pages returned, at the applicable per-page price including any multi-page discount. Range: 1 to 10."""
     preferLatencyUnderMs: NotRequired[int]
     """Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted. Minimum: 1."""
     preferQuality: NotRequired[Literal["best_value", "best_quality"]]
@@ -2343,7 +2343,7 @@ class LinkedinSearchProfilesThinInput(TypedDict, total=False):
     locationId: NotRequired[str]
     """Filter by location, using a LinkedIn geocode id."""
     pages: NotRequired[int]
-    """Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price. Range: 1 to 1."""
+    """Omit for one page at the standard per-page price with nextCursor when available. Send pages: 1 for one final page without nextCursor. This unlocks first-page-only sources, full failover, more capacity and any lower single-page price. Send pages: 2 through 10 with a wallet balance to fetch up to that many pages in one final call without nextCursor. The call stops when results end. You pay only for billable pages returned, at the applicable per-page price including any multi-page discount. Range: 1 to 10."""
     pastCompanyId: NotRequired[str]
     """Filter by a previous employer, using a numeric LinkedIn company id."""
     preferLatencyUnderMs: NotRequired[int]
@@ -2401,7 +2401,7 @@ class LinkedinWebSearchPostsInput(TypedDict, total=False):
     ignoreSources: NotRequired[list[str]]
     """Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way."""
     pages: NotRequired[int]
-    """Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price. Range: 1 to 1."""
+    """Omit for one page at the standard per-page price with nextCursor when available. Send pages: 1 for one final page without nextCursor. This unlocks first-page-only sources, full failover, more capacity and any lower single-page price. Send pages: 2 through 10 with a wallet balance to fetch up to that many pages in one final call without nextCursor. The call stops when results end. You pay only for billable pages returned, at the applicable per-page price including any multi-page discount. Range: 1 to 10."""
     preferLatencyUnderMs: NotRequired[int]
     """Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted. Minimum: 1."""
     preferQuality: NotRequired[Literal["best_value", "best_quality"]]

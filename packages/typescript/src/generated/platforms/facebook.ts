@@ -541,8 +541,8 @@ export interface FacebookAdsSearchInput {
    */
   mediaType?: "ALL" | "IMAGE" | "VIDEO" | "MEME" | "IMAGE_AND_MEME" | "NONE";
   /**
-   * Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price.
-   * Range: minimum 1, maximum 1.
+   * Omit for one page at the standard per-page price with nextCursor when available. Send pages: 1 for one final page without nextCursor. This unlocks first-page-only sources, full failover, more capacity and any lower single-page price. Send pages: 2 through 10 with a wallet balance to fetch up to that many pages in one final call without nextCursor. The call stops when results end. You pay only for billable pages returned, at the applicable per-page price including any multi-page discount.
+   * Range: minimum 1, maximum 10.
    */
   pages?: number;
   /**
@@ -803,8 +803,8 @@ export interface FacebookCommentRepliesInput {
    */
   ignoreSources?: string[];
   /**
-   * Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price.
-   * Range: minimum 1, maximum 1.
+   * Omit for one page at the standard per-page price with nextCursor when available. Send pages: 1 for one final page without nextCursor. This unlocks first-page-only sources, full failover, more capacity and any lower single-page price. Send pages: 2 through 10 with a wallet balance to fetch up to that many pages in one final call without nextCursor. The call stops when results end. You pay only for billable pages returned, at the applicable per-page price including any multi-page discount.
+   * Range: minimum 1, maximum 10.
    */
   pages?: number;
   /**
@@ -928,8 +928,8 @@ export interface FacebookCompanyAdsInput {
    */
   pageId?: string;
   /**
-   * Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price.
-   * Range: minimum 1, maximum 1.
+   * Omit for one page at the standard per-page price with nextCursor when available. Send pages: 1 for one final page without nextCursor. This unlocks first-page-only sources, full failover, more capacity and any lower single-page price. Send pages: 2 through 10 with a wallet balance to fetch up to that many pages in one final call without nextCursor. The call stops when results end. You pay only for billable pages returned, at the applicable per-page price including any multi-page discount.
+   * Range: minimum 1, maximum 10.
    */
   pages?: number;
   /**
@@ -1374,8 +1374,8 @@ export interface FacebookEventsInput {
    */
   ignoreSources?: string[];
   /**
-   * Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price.
-   * Range: minimum 1, maximum 1.
+   * Omit for one page at the standard per-page price with nextCursor when available. Send pages: 1 for one final page without nextCursor. This unlocks first-page-only sources, full failover, more capacity and any lower single-page price. Send pages: 2 through 10 with a wallet balance to fetch up to that many pages in one final call without nextCursor. The call stops when results end. You pay only for billable pages returned, at the applicable per-page price including any multi-page discount.
+   * Range: minimum 1, maximum 10.
    */
   pages?: number;
   /**
@@ -1483,8 +1483,8 @@ export interface FacebookEventsSearchInput {
    */
   ignoreSources?: string[];
   /**
-   * Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price.
-   * Range: minimum 1, maximum 1.
+   * Omit for one page at the standard per-page price with nextCursor when available. Send pages: 1 for one final page without nextCursor. This unlocks first-page-only sources, full failover, more capacity and any lower single-page price. Send pages: 2 through 10 with a wallet balance to fetch up to that many pages in one final call without nextCursor. The call stops when results end. You pay only for billable pages returned, at the applicable per-page price including any multi-page discount.
+   * Range: minimum 1, maximum 10.
    */
   pages?: number;
   /**
@@ -1662,8 +1662,8 @@ export interface FacebookGroupPostsInput {
    */
   ignoreSources?: string[];
   /**
-   * Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price.
-   * Range: minimum 1, maximum 1.
+   * Omit for one page at the standard per-page price with nextCursor when available. Send pages: 1 for one final page without nextCursor. This unlocks first-page-only sources, full failover, more capacity and any lower single-page price. Send pages: 2 through 10 with a wallet balance to fetch up to that many pages in one final call without nextCursor. The call stops when results end. You pay only for billable pages returned, at the applicable per-page price including any multi-page discount.
+   * Range: minimum 1, maximum 10.
    */
   pages?: number;
   /**
@@ -1830,8 +1830,8 @@ export interface FacebookMarketplaceInput {
    */
   lng: string;
   /**
-   * Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price.
-   * Range: minimum 1, maximum 1.
+   * Omit for one page at the standard per-page price with nextCursor when available. Send pages: 1 for one final page without nextCursor. This unlocks first-page-only sources, full failover, more capacity and any lower single-page price. Send pages: 2 through 10 with a wallet balance to fetch up to that many pages in one final call without nextCursor. The call stops when results end. You pay only for billable pages returned, at the applicable per-page price including any multi-page discount.
+   * Range: minimum 1, maximum 10.
    */
   pages?: number;
   /**
@@ -2575,8 +2575,8 @@ export interface FacebookPhotosInput {
    */
   ignoreSources?: string[];
   /**
-   * Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price.
-   * Range: minimum 1, maximum 1.
+   * Omit for one page at the standard per-page price with nextCursor when available. Send pages: 1 for one final page without nextCursor. This unlocks first-page-only sources, full failover, more capacity and any lower single-page price. Send pages: 2 through 10 with a wallet balance to fetch up to that many pages in one final call without nextCursor. The call stops when results end. You pay only for billable pages returned, at the applicable per-page price including any multi-page discount.
+   * Range: minimum 1, maximum 10.
    */
   pages?: number;
   /**
@@ -2851,8 +2851,8 @@ export interface FacebookPostCommentsInput {
    */
   ignoreSources?: string[];
   /**
-   * Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price.
-   * Range: minimum 1, maximum 1.
+   * Omit for one page at the standard per-page price with nextCursor when available. Send pages: 1 for one final page without nextCursor. This unlocks first-page-only sources, full failover, more capacity and any lower single-page price. Send pages: 2 through 10 with a wallet balance to fetch up to that many pages in one final call without nextCursor. The call stops when results end. You pay only for billable pages returned, at the applicable per-page price including any multi-page discount.
+   * Range: minimum 1, maximum 10.
    */
   pages?: number;
   /**
@@ -3110,8 +3110,8 @@ export interface FacebookProfileEventsInput {
    */
   ignoreSources?: string[];
   /**
-   * Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price.
-   * Range: minimum 1, maximum 1.
+   * Omit for one page at the standard per-page price with nextCursor when available. Send pages: 1 for one final page without nextCursor. This unlocks first-page-only sources, full failover, more capacity and any lower single-page price. Send pages: 2 through 10 with a wallet balance to fetch up to that many pages in one final call without nextCursor. The call stops when results end. You pay only for billable pages returned, at the applicable per-page price including any multi-page discount.
+   * Range: minimum 1, maximum 10.
    */
   pages?: number;
   /**
@@ -3199,8 +3199,8 @@ export interface FacebookProfilePostsInput {
    */
   pageId?: string;
   /**
-   * Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price.
-   * Range: minimum 1, maximum 1.
+   * Omit for one page at the standard per-page price with nextCursor when available. Send pages: 1 for one final page without nextCursor. This unlocks first-page-only sources, full failover, more capacity and any lower single-page price. Send pages: 2 through 10 with a wallet balance to fetch up to that many pages in one final call without nextCursor. The call stops when results end. You pay only for billable pages returned, at the applicable per-page price including any multi-page discount.
+   * Range: minimum 1, maximum 10.
    */
   pages?: number;
   /**
@@ -3370,8 +3370,8 @@ export interface FacebookProfileReelsInput {
    */
   ignoreSources?: string[];
   /**
-   * Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price.
-   * Range: minimum 1, maximum 1.
+   * Omit for one page at the standard per-page price with nextCursor when available. Send pages: 1 for one final page without nextCursor. This unlocks first-page-only sources, full failover, more capacity and any lower single-page price. Send pages: 2 through 10 with a wallet balance to fetch up to that many pages in one final call without nextCursor. The call stops when results end. You pay only for billable pages returned, at the applicable per-page price including any multi-page discount.
+   * Range: minimum 1, maximum 10.
    */
   pages?: number;
   /**

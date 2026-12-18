@@ -191,8 +191,8 @@ export interface GlassdoorInterviewsInput {
    */
   ignoreSources?: string[];
   /**
-   * Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price.
-   * Range: minimum 1, maximum 1.
+   * Omit for one page at the standard per-page price with nextCursor when available. Send pages: 1 for one final page without nextCursor. This unlocks first-page-only sources, full failover, more capacity and any lower single-page price. Send pages: 2 through 10 with a wallet balance to fetch up to that many pages in one final call without nextCursor. The call stops when results end. You pay only for billable pages returned, at the applicable per-page price including any multi-page discount.
+   * Range: minimum 1, maximum 10.
    */
   pages?: number;
   /**
@@ -508,8 +508,8 @@ export interface GlassdoorReviewsInput {
    */
   ignoreSources?: string[];
   /**
-   * Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price.
-   * Range: minimum 1, maximum 1.
+   * Omit for one page at the standard per-page price with nextCursor when available. Send pages: 1 for one final page without nextCursor. This unlocks first-page-only sources, full failover, more capacity and any lower single-page price. Send pages: 2 through 10 with a wallet balance to fetch up to that many pages in one final call without nextCursor. The call stops when results end. You pay only for billable pages returned, at the applicable per-page price including any multi-page discount.
+   * Range: minimum 1, maximum 10.
    */
   pages?: number;
   /**
@@ -640,8 +640,8 @@ export interface GlassdoorSalariesInput {
    */
   ignoreSources?: string[];
   /**
-   * Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price.
-   * Range: minimum 1, maximum 1.
+   * Omit for one page at the standard per-page price with nextCursor when available. Send pages: 1 for one final page without nextCursor. This unlocks first-page-only sources, full failover, more capacity and any lower single-page price. Send pages: 2 through 10 with a wallet balance to fetch up to that many pages in one final call without nextCursor. The call stops when results end. You pay only for billable pages returned, at the applicable per-page price including any multi-page discount.
+   * Range: minimum 1, maximum 10.
    */
   pages?: number;
   /**
@@ -743,8 +743,8 @@ export interface GlassdoorSearchCompaniesInput {
    */
   ignoreSources?: string[];
   /**
-   * Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price.
-   * Range: minimum 1, maximum 1.
+   * Omit for one page at the standard per-page price with nextCursor when available. Send pages: 1 for one final page without nextCursor. This unlocks first-page-only sources, full failover, more capacity and any lower single-page price. Send pages: 2 through 10 with a wallet balance to fetch up to that many pages in one final call without nextCursor. The call stops when results end. You pay only for billable pages returned, at the applicable per-page price including any multi-page discount.
+   * Range: minimum 1, maximum 10.
    */
   pages?: number;
   /**
