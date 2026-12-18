@@ -150,6 +150,9 @@
             "description": "True when this source serves only requests that name it in `source`. A request that does not name it is never answered by it, except a next page continuing a cursor it issued, and it plays no part in this endpoint's starting price or failover. Its results can differ from the other sources', so name it after testing it. Absent otherwise.",
             "type": "boolean"
           },
+          "capabilities": {
+            "$ref": "#/components/schemas/DiscoverySourceCapabilities"
+          },
           "declaredFields": {
             "description": "On a seller's source, the requireFields options the seller says this source fills. It says nothing about the source's other fields, which is why such a source has no `fields`. Absent on AnyAPI's own sources and when the seller declared none.",
             "items": {
@@ -172,6 +175,14 @@
             ],
             "description": "What this source returned to customers over the trailing window: the records it returned and how many filled each field. Absent when it returned none in the window."
           },
+          "multiPagePricing": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DiscoveryOffer"
+              }
+            ],
+            "description": "This source's per-page price for pages of 2 or more when it differs from pricing."
+          },
           "partialFields": {
             "description": "Output fields this source returns only approximately, such as a count rounded from \"2.4M\" or a shortened link. They are not in `fields`, and requireFields never routes to them. Absent when there are none or the set is not known.",
             "items": {
@@ -186,6 +197,14 @@
               }
             ],
             "description": "This source's own customer price."
+          },
+          "singlePagePricing": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DiscoveryOffer"
+              }
+            ],
+            "description": "This source's price for pages: 1 when it differs from pricing."
           },
           "source": {
             "allOf": [
@@ -216,6 +235,9 @@
             "description": "True when this source serves only requests that name it in `source`. A request that does not name it is never answered by it, except a next page continuing a cursor it issued, and it plays no part in this endpoint's starting price or failover. Its results can differ from the other sources', so name it after testing it. Absent otherwise.",
             "type": "boolean"
           },
+          "capabilities": {
+            "$ref": "#/components/schemas/DiscoverySourceCapabilities"
+          },
           "declaredFields": {
             "description": "On a seller's source, the requireFields options the seller says this source fills. It says nothing about the source's other fields, which is why such a source has no `fields`. Absent on AnyAPI's own sources and when the seller declared none.",
             "items": {
@@ -229,6 +251,14 @@
               "type": "string"
             },
             "type": "array"
+          },
+          "multiPagePricing": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DiscoveryOffer"
+              }
+            ],
+            "description": "This source's per-page price for pages of 2 or more when it differs from pricing."
           },
           "partialFields": {
             "description": "Output fields this source returns only approximately, such as a count rounded from \"2.4M\" or a shortened link. They are not in `fields`, and requireFields never routes to them. Absent when there are none or the set is not known.",
@@ -244,6 +274,14 @@
               }
             ],
             "description": "This source's own customer price."
+          },
+          "singlePagePricing": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DiscoveryOffer"
+              }
+            ],
+            "description": "This source's price for pages: 1 when it differs from pricing."
           },
           "source": {
             "allOf": [
@@ -613,6 +651,9 @@
             "description": "True when this source serves only requests that name it in `source`. A request that does not name it is never answered by it, except a next page continuing a cursor it issued, and it plays no part in this endpoint's starting price or failover. Its results can differ from the other sources', so name it after testing it. Absent otherwise.",
             "type": "boolean"
           },
+          "capabilities": {
+            "$ref": "#/components/schemas/DiscoverySourceCapabilities"
+          },
           "declaredFields": {
             "description": "On a seller's source, the requireFields options the seller says this source fills. It says nothing about the source's other fields, which is why such a source has no `fields`. Absent on AnyAPI's own sources and when the seller declared none.",
             "items": {
@@ -635,6 +676,14 @@
             ],
             "description": "Measured health for this source. Absent when it has too little traffic to publish."
           },
+          "multiPagePricing": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DiscoveryOffer"
+              }
+            ],
+            "description": "This source's per-page price for pages of 2 or more when it differs from pricing."
+          },
           "partialFields": {
             "description": "Output fields this source returns only approximately, such as a count rounded from \"2.4M\" or a shortened link. They are not in `fields`, and requireFields never routes to them. Absent when there are none or the set is not known.",
             "items": {
@@ -649,6 +698,14 @@
               }
             ],
             "description": "This source's own customer price."
+          },
+          "singlePagePricing": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DiscoveryOffer"
+              }
+            ],
+            "description": "This source's price for pages: 1 when it differs from pricing."
           },
           "source": {
             "allOf": [
@@ -926,6 +983,9 @@
               }
             ],
             "description": "The complete offer for the first source that will be tried, where sources are ordered by the customer charge, cheapest first."
+          },
+          "pages": {
+            "$ref": "#/components/schemas/PagesPricing"
           }
         },
         "required": [
@@ -1080,6 +1140,45 @@
         ],
         "type": "object"
       },
+      "DiscoverySourceCapabilities": {
+        "properties": {
+          "declaredFills": {
+            "description": "The requireFields options a seller says this source fills.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "fills": {
+            "description": "Output fields this source can return, excluding approximate fields and nextCursor.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "maxPages": {
+            "description": "This source's page limit, if set.",
+            "minimum": 1,
+            "type": "integer"
+          },
+          "paging": {
+            "description": "On APIs that accept cursor, whether this source can continue beyond the first page.",
+            "enum": [
+              "pages",
+              "first_page_only"
+            ],
+            "type": "string"
+          },
+          "partialFills": {
+            "description": "Output fields this source returns approximately. These cannot satisfy requireFields.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
       "DiscoverySourceFills": {
         "properties": {
           "fields": {
@@ -1229,6 +1328,35 @@
         },
         "required": [
           "error"
+        ],
+        "type": "object"
+      },
+      "PagesPricing": {
+        "description": "Only on APIs that accept cursor. The standard starting price and failover maximums are per page. Send pages: 1 for one final page without nextCursor. With a wallet balance, request 2 through maxPages in one call and pay only for billable pages returned.",
+        "properties": {
+          "maxPages": {
+            "const": 10,
+            "type": "integer"
+          },
+          "multiPageFrom": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DiscoveryOffer"
+              }
+            ],
+            "description": "Starting price per page for pages of 2 or more, shown when lower than the standard price."
+          },
+          "singlePageFrom": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DiscoveryOffer"
+              }
+            ],
+            "description": "Starting price for pages: 1, shown when lower or when a source serves only the first page."
+          }
+        },
+        "required": [
+          "maxPages"
         ],
         "type": "object"
       },
@@ -87567,7 +87695,7 @@
     },
     "/v1/run/facebook.company_ads": {
       "post": {
-        "description": "Get the Facebook and Instagram ads a company is running, from the Meta Ad Library by page ID or company name: ad text, format, platforms, and run dates.\n\n**Routing:** 6 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Company Ads pricing and uptime](https://getanyapi.com/api/facebook/company-ads) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
+        "description": "Get the Facebook and Instagram ads a company is running, from the Meta Ad Library by page ID or company name: ad text, format, platforms, and run dates.\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Company Ads pricing and uptime](https://getanyapi.com/api/facebook/company-ads) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
         "operationId": "facebook_company_ads",
         "parameters": [
           {
@@ -99095,7 +99223,7 @@
     },
     "/v1/run/facebook.profile_reels": {
       "post": {
-        "description": "List a Facebook page's reels by URL with cursor pagination (caption, view count, permalink, thumbnail).\n\n**Routing:** 4 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Profile Reels pricing and uptime](https://getanyapi.com/api/facebook/profile-reels) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
+        "description": "List a Facebook page's reels by URL with cursor pagination (caption, view count, permalink, thumbnail).\n\n**Routing:** 5 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Profile Reels pricing and uptime](https://getanyapi.com/api/facebook/profile-reels) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
         "operationId": "facebook_profile_reels",
         "parameters": [
           {
@@ -151879,7 +152007,7 @@
     },
     "/v1/run/instagram.post": {
       "post": {
-        "description": "Fetch a single Instagram post or reel by URL (media URLs, like count, owner, type) as normalized JSON. Turn on hostVideo to also get the post's video on a hosted MP4 link that plays without an Instagram session, charged as an extra on top of the price. If you want the spoken words as well, instagram.reel_transcript transcribes the same reel.\n\n**Routing:** 8 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Post pricing and uptime](https://getanyapi.com/api/instagram/post) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
+        "description": "Fetch a single Instagram post or reel by URL (media URLs, like count, owner, type) as normalized JSON. Turn on hostVideo to also get the post's video on a hosted MP4 link that plays without an Instagram session, charged as an extra on top of the price. If you want the spoken words as well, instagram.reel_transcript transcribes the same reel.\n\n**Routing:** 9 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Post pricing and uptime](https://getanyapi.com/api/instagram/post) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
         "operationId": "instagram_post",
         "parameters": [
           {
@@ -183354,7 +183482,7 @@
     },
     "/v1/run/linkedin.post": {
       "post": {
-        "description": "Fetch a single LinkedIn post or article by URL (title, text, author, like and comment counts, publish date).\n\n**Routing:** 6 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Post pricing and uptime](https://getanyapi.com/api/linkedin/post) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
+        "description": "Fetch a single LinkedIn post or article by URL (title, text, author, like and comment counts, publish date).\n\n**Routing:** 5 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Post pricing and uptime](https://getanyapi.com/api/linkedin/post) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
         "operationId": "linkedin_post",
         "parameters": [
           {
@@ -189765,7 +189893,7 @@
     },
     "/v1/run/linkedin.profile_thin": {
       "post": {
-        "description": "Lightweight profile: name, avatar, location, about text, followers, public id, current company, and a basic experience/education list (company + dates; headline, job titles, the current-role flag and the connections label only where the source and the profile show them, so name headline or currentPosition in requireFields when you need them; no per-role descriptions or skills; past companies may be redacted). How much work history comes back varies by source and may be only the latest role. For the full work history, skills, certifications, and verified flags use linkedin.profile.\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Profile (basic) pricing and uptime](https://getanyapi.com/api/linkedin/profile-thin) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
+        "description": "Lightweight profile: name, avatar, location, about text, followers, public id, current company, and a basic experience/education list (company + dates; headline, job titles, the current-role flag and the connections label only where the source and the profile show them, so name headline or currentPosition in requireFields when you need them; no per-role descriptions or skills; past companies may be redacted). How much work history comes back varies by source and may be only the latest role. For the full work history, skills, certifications, and verified flags use linkedin.profile.\n\n**Routing:** 6 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Profile (basic) pricing and uptime](https://getanyapi.com/api/linkedin/profile-thin) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
         "operationId": "linkedin_profile_thin",
         "parameters": [
           {
@@ -202625,7 +202753,7 @@
     },
     "/v1/run/maps.reviews": {
       "post": {
-        "description": "Get Google reviews for a business or place: up to 100 Google Maps reviews with rating, text, author, and date, by place ID.\n\n**Routing:** 8 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Google Maps Reviews pricing and uptime](https://getanyapi.com/api/maps/reviews) - live USD price, lane routing, and measured 30-day uptime. [Every Maps endpoint](https://getanyapi.com/api/maps).",
+        "description": "Get Google reviews for a business or place: up to 100 Google Maps reviews with rating, text, author, and date, by place ID.\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Google Maps Reviews pricing and uptime](https://getanyapi.com/api/maps/reviews) - live USD price, lane routing, and measured 30-day uptime. [Every Maps endpoint](https://getanyapi.com/api/maps).",
         "operationId": "maps_reviews",
         "parameters": [
           {
@@ -203242,7 +203370,7 @@
     },
     "/v1/run/maps.search": {
       "post": {
-        "description": "Search Google Maps places and local businesses by query and location: name, rating, address, and contact details, up to 20 places per call.\n\n**Routing:** 12 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Google Maps Search pricing and uptime](https://getanyapi.com/api/maps/search) - live USD price, lane routing, and measured 30-day uptime. [Every Maps endpoint](https://getanyapi.com/api/maps).",
+        "description": "Search Google Maps places and local businesses by query and location: name, rating, address, and contact details, up to 20 places per call.\n\n**Routing:** 11 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Google Maps Search pricing and uptime](https://getanyapi.com/api/maps/search) - live USD price, lane routing, and measured 30-day uptime. [Every Maps endpoint](https://getanyapi.com/api/maps).",
         "operationId": "maps_search",
         "parameters": [
           {
@@ -203323,13 +203451,6 @@
                     "default": true,
                     "description": "Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
                     "type": "boolean"
-                  },
-                  "categoryFilterWords": {
-                    "description": "Optional list of Google Maps place-category names to keep; results are limited to places whose category matches one of these. Use lowercase category names as shown on Google Maps (e.g. [\"coffee shop\", \"restaurant\"]). Omit to include all categories and stay on the cheapest price; a category filter routes to a dearer source.",
-                    "items": {
-                      "type": "string"
-                    },
-                    "type": "array"
                   },
                   "ignoreSources": {
                     "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
@@ -248327,7 +248448,7 @@
     },
     "/v1/run/reddit.subreddit_search": {
       "post": {
-        "description": "Search posts within a single subreddit by query, sort, and timeframe.\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Reddit Subreddit Search pricing and uptime](https://getanyapi.com/api/reddit/subreddit-search) - live USD price, lane routing, and measured 30-day uptime. [Every Reddit endpoint](https://getanyapi.com/api/reddit).",
+        "description": "Search posts within a single subreddit by query, sort, and timeframe.\n\n**Routing:** 6 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Reddit Subreddit Search pricing and uptime](https://getanyapi.com/api/reddit/subreddit-search) - live USD price, lane routing, and measured 30-day uptime. [Every Reddit endpoint](https://getanyapi.com/api/reddit).",
         "operationId": "reddit_subreddit_search",
         "parameters": [
           {
@@ -349660,7 +349781,7 @@
     },
     "/v1/run/twitter.search": {
       "post": {
-        "description": "Search X (Twitter) with full advanced-search syntax (operators like from:, since:, until:, min_faves: work inline in the query) and get structured tweets with text, author, engagement, and cursor pagination. Every call returns one full native page of about 20 tweets; follow nextCursor for more.\n\n**Routing:** 8 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [X / Twitter Search pricing and uptime](https://getanyapi.com/api/x-twitter/search) - live USD price, lane routing, and measured 30-day uptime. [Every X (Twitter) endpoint](https://getanyapi.com/api/x-twitter).",
+        "description": "Search X (Twitter) with full advanced-search syntax (operators like from:, since:, until:, min_faves: work inline in the query) and get structured tweets with text, author, engagement, and cursor pagination. Every call returns one full native page of about 20 tweets; follow nextCursor for more.\n\n**Routing:** 9 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [X / Twitter Search pricing and uptime](https://getanyapi.com/api/x-twitter/search) - live USD price, lane routing, and measured 30-day uptime. [Every X (Twitter) endpoint](https://getanyapi.com/api/x-twitter).",
         "operationId": "twitter_search",
         "parameters": [
           {
@@ -351720,7 +351841,7 @@
     },
     "/v1/run/twitter.search_users": {
       "post": {
-        "description": "Search X (Twitter) accounts by keyword - the People tab of X search. Matches handles, display names, and profile bios, and returns normalized profile records with follower, following, and post counts plus cursor pagination. Use twitter.search for posts.\n\n**Routing:** 4 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [X / Twitter User Search pricing and uptime](https://getanyapi.com/api/x-twitter/search-users) - live USD price, lane routing, and measured 30-day uptime. [Every X (Twitter) endpoint](https://getanyapi.com/api/x-twitter).",
+        "description": "Search X (Twitter) accounts by keyword - the People tab of X search. Matches handles, display names, and profile bios, and returns normalized profile records with follower, following, and post counts plus cursor pagination. Use twitter.search for posts.\n\n**Routing:** 3 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [X / Twitter User Search pricing and uptime](https://getanyapi.com/api/x-twitter/search-users) - live USD price, lane routing, and measured 30-day uptime. [Every X (Twitter) endpoint](https://getanyapi.com/api/x-twitter).",
         "operationId": "twitter_search_users",
         "parameters": [
           {
