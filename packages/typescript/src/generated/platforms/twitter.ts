@@ -91,6 +91,11 @@ export interface TwitterAffiliatesInput {
    */
   ignoreSources?: string[];
   /**
+   * Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price.
+   * Range: minimum 1, maximum 1.
+   */
+  pages?: number;
+  /**
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
    * Range: minimum 1.
    */
@@ -510,6 +515,11 @@ export interface TwitterCommunityMediaInput {
    */
   ignoreSources?: string[];
   /**
+   * Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price.
+   * Range: minimum 1, maximum 1.
+   */
+  pages?: number;
+  /**
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
    * Range: minimum 1.
    */
@@ -652,6 +662,11 @@ export interface TwitterCommunityMembersInput {
    */
   ignoreSources?: string[];
   /**
+   * Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price.
+   * Range: minimum 1, maximum 1.
+   */
+  pages?: number;
+  /**
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
    * Range: minimum 1.
    */
@@ -748,6 +763,11 @@ export interface TwitterCommunityModeratorsInput {
    * Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.
    */
   ignoreSources?: string[];
+  /**
+   * Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price.
+   * Range: minimum 1, maximum 1.
+   */
+  pages?: number;
   /**
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
    * Range: minimum 1.
@@ -1051,6 +1071,11 @@ export interface TwitterFollowerIdsInput {
    */
   ignoreSources?: string[];
   /**
+   * Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price.
+   * Range: minimum 1, maximum 1.
+   */
+  pages?: number;
+  /**
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
    * Range: minimum 1.
    */
@@ -1108,6 +1133,11 @@ export interface TwitterFollowersInput {
    * Default: 200.
    */
   limit?: number;
+  /**
+   * Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price.
+   * Range: minimum 1, maximum 1.
+   */
+  pages?: number;
   /**
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
    * Range: minimum 1.
@@ -1229,6 +1259,11 @@ export interface TwitterFollowingInput {
    */
   limit?: number;
   /**
+   * Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price.
+   * Range: minimum 1, maximum 1.
+   */
+  pages?: number;
+  /**
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
    * Range: minimum 1.
    */
@@ -1327,6 +1362,11 @@ export interface TwitterFollowingIdsInput {
    * Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.
    */
   ignoreSources?: string[];
+  /**
+   * Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price.
+   * Range: minimum 1, maximum 1.
+   */
+  pages?: number;
   /**
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
    * Range: minimum 1.
@@ -1441,6 +1481,11 @@ export interface TwitterHiddenRepliesInput {
    */
   ignoreSources?: string[];
   /**
+   * Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price.
+   * Range: minimum 1, maximum 1.
+   */
+  pages?: number;
+  /**
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
    * Range: minimum 1.
    */
@@ -1543,6 +1588,11 @@ export interface TwitterHighlightsInput {
    * Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.
    */
   ignoreSources?: string[];
+  /**
+   * Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price.
+   * Range: minimum 1, maximum 1.
+   */
+  pages?: number;
   /**
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
    * Range: minimum 1.
@@ -1878,6 +1928,11 @@ export interface TwitterListFollowersInput {
    */
   listId: string;
   /**
+   * Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price.
+   * Range: minimum 1, maximum 1.
+   */
+  pages?: number;
+  /**
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
    * Range: minimum 1.
    */
@@ -1968,6 +2023,11 @@ export interface TwitterListMembersInput {
    * Numeric X list id, the number at the end of https://x.com/i/lists/<id> (e.g. 1585430245762441216).
    */
   listId: string;
+  /**
+   * Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price.
+   * Range: minimum 1, maximum 1.
+   */
+  pages?: number;
   /**
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
    * Range: minimum 1.
@@ -2063,6 +2123,11 @@ export interface TwitterListTweetsInput {
    * Numeric X list id, the number at the end of https://x.com/i/lists/<id> (e.g. 1585430245762441216).
    */
   listId: string;
+  /**
+   * Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price.
+   * Range: minimum 1, maximum 1.
+   */
+  pages?: number;
   /**
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
    * Range: minimum 1.
@@ -2617,6 +2682,11 @@ export interface TwitterQuotesInput {
    */
   ignoreSources?: string[];
   /**
+   * Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price.
+   * Range: minimum 1, maximum 1.
+   */
+  pages?: number;
+  /**
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
    * Range: minimum 1.
    */
@@ -2720,6 +2790,11 @@ export interface TwitterRepliesInput {
    * Range: minimum 1, maximum 40.
    */
   limit?: number;
+  /**
+   * Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price.
+   * Range: minimum 1, maximum 1.
+   */
+  pages?: number;
   /**
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
    * Range: minimum 1.
@@ -2916,6 +2991,11 @@ export interface TwitterRetweetersInput {
    */
   ignoreSources?: string[];
   /**
+   * Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price.
+   * Range: minimum 1, maximum 1.
+   */
+  pages?: number;
+  /**
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
    * Range: minimum 1.
    */
@@ -3016,6 +3096,11 @@ export interface TwitterSearchInput {
    * Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.
    */
   ignoreSources?: string[];
+  /**
+   * Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price.
+   * Range: minimum 1, maximum 1.
+   */
+  pages?: number;
   /**
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
    * Range: minimum 1.
@@ -3335,6 +3420,11 @@ export interface TwitterSearchCommunitiesInput {
    */
   ignoreSources?: string[];
   /**
+   * Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price.
+   * Range: minimum 1, maximum 1.
+   */
+  pages?: number;
+  /**
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
    * Range: minimum 1.
    */
@@ -3414,6 +3504,11 @@ export interface TwitterSearchListsInput {
    * Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.
    */
   ignoreSources?: string[];
+  /**
+   * Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price.
+   * Range: minimum 1, maximum 1.
+   */
+  pages?: number;
   /**
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
    * Range: minimum 1.
@@ -3505,6 +3600,11 @@ export interface TwitterSearchUsersInput {
    * Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.
    */
   ignoreSources?: string[];
+  /**
+   * Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price.
+   * Range: minimum 1, maximum 1.
+   */
+  pages?: number;
   /**
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
    * Range: minimum 1.
@@ -4603,6 +4703,11 @@ export interface TwitterUserArticlesInput {
    */
   ignoreSources?: string[];
   /**
+   * Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price.
+   * Range: minimum 1, maximum 1.
+   */
+  pages?: number;
+  /**
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
    * Range: minimum 1.
    */
@@ -4779,6 +4884,11 @@ export interface TwitterUserListsInput {
    */
   ignoreSources?: string[];
   /**
+   * Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price.
+   * Range: minimum 1, maximum 1.
+   */
+  pages?: number;
+  /**
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
    * Range: minimum 1.
    */
@@ -4879,6 +4989,11 @@ export interface TwitterUserMediaInput {
    * Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.
    */
   ignoreSources?: string[];
+  /**
+   * Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price.
+   * Range: minimum 1, maximum 1.
+   */
+  pages?: number;
   /**
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
    * Range: minimum 1.
@@ -5047,6 +5162,11 @@ export interface TwitterUserPostsInput {
    * Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.
    */
   ignoreSources?: string[];
+  /**
+   * Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price.
+   * Range: minimum 1, maximum 1.
+   */
+  pages?: number;
   /**
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
    * Range: minimum 1.
@@ -5342,6 +5462,11 @@ export interface TwitterUserRepliesInput {
    */
   ignoreSources?: string[];
   /**
+   * Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price.
+   * Range: minimum 1, maximum 1.
+   */
+  pages?: number;
+  /**
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
    * Range: minimum 1.
    */
@@ -5507,6 +5632,11 @@ export interface TwitterUserRepostsInput {
    * Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.
    */
   ignoreSources?: string[];
+  /**
+   * Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price.
+   * Range: minimum 1, maximum 1.
+   */
+  pages?: number;
   /**
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
    * Range: minimum 1.
@@ -5675,6 +5805,11 @@ export interface TwitterUserSubscriptionsInput {
    */
   ignoreSources?: string[];
   /**
+   * Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price.
+   * Range: minimum 1, maximum 1.
+   */
+  pages?: number;
+  /**
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
    * Range: minimum 1.
    */
@@ -5773,6 +5908,11 @@ export interface TwitterUserTweetsInput {
    * Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.
    */
   ignoreSources?: string[];
+  /**
+   * Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price.
+   * Range: minimum 1, maximum 1.
+   */
+  pages?: number;
   /**
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
    * Range: minimum 1.

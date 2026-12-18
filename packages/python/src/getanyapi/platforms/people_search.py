@@ -203,6 +203,8 @@ class PeopleSearchFullenrichInput(TypedDict, total=False):
     """Rows to return on this page, up to FullEnrich's maximum of 100. Every row returned is billed. Range: 1 to 100. Default: 10."""
     offset: NotRequired[int]
     """Rows to skip. FullEnrich caps offset at 10000; past that, page with cursor. Minimum: 0. Default: 0."""
+    pages: NotRequired[int]
+    """Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price. Range: 1 to 1."""
     pastCompanyDomains: NotRequired[list[dict[str, Any]]]
     """Filter by the domain of a past employer. Each entry is an object taking a `value` string and an optional `exact_match` boolean, e.g. [{"value": "stripe.com", "exact_match": true}]. A bare string is rejected."""
     pastCompanyNames: NotRequired[list[dict[str, Any]]]

@@ -210,6 +210,11 @@ export interface GoogleAdsCompanyAdsInput {
    */
   ignoreSources?: string[];
   /**
+   * Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price.
+   * Range: minimum 1, maximum 1.
+   */
+  pages?: number;
+  /**
    * Platform filter.
    * One of: google_maps, google_play, google_search, google_shopping, youtube.
    */

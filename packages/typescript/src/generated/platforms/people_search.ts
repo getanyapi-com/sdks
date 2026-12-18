@@ -2314,6 +2314,11 @@ export interface PeopleSearchFullenrichInput {
    */
   offset?: number;
   /**
+   * Omit for standard pagination (one page with nextCursor when available). Send pages: 1 for one final page with no nextCursor. AnyAPI can use first-page-only sources and offer full failover because it does not need to keep the next page pinned to one source. This can give you more capacity, fewer rate-limit errors and any lower single-page price.
+   * Range: minimum 1, maximum 1.
+   */
+  pages?: number;
+  /**
    * Filter by the domain of a past employer. Each entry is an object taking a `value` string and an optional `exact_match` boolean, e.g. [{"value": "stripe.com", "exact_match": true}]. A bare string is rejected.
    */
   pastCompanyDomains?: PeopleSearchFullenrichPastCompanyDomain[];
