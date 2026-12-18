@@ -1018,6 +1018,7 @@ class InstagramUserReelsInput(TypedDict, total=False):
             Literal[
                 "countsHidden",
                 "displayedViews",
+                "durationSeconds",
                 "facebookLikes",
                 "facebookViews",
                 "isPinned",
@@ -4623,8 +4624,10 @@ class InstagramUserReelsReel(BaseModel):
         alias="displayedViews",
         description="The view count Instagram's app shows on the reels tab, which can be much smaller than views. Null when the serving source does not report it; none of AnyAPI's own sources do.",
     )
-    duration_seconds: float = Field(
-        alias="durationSeconds", description="Reel duration in seconds."
+    duration_seconds: float | None = Field(
+        default=None,
+        alias="durationSeconds",
+        description="Reel duration in seconds. Null when the serving source does not report it.",
     )
     facebook_likes: int | None = Field(
         default=None,

@@ -5477,6 +5477,7 @@ export interface InstagramUserReelsInput {
   requireFields?: (
     | "countsHidden"
     | "displayedViews"
+    | "durationSeconds"
     | "facebookLikes"
     | "facebookViews"
     | "isPinned"
@@ -5536,9 +5537,9 @@ export interface InstagramUserReelsReel {
    */
   displayedViews?: number | null;
   /**
-   * Reel duration in seconds.
+   * Reel duration in seconds. Null when the serving source does not report it.
    */
-  durationSeconds: number;
+  durationSeconds?: number | null;
   /**
    * Likes of the reel on Facebook when it is cross-posted there, as the serving source reports them; a large count may be capped rather than exact. Null when it is not cross-posted to Facebook or the serving source does not report it.
    */
