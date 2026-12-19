@@ -721,10 +721,37 @@ export interface LaneHealth {
   requests: number;
   servedRequests: number;
 }
+export interface FieldFill {
+  field: string;
+  records: number;
+  filled: number;
+}
+export interface SourceFills {
+  window: string;
+  since: string;
+  unit: string;
+  records: number;
+  fields: FieldFill[];
+}
+export type ObservedCapabilityName = "redirect_links" | "page_depth";
+export interface ObservedCapability {
+  capability: ObservedCapabilityName;
+  condition?: string;
+  bucket?: string;
+  attempts: number;
+  matched: number;
+}
+export interface SourceObserved {
+  window: string;
+  since: string;
+  capabilities: ObservedCapability[];
+}
 export interface DiscoveryLane {
   pricing: PricingOffer;
   source: DiscoverySource;
   health?: LaneHealth;
+  fills?: SourceFills;
+  observed?: SourceObserved;
 }
 export interface DiscoveryLatency {
   window: string;
@@ -847,7 +874,11 @@ export interface AgentSignupResult {
   `highlightFields` (omitted when empty), `highlightFields[].why`, `tryMaxItems` (present only for
   eligible APIs), `failover` on browse/detail (for compatibility with older gateways), and
   `excludesCallerDelay`. `latency` is detail-only and is always present there as an object or
-  null. Every other field on
+  null. `lanes[].fills` and `lanes[].observed` are detail-only and omitted (or null) for a
+  source with no measurement in the trailing window; `observed.capabilities[].condition` and
+  `.bucket` are omitted when a capability has none, and an entry whose `capability` is not one
+  of the names above is dropped by both parsers so a new measurement needs no release.
+  Every other field on
   `AccountProfile`, `Balance`, `CatalogEntry`, `CatalogSearchResult`, `CatalogSearchResults`,
   `DiscoveryPricing`, `PricingOffer`, and `LaneHealth` carries no `omitempty` and is always
   sent, with one wrinkle inside `PricingOffer`: `baseUsd` and `perUnitUsd` are pointer fields
@@ -1152,10 +1183,38 @@ class LaneHealth(BaseModel):
     requests: int
     served_requests: int      # alias "servedRequests"
 
+class FieldFill(BaseModel):
+    field: str
+    records: int
+    filled: int
+
+class SourceFills(BaseModel):
+    window: str
+    since: str
+    unit: str
+    records: int
+    fields: list[FieldFill]
+
+ObservedCapabilityName = Literal["redirect_links", "page_depth"]
+
+class ObservedCapability(BaseModel):
+    capability: ObservedCapabilityName
+    condition: str | None
+    bucket: str | None
+    attempts: int
+    matched: int
+
+class SourceObserved(BaseModel):
+    window: str
+    since: str
+    capabilities: list[ObservedCapability]   # unknown capability names dropped
+
 class DiscoveryLane(BaseModel):
     pricing: PricingOffer
     source: DiscoverySource
     health: LaneHealth | None
+    fills: SourceFills | None
+    observed: SourceObserved | None
 
 class DiscoveryLatency(BaseModel):
     window: str
