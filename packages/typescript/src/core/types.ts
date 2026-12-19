@@ -311,10 +311,66 @@ export interface LaneHealth {
   servedRequests: number;
 }
 
+/** One field's count: records served while the field was in the API's schema, and how many filled it. */
+export interface FieldFill {
+  field: string;
+  records: number;
+  filled: number;
+}
+
+/**
+ * What one source returned to customers over a trailing window, per field.
+ * Detail only (`describe`), and only for a source that returned a record then.
+ * A field is filled when present and not null, "", [] or {}; 0 and false fill.
+ */
+export interface SourceFills {
+  window: string;
+  /** Observation start, a UTC day as YYYY-MM-DD. */
+  since: string;
+  unit: string;
+  records: number;
+  fields: FieldFill[];
+}
+
+/** The measured capabilities this SDK understands; others are dropped on read. */
+export type ObservedCapabilityName = "redirect_links" | "page_depth";
+
+/**
+ * One capability's count on a source: `attempts` answers observed, `matched` how many showed it.
+ *
+ * - `redirect_links`: `matched` counts answers holding a Google redirect link in place of the
+ *   destination; only answers with at least one result count.
+ * - `page_depth`: `bucket` is the page asked for ("1", "2-5", "6-10", "11-30", "31+") and
+ *   `matched` counts answers found with at least one record; `condition` names input conditions
+ *   that held, such as "has_site_operator" for a query with a `site:` operator.
+ */
+export interface ObservedCapability {
+  capability: ObservedCapabilityName;
+  condition?: string;
+  bucket?: string;
+  attempts: number;
+  matched: number;
+}
+
+/**
+ * What one source's answers to customers showed of each measured capability over a trailing
+ * window. Detail only (`describe`), and only for a source with an observation then.
+ */
+export interface SourceObserved {
+  window: string;
+  /** Observation start, a UTC day as YYYY-MM-DD. */
+  since: string;
+  capabilities: ObservedCapability[];
+}
+
 export interface DiscoveryLane {
   pricing: PricingOffer;
   source: DiscoverySource;
   health?: LaneHealth;
+  /** Detail-only measured per-field fill counts. */
+  fills?: SourceFills;
+  /** Detail-only measured capabilities. */
+  observed?: SourceObserved;
 }
 
 export interface DiscoveryLatency {
