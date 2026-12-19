@@ -775,7 +775,7 @@ export interface TiktokHashtagVideosInput {
    */
   ignoreSources?: string[];
   /**
-   * Maximum number of results to return (1-20, default 20).
+   * Requested page size (1-20, default 20). Some sources always return a whole page, which can contain more than 20 videos. When present, nextCursor continues after the whole page.
    * Range: minimum 1, maximum 20.
    */
   limit?: number;

@@ -3126,7 +3126,7 @@ export interface InstagramReelsSearchReel {
    */
   captionsUrl?: string | null;
   /**
-   * Number of comments on the reel.
+   * Instagram comments on the reel, excluding the Facebook comments of a reel shared to Facebook, except from a source whose capabilities.fieldMeanings declares comments as includes_facebook: that source's count also includes them, because its data does not separate them.
    */
   comments: number;
   /**
@@ -3167,7 +3167,7 @@ export interface InstagramReelsSearchReel {
    */
   id?: string;
   /**
-   * Number of likes on the reel.
+   * Instagram likes on the reel, excluding the Facebook likes of a reel shared to Facebook.
    */
   likes: number;
   /**
@@ -6180,7 +6180,7 @@ export interface InstagramUserRepostsPost {
    */
   coauthors?: InstagramUserRepostsCoauthor[];
   /**
-   * Number of comments on the post.
+   * Instagram comments on the post, excluding the Facebook comments of a post shared to Facebook.
    */
   comments: number;
   /**
@@ -6223,7 +6223,7 @@ export interface InstagramUserRepostsPost {
    */
   image?: string;
   /**
-   * Number of likes on the post.
+   * Instagram likes on the post, excluding the Facebook likes of a post shared to Facebook.
    */
   likes: number;
   /**
