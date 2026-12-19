@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Annotated, Any, Literal
+from typing import Annotated, Any, Literal, cast
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
@@ -159,6 +159,14 @@ class ObservedCapability(BaseModel):
     matched: int = Field(ge=0)
 
 
+def _is_known_or_invalid(item: object) -> bool:
+    """Keep known capabilities, and malformed entries so validation rejects them."""
+    if not isinstance(item, dict):
+        return True
+    name = cast("dict[str, object]", item).get("capability")
+    return not isinstance(name, str) or name in _KNOWN_CAPABILITIES
+
+
 class SourceObserved(BaseModel):
     """Measured capabilities of one source over a trailing window. Detail only (``describe``).
 
@@ -176,13 +184,7 @@ class SourceObserved(BaseModel):
     def _drop_unknown(cls, value: object) -> object:
         if not isinstance(value, list):
             return value
-        return [
-            item
-            for item in value
-            if not isinstance(item, dict)
-            or item.get("capability") in _KNOWN_CAPABILITIES
-            or not isinstance(item.get("capability"), str)
-        ]
+        return [item for item in cast("list[object]", value) if _is_known_or_invalid(item)]
 
 
 class DiscoveryLane(BaseModel):
