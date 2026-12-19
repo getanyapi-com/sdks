@@ -17,6 +17,7 @@ import {
   rejectUnsafeFields,
   stringField,
 } from "./discovery-validation.js";
+import { withEvidence } from "./discovery-evidence.js";
 import type {
   CatalogEntry,
   CatalogSearchResult,
@@ -48,7 +49,11 @@ export function mapCatalogEntry(raw: CatalogEntryResponse): CatalogEntry {
     provider: parseProvider(value, "api"),
     pricing: parsePricing(value["pricing"], "api.pricing"),
     lanes: lanesRaw.map((lane, index) =>
-      parseLane(lane, `api.lanes[${index}]`),
+      withEvidence(
+        parseLane(lane, `api.lanes[${index}]`),
+        lane,
+        `api.lanes[${index}]`,
+      ),
     ),
     heavy: value["heavy"] === undefined ? false : value["heavy"] === true,
     tryEligible: value["tryEligible"] === true,
