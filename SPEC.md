@@ -395,7 +395,8 @@ Wire behavior (FROZEN):
   string and therefore the same raw body bytes, preserving the gateway fingerprint invariant.
 - Query params (only when set in `RequestOptions`): `fields` (comma-joined from
   `options.fields`), `max_items` (from `options.maxItems`), `summary=true` (from
-  `options.summary`). These shape the response and do NOT change cost.
+  `options.summary`). These shape the response and do NOT change cost. With `summary=true` the
+  gateway sends an outline in place of the data (2.3) and ignores the other two.
 - HTTP 200 -> parse JSON into `RunResult<T>`.
 - Non-200 -> parse `{ error: string, code?: string }` and throw the mapped error
   (section 2.6). A
@@ -509,6 +510,15 @@ folding it into a `ValidationError`. The `unwrap` guard stays as well, covering 
 by `model_construct` or by hand. TypeScript does no runtime validation of the envelope, so
 there the error surfaces at `unwrap`; the error CLASS, STATUS, and MESSAGE are identical in
 both languages, which is what the lockstep rule requires.
+
+**(v1 erratum) `summary` answers with an outline.** With `summary=true` the gateway replaces
+the whole found-data wrapper: `output` is `{"_summary": {...}}`, without `found`, whether or
+not there was a match. Both languages hand it over as sent, on `output` and from `unwrap`, and
+neither declares it: `Output<T>` stays the union on `found`, because a third member would break
+the type checks of every caller that reads `data` after checking `found`. Python must say so to
+pydantic (a `mode="wrap"` validator on `RunResult.output`); without it a billed call ended in
+an error that no `found` was there. An iterator with `summary` stops after one page, since an
+outline carries no cursor.
 
 **(v1 erratum) SkuMap + typed run.** The generated `SkuMap` is a CONCRETE interface (not a
 module augmentation, which does not survive `.d.ts` bundling) mapping each slug to
@@ -1046,7 +1056,7 @@ class OutputNotFound(BaseModel):
 
 class RunResult(BaseModel, Generic[T]):
     model_config = ConfigDict(extra="allow")
-    output: "OutputFound[T] | OutputNotFound"
+    output: "OutputFound[T] | OutputNotFound"  # with summary=True the plain outline dict (2.3)
     provider: Literal["AnyAPI"]
     cost_usd: float                     # alias "costUsd"
     items: int                          # required; the gateway always sends it

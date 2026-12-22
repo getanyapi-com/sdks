@@ -102,8 +102,17 @@ Pass `options=` to shape the response. These trim what comes back but do NOT cha
 ```python
 res = client.google.search(
     query="coffee",
-    options={"fields": ["title", "link"], "max_items": 5, "summary": True},
+    options={"fields": ["title", "link"], "max_items": 5},
 )
+```
+
+`summary` returns an outline instead of the data, so you can see what an API sends before you
+read all of it. It wins over `fields` and `max_items`:
+
+```python
+outline = client.google.search(query="coffee", options={"summary": True})
+print(unwrap(outline))
+# {'_summary': {'itemsField': 'results', 'items': 9, 'itemFields': ['link', 'snippet', 'title', ...], ...}}
 ```
 
 `options` also carries per-call `timeout`, `max_retries`, and `max_in_progress_wait` overrides.

@@ -118,9 +118,20 @@ await client.google.search(
   {
     fields: ["title", "link"], // keep only these keys on each item
     maxItems: 5, // cap result rows returned
-    summary: true, // structural outline instead of full data
   },
 );
+```
+
+`summary` returns an outline instead of the data, so you can see what an API sends before you
+read all of it. It wins over `fields` and `maxItems`:
+
+```ts
+const outline = await client.google.search(
+  { query: "coffee" },
+  { summary: true },
+);
+console.log(unwrap(outline));
+// { _summary: { itemsField: "results", items: 9, itemFields: ["link", "snippet", "title", ...], ... } }
 ```
 
 Per-call transport overrides: `timeoutMs`, `maxRetries`, `maxInProgressWaitMs`, and an
