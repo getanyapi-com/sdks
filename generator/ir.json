@@ -28366,7 +28366,7 @@
       "inputTypeName": "ContactEnrichmentAviatoInput",
       "outputTypeName": "ContactEnrichmentAviatoData",
       "example": {
-        "linkedinUrl": "https://www.linkedin.com/in/dharmesh"
+        "linkedinUrl": "https://www.linkedin.com/in/your-contacts-profile"
       },
       "input": {
         "kind": "object",
@@ -28500,7 +28500,7 @@
       "inputTypeName": "ContactEnrichmentCrustdataV3Input",
       "outputTypeName": "ContactEnrichmentCrustdataV3Data",
       "example": {
-        "linkedinUrl": "https://www.linkedin.com/in/satyanadella"
+        "linkedinUrl": "https://www.linkedin.com/in/your-contacts-profile"
       },
       "input": {
         "kind": "object",
@@ -46636,7 +46636,7 @@
       "inputTypeName": "FacebookProfileReelsInput",
       "outputTypeName": "FacebookProfileReelsData",
       "example": {
-        "url": "https://www.facebook.com/nike"
+        "url": "https://www.facebook.com/natgeo"
       },
       "input": {
         "kind": "object",
@@ -73595,7 +73595,7 @@
       "operationId": "instagram_search_profiles_contact",
       "name": "Instagram Profile Search with Contact",
       "category": "social",
-      "description": "Search public Instagram profiles by a bio or caption keyword and get each account's country, the month it joined, and the public email and phone number it lists. Charged per profile that comes back with those details.",
+      "description": "Search public Instagram profiles by a word in their username or display name and get each account's country, the month it joined, and the public email and phone number it lists. Charged per profile that comes back with those details.",
       "tsNamespace": "instagram",
       "tsMethod": "searchProfilesContact",
       "tsIterMethod": "iterSearchProfilesContact",
@@ -73666,7 +73666,7 @@
           },
           "query": {
             "kind": "string",
-            "description": "Bio or caption keyword/phrase to search for.",
+            "description": "Keyword or phrase, matched against usernames and display names.",
             "enum": null,
             "default": null,
             "format": null
@@ -73716,7 +73716,7 @@
                   },
                   "bio": {
                     "kind": "string",
-                    "description": "Profile bio text. Populated whenever the provider has data for the entity.",
+                    "description": "Profile bio text. Empty when the search did not return it, which is usual at present. Use instagram.profile with the handle.",
                     "enum": null,
                     "default": null,
                     "format": null
@@ -73751,14 +73751,14 @@
                   },
                   "followers": {
                     "kind": "integer",
-                    "description": "Follower count, or 0 when Instagram did not report it.",
+                    "description": "Follower count. 0 usually means the search did not report it, not that the account has no followers. Use instagram.profile with the handle.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
                   },
                   "following": {
                     "kind": "integer",
-                    "description": "Number of accounts this profile follows.",
+                    "description": "Number of accounts this profile follows. 0 usually means the search did not report it.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -73826,7 +73826,6 @@
                 "open": true,
                 "mustPopulate": [
                   "avatarUrl",
-                  "bio",
                   "country",
                   "displayName",
                   "email",
@@ -100217,7 +100216,7 @@
       "inputTypeName": "MobilePhoneAiArkInput",
       "outputTypeName": "MobilePhoneAiArkData",
       "example": {
-        "linkedinUrl": "https://www.linkedin.com/in/tim-zheng"
+        "linkedinUrl": "https://www.linkedin.com/in/your-contacts-profile"
       },
       "input": {
         "kind": "object",
@@ -100367,7 +100366,7 @@
       "inputTypeName": "MobilePhoneLeadmagicInput",
       "outputTypeName": "MobilePhoneLeadmagicData",
       "example": {
-        "profileUrl": "https://www.linkedin.com/in/tim-zheng"
+        "profileUrl": "https://www.linkedin.com/in/your-contacts-profile"
       },
       "input": {
         "kind": "object",
@@ -109056,8 +109055,8 @@
       "inputTypeName": "PersonSkipTraceInput",
       "outputTypeName": "PersonSkipTraceData",
       "example": {
-        "address": "123 Main St, Austin, TX 78701",
-        "name": "John Smith"
+        "address": "123 Example St, Austin, TX 78701",
+        "name": "Alex Example"
       },
       "input": {
         "kind": "object",
@@ -109927,10 +109926,10 @@
       "inputTypeName": "PersonEnrichmentBettercontactInput",
       "outputTypeName": "PersonEnrichmentBettercontactData",
       "example": {
-        "companyDomain": "stripe.com",
-        "firstName": "Patrick",
-        "lastName": "Collison",
-        "linkedinUrl": "https://www.linkedin.com/in/patrickcollison"
+        "companyDomain": "example.com",
+        "firstName": "Alex",
+        "lastName": "Example",
+        "linkedinUrl": "https://www.linkedin.com/in/your-contacts-profile"
       },
       "input": {
         "kind": "object",
@@ -111093,7 +111092,7 @@
       "inputTypeName": "PersonEnrichmentDatalegionInput",
       "outputTypeName": "PersonEnrichmentDatalegionData",
       "example": {
-        "socialUrl": "https://www.linkedin.com/in/dharmesh"
+        "socialUrl": "https://www.linkedin.com/in/your-contacts-profile"
       },
       "input": {
         "kind": "object",
@@ -112230,25 +112229,25 @@
             "custom": {
               "row": "1"
             },
-            "domain": "stripe.com",
+            "domain": "example.com",
             "enrich_fields": [
               "contact.emails",
               "contact.personal_emails"
             ],
-            "first_name": "Patrick",
-            "last_name": "Collison"
+            "first_name": "Alex",
+            "last_name": "Example"
           },
           {
-            "company_name": "Figma",
+            "company_name": "Example Inc.",
             "custom": {
               "row": "2"
             },
             "enrich_fields": [
               "contact.emails"
             ],
-            "first_name": "Dylan",
-            "last_name": "Field",
-            "linkedin_url": "https://www.linkedin.com/in/dylanfield"
+            "first_name": "Robin",
+            "last_name": "Sample",
+            "linkedin_url": "https://www.linkedin.com/in/your-contacts-profile"
           }
         ]
       },
@@ -113829,7 +113828,7 @@
       "inputTypeName": "PersonEnrichmentPeopledatalabsInput",
       "outputTypeName": "PersonEnrichmentPeopledatalabsData",
       "example": {
-        "profile": "https://www.linkedin.com/in/dharmesh"
+        "profile": "https://www.linkedin.com/in/your-contacts-profile"
       },
       "input": {
         "kind": "object",
@@ -115180,7 +115179,7 @@
       "inputTypeName": "PersonEnrichmentProspeoInput",
       "outputTypeName": "PersonEnrichmentProspeoData",
       "example": {
-        "linkedinUrl": "https://www.linkedin.com/in/dharmesh"
+        "linkedinUrl": "https://www.linkedin.com/in/your-contacts-profile"
       },
       "input": {
         "kind": "object",
@@ -192175,7 +192174,7 @@
       "inputTypeName": "ZillowAgentInput",
       "outputTypeName": "ZillowAgentData",
       "example": {
-        "url": "https://www.zillow.com/profile/gregorycarlsonATX/"
+        "url": "https://www.zillow.com/profile/RyanSerhantTeam/"
       },
       "input": {
         "kind": "object",
@@ -192226,7 +192225,7 @@
           },
           "url": {
             "kind": "string",
-            "description": "Zillow agent profile URL (e.g. https://www.zillow.com/profile/gregorycarlsonATX/).",
+            "description": "Zillow agent profile URL (e.g. https://www.zillow.com/profile/RyanSerhantTeam/).",
             "enum": null,
             "default": null,
             "format": null

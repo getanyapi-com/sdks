@@ -3812,7 +3812,7 @@ export class PersonEnrichmentNamespace {
    * Run one contact through BetterContact's email waterfall from a name plus company domain or a LinkedIn URL, and get the winning address with its deliverability verdict, the provider that found it, and the employer record. Only a matched contact is billable.
    *
    * @example
-   * const res = await client.personEnrichment.bettercontact({ firstName: "Patrick", lastName: "Collison", companyDomain: "stripe.com", linkedinUrl: "https://www.linkedin.com/in/patrickcollison" });
+   * const res = await client.personEnrichment.bettercontact({ firstName: "Alex", lastName: "Example", companyDomain: "example.com", linkedinUrl: "https://www.linkedin.com/in/your-contacts-profile" });
    */
   bettercontact(
     input: PersonEnrichmentBettercontactInput,
@@ -3842,7 +3842,7 @@ export class PersonEnrichmentNamespace {
    * Enrich one person from an email, a phone number or a social profile URL into Data Legion's premium profile with contact data: emails, phone numbers, location, age and sex, plus current job and employer, seniority, job function, decision-maker flag, years of experience, work history, education, certifications, skills and social profiles.
    *
    * @example
-   * const res = await client.personEnrichment.datalegion({ socialUrl: "https://www.linkedin.com/in/dharmesh" });
+   * const res = await client.personEnrichment.datalegion({ socialUrl: "https://www.linkedin.com/in/your-contacts-profile" });
    */
   datalegion(
     input: PersonEnrichmentDatalegionInput,
@@ -3857,7 +3857,7 @@ export class PersonEnrichmentNamespace {
    * Run FullEnrich's waterfall on up to 99 people in one call and get back work emails, personal emails and mobile numbers, each with a deliverability status, alongside the full LinkedIn-grade profile and employer record for everyone matched. Only the contacts it matches are returned, and only those are billed.
    *
    * @example
-   * const res = await client.personEnrichment.fullenrichBulk({ contacts: [{ custom: { row: "1" }, domain: "stripe.com", enrich_fields: ["contact.emails", "contact.personal_emails"], first_name: "Patrick", last_name: "Collison" }, { company_name: "Figma", custom: { row: "2" }, enrich_fields: ["contact.emails"], first_name: "Dylan", last_name: "Field", linkedin_url: "https://www.linkedin.com/in/dylanfield" }] });
+   * const res = await client.personEnrichment.fullenrichBulk({ contacts: [{ custom: { row: "1" }, domain: "example.com", enrich_fields: ["contact.emails", "contact.personal_emails"], first_name: "Alex", last_name: "Example" }, { company_name: "Example Inc.", custom: { row: "2" }, enrich_fields: ["contact.emails"], first_name: "Robin", last_name: "Sample", linkedin_url: "https://www.linkedin.com/in/your-contacts-profile" }] });
    */
   fullenrichBulk(
     input: PersonEnrichmentFullenrichBulkInput,
@@ -3891,7 +3891,7 @@ export class PersonEnrichmentNamespace {
    * Enrich one person into work email, personal emails, mobile phone, full work history, education and employer firmographics from any identifier People Data Labs can match on.
    *
    * @example
-   * const res = await client.personEnrichment.peopledatalabs({ profile: "https://www.linkedin.com/in/dharmesh" });
+   * const res = await client.personEnrichment.peopledatalabs({ profile: "https://www.linkedin.com/in/your-contacts-profile" });
    */
   peopledatalabs(
     input: PersonEnrichmentPeopledatalabsInput,
@@ -3906,7 +3906,7 @@ export class PersonEnrichmentNamespace {
    * Enrich one person into work email, mobile phone, full job history and employer firmographics from a LinkedIn URL, an email, or a name plus company domain. Revealing the mobile number with enrichMobile costs extra, charged to your balance only when a mobile number is found. A call paid on its own with x402 pays the quoted price, mobile charge included, whether or not a number is found.
    *
    * @example
-   * const res = await client.personEnrichment.prospeo({ linkedinUrl: "https://www.linkedin.com/in/dharmesh" });
+   * const res = await client.personEnrichment.prospeo({ linkedinUrl: "https://www.linkedin.com/in/your-contacts-profile" });
    */
   prospeo(
     input: PersonEnrichmentProspeoInput,

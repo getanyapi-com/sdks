@@ -4128,7 +4128,7 @@ export interface InstagramSearchProfilesContactInput {
    */
   preferQuality?: "best_value" | "best_quality";
   /**
-   * Bio or caption keyword/phrase to search for.
+   * Keyword or phrase, matched against usernames and display names.
    */
   query: string;
   /**
@@ -4143,7 +4143,7 @@ export interface InstagramSearchProfilesContactProfile {
    */
   avatarUrl: string;
   /**
-   * Profile bio text. Populated whenever the provider has data for the entity.
+   * Profile bio text. Empty when the search did not return it, which is usual at present. Use instagram.profile with the handle.
    */
   bio: string;
   /**
@@ -4165,11 +4165,11 @@ export interface InstagramSearchProfilesContactProfile {
    */
   externalUrl?: string;
   /**
-   * Follower count, or 0 when Instagram did not report it.
+   * Follower count. 0 usually means the search did not report it, not that the account has no followers. Use instagram.profile with the handle.
    */
   followers: number;
   /**
-   * Number of accounts this profile follows.
+   * Number of accounts this profile follows. 0 usually means the search did not report it.
    */
   following: number;
   /**
@@ -7331,7 +7331,7 @@ export class InstagramNamespace {
   /**
    * Instagram Profile Search with Contact
    *
-   * Search public Instagram profiles by a bio or caption keyword and get each account's country, the month it joined, and the public email and phone number it lists. Charged per profile that comes back with those details.
+   * Search public Instagram profiles by a word in their username or display name and get each account's country, the month it joined, and the public email and phone number it lists. Charged per profile that comes back with those details.
    *
    * @example
    * const res = await client.instagram.searchProfilesContact({ query: "skincare" });

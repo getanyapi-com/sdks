@@ -788,7 +788,7 @@ class InstagramSearchProfilesContactInput(TypedDict, total=False):
     preferQuality: NotRequired[Literal["best_value", "best_quality"]]
     """Optional; omit it and routing is unchanged, with the cheapest source serving. Choose `best_value` to prefer the source with the lowest price per quality-weighted benchmark score, or `best_quality` to prefer the source with the highest published benchmark score, which may choose a dearer source even for a small score difference. This can raise your price: when a dearer source scores better, you are quoted and charged its price. Sources without a current benchmark are tried last, and the request is never refused for lacking one. Cannot be combined with `preferLatencyUnderMs`. Has no effect on an API without a benchmark, and on a paginated walk applies to the first page only: later pages stay with the source that page chose, at the price it was quoted."""
     query: Required[str]
-    """Bio or caption keyword/phrase to search for."""
+    """Keyword or phrase, matched against usernames and display names."""
     source: NotRequired[list[str]]
     """Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is skipped and another source serves, or, with `allowFallbacks` false, the request is refused with no charge. On a paginated walk, later pages must include the source that served page one, or omit `source`, unless no listed source is serving right now."""
 
@@ -3737,7 +3737,7 @@ class InstagramSearchProfilesContactProfile(BaseModel):
         description="Profile picture URL. Populated whenever the provider has data for the entity.",
     )
     bio: str = Field(
-        description="Profile bio text. Populated whenever the provider has data for the entity."
+        description="Profile bio text. Empty when the search did not return it, which is usual at present. Use instagram.profile with the handle."
     )
     country: str | None = Field(
         default=None,
@@ -3757,9 +3757,11 @@ class InstagramSearchProfilesContactProfile(BaseModel):
         description="External link the account lists in its bio.",
     )
     followers: int = Field(
-        description="Follower count, or 0 when Instagram did not report it."
+        description="Follower count. 0 usually means the search did not report it, not that the account has no followers. Use instagram.profile with the handle."
     )
-    following: int = Field(description="Number of accounts this profile follows.")
+    following: int = Field(
+        description="Number of accounts this profile follows. 0 usually means the search did not report it."
+    )
     handle: str = Field(
         description="Instagram username, without the @. Populated whenever the provider has data for the entity."
     )
@@ -6366,9 +6368,10 @@ class InstagramNamespace:
     ) -> RunResult[InstagramSearchProfilesContactData]:
         """Instagram Profile Search with Contact
 
-        Search public Instagram profiles by a bio or caption keyword and get each
-        account's country, the month it joined, and the public email and phone
-        number it lists. Charged per profile that comes back with those details.
+        Search public Instagram profiles by a word in their username or display name
+        and get each account's country, the month it joined, and the public email
+        and phone number it lists. Charged per profile that comes back with those
+        details.
 
         Example:
             res = client.instagram.search_profiles_contact(query="skincare")
@@ -7699,9 +7702,10 @@ class AsyncInstagramNamespace:
     ) -> RunResult[InstagramSearchProfilesContactData]:
         """Instagram Profile Search with Contact
 
-        Search public Instagram profiles by a bio or caption keyword and get each
-        account's country, the month it joined, and the public email and phone
-        number it lists. Charged per profile that comes back with those details.
+        Search public Instagram profiles by a word in their username or display name
+        and get each account's country, the month it joined, and the public email
+        and phone number it lists. Charged per profile that comes back with those
+        details.
 
         Example:
             res = client.instagram.search_profiles_contact(query="skincare")

@@ -34,7 +34,7 @@ export interface ZillowAgentInput {
    */
   source?: string[];
   /**
-   * Zillow agent profile URL (e.g. https://www.zillow.com/profile/gregorycarlsonATX/).
+   * Zillow agent profile URL (e.g. https://www.zillow.com/profile/RyanSerhantTeam/).
    */
   url: string;
 }
@@ -795,7 +795,7 @@ export class ZillowNamespace {
    * Fetch one Zillow real estate agent's profile by URL: name, phone, email, brokerage, rating, review count, sales, and service areas.
    *
    * @example
-   * const res = await client.zillow.agent({ url: "https://www.zillow.com/profile/gregorycarlsonATX/" });
+   * const res = await client.zillow.agent({ url: "https://www.zillow.com/profile/RyanSerhantTeam/" });
    */
   agent(
     input: ZillowAgentInput,

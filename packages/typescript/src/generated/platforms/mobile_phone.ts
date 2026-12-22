@@ -154,7 +154,7 @@ export class MobilePhoneNamespace {
    * Find a person's mobile phone from a LinkedIn URL or from a domain and full name.
    *
    * @example
-   * const res = await client.mobilePhone.aiArk({ linkedinUrl: "https://www.linkedin.com/in/tim-zheng" });
+   * const res = await client.mobilePhone.aiArk({ linkedinUrl: "https://www.linkedin.com/in/your-contacts-profile" });
    */
   aiArk(
     input: MobilePhoneAiArkInput,
@@ -169,7 +169,7 @@ export class MobilePhoneNamespace {
    * Find a person's mobile phone from a profile URL or email. A no-match answer is a successful, billable result.
    *
    * @example
-   * const res = await client.mobilePhone.leadmagic({ profileUrl: "https://www.linkedin.com/in/tim-zheng" });
+   * const res = await client.mobilePhone.leadmagic({ profileUrl: "https://www.linkedin.com/in/your-contacts-profile" });
    */
   leadmagic(
     input: MobilePhoneLeadmagicInput,

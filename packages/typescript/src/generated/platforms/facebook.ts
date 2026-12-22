@@ -4605,7 +4605,7 @@ export class FacebookNamespace {
    * List a Facebook page's reels by URL with cursor pagination (caption, view count, permalink, thumbnail).
    *
    * @example
-   * const res = await client.facebook.profileReels({ url: "https://www.facebook.com/nike" });
+   * const res = await client.facebook.profileReels({ url: "https://www.facebook.com/natgeo" });
    */
   profileReels(
     input: FacebookProfileReelsInput,

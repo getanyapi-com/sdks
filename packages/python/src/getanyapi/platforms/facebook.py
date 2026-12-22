@@ -3871,7 +3871,7 @@ class FacebookNamespace:
         count, permalink, thumbnail).
 
         Example:
-            res = client.facebook.profile_reels(url="https://www.facebook.com/nike")
+            res = client.facebook.profile_reels(url="https://www.facebook.com/natgeo")
         """
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.profile_reels", dict(input), options
@@ -4693,7 +4693,7 @@ class AsyncFacebookNamespace:
         count, permalink, thumbnail).
 
         Example:
-            res = client.facebook.profile_reels(url="https://www.facebook.com/nike")
+            res = client.facebook.profile_reels(url="https://www.facebook.com/natgeo")
         """
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.profile_reels", dict(input), options

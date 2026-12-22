@@ -169,7 +169,7 @@ export class ContactEnrichmentNamespace {
    * Find one person's work and personal email addresses from a LinkedIn profile URL or an Aviato person id. Billed only when an email is found.
    *
    * @example
-   * const res = await client.contactEnrichment.aviato({ linkedinUrl: "https://www.linkedin.com/in/dharmesh" });
+   * const res = await client.contactEnrichment.aviato({ linkedinUrl: "https://www.linkedin.com/in/your-contacts-profile" });
    */
   aviato(
     input: ContactEnrichmentAviatoInput,
@@ -184,7 +184,7 @@ export class ContactEnrichmentNamespace {
    * Find one person's business emails, personal emails, and phone numbers from a LinkedIn profile URL or a business email, with a deliverability status on every email. Billed only when the person is found.
    *
    * @example
-   * const res = await client.contactEnrichment.crustdataV3({ linkedinUrl: "https://www.linkedin.com/in/satyanadella" });
+   * const res = await client.contactEnrichment.crustdataV3({ linkedinUrl: "https://www.linkedin.com/in/your-contacts-profile" });
    */
   crustdataV3(
     input: ContactEnrichmentCrustdataV3Input,
