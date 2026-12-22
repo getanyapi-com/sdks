@@ -13873,8 +13873,8 @@
       "outputTypeName": "BookingSearchData",
       "example": {
         "adults": 2,
-        "checkIn": "2027-01-20",
-        "checkOut": "2027-01-22",
+        "checkIn": "2027-01-21",
+        "checkOut": "2027-01-23",
         "limit": 3,
         "query": "New York"
       },
@@ -62139,8 +62139,8 @@
       "inputTypeName": "GoogleFlightsCalendarInput",
       "outputTypeName": "GoogleFlightsCalendarData",
       "example": {
-        "departureDateFrom": "2027-01-20",
-        "departureDateTo": "2027-02-18",
+        "departureDateFrom": "2027-01-21",
+        "departureDateTo": "2027-02-19",
         "destination": "LHR",
         "origin": "JFK"
       },
@@ -62434,7 +62434,7 @@
       "inputTypeName": "GoogleFlightsSearchInput",
       "outputTypeName": "GoogleFlightsSearchData",
       "example": {
-        "departureDate": "2027-01-20",
+        "departureDate": "2027-01-21",
         "destination": "LHR",
         "origin": "JFK"
       },
@@ -62839,8 +62839,8 @@
       "inputTypeName": "GoogleHotelsDetailsInput",
       "outputTypeName": "GoogleHotelsDetailsData",
       "example": {
-        "checkIn": "2027-01-20",
-        "checkOut": "2027-01-22",
+        "checkIn": "2027-01-21",
+        "checkOut": "2027-01-23",
         "country": "us",
         "propertyToken": "ChcImaG28Zbom8uuARoKL20vMDNncTd2NBAB"
       },
@@ -63441,8 +63441,8 @@
       "inputTypeName": "GoogleHotelsSearchInput",
       "outputTypeName": "GoogleHotelsSearchData",
       "example": {
-        "checkIn": "2027-01-20",
-        "checkOut": "2027-01-22",
+        "checkIn": "2027-01-21",
+        "checkOut": "2027-01-23",
         "country": "us",
         "query": "hotels near times square new york"
       },
@@ -173920,7 +173920,7 @@
           },
           "query": {
             "kind": "string",
-            "description": "Search query using X (Twitter) advanced-search syntax. IMPORTANT: bare terms are ANDed - a tweet must contain EVERY word, so a list of loosely related keywords matches nothing; use one short phrase or OR between alternatives (e.g. 'anyapi OR getanyapi'). When an operator follows an OR list, put the list in parentheses, e.g. '(anyapi OR getanyapi) -filter:replies': without them X applies the operator to the last alternative only, so such a query still runs as X reads it and the response's hint carries the corrected query. You can embed X advanced-search operators directly in the query to filter results: from:username and to:username (author or recipient), since:YYYY-MM-DD and until:YYYY-MM-DD (date range), min_faves:N, min_retweets:N, min_replies:N (engagement floors), \"exact phrase\", -term to exclude, filter:media and filter:links and -filter:replies (content filters), lang:en, near:city, and geocode:lat,long,radius. Examples: 'from:OpenAI', 'AI agents min_faves:500 -filter:replies', 'nvidia since:2026-01-01 until:2026-03-01'. A query with no matches returns an empty items array; prefer the fewest words that identify the topic.",
+            "description": "Search query using X (Twitter) advanced-search syntax. IMPORTANT: bare terms are ANDed - a tweet must contain EVERY word, so a list of loosely related keywords matches nothing; use one short phrase or OR between alternatives (e.g. 'anyapi OR getanyapi'). When an operator follows an OR list, put the list in parentheses, e.g. '(anyapi OR getanyapi) -filter:replies': without them X applies the operator to the last alternative only, so such a query still runs as X reads it and the response's hint carries the corrected query. You can embed X advanced-search operators directly in the query to filter results: from:username and to:username (author or recipient), since:YYYY-MM-DD and until:YYYY-MM-DD (date range), min_faves:N, min_retweets:N, min_replies:N (engagement floors), \"exact phrase\", -term to exclude, filter:media and filter:links and -filter:replies (content filters), lang:en, near:city, and geocode:lat,long,radius. Examples: 'from:OpenAI', 'AI agents min_faves:500 -filter:replies', 'nvidia since:2026-01-01 until:2026-03-01'. Only some sources honor max_id:, until_time:, filter:media, filter:quote and filter:nativeretweets, so a search with one of them can cost more, and is refused with no charge when those sources are busy; to page back through results, follow nextCursor instead of sending max_id:. A query with no matches returns an empty items array; prefer the fewest words that identify the topic.",
             "enum": null,
             "default": null,
             "format": null
@@ -181238,8 +181238,8 @@
       "outputTypeName": "VrboListingData",
       "example": {
         "adults": 2,
-        "checkIn": "2027-01-20",
-        "checkOut": "2027-01-23",
+        "checkIn": "2027-01-21",
+        "checkOut": "2027-01-24",
         "propertyId": "69764328"
       },
       "input": {
@@ -182016,8 +182016,8 @@
       "outputTypeName": "VrboSearchData",
       "example": {
         "adults": 2,
-        "checkIn": "2027-01-20",
-        "checkOut": "2027-01-23",
+        "checkIn": "2027-01-21",
+        "checkOut": "2027-01-24",
         "location": "Lake Tahoe"
       },
       "input": {
