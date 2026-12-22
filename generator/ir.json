@@ -41559,6 +41559,38 @@
                     "maximum": null,
                     "default": null
                   },
+                  "extraLinks": {
+                    "kind": "array",
+                    "description": "Further destination links the ad carries beyond linkUrl, for example one per variant. Empty when it has none; absent or null when the serving source does not report them.",
+                    "nullable": true,
+                    "items": {
+                      "kind": "string",
+                      "enum": null,
+                      "default": null,
+                      "format": null
+                    },
+                    "mustPopulate": false
+                  },
+                  "extraVideos": {
+                    "kind": "array",
+                    "description": "Further video variants of the ad beyond those in media. Empty when it has none; absent or null when the serving source does not report them.",
+                    "nullable": true,
+                    "items": {
+                      "kind": "object",
+                      "properties": {
+                        "videoUrl": {
+                          "kind": "string",
+                          "description": "Playable video file URL, at the highest quality the source gives.",
+                          "enum": null,
+                          "default": null,
+                          "format": "uri"
+                        }
+                      },
+                      "required": [],
+                      "open": true
+                    },
+                    "mustPopulate": false
+                  },
                   "id": {
                     "kind": "string",
                     "description": "Ad Library archive ID. Populated whenever the provider has data for the entity.",
@@ -42526,6 +42558,14 @@
                       "format": null
                     },
                     "mustPopulate": true
+                  },
+                  "sourceUrl": {
+                    "kind": "string",
+                    "description": "Inspectable Meta Ad Library URL for this ad. Absent or null when the serving source does not report it.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
                   },
                   "startDate": {
                     "kind": "integer",
@@ -48362,6 +48402,60 @@
               "items": {
                 "kind": "object",
                 "properties": {
+                  "albumPreview": {
+                    "kind": "array",
+                    "description": "Preview of the photos attached to the post.",
+                    "items": {
+                      "kind": "object",
+                      "properties": {
+                        "id": {
+                          "kind": "string",
+                          "description": "Numeric Facebook id of the photo, as a string.",
+                          "enum": null,
+                          "default": null,
+                          "format": null
+                        },
+                        "image": {
+                          "kind": "string",
+                          "description": "Image URL of the photo.",
+                          "enum": null,
+                          "default": null,
+                          "format": null
+                        },
+                        "type": {
+                          "kind": "string",
+                          "description": "Kind of attachment, e.g. \"photo\".",
+                          "enum": null,
+                          "default": null,
+                          "format": null
+                        },
+                        "url": {
+                          "kind": "string",
+                          "description": "Canonical Facebook URL of the photo.",
+                          "enum": null,
+                          "default": null,
+                          "format": null
+                        }
+                      },
+                      "required": [],
+                      "open": true
+                    },
+                    "mustPopulate": false
+                  },
+                  "authorId": {
+                    "kind": "string",
+                    "description": "Numeric Facebook id of the page or profile that posted, as a string.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "authorImage": {
+                    "kind": "string",
+                    "description": "Profile picture URL of the page or profile that posted.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
                   "authorName": {
                     "kind": "string",
                     "description": "Display name of the post's author. Empty when the upstream omits it.",
@@ -48404,12 +48498,77 @@
                     "default": null,
                     "format": null
                   },
+                  "imagesCount": {
+                    "kind": "integer",
+                    "description": "Number of images attached to the post. Null when the source does not report it.",
+                    "nullable": true,
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
                   "reactionCount": {
                     "kind": "integer",
                     "description": "Total number of reactions on the post.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
+                  },
+                  "reactions": {
+                    "kind": "object",
+                    "description": "Reaction counts on the post, broken down by reaction type.",
+                    "properties": {
+                      "angry": {
+                        "kind": "integer",
+                        "description": "Angry reactions.",
+                        "minimum": null,
+                        "maximum": null,
+                        "default": null
+                      },
+                      "care": {
+                        "kind": "integer",
+                        "description": "Care reactions.",
+                        "minimum": null,
+                        "maximum": null,
+                        "default": null
+                      },
+                      "haha": {
+                        "kind": "integer",
+                        "description": "Haha reactions.",
+                        "minimum": null,
+                        "maximum": null,
+                        "default": null
+                      },
+                      "like": {
+                        "kind": "integer",
+                        "description": "Like reactions.",
+                        "minimum": null,
+                        "maximum": null,
+                        "default": null
+                      },
+                      "love": {
+                        "kind": "integer",
+                        "description": "Love reactions.",
+                        "minimum": null,
+                        "maximum": null,
+                        "default": null
+                      },
+                      "sad": {
+                        "kind": "integer",
+                        "description": "Sad reactions.",
+                        "minimum": null,
+                        "maximum": null,
+                        "default": null
+                      },
+                      "wow": {
+                        "kind": "integer",
+                        "description": "Wow reactions.",
+                        "minimum": null,
+                        "maximum": null,
+                        "default": null
+                      }
+                    },
+                    "required": [],
+                    "open": true
                   },
                   "shareCount": {
                     "kind": "integer",
@@ -48421,6 +48580,13 @@
                   "text": {
                     "kind": "string",
                     "description": "The post's text/message. Empty for media-only posts with no caption.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "type": {
+                    "kind": "string",
+                    "description": "Kind of record Facebook returned, e.g. \"post\".",
                     "enum": null,
                     "default": null,
                     "format": null
@@ -68324,12 +68490,26 @@
                     "maximum": null,
                     "default": null
                   },
+                  "countsHidden": {
+                    "kind": "boolean",
+                    "description": "Whether the author has hidden the like and view counts. Absent or null when the serving source does not report it.",
+                    "nullable": true,
+                    "default": null
+                  },
                   "createdUtc": {
                     "kind": "number",
                     "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
+                  },
+                  "displayName": {
+                    "kind": "string",
+                    "description": "Display name of the posting account. Absent or null when the serving source does not report it.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
                   },
                   "durationSeconds": {
                     "kind": "number",
@@ -68566,6 +68746,14 @@
                   "url": {
                     "kind": "string",
                     "description": "Canonical permalink to the post. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "userId": {
+                    "kind": "string",
+                    "description": "Instagram user id of the posting account. Absent or null when the serving source does not report it.",
+                    "nullable": true,
                     "enum": null,
                     "default": null,
                     "format": null
@@ -70103,6 +70291,14 @@
               "maximum": null,
               "default": null
             },
+            "facebookComments": {
+              "kind": "integer",
+              "description": "Comments on the reel on Facebook when it is cross-posted there. Absent or null when it is not cross-posted to Facebook or the serving source does not report it.",
+              "nullable": true,
+              "minimum": null,
+              "maximum": null,
+              "default": null
+            },
             "facebookLikes": {
               "kind": "integer",
               "description": "Likes of the reel on Facebook when it is cross-posted there, as the serving source reports them; a large count may be capped rather than exact. Null when it is not cross-posted to Facebook or the serving source does not report it.",
@@ -70374,6 +70570,14 @@
             },
             "type": {
               "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "url": {
+              "kind": "string",
+              "description": "Canonical permalink to the post. Absent or null when the serving source does not report it.",
+              "nullable": true,
               "enum": null,
               "default": null,
               "format": null
@@ -71266,6 +71470,14 @@
                     "items": {
                       "kind": "object",
                       "properties": {
+                        "durationSeconds": {
+                          "kind": "number",
+                          "description": "Video duration of this item in seconds. Absent or null on photos, or when the serving source does not report it.",
+                          "nullable": true,
+                          "minimum": null,
+                          "maximum": null,
+                          "default": null
+                        },
                         "height": {
                           "kind": "integer",
                           "description": "Pixel height of the media item, when the lane reports it.",
@@ -71342,6 +71554,14 @@
                     "minimum": null,
                     "maximum": null,
                     "default": null
+                  },
+                  "shortcode": {
+                    "kind": "string",
+                    "description": "Instagram's short code of the post, the last part of its url. Absent or null when the serving source does not report it.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
                   },
                   "soundAuthor": {
                     "kind": "string",
@@ -77008,6 +77228,14 @@
                     "items": {
                       "kind": "object",
                       "properties": {
+                        "durationSeconds": {
+                          "kind": "number",
+                          "description": "Video duration of this item in seconds. Absent or null on photos, or when the serving source does not report it.",
+                          "nullable": true,
+                          "minimum": null,
+                          "maximum": null,
+                          "default": null
+                        },
                         "height": {
                           "kind": "integer",
                           "description": "Pixel height of the media item, when the lane reports it.",
@@ -77084,6 +77312,14 @@
                     "minimum": null,
                     "maximum": null,
                     "default": null
+                  },
+                  "shortcode": {
+                    "kind": "string",
+                    "description": "Instagram's short code of the post, the last part of its url. Absent or null when the serving source does not report it.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
                   },
                   "soundAuthor": {
                     "kind": "string",
@@ -88261,6 +88497,30 @@
                       "open": true
                     },
                     "mustPopulate": false
+                  },
+                  "description": {
+                    "kind": "string",
+                    "description": "Project description. Empty, absent or null when the member gives none or the serving source does not report it.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "duration": {
+                    "kind": "string",
+                    "description": "Dates of the project as text, e.g. 'Sep 2006 - Jun 2008'. Empty, absent or null when the member gives none or the serving source does not report them.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "title": {
+                    "kind": "string",
+                    "description": "Project title.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
                   },
                   "url": {
                     "kind": "string",

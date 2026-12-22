@@ -1126,6 +1126,16 @@ class FacebookAdsSearchAd(BaseModel):
         description="Populated whenever the provider has data for the entity.",
     )
     end_date: int = Field(alias="endDate", description="Epoch seconds.")
+    extra_links: list[str] | None = Field(
+        default=None,
+        alias="extraLinks",
+        description="Further destination links the ad carries beyond linkUrl, for example one per variant. Empty when it has none; absent or null when the serving source does not report them.",
+    )
+    extra_videos: list[FacebookAdsSearchExtraVideo] | None = Field(
+        default=None,
+        alias="extraVideos",
+        description="Further video variants of the ad beyond those in media. Empty when it has none; absent or null when the serving source does not report them.",
+    )
     id: str = Field(
         description="Ad Library archive ID. Populated whenever the provider has data for the entity."
     )
@@ -1234,6 +1244,16 @@ class FacebookAdsSearchCreative(BaseModel):
         default=None,
         alias="videoUrl",
         description="Card video file URL (HD when supplied, otherwise SD). Present only on video cards.",
+    )
+
+
+class FacebookAdsSearchExtraVideo(BaseModel):
+    model_config = ConfigDict(extra="allow", populate_by_name=True)
+
+    video_url: str | None = Field(
+        default=None,
+        alias="videoUrl",
+        description="Playable video file URL, at the highest quality the source gives.",
     )
 
 
@@ -1434,6 +1454,11 @@ class FacebookCompanyAdsAd(BaseModel):
     )
     platforms: list[str] = Field(
         description="Populated whenever the provider has data for the entity."
+    )
+    source_url: str | None = Field(
+        default=None,
+        alias="sourceUrl",
+        description="Inspectable Meta Ad Library URL for this ad. Absent or null when the serving source does not report it.",
     )
     start_date: int = Field(
         alias="startDate",
@@ -3028,6 +3053,21 @@ class FacebookSearchPostsAlbumPreview(BaseModel):
 class FacebookSearchPostsItem(BaseModel):
     model_config = ConfigDict(extra="allow", populate_by_name=True)
 
+    album_preview: list[FacebookSearchPostsAlbumPreview] | None = Field(
+        default=None,
+        alias="albumPreview",
+        description="Preview of the photos attached to the post.",
+    )
+    author_id: str | None = Field(
+        default=None,
+        alias="authorId",
+        description="Numeric Facebook id of the page or profile that posted, as a string.",
+    )
+    author_image: str | None = Field(
+        default=None,
+        alias="authorImage",
+        description="Profile picture URL of the page or profile that posted.",
+    )
     author_name: str | None = Field(
         default=None,
         alias="authorName",
@@ -3054,10 +3094,19 @@ class FacebookSearchPostsItem(BaseModel):
         default=None,
         description="URL of the post's primary image, a signed CDN URL whose query must be kept. Empty for text-only or video posts.",
     )
+    images_count: int | None = Field(
+        default=None,
+        alias="imagesCount",
+        description="Number of images attached to the post. Null when the source does not report it.",
+    )
     reaction_count: int | None = Field(
         default=None,
         alias="reactionCount",
         description="Total number of reactions on the post.",
+    )
+    reactions: FacebookSearchPostsReaction | None = Field(
+        default=None,
+        description="Reaction counts on the post, broken down by reaction type.",
     )
     share_count: int | None = Field(
         default=None,
@@ -3066,6 +3115,11 @@ class FacebookSearchPostsItem(BaseModel):
     )
     text: str = Field(
         description="The post's text/message. Empty for media-only posts with no caption."
+    )
+    type_: str | None = Field(
+        default=None,
+        alias="type",
+        description='Kind of record Facebook returned, e.g. "post".',
     )
     url: str = Field(
         description="Canonical URL of the post. A post with no page path keeps the query that identifies it (permalink.php?story_fbid=...&id=...). Populated whenever the provider has data for the entity."

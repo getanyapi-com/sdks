@@ -3349,6 +3349,18 @@ export interface LinkedinProfileProject {
    */
   contributors?: LinkedinProfileContributor[] | null;
   /**
+   * Project description. Empty, absent or null when the member gives none or the serving source does not report it.
+   */
+  description?: string | null;
+  /**
+   * Dates of the project as text, e.g. 'Sep 2006 - Jun 2008'. Empty, absent or null when the member gives none or the serving source does not report them.
+   */
+  duration?: string | null;
+  /**
+   * Project title.
+   */
+  title?: string | null;
+  /**
    * Link the member attached to the project. Null when there is none or the serving source does not report it.
    */
   url?: string | null;

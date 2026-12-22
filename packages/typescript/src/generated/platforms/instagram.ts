@@ -1171,9 +1171,17 @@ export interface InstagramHashtagTopPostsPost {
    */
   comments?: number;
   /**
+   * Whether the author has hidden the like and view counts. Absent or null when the serving source does not report it.
+   */
+  countsHidden?: boolean | null;
+  /**
    * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.
    */
   createdUtc?: number;
+  /**
+   * Display name of the posting account. Absent or null when the serving source does not report it.
+   */
+  displayName?: string | null;
   /**
    * Video duration in seconds. Absent on photo posts.
    */
@@ -1256,6 +1264,10 @@ export interface InstagramHashtagTopPostsPost {
    * Canonical permalink to the post. Populated whenever the provider has data for the entity.
    */
   url: string;
+  /**
+   * Instagram user id of the posting account. Absent or null when the serving source does not report it.
+   */
+  userId?: string | null;
   /**
    * Username of the account that posted. Populated whenever the provider has data for the entity.
    */
@@ -2139,6 +2151,10 @@ export interface InstagramPostData {
    */
   expiresUtc?: number;
   /**
+   * Comments on the reel on Facebook when it is cross-posted there. Absent or null when it is not cross-posted to Facebook or the serving source does not report it.
+   */
+  facebookComments?: number | null;
+  /**
    * Likes of the reel on Facebook when it is cross-posted there, as the serving source reports them; a large count may be capped rather than exact. Null when it is not cross-posted to Facebook or the serving source does not report it.
    */
   facebookLikes?: number | null;
@@ -2235,6 +2251,10 @@ export interface InstagramPostData {
    */
   taggedUsers?: InstagramPostTaggedUser[] | null;
   type: string;
+  /**
+   * Canonical permalink to the post. Absent or null when the serving source does not report it.
+   */
+  url?: string | null;
   /**
    * Instagram user id of the posting account.
    */
@@ -2600,6 +2620,10 @@ export interface InstagramProfileLatestPost {
    */
   reshares?: number | null;
   /**
+   * Instagram's short code of the post, the last part of its url. Absent or null when the serving source does not report it.
+   */
+  shortcode?: string | null;
+  /**
    * Credited artist of a licensed track, or the username of the account whose original audio it is. Absent when the post has no sound. Null when the serving source does not report it.
    */
   soundAuthor?: string | null;
@@ -2656,6 +2680,10 @@ export interface InstagramProfileCoauthor {
 }
 
 export interface InstagramProfileMedia {
+  /**
+   * Video duration of this item in seconds. Absent or null on photos, or when the serving source does not report it.
+   */
+  durationSeconds?: number | null;
   /**
    * Pixel height of the media item, when the lane reports it.
    */
@@ -5425,6 +5453,10 @@ export interface InstagramUserPostsPost {
    */
   reshares?: number | null;
   /**
+   * Instagram's short code of the post, the last part of its url. Absent or null when the serving source does not report it.
+   */
+  shortcode?: string | null;
+  /**
    * Credited artist of a licensed track, or the username of the account whose original audio it is. Absent when the post has no sound. Null when the serving source does not report it.
    */
   soundAuthor?: string | null;
@@ -5484,6 +5516,10 @@ export interface InstagramUserPostsCoauthor {
 }
 
 export interface InstagramUserPostsMedia {
+  /**
+   * Video duration of this item in seconds. Absent or null on photos, or when the serving source does not report it.
+   */
+  durationSeconds?: number | null;
   /**
    * Pixel height of the media item, when the lane reports it.
    */

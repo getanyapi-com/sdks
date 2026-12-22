@@ -624,6 +624,14 @@ export interface FacebookAdsSearchAd {
    */
   endDate: number;
   /**
+   * Further destination links the ad carries beyond linkUrl, for example one per variant. Empty when it has none; absent or null when the serving source does not report them.
+   */
+  extraLinks?: string[] | null;
+  /**
+   * Further video variants of the ad beyond those in media. Empty when it has none; absent or null when the serving source does not report them.
+   */
+  extraVideos?: FacebookAdsSearchExtraVideo[] | null;
+  /**
    * Ad Library archive ID. Populated whenever the provider has data for the entity.
    */
   id: string;
@@ -731,6 +739,15 @@ export interface FacebookAdsSearchCreative {
   title?: string;
   /**
    * Card video file URL (HD when supplied, otherwise SD). Present only on video cards.
+   */
+  videoUrl?: string;
+  [extra: string]: unknown;
+}
+
+export interface FacebookAdsSearchExtraVideo {
+  /**
+   * Playable video file URL, at the highest quality the source gives.
+   * Format: uri.
    */
   videoUrl?: string;
   [extra: string]: unknown;
@@ -1065,6 +1082,10 @@ export interface FacebookCompanyAdsAd {
    * Populated whenever the provider has data for the entity.
    */
   platforms: string[];
+  /**
+   * Inspectable Meta Ad Library URL for this ad. Absent or null when the serving source does not report it.
+   */
+  sourceUrl?: string | null;
   /**
    * Epoch seconds. Populated whenever the provider has data for the entity.
    */
@@ -3802,6 +3823,18 @@ export interface FacebookSearchPostsAlbumPreview {
 
 export interface FacebookSearchPostsItem {
   /**
+   * Preview of the photos attached to the post.
+   */
+  albumPreview?: FacebookSearchPostsAlbumPreview[];
+  /**
+   * Numeric Facebook id of the page or profile that posted, as a string.
+   */
+  authorId?: string;
+  /**
+   * Profile picture URL of the page or profile that posted.
+   */
+  authorImage?: string;
+  /**
    * Display name of the post's author. Empty when the upstream omits it.
    */
   authorName?: string;
@@ -3826,9 +3859,46 @@ export interface FacebookSearchPostsItem {
    */
   image?: string;
   /**
+   * Number of images attached to the post. Null when the source does not report it.
+   */
+  imagesCount?: number | null;
+  /**
    * Total number of reactions on the post.
    */
   reactionCount?: number;
+  /**
+   * Reaction counts on the post, broken down by reaction type.
+   */
+  reactions?: {
+    /**
+     * Angry reactions.
+     */
+    angry?: number;
+    /**
+     * Care reactions.
+     */
+    care?: number;
+    /**
+     * Haha reactions.
+     */
+    haha?: number;
+    /**
+     * Like reactions.
+     */
+    like?: number;
+    /**
+     * Love reactions.
+     */
+    love?: number;
+    /**
+     * Sad reactions.
+     */
+    sad?: number;
+    /**
+     * Wow reactions.
+     */
+    wow?: number;
+  };
   /**
    * Total number of shares/reshares of the post.
    */
@@ -3837,6 +3907,10 @@ export interface FacebookSearchPostsItem {
    * The post's text/message. Empty for media-only posts with no caption.
    */
   text: string;
+  /**
+   * Kind of record Facebook returned, e.g. "post".
+   */
+  type?: string;
   /**
    * Canonical URL of the post. A post with no page path keeps the query that identifies it (permalink.php?story_fbid=...&id=...). Populated whenever the provider has data for the entity.
    */

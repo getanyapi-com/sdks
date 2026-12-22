@@ -86391,7 +86391,7 @@
     },
     "/v1/run/facebook.ads_search": {
       "post": {
-        "description": "Search Facebook and Instagram ads in the Meta Ad Library by keyword: advertiser, ad text, call to action, platforms, and run dates.\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Ad Search pricing and uptime](https://getanyapi.com/api/facebook/ads-search) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
+        "description": "Search Facebook and Instagram ads in the Meta Ad Library by keyword: advertiser, ad text, call to action, platforms, and run dates.\n\n**Routing:** 8 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Ad Search pricing and uptime](https://getanyapi.com/api/facebook/ads-search) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
         "operationId": "facebook_ads_search",
         "parameters": [
           {
@@ -86738,6 +86738,37 @@
                                           "endDate": {
                                             "description": "Epoch seconds.",
                                             "type": "integer"
+                                          },
+                                          "extraLinks": {
+                                            "description": "Further destination links the ad carries beyond linkUrl, for example one per variant. Empty when it has none; absent or null when the serving source does not report them.",
+                                            "items": {
+                                              "type": "string"
+                                            },
+                                            "type": [
+                                              "array",
+                                              "null"
+                                            ]
+                                          },
+                                          "extraVideos": {
+                                            "description": "Further video variants of the ad beyond those in media. Empty when it has none; absent or null when the serving source does not report them.",
+                                            "items": {
+                                              "properties": {
+                                                "videoUrl": {
+                                                  "description": "Playable video file URL, at the highest quality the source gives.",
+                                                  "format": "uri",
+                                                  "type": "string",
+                                                  "x-anyapi-domain": [
+                                                    "fbcdn.net",
+                                                    "cdninstagram.com"
+                                                  ]
+                                                }
+                                              },
+                                              "type": "object"
+                                            },
+                                            "type": [
+                                              "array",
+                                              "null"
+                                            ]
                                           },
                                           "id": {
                                             "description": "Ad Library archive ID. Populated whenever the provider has data for the entity.",
@@ -88290,6 +88321,14 @@
                                             },
                                             "type": "array",
                                             "x-anyapi-must-populate": true
+                                          },
+                                          "sourceUrl": {
+                                            "description": "Inspectable Meta Ad Library URL for this ad. Absent or null when the serving source does not report it.",
+                                            "type": [
+                                              "string",
+                                              "null"
+                                            ],
+                                            "x-anyapi-domain": "facebook.com"
                                           },
                                           "startDate": {
                                             "description": "Epoch seconds. Populated whenever the provider has data for the entity.",
@@ -101387,6 +101426,50 @@
                                       "description": "Matching public Facebook post records for the query. Populated whenever the provider has data for the entity.",
                                       "items": {
                                         "properties": {
+                                          "albumPreview": {
+                                            "description": "Preview of the photos attached to the post.",
+                                            "items": {
+                                              "properties": {
+                                                "id": {
+                                                  "description": "Numeric Facebook id of the photo, as a string.",
+                                                  "type": "string"
+                                                },
+                                                "image": {
+                                                  "description": "Image URL of the photo.",
+                                                  "type": "string",
+                                                  "x-anyapi-domain": [
+                                                    "fbcdn.net",
+                                                    "cdninstagram.com",
+                                                    "fbsbx.com"
+                                                  ]
+                                                },
+                                                "type": {
+                                                  "description": "Kind of attachment, e.g. \"photo\".",
+                                                  "type": "string"
+                                                },
+                                                "url": {
+                                                  "description": "Canonical Facebook URL of the photo.",
+                                                  "type": "string",
+                                                  "x-anyapi-domain": "facebook.com"
+                                                }
+                                              },
+                                              "type": "object"
+                                            },
+                                            "type": "array"
+                                          },
+                                          "authorId": {
+                                            "description": "Numeric Facebook id of the page or profile that posted, as a string.",
+                                            "type": "string"
+                                          },
+                                          "authorImage": {
+                                            "description": "Profile picture URL of the page or profile that posted.",
+                                            "type": "string",
+                                            "x-anyapi-domain": [
+                                              "fbcdn.net",
+                                              "cdninstagram.com",
+                                              "fbsbx.com"
+                                            ]
+                                          },
                                           "authorName": {
                                             "description": "Display name of the post's author. Empty when the upstream omits it.",
                                             "type": "string"
@@ -101418,9 +101501,50 @@
                                               "fbsbx.com"
                                             ]
                                           },
+                                          "imagesCount": {
+                                            "description": "Number of images attached to the post. Null when the source does not report it.",
+                                            "type": [
+                                              "integer",
+                                              "null"
+                                            ]
+                                          },
                                           "reactionCount": {
                                             "description": "Total number of reactions on the post.",
                                             "type": "integer"
+                                          },
+                                          "reactions": {
+                                            "description": "Reaction counts on the post, broken down by reaction type.",
+                                            "properties": {
+                                              "angry": {
+                                                "description": "Angry reactions.",
+                                                "type": "integer"
+                                              },
+                                              "care": {
+                                                "description": "Care reactions.",
+                                                "type": "integer"
+                                              },
+                                              "haha": {
+                                                "description": "Haha reactions.",
+                                                "type": "integer"
+                                              },
+                                              "like": {
+                                                "description": "Like reactions.",
+                                                "type": "integer"
+                                              },
+                                              "love": {
+                                                "description": "Love reactions.",
+                                                "type": "integer"
+                                              },
+                                              "sad": {
+                                                "description": "Sad reactions.",
+                                                "type": "integer"
+                                              },
+                                              "wow": {
+                                                "description": "Wow reactions.",
+                                                "type": "integer"
+                                              }
+                                            },
+                                            "type": "object"
                                           },
                                           "shareCount": {
                                             "description": "Total number of shares/reshares of the post.",
@@ -101428,6 +101552,10 @@
                                           },
                                           "text": {
                                             "description": "The post's text/message. Empty for media-only posts with no caption.",
+                                            "type": "string"
+                                          },
+                                          "type": {
+                                            "description": "Kind of record Facebook returned, e.g. \"post\".",
                                             "type": "string"
                                           },
                                           "url": {
@@ -149145,9 +149273,23 @@
                                             "description": "Comment count.",
                                             "type": "integer"
                                           },
+                                          "countsHidden": {
+                                            "description": "Whether the author has hidden the like and view counts. Absent or null when the serving source does not report it.",
+                                            "type": [
+                                              "boolean",
+                                              "null"
+                                            ]
+                                          },
                                           "createdUtc": {
                                             "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
                                             "type": "number"
+                                          },
+                                          "displayName": {
+                                            "description": "Display name of the posting account. Absent or null when the serving source does not report it.",
+                                            "type": [
+                                              "string",
+                                              "null"
+                                            ]
                                           },
                                           "durationSeconds": {
                                             "description": "Video duration in seconds. Absent on photo posts.",
@@ -149348,6 +149490,13 @@
                                             "type": "string",
                                             "x-anyapi-domain": "instagram.com",
                                             "x-anyapi-must-populate": true
+                                          },
+                                          "userId": {
+                                            "description": "Instagram user id of the posting account. Absent or null when the serving source does not report it.",
+                                            "type": [
+                                              "string",
+                                              "null"
+                                            ]
                                           },
                                           "username": {
                                             "description": "Username of the account that posted. Populated whenever the provider has data for the entity.",
@@ -152447,6 +152596,13 @@
                                       "description": "When `hostedUrl` stops working, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Present only when the request set `hostVideo` to true.",
                                       "type": "integer"
                                     },
+                                    "facebookComments": {
+                                      "description": "Comments on the reel on Facebook when it is cross-posted there. Absent or null when it is not cross-posted to Facebook or the serving source does not report it.",
+                                      "type": [
+                                        "integer",
+                                        "null"
+                                      ]
+                                    },
                                     "facebookLikes": {
                                       "description": "Likes of the reel on Facebook when it is cross-posted there, as the serving source reports them; a large count may be capped rather than exact. Null when it is not cross-posted to Facebook or the serving source does not report it.",
                                       "type": [
@@ -152668,6 +152824,14 @@
                                     },
                                     "type": {
                                       "type": "string"
+                                    },
+                                    "url": {
+                                      "description": "Canonical permalink to the post. Absent or null when the serving source does not report it.",
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ],
+                                      "x-anyapi-domain": "instagram.com"
                                     },
                                     "userId": {
                                       "description": "Instagram user id of the posting account.",
@@ -154544,6 +154708,13 @@
                                             "description": "Photo, video, and GIF attachments on the post. Empty when the post has none.",
                                             "items": {
                                               "properties": {
+                                                "durationSeconds": {
+                                                  "description": "Video duration of this item in seconds. Absent or null on photos, or when the serving source does not report it.",
+                                                  "type": [
+                                                    "number",
+                                                    "null"
+                                                  ]
+                                                },
                                                 "height": {
                                                   "description": "Pixel height of the media item, when the lane reports it.",
                                                   "type": "integer"
@@ -154608,6 +154779,13 @@
                                             "description": "Number of times the post has been reshared, when Instagram reports it. Null when the serving source does not report it.",
                                             "type": [
                                               "integer",
+                                              "null"
+                                            ]
+                                          },
+                                          "shortcode": {
+                                            "description": "Instagram's short code of the post, the last part of its url. Absent or null when the serving source does not report it.",
+                                            "type": [
+                                              "string",
                                               "null"
                                             ]
                                           },
@@ -167211,6 +167389,13 @@
                                             "description": "Photo, video, and GIF attachments on the post. Empty when the post has none.",
                                             "items": {
                                               "properties": {
+                                                "durationSeconds": {
+                                                  "description": "Video duration of this item in seconds. Absent or null on photos, or when the serving source does not report it.",
+                                                  "type": [
+                                                    "number",
+                                                    "null"
+                                                  ]
+                                                },
                                                 "height": {
                                                   "description": "Pixel height of the media item, when the lane reports it.",
                                                   "type": "integer"
@@ -167277,6 +167462,13 @@
                                             "description": "Number of times the post has been reshared, when Instagram reports it. Null when the serving source does not report it.",
                                             "type": [
                                               "integer",
+                                              "null"
+                                            ]
+                                          },
+                                          "shortcode": {
+                                            "description": "Instagram's short code of the post, the last part of its url. Absent or null when the serving source does not report it.",
+                                            "type": [
+                                              "string",
                                               "null"
                                             ]
                                           },
@@ -167681,7 +167873,7 @@
     },
     "/v1/run/instagram.user_reels": {
       "post": {
-        "description": "List an Instagram account's reels by handle with cursor pagination (caption, plays, likes, comments).\n\n**Routing:** 12 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram User Reels pricing and uptime](https://getanyapi.com/api/instagram/user-reels) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
+        "description": "List an Instagram account's reels by handle with cursor pagination (caption, plays, likes, comments).\n\n**Routing:** 13 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram User Reels pricing and uptime](https://getanyapi.com/api/instagram/user-reels) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
         "operationId": "instagram_user_reels",
         "parameters": [
           {
@@ -185792,7 +185984,7 @@
     },
     "/v1/run/linkedin.profile": {
       "post": {
-        "description": "Get a LinkedIn profile by URL: name, headline, location, current job, full work experience, education, and skills for any LinkedIn member.\n\n**Routing:** 3 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Profile pricing and uptime](https://getanyapi.com/api/linkedin/profile) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
+        "description": "Get a LinkedIn profile by URL: name, headline, location, current job, full work experience, education, and skills for any LinkedIn member.\n\n**Routing:** 4 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Profile pricing and uptime](https://getanyapi.com/api/linkedin/profile) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
         "operationId": "linkedin_profile",
         "parameters": [
           {
@@ -186441,6 +186633,27 @@
                                               "null"
                                             ],
                                             "x-anyapi-source-dependent": true
+                                          },
+                                          "description": {
+                                            "description": "Project description. Empty, absent or null when the member gives none or the serving source does not report it.",
+                                            "type": [
+                                              "string",
+                                              "null"
+                                            ]
+                                          },
+                                          "duration": {
+                                            "description": "Dates of the project as text, e.g. 'Sep 2006 - Jun 2008'. Empty, absent or null when the member gives none or the serving source does not report them.",
+                                            "type": [
+                                              "string",
+                                              "null"
+                                            ]
+                                          },
+                                          "title": {
+                                            "description": "Project title.",
+                                            "type": [
+                                              "string",
+                                              "null"
+                                            ]
                                           },
                                           "url": {
                                             "description": "Link the member attached to the project. Null when there is none or the serving source does not report it.",
@@ -190056,7 +190269,7 @@
     },
     "/v1/run/linkedin.profile_thin": {
       "post": {
-        "description": "Lightweight profile: name, avatar, location, about text, followers, public id, current company, and a basic experience/education list (company + dates; headline, job titles, the current-role flag and the connections label only where the source and the profile show them, so name headline or currentPosition in requireFields when you need them; no per-role descriptions or skills; past companies may be redacted). How much work history comes back varies by source and may be only the latest role. This reads LinkedIn signed out: for most members the about text is only its first 80 to 90 characters, and a profile LinkedIn shows only to signed-in members comes back found: false with reason unavailable. For those profiles, the full about text, the full work history, skills, certifications, and verified flags use linkedin.profile.\n\n**Routing:** 6 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Profile (basic) pricing and uptime](https://getanyapi.com/api/linkedin/profile-thin) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
+        "description": "Lightweight profile: name, avatar, location, about text, followers, public id, current company, and a basic experience/education list (company + dates; headline, job titles, the current-role flag and the connections label only where the source and the profile show them, so name headline or currentPosition in requireFields when you need them; no per-role descriptions or skills; past companies may be redacted). How much work history comes back varies by source and may be only the latest role. This reads LinkedIn signed out: for most members the about text is only its first 80 to 90 characters, and a profile LinkedIn shows only to signed-in members comes back found: false with reason unavailable. For those profiles, the full about text, the full work history, skills, certifications, and verified flags use linkedin.profile.\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Profile (basic) pricing and uptime](https://getanyapi.com/api/linkedin/profile-thin) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
         "operationId": "linkedin_profile_thin",
         "parameters": [
           {

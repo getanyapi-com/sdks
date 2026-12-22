@@ -1745,10 +1745,20 @@ class InstagramHashtagTopPostsPost(BaseModel):
         description="Accounts listed as coauthors of the post. Null when this source does not report it.",
     )
     comments: int | None = Field(default=None, description="Comment count.")
+    counts_hidden: bool | None = Field(
+        default=None,
+        alias="countsHidden",
+        description="Whether the author has hidden the like and view counts. Absent or null when the serving source does not report it.",
+    )
     created_utc: float | None = Field(
         default=None,
         alias="createdUtc",
         description="UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+    )
+    display_name: str | None = Field(
+        default=None,
+        alias="displayName",
+        description="Display name of the posting account. Absent or null when the serving source does not report it.",
     )
     duration_seconds: float | None = Field(
         default=None,
@@ -1836,6 +1846,11 @@ class InstagramHashtagTopPostsPost(BaseModel):
     )
     url: str = Field(
         description="Canonical permalink to the post. Populated whenever the provider has data for the entity."
+    )
+    user_id: str | None = Field(
+        default=None,
+        alias="userId",
+        description="Instagram user id of the posting account. Absent or null when the serving source does not report it.",
     )
     username: str = Field(
         description="Username of the account that posted. Populated whenever the provider has data for the entity."
@@ -2342,6 +2357,11 @@ class InstagramPostData(BaseModel):
         alias="expiresUtc",
         description="When `hostedUrl` stops working, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Present only when the request set `hostVideo` to true.",
     )
+    facebook_comments: int | None = Field(
+        default=None,
+        alias="facebookComments",
+        description="Comments on the reel on Facebook when it is cross-posted there. Absent or null when it is not cross-posted to Facebook or the serving source does not report it.",
+    )
     facebook_likes: int | None = Field(
         default=None,
         alias="facebookLikes",
@@ -2449,6 +2469,10 @@ class InstagramPostData(BaseModel):
         description="Accounts tagged in the media. Null when the serving source does not report it.",
     )
     type_: str = Field(alias="type")
+    url: str | None = Field(
+        default=None,
+        description="Canonical permalink to the post. Absent or null when the serving source does not report it.",
+    )
     user_id: str | None = Field(
         default=None,
         alias="userId",
@@ -2806,6 +2830,10 @@ class InstagramProfileLatestPost(BaseModel):
         default=None,
         description="Number of times the post has been reshared, when Instagram reports it. Null when the serving source does not report it.",
     )
+    shortcode: str | None = Field(
+        default=None,
+        description="Instagram's short code of the post, the last part of its url. Absent or null when the serving source does not report it.",
+    )
     sound_author: str | None = Field(
         default=None,
         alias="soundAuthor",
@@ -2865,6 +2893,11 @@ class InstagramProfileCoauthor(BaseModel):
 class InstagramProfileMedia(BaseModel):
     model_config = ConfigDict(extra="allow", populate_by_name=True)
 
+    duration_seconds: float | None = Field(
+        default=None,
+        alias="durationSeconds",
+        description="Video duration of this item in seconds. Absent or null on photos, or when the serving source does not report it.",
+    )
     height: int | None = Field(
         default=None,
         description="Pixel height of the media item, when the lane reports it.",
@@ -4552,6 +4585,10 @@ class InstagramUserPostsPost(BaseModel):
         default=None,
         description="Number of times the post has been reshared, when Instagram reports it. Null when the serving source does not report it.",
     )
+    shortcode: str | None = Field(
+        default=None,
+        description="Instagram's short code of the post, the last part of its url. Absent or null when the serving source does not report it.",
+    )
     sound_author: str | None = Field(
         default=None,
         alias="soundAuthor",
@@ -4611,6 +4648,11 @@ class InstagramUserPostsCoauthor(BaseModel):
 class InstagramUserPostsMedia(BaseModel):
     model_config = ConfigDict(extra="allow", populate_by_name=True)
 
+    duration_seconds: float | None = Field(
+        default=None,
+        alias="durationSeconds",
+        description="Video duration of this item in seconds. Absent or null on photos, or when the serving source does not report it.",
+    )
     height: int | None = Field(
         default=None,
         description="Pixel height of the media item, when the lane reports it.",
