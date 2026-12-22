@@ -121475,15 +121475,8 @@
       "inputTypeName": "RealtorSearchInput",
       "outputTypeName": "RealtorSearchData",
       "example": {
-        "bedsMin": 4,
         "limit": 3,
-        "location": "Austin, TX",
-        "propertyTypes": [
-          "single_family"
-        ],
-        "searchStatuses": [
-          "pending"
-        ]
+        "location": "Austin, TX"
       },
       "input": {
         "kind": "object",
@@ -151228,6 +151221,7 @@
             "items": {
               "kind": "string",
               "enum": [
+                "authorVerified",
                 "commentCount",
                 "likeCount",
                 "nextCursor",
@@ -181065,8 +181059,7 @@
       "inputTypeName": "WalmartSearchInput",
       "outputTypeName": "WalmartSearchData",
       "example": {
-        "query": "airpods",
-        "sort": "best_seller"
+        "query": "airpods"
       },
       "input": {
         "kind": "object",
@@ -182696,7 +182689,7 @@
       "operationId": "web_scrape",
       "name": "Scrape Markdown",
       "category": "search",
-      "description": "Scrape any URL into clean Markdown: a web page's content as LLM-ready Markdown or HTML, with title and metadata.",
+      "description": "Scrape any URL into clean Markdown: a web page's content as LLM-ready Markdown or HTML, with title and metadata, or the text of a PDF.",
       "tsNamespace": "web",
       "tsMethod": "scrape",
       "tsIterMethod": null,

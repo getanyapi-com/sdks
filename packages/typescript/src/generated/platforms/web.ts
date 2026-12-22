@@ -478,7 +478,7 @@ export class WebNamespace {
   /**
    * Scrape Markdown
    *
-   * Scrape any URL into clean Markdown: a web page's content as LLM-ready Markdown or HTML, with title and metadata.
+   * Scrape any URL into clean Markdown: a web page's content as LLM-ready Markdown or HTML, with title and metadata, or the text of a PDF.
    *
    * @example
    * const res = await client.web.scrape({ url: "https://example.com", formats: ["markdown", "html"], onlyMainContent: false });

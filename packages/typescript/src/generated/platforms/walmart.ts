@@ -839,7 +839,7 @@ export class WalmartNamespace {
    * Search Walmart by keyword with optional sort, price-range, facet, and page filters and get title, price, rating, seller, and availability for each product in one normalized response.
    *
    * @example
-   * const res = await client.walmart.search({ query: "airpods", sort: "best_seller" });
+   * const res = await client.walmart.search({ query: "airpods" });
    */
   search(
     input: WalmartSearchInput,

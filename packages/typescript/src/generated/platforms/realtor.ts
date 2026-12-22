@@ -299,7 +299,7 @@ export class RealtorNamespace {
    * Search Realtor.com listings by location with optional price, property-type, beds/baths, listing-status, and keyword filters and get property records (price, address, beds, baths) as normalized JSON.
    *
    * @example
-   * const res = await client.realtor.search({ location: "Austin, TX", bedsMin: 4, limit: 3, propertyTypes: ["single_family"], searchStatuses: ["pending"] });
+   * const res = await client.realtor.search({ location: "Austin, TX", limit: 3 });
    */
   search(
     input: RealtorSearchInput,

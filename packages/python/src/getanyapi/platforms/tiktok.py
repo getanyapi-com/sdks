@@ -215,7 +215,12 @@ class TiktokHashtagVideosInput(TypedDict, total=False):
     requireFields: NotRequired[
         list[
             Literal[
-                "commentCount", "likeCount", "nextCursor", "playCount", "shareCount"
+                "authorVerified",
+                "commentCount",
+                "likeCount",
+                "nextCursor",
+                "playCount",
+                "shareCount",
             ]
             | str
         ]

@@ -676,7 +676,7 @@ class WalmartNamespace:
         product in one normalized response.
 
         Example:
-            res = client.walmart.search(query="airpods", sort="best_seller")
+            res = client.walmart.search(query="airpods")
         """
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "walmart.search", dict(input), options
@@ -827,7 +827,7 @@ class AsyncWalmartNamespace:
         product in one normalized response.
 
         Example:
-            res = client.walmart.search(query="airpods", sort="best_seller")
+            res = client.walmart.search(query="airpods")
         """
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "walmart.search", dict(input), options
