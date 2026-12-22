@@ -834,7 +834,7 @@ export interface InstagramHashtagAnalyticsInput {
    */
   allowFallbacks?: boolean;
   /**
-   * The Instagram hashtag to analyze, with or without the # symbol (e.g. streetphotography).
+   * The Instagram hashtag to analyze, with or without the # symbol (e.g. streetphotography). Spaces are removed, since a hashtag cannot contain one.
    */
   hashtag: string;
   /**
@@ -912,7 +912,7 @@ export interface InstagramHashtagRecentPostsInput {
    */
   cursor?: string;
   /**
-   * Hashtag to monitor, without the leading #.
+   * Hashtag to monitor, without the leading #. Spaces are removed, since a hashtag cannot contain one.
    */
   hashtag: string;
   /**
@@ -1099,7 +1099,7 @@ export interface InstagramHashtagTopPostsInput {
    */
   cursor?: string;
   /**
-   * Hashtag to fetch, without the leading #.
+   * Hashtag to fetch, without the leading #. Spaces are removed, since a hashtag cannot contain one.
    */
   hashtag: string;
   /**
@@ -3624,7 +3624,7 @@ export interface InstagramSearchHashtagInput {
   datePosted?:
     "last-hour" | "last-day" | "last-week" | "last-month" | "last-year";
   /**
-   * Hashtag to search, without the leading #.
+   * Hashtag to search, without the leading #. Spaces are removed, since a hashtag cannot contain one.
    */
   hashtag: string;
   /**

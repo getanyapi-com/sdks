@@ -767,7 +767,7 @@ export interface TiktokHashtagVideosInput {
    */
   cursor?: string;
   /**
-   * TikTok hashtag to fetch videos for, without the # prefix (e.g. booktok).
+   * TikTok hashtag to fetch videos for, without the # prefix (e.g. booktok). Spaces are removed, since a hashtag cannot contain one.
    */
   hashtag: string;
   /**
@@ -2071,7 +2071,7 @@ export interface TiktokSearchHashtagInput {
    */
   preferQuality?: "best_value" | "best_quality";
   /**
-   * Hashtag or keyword to search for (without the leading #).
+   * Hashtag or keyword to search for (without the leading #). Spaces are removed, since a hashtag cannot contain one.
    */
   query: string;
   /**

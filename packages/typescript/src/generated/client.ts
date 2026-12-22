@@ -84,7 +84,6 @@ import { ShopifyNamespace } from "./platforms/shopify.js";
 import { SimilarwebNamespace } from "./platforms/similarweb.js";
 import { SlickdealsNamespace } from "./platforms/slickdeals.js";
 import { SnapchatNamespace } from "./platforms/snapchat.js";
-import { SocialNamespace } from "./platforms/social.js";
 import { SpotifyNamespace } from "./platforms/spotify.js";
 import { SubstackNamespace } from "./platforms/substack.js";
 import { TargetNamespace } from "./platforms/target.js";
@@ -839,15 +838,6 @@ export class AnyAPI extends AnyAPIBase {
     return (this._namespaces["snapchat"] ??= new SnapchatNamespace(
       this._core,
     )) as SnapchatNamespace;
-  }
-
-  /**
-   * Typed methods for the social platform.
-   */
-  get social(): SocialNamespace {
-    return (this._namespaces["social"] ??= new SocialNamespace(
-      this._core,
-    )) as SocialNamespace;
   }
 
   /**

@@ -85,7 +85,6 @@ export * from "./platforms/shopify.js";
 export * from "./platforms/similarweb.js";
 export * from "./platforms/slickdeals.js";
 export * from "./platforms/snapchat.js";
-export * from "./platforms/social.js";
 export * from "./platforms/spotify.js";
 export * from "./platforms/substack.js";
 export * from "./platforms/target.js";

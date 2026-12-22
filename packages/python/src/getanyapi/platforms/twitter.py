@@ -699,11 +699,14 @@ class TwitterSearchInput(TypedDict, total=False):
                 "authorLocation",
                 "authorTweetCount",
                 "authorVerificationType",
+                "inReplyToId",
                 "inReplyToUserId",
                 "inReplyToUsername",
+                "media",
                 "quotedPost",
                 "retweetedPost",
                 "source",
+                "viewCount",
             ]
             | str
         ]
@@ -772,8 +775,8 @@ class TwitterSearchUsersInput(TypedDict, total=False):
     """Optional; omit it and routing is unchanged, with the cheapest source serving. Choose `best_value` to prefer the source with the lowest price per quality-weighted benchmark score, or `best_quality` to prefer the source with the highest published benchmark score, which may choose a dearer source even for a small score difference. This can raise your price: when a dearer source scores better, you are quoted and charged its price. Sources without a current benchmark are tried last, and the request is never refused for lacking one. Cannot be combined with `preferLatencyUnderMs`. Has no effect on an API without a benchmark, and on a paginated walk applies to the first page only: later pages stay with the source that page chose, at the price it was quoted."""
     query: Required[str]
     """Keyword to match against X (Twitter) handles, display names, and profile bios. This is the People tab of X search: pass a topic ('ai agents'), a name ('Elon Musk'), or a handle ('openai') and get back accounts, not posts. Use twitter.search for posts."""
-    requireFields: NotRequired[list[Literal["canDm", "listedCount", "location"] | str]]
-    """Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `location`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a profile that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge. On a paginated walk it applies to the first page only; later pages stay with the source that page chose, at the price it was quoted."""
+    requireFields: NotRequired[list[Literal["canDm", "listedCount"] | str]]
+    """Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `listedCount`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a profile that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge. On a paginated walk it applies to the first page only; later pages stay with the source that page chose, at the price it was quoted."""
     source: NotRequired[list[str]]
     """Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is skipped and another source serves, or, with `allowFallbacks` false, the request is refused with no charge. On a paginated walk, later pages must include the source that served page one, or omit `source`, unless no listed source is serving right now."""
 
@@ -1134,8 +1137,10 @@ class TwitterUserTweetsInput(TypedDict, total=False):
                 "inReplyToUserId",
                 "inReplyToUsername",
                 "isPinned",
+                "media",
                 "quotedPost",
                 "retweetedPost",
+                "views",
             ]
             | str
         ]
@@ -2870,7 +2875,7 @@ class TwitterSearchItem(BaseModel):
     in_reply_to_id: str | None = Field(
         default=None,
         alias="inReplyToId",
-        description="Id of the post this post directly replies to, as a string, or null when the post is not a reply.",
+        description="Id of the post this post directly replies to, as a string, or null when the post is not a reply or the serving source does not report it.",
     )
     in_reply_to_user_id: str | None = Field(
         default=None,
@@ -2887,7 +2892,7 @@ class TwitterSearchItem(BaseModel):
     like_count: int | None = Field(default=None, alias="likeCount")
     media: list[TwitterSearchMedia] | None = Field(
         default=None,
-        description="Photo, video, and GIF attachments on the post. Empty when the post has none. An attachment the serving source returns with no image or video address is left out.",
+        description="Photo, video, and GIF attachments on the post. Empty when the post has none, and left out of the post when it has some but the serving source does not report them. An attachment the serving source returns with no image or video address is left out.",
     )
     quote_count: int | None = Field(default=None, alias="quoteCount")
     quoted_post: TwitterSearchQuotedPost | None = Field(
@@ -4746,7 +4751,7 @@ class TwitterUserTweetsTweet(BaseModel):
     likes: int
     media: list[TwitterUserTweetsMedia] | None = Field(
         default=None,
-        description="Photo, video, and GIF attachments on the post. Empty when the post has none. An attachment the serving source returns with no image or video address is left out.",
+        description="Photo, video, and GIF attachments on the post. Empty when the post has none, and left out of the post when it has some but the serving source does not report them. An attachment the serving source returns with no image or video address is left out.",
     )
     quoted_post: TwitterUserTweetsQuotedPost | None = Field(
         default=None,
@@ -4771,7 +4776,9 @@ class TwitterUserTweetsTweet(BaseModel):
     url: str = Field(
         description="Populated whenever the provider has data for the entity."
     )
-    views: int
+    views: int | None = Field(
+        description="Number of views. Null when the serving source does not report it."
+    )
 
 
 class TwitterUserTweetsMedia(BaseModel):

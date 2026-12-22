@@ -1515,7 +1515,7 @@ export interface YoutubeSearchHashtagInput {
    */
   cursor?: string;
   /**
-   * Hashtag to search for (without the leading #).
+   * Hashtag to search for (without the leading #). Spaces are removed, since a hashtag cannot contain one.
    */
   hashtag: string;
   /**

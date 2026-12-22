@@ -1279,19 +1279,6 @@
     "items": 1,
     "replayed": false
   },
-  "company_enrichment.lusha": {
-    "output": {
-      "found": true,
-      "data": {
-        "name": "sample",
-        "_extra": "passthrough"
-      }
-    },
-    "provider": "AnyAPI",
-    "costUsd": 0.001,
-    "items": 1,
-    "replayed": false
-  },
   "company_enrichment.peopledatalabs": {
     "output": {
       "found": true,
@@ -4416,27 +4403,6 @@
     "items": 1,
     "replayed": false
   },
-  "indeed.salaries": {
-    "output": {
-      "found": true,
-      "data": {
-        "items": [
-          {
-            "jobTitle": "sample",
-            "averagePay": 1.5,
-            "payPeriod": "sample",
-            "currency": "sample",
-            "url": "sample",
-            "_extra": "passthrough"
-          }
-        ]
-      }
-    },
-    "provider": "AnyAPI",
-    "costUsd": 0.001,
-    "items": 1,
-    "replayed": false
-  },
   "instagram.account_about": {
     "output": {
       "found": true,
@@ -6586,23 +6552,6 @@
     "items": 1,
     "replayed": false
   },
-  "people_search.lusha": {
-    "output": {
-      "found": true,
-      "data": {
-        "people": [
-          {
-            "fullName": "sample",
-            "_extra": "passthrough"
-          }
-        ]
-      }
-    },
-    "provider": "AnyAPI",
-    "costUsd": 0.001,
-    "items": 1,
-    "replayed": false
-  },
   "people_search.peopledatalabs": {
     "output": {
       "found": true,
@@ -6798,19 +6747,6 @@
             "_extra": "passthrough"
           }
         ]
-      }
-    },
-    "provider": "AnyAPI",
-    "costUsd": 0.001,
-    "items": 1,
-    "replayed": false
-  },
-  "person_enrichment.lusha": {
-    "output": {
-      "found": true,
-      "data": {
-        "fullName": "sample",
-        "_extra": "passthrough"
       }
     },
     "provider": "AnyAPI",
@@ -8343,24 +8279,6 @@
         "items": [
           {
             "id": "sample",
-            "_extra": "passthrough"
-          }
-        ]
-      }
-    },
-    "provider": "AnyAPI",
-    "costUsd": 0.001,
-    "items": 1,
-    "replayed": false
-  },
-  "social.finder": {
-    "output": {
-      "found": true,
-      "data": {
-        "items": [
-          {
-            "social": "sample",
-            "socialProfileUrl": "sample",
             "_extra": "passthrough"
           }
         ]

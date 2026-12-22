@@ -192,7 +192,7 @@
             "description": "What this source's answers to customers' requests showed of each measured capability over the trailing window. Absent when nothing was observed in the window."
           },
           "partialFields": {
-            "description": "Output fields this source returns only approximately, such as a count rounded from \"2.4M\" or a shortened link. They are not in `fields`, and requireFields never routes to them. Absent when there are none or the set is not known.",
+            "description": "Output fields this source returns only approximately, such as a count rounded from \"2.4M\" or a shortened link, or only in some of its answers. They are not in `fields`, and requireFields never routes to them. Absent when there are none or the set is not known.",
             "items": {
               "type": "string"
             },
@@ -269,7 +269,7 @@
             "description": "This source's per-page price for pages of 2 or more when it differs from pricing."
           },
           "partialFields": {
-            "description": "Output fields this source returns only approximately, such as a count rounded from \"2.4M\" or a shortened link. They are not in `fields`, and requireFields never routes to them. Absent when there are none or the set is not known.",
+            "description": "Output fields this source returns only approximately, such as a count rounded from \"2.4M\" or a shortened link, or only in some of its answers. They are not in `fields`, and requireFields never routes to them. Absent when there are none or the set is not known.",
             "items": {
               "type": "string"
             },
@@ -693,7 +693,7 @@
             "description": "This source's per-page price for pages of 2 or more when it differs from pricing."
           },
           "partialFields": {
-            "description": "Output fields this source returns only approximately, such as a count rounded from \"2.4M\" or a shortened link. They are not in `fields`, and requireFields never routes to them. Absent when there are none or the set is not known.",
+            "description": "Output fields this source returns only approximately, such as a count rounded from \"2.4M\" or a shortened link, or only in some of its answers. They are not in `fields`, and requireFields never routes to them. Absent when there are none or the set is not known.",
             "items": {
               "type": "string"
             },
@@ -5447,7 +5447,7 @@
     },
     "/v1/run/airbnb.search": {
       "post": {
-        "description": "Search Airbnb listings by location and dates with optional price, beds/bedrooms/bathrooms, and guest-party filters and get results (name, total-stay price label, rating, host) as normalized JSON.\n\n**Routing:** one lane serves this API today, so a failed attempt has nowhere to fail over to. Payment outcome follows the selected rail's settlement policy.\n\n**Catalog:** [Airbnb Search pricing and uptime](https://getanyapi.com/api/airbnb/search) - live USD price, lane routing, and measured 30-day uptime. [Every Airbnb endpoint](https://getanyapi.com/api/airbnb).",
+        "description": "Search Airbnb listings by location and dates with optional price, beds/bedrooms/bathrooms, and guest-party filters and get results (name, total-stay price label, rating, host) as normalized JSON.\n\n**Routing:** 2 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Airbnb Search pricing and uptime](https://getanyapi.com/api/airbnb/search) - live USD price, lane routing, and measured 30-day uptime. [Every Airbnb endpoint](https://getanyapi.com/api/airbnb).",
         "operationId": "airbnb_search",
         "parameters": [
           {
@@ -5747,7 +5747,8 @@
                                           },
                                           "hostAvatarUrl": {
                                             "description": "Host profile photo URL.",
-                                            "type": "string"
+                                            "type": "string",
+                                            "x-anyapi-domain": "muscache.com"
                                           },
                                           "hostId": {
                                             "description": "Airbnb host identifier.",
@@ -5776,6 +5777,7 @@
                                           "image": {
                                             "description": "Primary listing image URL. Populated whenever the provider has data for the entity.",
                                             "type": "string",
+                                            "x-anyapi-domain": "muscache.com",
                                             "x-anyapi-must-populate": true
                                           },
                                           "images": {
@@ -5788,7 +5790,8 @@
                                                 },
                                                 "url": {
                                                   "description": "Photo URL.",
-                                                  "type": "string"
+                                                  "type": "string",
+                                                  "x-anyapi-domain": "muscache.com"
                                                 }
                                               },
                                               "type": "object"
@@ -5863,6 +5866,78 @@
                                           "url": {
                                             "description": "Populated whenever the provider has data for the entity.",
                                             "type": "string",
+                                            "x-anyapi-domain": [
+                                              "airbnb.com",
+                                              "airbnb.ae",
+                                              "airbnb.am",
+                                              "airbnb.at",
+                                              "airbnb.az",
+                                              "airbnb.ba",
+                                              "airbnb.be",
+                                              "airbnb.ca",
+                                              "airbnb.cat",
+                                              "airbnb.ch",
+                                              "airbnb.cl",
+                                              "airbnb.co.cr",
+                                              "airbnb.co.id",
+                                              "airbnb.co.in",
+                                              "airbnb.co.kr",
+                                              "airbnb.co.nz",
+                                              "airbnb.co.uk",
+                                              "airbnb.co.ve",
+                                              "airbnb.co.za",
+                                              "airbnb.com.ar",
+                                              "airbnb.com.au",
+                                              "airbnb.com.bo",
+                                              "airbnb.com.br",
+                                              "airbnb.com.bz",
+                                              "airbnb.com.co",
+                                              "airbnb.com.ec",
+                                              "airbnb.com.ee",
+                                              "airbnb.com.gt",
+                                              "airbnb.com.hk",
+                                              "airbnb.com.hn",
+                                              "airbnb.com.mt",
+                                              "airbnb.com.my",
+                                              "airbnb.com.ni",
+                                              "airbnb.com.pa",
+                                              "airbnb.com.pe",
+                                              "airbnb.com.ph",
+                                              "airbnb.com.py",
+                                              "airbnb.com.ro",
+                                              "airbnb.com.sg",
+                                              "airbnb.com.sv",
+                                              "airbnb.com.tr",
+                                              "airbnb.com.tw",
+                                              "airbnb.com.ua",
+                                              "airbnb.com.vn",
+                                              "airbnb.cz",
+                                              "airbnb.de",
+                                              "airbnb.dk",
+                                              "airbnb.es",
+                                              "airbnb.fi",
+                                              "airbnb.fr",
+                                              "airbnb.gr",
+                                              "airbnb.gy",
+                                              "airbnb.hu",
+                                              "airbnb.ie",
+                                              "airbnb.is",
+                                              "airbnb.it",
+                                              "airbnb.jp",
+                                              "airbnb.lt",
+                                              "airbnb.lu",
+                                              "airbnb.lv",
+                                              "airbnb.me",
+                                              "airbnb.mx",
+                                              "airbnb.nl",
+                                              "airbnb.no",
+                                              "airbnb.pl",
+                                              "airbnb.pt",
+                                              "airbnb.rs",
+                                              "airbnb.ru",
+                                              "airbnb.se",
+                                              "airbnb.si"
+                                            ],
                                             "x-anyapi-must-populate": true
                                           }
                                         },
@@ -7989,7 +8064,7 @@
     },
     "/v1/run/aliexpress.product": {
       "post": {
-        "description": "Look up one AliExpress product by id and get its price, original price, rating, reviews count, images, options, variants with stock, specifications, store, ship-from country and delivery estimate in one normalized response.\n\n**Routing:** one lane serves this API today, so a failed attempt has nowhere to fail over to. Payment outcome follows the selected rail's settlement policy.\n\n**Catalog:** [AliExpress Product pricing and uptime](https://getanyapi.com/api/aliexpress/product) - live USD price, lane routing, and measured 30-day uptime. [Every Aliexpress endpoint](https://getanyapi.com/api/aliexpress).",
+        "description": "Look up one AliExpress product by id and get its price, original price, rating, reviews count, images, options, variants with stock, specifications, store, ship-from country and delivery estimate in one normalized response.\n\n**Routing:** 2 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [AliExpress Product pricing and uptime](https://getanyapi.com/api/aliexpress/product) - live USD price, lane routing, and measured 30-day uptime. [Every Aliexpress endpoint](https://getanyapi.com/api/aliexpress).",
         "operationId": "aliexpress_product",
         "parameters": [
           {
@@ -45675,7 +45750,7 @@
     },
     "/v1/run/company_enrichment.lusha": {
       "post": {
-        "description": "Enrich one company into firmographics, industry classification, headcount, revenue band and social profiles from a domain, a company name, or a Lusha company id.\n\n**Routing:** one lane serves this API today, so a failed attempt has nowhere to fail over to. Payment outcome follows the selected rail's settlement policy.\n\n**Catalog:** [Company Enrichment - Lusha pricing and uptime](https://getanyapi.com/api/company-enrichment/lusha) - live USD price, lane routing, and measured 30-day uptime. [Every Company_enrichment endpoint](https://getanyapi.com/api/company-enrichment).",
+        "description": "Enrich one company into firmographics, industry classification, headcount, revenue band and social profiles from a domain, a company name, or a Lusha company id.\n\n**Availability:** staged and not customer-callable; no provider request or charge is made.",
         "operationId": "company_enrichment_lusha",
         "parameters": [
           {
@@ -46210,6 +46285,7 @@
                           ],
                           "title": "Company Enrichment - Lusha output",
                           "type": "object",
+                          "x-anyapi-off-sale": "company_enrichment.lusha is off sale since December 22, 2026: Lusha refuses every call. Nothing was charged. Use company_enrichment.prospeo instead.",
                           "x-anyapi-result-list": false,
                           "x-anyapi-serve-imperfect-records": true
                         },
@@ -46286,18 +46362,6 @@
                   ],
                   "type": "string"
                 }
-              },
-              "PAYMENT-RESPONSE": {
-                "description": "Inline x402 payment receipt.",
-                "schema": {
-                  "type": "string"
-                }
-              },
-              "X-PAYMENT-RESPONSE": {
-                "description": "Inline x402 payment receipt.",
-                "schema": {
-                  "type": "string"
-                }
               }
             }
           },
@@ -46336,15 +46400,7 @@
                 }
               }
             },
-            "description": "Insufficient wallet balance or spend cap, or an inline-payment challenge. Agent trials receive a trial_cap_reached continuation with a live RFC 8628 device authorization.",
-            "headers": {
-              "PAYMENT-REQUIRED": {
-                "description": "Inline x402 payment challenge.",
-                "schema": {
-                  "type": "string"
-                }
-              }
-            }
+            "description": "Insufficient wallet balance or spend cap. Agent trials receive a trial_cap_reached continuation with a live RFC 8628 device authorization."
           },
           "403": {
             "content": {
@@ -46394,7 +46450,7 @@
                 }
               }
             },
-            "description": "Rate limited. Codes: rate_limited means this account has reached its limit of new requests a minute to this API, so nothing was run or charged; retry after Retry-After seconds, when the next minute starts. provider_rate_limited means the upstream was rate limited; resend the same request, with the same cursor if one was sent, after Retry-After seconds. lane_capacity_full means the source this request needed was at capacity, so nothing was charged; resend the same request after Retry-After seconds, an estimate sent only when one is known, which holds no place for the request. Inspect `payment` when present before deciding whether to retry. unpaid_limit_reached applies only to calls paid inline: too many such calls are still waiting for their payment to complete, so nothing was run or charged; retry after Retry-After seconds.",
+            "description": "Rate limited. Codes: rate_limited means this account has reached its limit of new requests a minute to this API, so nothing was run or charged; retry after Retry-After seconds, when the next minute starts. provider_rate_limited means the upstream was rate limited; resend the same request, with the same cursor if one was sent, after Retry-After seconds. lane_capacity_full means the source this request needed was at capacity, so nothing was charged; resend the same request after Retry-After seconds, an estimate sent only when one is known, which holds no place for the request. Inspect `payment` when present before deciding whether to retry.",
             "headers": {
               "Retry-After": {
                 "description": "Seconds to wait before retrying. Absent on lane_capacity_full when no estimate is known.",
@@ -46412,7 +46468,7 @@
                 }
               }
             },
-            "description": "An internal error prevented completion. Inspect payment when present before retrying."
+            "description": "An internal error prevented completion."
           },
           "502": {
             "content": {
@@ -46425,62 +46481,13 @@
             "description": "Every provider failed with a server/transport error, or inline payment settlement could not be confirmed; inspect `payment` when present before retrying."
           }
         },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "apiKeyAuth": []
-          },
-          {}
-        ],
         "summary": "Company Enrichment - Lusha",
         "tags": [
           "company-enrichment"
         ],
+        "x-anyapi-availability": "staged",
         "x-mint": {
           "href": "/api-reference/company-enrichment/lusha"
-        },
-        "x-payment-info": {
-          "protocols": [
-            {
-              "x402": {
-                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-                "network": "eip155:8453",
-                "payTo": "0x754BD2A6799e766B1E2b9f1Ae7fBdC0CeD96ef13",
-                "scheme": "exact"
-              }
-            }
-          ],
-          "rails": [
-            {
-              "headers": {
-                "challenge": [
-                  "PAYMENT-REQUIRED"
-                ],
-                "credential": [
-                  "PAYMENT-SIGNATURE",
-                  "X-PAYMENT"
-                ],
-                "receipt": [
-                  "PAYMENT-RESPONSE",
-                  "X-PAYMENT-RESPONSE"
-                ]
-              },
-              "protocol": {
-                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-                "network": "eip155:8453",
-                "payTo": "0x754BD2A6799e766B1E2b9f1Ae7fBdC0CeD96ef13",
-                "scheme": "exact"
-              },
-              "rail": "x402",
-              "settlement": {
-                "onExecutionFailure": "released",
-                "onUnknownFinalization": "indeterminate",
-                "timing": "after_execution"
-              }
-            }
-          ]
         }
       }
     },
@@ -84475,7 +84482,7 @@
     },
     "/v1/run/facebook.ad_details": {
       "post": {
-        "description": "Look up a single Meta Ad Library ad by ID or URL and get the advertiser, creative text, call-to-action, platforms, and run dates as clean JSON.\n\n**Routing:** 6 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Ad Details pricing and uptime](https://getanyapi.com/api/facebook/ad-details) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
+        "description": "Look up a single Meta Ad Library ad by ID or URL and get the advertiser, creative text, call-to-action, platforms, and run dates as clean JSON.\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Ad Details pricing and uptime](https://getanyapi.com/api/facebook/ad-details) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
         "operationId": "facebook_ad_details",
         "parameters": [
           {
@@ -86367,7 +86374,7 @@
     },
     "/v1/run/facebook.ads_search": {
       "post": {
-        "description": "Search Facebook and Instagram ads in the Meta Ad Library by keyword: advertiser, ad text, call to action, platforms, and run dates.\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Ad Search pricing and uptime](https://getanyapi.com/api/facebook/ads-search) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
+        "description": "Search Facebook and Instagram ads in the Meta Ad Library by keyword: advertiser, ad text, call to action, platforms, and run dates.\n\n**Routing:** 8 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Ad Search pricing and uptime](https://getanyapi.com/api/facebook/ads-search) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
         "operationId": "facebook_ads_search",
         "parameters": [
           {
@@ -87771,7 +87778,7 @@
     },
     "/v1/run/facebook.company_ads": {
       "post": {
-        "description": "Get the Facebook and Instagram ads a company is running, from the Meta Ad Library by page ID or company name: ad text, format, platforms, and run dates.\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Company Ads pricing and uptime](https://getanyapi.com/api/facebook/company-ads) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
+        "description": "Get the Facebook and Instagram ads a company is running, from the Meta Ad Library by page ID or company name: ad text, format, platforms, and run dates.\n\n**Routing:** 8 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Company Ads pricing and uptime](https://getanyapi.com/api/facebook/company-ads) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
         "operationId": "facebook_company_ads",
         "parameters": [
           {
@@ -97472,7 +97479,7 @@
     },
     "/v1/run/facebook.profile": {
       "post": {
-        "description": "Fetch a Facebook page's public profile (likes, followers, category, about) by URL or handle.\n\n**Routing:** 5 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Profile pricing and uptime](https://getanyapi.com/api/facebook/profile) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
+        "description": "Fetch a Facebook page's public profile (likes, followers, category, about) by URL or handle.\n\n**Routing:** 6 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Profile pricing and uptime](https://getanyapi.com/api/facebook/profile) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
         "operationId": "facebook_profile",
         "parameters": [
           {
@@ -99972,7 +99979,7 @@
     },
     "/v1/run/facebook.search_companies": {
       "post": {
-        "description": "Search the Meta Ad Library for advertisers by keyword and get matching pages: page ID, category, verification, follower counts, and linked Instagram.\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Company Search pricing and uptime](https://getanyapi.com/api/facebook/search-companies) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
+        "description": "Search the Meta Ad Library for advertisers by keyword and get matching pages: page ID, category, verification, follower counts, and linked Instagram.\n\n**Routing:** 8 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Company Search pricing and uptime](https://getanyapi.com/api/facebook/search-companies) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
         "operationId": "facebook_search_companies",
         "parameters": [
           {
@@ -130086,7 +130093,7 @@
     },
     "/v1/run/google.videos": {
       "post": {
-        "description": "Search Google for video results (YouTube and others) with title, link, thumbnail, and source.\n\n**Routing:** 2 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Google Videos pricing and uptime](https://getanyapi.com/api/google/videos) - live USD price, lane routing, and measured 30-day uptime. [Every Google endpoint](https://getanyapi.com/api/google).",
+        "description": "Search Google for video results (YouTube and others) with title, link, thumbnail, and source.\n\n**Routing:** one lane serves this API today, so a failed attempt has nowhere to fail over to. Payment outcome follows the selected rail's settlement policy.\n\n**Catalog:** [Google Videos pricing and uptime](https://getanyapi.com/api/google/videos) - live USD price, lane routing, and measured 30-day uptime. [Every Google endpoint](https://getanyapi.com/api/google).",
         "operationId": "google_videos",
         "parameters": [
           {
@@ -142269,7 +142276,7 @@
     },
     "/v1/run/indeed.salaries": {
       "post": {
-        "description": "Fetch the salaries Indeed reports at a company, by company name or URL: average pay per job title with its pay period, currency and number of reports.\n\n**Routing:** one lane serves this API today, so a failed attempt has nowhere to fail over to. Payment outcome follows the selected rail's settlement policy.\n\n**Catalog:** [Indeed Salaries pricing and uptime](https://getanyapi.com/api/indeed/salaries) - live USD price, lane routing, and measured 30-day uptime. [Every Indeed endpoint](https://getanyapi.com/api/indeed).",
+        "description": "Fetch the salaries Indeed reports at a company, by company name or URL: average pay per job title with its pay period, currency and number of reports.\n\n**Availability:** staged and not customer-callable; no provider request or charge is made.",
         "operationId": "indeed_salaries",
         "parameters": [
           {
@@ -142512,7 +142519,8 @@
                             "data"
                           ],
                           "title": "Indeed Salaries output",
-                          "type": "object"
+                          "type": "object",
+                          "x-anyapi-off-sale": "indeed.salaries is off sale since December 22, 2026: its only source shows pay that is not Indeed's. Nothing was charged. indeed.jobs returns the pay that job posts state."
                         },
                         {
                           "type": "null"
@@ -142587,18 +142595,6 @@
                   ],
                   "type": "string"
                 }
-              },
-              "PAYMENT-RESPONSE": {
-                "description": "Inline x402 payment receipt.",
-                "schema": {
-                  "type": "string"
-                }
-              },
-              "X-PAYMENT-RESPONSE": {
-                "description": "Inline x402 payment receipt.",
-                "schema": {
-                  "type": "string"
-                }
               }
             }
           },
@@ -142637,15 +142633,7 @@
                 }
               }
             },
-            "description": "Insufficient wallet balance or spend cap, or an inline-payment challenge. Agent trials receive a trial_cap_reached continuation with a live RFC 8628 device authorization.",
-            "headers": {
-              "PAYMENT-REQUIRED": {
-                "description": "Inline x402 payment challenge.",
-                "schema": {
-                  "type": "string"
-                }
-              }
-            }
+            "description": "Insufficient wallet balance or spend cap. Agent trials receive a trial_cap_reached continuation with a live RFC 8628 device authorization."
           },
           "403": {
             "content": {
@@ -142695,7 +142683,7 @@
                 }
               }
             },
-            "description": "Rate limited. Codes: rate_limited means this account has reached its limit of new requests a minute to this API, so nothing was run or charged; retry after Retry-After seconds, when the next minute starts. provider_rate_limited means the upstream was rate limited; resend the same request, with the same cursor if one was sent, after Retry-After seconds. lane_capacity_full means the source this request needed was at capacity, so nothing was charged; resend the same request after Retry-After seconds, an estimate sent only when one is known, which holds no place for the request. Inspect `payment` when present before deciding whether to retry. unpaid_limit_reached applies only to calls paid inline: too many such calls are still waiting for their payment to complete, so nothing was run or charged; retry after Retry-After seconds.",
+            "description": "Rate limited. Codes: rate_limited means this account has reached its limit of new requests a minute to this API, so nothing was run or charged; retry after Retry-After seconds, when the next minute starts. provider_rate_limited means the upstream was rate limited; resend the same request, with the same cursor if one was sent, after Retry-After seconds. lane_capacity_full means the source this request needed was at capacity, so nothing was charged; resend the same request after Retry-After seconds, an estimate sent only when one is known, which holds no place for the request. Inspect `payment` when present before deciding whether to retry.",
             "headers": {
               "Retry-After": {
                 "description": "Seconds to wait before retrying. Absent on lane_capacity_full when no estimate is known.",
@@ -142713,7 +142701,7 @@
                 }
               }
             },
-            "description": "An internal error prevented completion. Inspect payment when present before retrying."
+            "description": "An internal error prevented completion."
           },
           "502": {
             "content": {
@@ -142726,62 +142714,13 @@
             "description": "Every provider failed with a server/transport error, or inline payment settlement could not be confirmed; inspect `payment` when present before retrying."
           }
         },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "apiKeyAuth": []
-          },
-          {}
-        ],
         "summary": "Indeed Salaries",
         "tags": [
           "indeed"
         ],
+        "x-anyapi-availability": "staged",
         "x-mint": {
           "href": "/api-reference/indeed/salaries"
-        },
-        "x-payment-info": {
-          "protocols": [
-            {
-              "x402": {
-                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-                "network": "eip155:8453",
-                "payTo": "0x754BD2A6799e766B1E2b9f1Ae7fBdC0CeD96ef13",
-                "scheme": "exact"
-              }
-            }
-          ],
-          "rails": [
-            {
-              "headers": {
-                "challenge": [
-                  "PAYMENT-REQUIRED"
-                ],
-                "credential": [
-                  "PAYMENT-SIGNATURE",
-                  "X-PAYMENT"
-                ],
-                "receipt": [
-                  "PAYMENT-RESPONSE",
-                  "X-PAYMENT-RESPONSE"
-                ]
-              },
-              "protocol": {
-                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-                "network": "eip155:8453",
-                "payTo": "0x754BD2A6799e766B1E2b9f1Ae7fBdC0CeD96ef13",
-                "scheme": "exact"
-              },
-              "rail": "x402",
-              "settlement": {
-                "onExecutionFailure": "released",
-                "onUnknownFinalization": "indeterminate",
-                "timing": "after_execution"
-              }
-            }
-          ]
         }
       }
     },
@@ -147802,7 +147741,7 @@
                     "type": "boolean"
                   },
                   "hashtag": {
-                    "description": "The Instagram hashtag to analyze, with or without the # symbol (e.g. streetphotography).",
+                    "description": "The Instagram hashtag to analyze, with or without the # symbol (e.g. streetphotography). Spaces are removed, since a hashtag cannot contain one.",
                     "type": "string"
                   },
                   "ignoreSources": {
@@ -147849,6 +147788,9 @@
                 ],
                 "title": "Instagram hashtag analytics input",
                 "type": "object",
+                "x-anyapi-input-normalizers": {
+                  "hashtag": "hashtag"
+                },
                 "x-anyapi-routing": [
                   "preferLatencyUnderMs",
                   "preferQuality",
@@ -148317,7 +148259,7 @@
                     "type": "string"
                   },
                   "hashtag": {
-                    "description": "Hashtag to monitor, without the leading #.",
+                    "description": "Hashtag to monitor, without the leading #. Spaces are removed, since a hashtag cannot contain one.",
                     "minLength": 1,
                     "type": "string"
                   },
@@ -148364,6 +148306,9 @@
                 ],
                 "title": "Instagram hashtag recent posts input",
                 "type": "object",
+                "x-anyapi-input-normalizers": {
+                  "hashtag": "hashtag"
+                },
                 "x-anyapi-routing": [
                   "preferLatencyUnderMs",
                   "preferQuality",
@@ -148981,7 +148926,7 @@
                     "type": "string"
                   },
                   "hashtag": {
-                    "description": "Hashtag to fetch, without the leading #.",
+                    "description": "Hashtag to fetch, without the leading #. Spaces are removed, since a hashtag cannot contain one.",
                     "minLength": 1,
                     "type": "string"
                   },
@@ -149052,6 +148997,9 @@
                 ],
                 "title": "Instagram hashtag top posts input",
                 "type": "object",
+                "x-anyapi-input-normalizers": {
+                  "hashtag": "hashtag"
+                },
                 "x-anyapi-routing": [
                   "requireFields",
                   "preferLatencyUnderMs",
@@ -152994,7 +152942,7 @@
     },
     "/v1/run/instagram.post_comments": {
       "post": {
-        "description": "Get Instagram comments: list the comments on an Instagram post or reel by URL, with text, author, and likes.\n\n**Routing:** 11 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Post Comments pricing and uptime](https://getanyapi.com/api/instagram/post-comments) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
+        "description": "Get Instagram comments: list the comments on an Instagram post or reel by URL, with text, author, and likes.\n\n**Routing:** 12 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Post Comments pricing and uptime](https://getanyapi.com/api/instagram/post-comments) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
         "operationId": "instagram_post_comments",
         "parameters": [
           {
@@ -154092,7 +154040,7 @@
     },
     "/v1/run/instagram.profile": {
       "post": {
-        "description": "Get an Instagram profile and user info by username: followers, following, post count, bio, links, and verified status for any public account.\n\n**Routing:** 13 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Profile pricing and uptime](https://getanyapi.com/api/instagram/profile) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
+        "description": "Get an Instagram profile and user info by username: followers, following, post count, bio, links, and verified status for any public account.\n\n**Routing:** 14 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Profile pricing and uptime](https://getanyapi.com/api/instagram/profile) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
         "operationId": "instagram_profile",
         "parameters": [
           {
@@ -159191,7 +159139,7 @@
                     "type": "string"
                   },
                   "hashtag": {
-                    "description": "Hashtag to search, without the leading #.",
+                    "description": "Hashtag to search, without the leading #. Spaces are removed, since a hashtag cannot contain one.",
                     "type": "string"
                   },
                   "ignoreSources": {
@@ -159256,6 +159204,9 @@
                 ],
                 "title": "Instagram hashtag search input",
                 "type": "object",
+                "x-anyapi-input-normalizers": {
+                  "hashtag": "hashtag"
+                },
                 "x-anyapi-routing": [
                   "requireFields",
                   "preferLatencyUnderMs",
@@ -166804,7 +166755,7 @@
     },
     "/v1/run/instagram.user_posts": {
       "post": {
-        "description": "Get an Instagram user's posts by username: recent posts and reels with captions, like counts, and comment counts.\n\n**Routing:** 13 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram User Posts pricing and uptime](https://getanyapi.com/api/instagram/user-posts) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
+        "description": "Get an Instagram user's posts by username: recent posts and reels with captions, like counts, and comment counts.\n\n**Routing:** 14 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram User Posts pricing and uptime](https://getanyapi.com/api/instagram/user-posts) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
         "operationId": "instagram_user_posts",
         "parameters": [
           {
@@ -167654,7 +167605,7 @@
     },
     "/v1/run/instagram.user_reels": {
       "post": {
-        "description": "List an Instagram account's reels by handle with cursor pagination (caption, plays, likes, comments).\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram User Reels pricing and uptime](https://getanyapi.com/api/instagram/user-reels) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
+        "description": "List an Instagram account's reels by handle with cursor pagination (caption, plays, likes, comments).\n\n**Routing:** 10 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram User Reels pricing and uptime](https://getanyapi.com/api/instagram/user-reels) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
         "operationId": "instagram_user_reels",
         "parameters": [
           {
@@ -177144,7 +177095,7 @@
     },
     "/v1/run/linkedin.company_employees": {
       "post": {
-        "description": "List the employees of a LinkedIn company by name or company URL, with optional job-title filtering.\n\n**Routing:** 3 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Company Employees pricing and uptime](https://getanyapi.com/api/linkedin/company-employees) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
+        "description": "List the employees of a LinkedIn company by name or company URL, with optional job-title filtering.\n\n**Routing:** 4 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Company Employees pricing and uptime](https://getanyapi.com/api/linkedin/company-employees) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
         "operationId": "linkedin_company_employees",
         "parameters": [
           {
@@ -190007,7 +189958,7 @@
     },
     "/v1/run/linkedin.profile_thin": {
       "post": {
-        "description": "Lightweight profile: name, avatar, location, about text, followers, public id, current company, and a basic experience/education list (company + dates; headline, job titles, the current-role flag and the connections label only where the source and the profile show them, so name headline or currentPosition in requireFields when you need them; no per-role descriptions or skills; past companies may be redacted). How much work history comes back varies by source and may be only the latest role. For the full work history, skills, certifications, and verified flags use linkedin.profile.\n\n**Routing:** 8 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Profile (basic) pricing and uptime](https://getanyapi.com/api/linkedin/profile-thin) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
+        "description": "Lightweight profile: name, avatar, location, about text, followers, public id, current company, and a basic experience/education list (company + dates; headline, job titles, the current-role flag and the connections label only where the source and the profile show them, so name headline or currentPosition in requireFields when you need them; no per-role descriptions or skills; past companies may be redacted). How much work history comes back varies by source and may be only the latest role. This reads LinkedIn signed out: for most members the about text is only its first 80 to 90 characters, and a profile LinkedIn shows only to signed-in members comes back found: false with reason unavailable. For those profiles, the full about text, the full work history, skills, certifications, and verified flags use linkedin.profile.\n\n**Routing:** 8 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Profile (basic) pricing and uptime](https://getanyapi.com/api/linkedin/profile-thin) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
         "operationId": "linkedin_profile_thin",
         "parameters": [
           {
@@ -190202,7 +190153,7 @@
                                 {
                                   "properties": {
                                     "about": {
-                                      "description": "About/summary text of the profile.",
+                                      "description": "About/summary text of the profile. For most members it is only the first 80 to 90 characters, ending in an ellipsis; linkedin.profile returns the whole text.",
                                       "type": "string"
                                     },
                                     "articles": {
@@ -217385,7 +217336,7 @@
     },
     "/v1/run/people_search.lusha": {
       "post": {
-        "description": "Prospect Lusha's contact database by department, seniority, job title, location, company size, industry and technology. One flat price per page; reveal a contact's email and phone with Person Enrichment - Lusha.\n\n**Routing:** one lane serves this API today, so a failed attempt has nowhere to fail over to. Payment outcome follows the selected rail's settlement policy.\n\n**Catalog:** [People Search - Lusha pricing and uptime](https://getanyapi.com/api/people-search/lusha) - live USD price, lane routing, and measured 30-day uptime. [Every People_search endpoint](https://getanyapi.com/api/people-search).",
+        "description": "Prospect Lusha's contact database by department, seniority, job title, location, company size, industry and technology. One flat price per page; reveal a contact's email and phone with Person Enrichment - Lusha.\n\n**Availability:** staged and not customer-callable; no provider request or charge is made.",
         "operationId": "people_search_lusha",
         "parameters": [
           {
@@ -217841,6 +217792,7 @@
                           ],
                           "title": "People Search - Lusha output",
                           "type": "object",
+                          "x-anyapi-off-sale": "people_search.lusha is off sale since December 22, 2026: Lusha refuses every call. Nothing was charged. Use people_search.prospeo instead.",
                           "x-anyapi-serve-imperfect-records": true
                         },
                         {
@@ -217916,18 +217868,6 @@
                   ],
                   "type": "string"
                 }
-              },
-              "PAYMENT-RESPONSE": {
-                "description": "Inline x402 payment receipt.",
-                "schema": {
-                  "type": "string"
-                }
-              },
-              "X-PAYMENT-RESPONSE": {
-                "description": "Inline x402 payment receipt.",
-                "schema": {
-                  "type": "string"
-                }
               }
             }
           },
@@ -217966,15 +217906,7 @@
                 }
               }
             },
-            "description": "Insufficient wallet balance or spend cap, or an inline-payment challenge. Agent trials receive a trial_cap_reached continuation with a live RFC 8628 device authorization.",
-            "headers": {
-              "PAYMENT-REQUIRED": {
-                "description": "Inline x402 payment challenge.",
-                "schema": {
-                  "type": "string"
-                }
-              }
-            }
+            "description": "Insufficient wallet balance or spend cap. Agent trials receive a trial_cap_reached continuation with a live RFC 8628 device authorization."
           },
           "403": {
             "content": {
@@ -218024,7 +217956,7 @@
                 }
               }
             },
-            "description": "Rate limited. Codes: rate_limited means this account has reached its limit of new requests a minute to this API, so nothing was run or charged; retry after Retry-After seconds, when the next minute starts. provider_rate_limited means the upstream was rate limited; resend the same request, with the same cursor if one was sent, after Retry-After seconds. lane_capacity_full means the source this request needed was at capacity, so nothing was charged; resend the same request after Retry-After seconds, an estimate sent only when one is known, which holds no place for the request. Inspect `payment` when present before deciding whether to retry. unpaid_limit_reached applies only to calls paid inline: too many such calls are still waiting for their payment to complete, so nothing was run or charged; retry after Retry-After seconds.",
+            "description": "Rate limited. Codes: rate_limited means this account has reached its limit of new requests a minute to this API, so nothing was run or charged; retry after Retry-After seconds, when the next minute starts. provider_rate_limited means the upstream was rate limited; resend the same request, with the same cursor if one was sent, after Retry-After seconds. lane_capacity_full means the source this request needed was at capacity, so nothing was charged; resend the same request after Retry-After seconds, an estimate sent only when one is known, which holds no place for the request. Inspect `payment` when present before deciding whether to retry.",
             "headers": {
               "Retry-After": {
                 "description": "Seconds to wait before retrying. Absent on lane_capacity_full when no estimate is known.",
@@ -218042,7 +217974,7 @@
                 }
               }
             },
-            "description": "An internal error prevented completion. Inspect payment when present before retrying."
+            "description": "An internal error prevented completion."
           },
           "502": {
             "content": {
@@ -218055,62 +217987,13 @@
             "description": "Every provider failed with a server/transport error, or inline payment settlement could not be confirmed; inspect `payment` when present before retrying."
           }
         },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "apiKeyAuth": []
-          },
-          {}
-        ],
         "summary": "People Search - Lusha",
         "tags": [
           "people-search"
         ],
+        "x-anyapi-availability": "staged",
         "x-mint": {
           "href": "/api-reference/people-search/lusha"
-        },
-        "x-payment-info": {
-          "protocols": [
-            {
-              "x402": {
-                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-                "network": "eip155:8453",
-                "payTo": "0x754BD2A6799e766B1E2b9f1Ae7fBdC0CeD96ef13",
-                "scheme": "exact"
-              }
-            }
-          ],
-          "rails": [
-            {
-              "headers": {
-                "challenge": [
-                  "PAYMENT-REQUIRED"
-                ],
-                "credential": [
-                  "PAYMENT-SIGNATURE",
-                  "X-PAYMENT"
-                ],
-                "receipt": [
-                  "PAYMENT-RESPONSE",
-                  "X-PAYMENT-RESPONSE"
-                ]
-              },
-              "protocol": {
-                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-                "network": "eip155:8453",
-                "payTo": "0x754BD2A6799e766B1E2b9f1Ae7fBdC0CeD96ef13",
-                "scheme": "exact"
-              },
-              "rail": "x402",
-              "settlement": {
-                "onExecutionFailure": "released",
-                "onUnknownFinalization": "indeterminate",
-                "timing": "after_execution"
-              }
-            }
-          ]
         }
       }
     },
@@ -229260,7 +229143,7 @@
     },
     "/v1/run/person_enrichment.lusha": {
       "post": {
-        "description": "Enrich one person into work email, direct dial, job title and employer firmographics from a LinkedIn URL, an email, or a name plus company.\n\n**Routing:** one lane serves this API today, so a failed attempt has nowhere to fail over to. Payment outcome follows the selected rail's settlement policy.\n\n**Catalog:** [Person Enrichment - Lusha pricing and uptime](https://getanyapi.com/api/person-enrichment/lusha) - live USD price, lane routing, and measured 30-day uptime. [Every Person_enrichment endpoint](https://getanyapi.com/api/person-enrichment).",
+        "description": "Enrich one person into work email, direct dial, job title and employer firmographics from a LinkedIn URL, an email, or a name plus company.\n\n**Availability:** staged and not customer-callable; no provider request or charge is made.",
         "operationId": "person_enrichment_lusha",
         "parameters": [
           {
@@ -229914,6 +229797,7 @@
                           ],
                           "title": "Person Enrichment - Lusha output",
                           "type": "object",
+                          "x-anyapi-off-sale": "person_enrichment.lusha is off sale since December 22, 2026: Lusha refuses every call. Nothing was charged. Use person_enrichment.prospeo instead.",
                           "x-anyapi-result-list": false,
                           "x-anyapi-serve-imperfect-records": true
                         },
@@ -229990,18 +229874,6 @@
                   ],
                   "type": "string"
                 }
-              },
-              "PAYMENT-RESPONSE": {
-                "description": "Inline x402 payment receipt.",
-                "schema": {
-                  "type": "string"
-                }
-              },
-              "X-PAYMENT-RESPONSE": {
-                "description": "Inline x402 payment receipt.",
-                "schema": {
-                  "type": "string"
-                }
               }
             }
           },
@@ -230040,15 +229912,7 @@
                 }
               }
             },
-            "description": "Insufficient wallet balance or spend cap, or an inline-payment challenge. Agent trials receive a trial_cap_reached continuation with a live RFC 8628 device authorization.",
-            "headers": {
-              "PAYMENT-REQUIRED": {
-                "description": "Inline x402 payment challenge.",
-                "schema": {
-                  "type": "string"
-                }
-              }
-            }
+            "description": "Insufficient wallet balance or spend cap. Agent trials receive a trial_cap_reached continuation with a live RFC 8628 device authorization."
           },
           "403": {
             "content": {
@@ -230098,7 +229962,7 @@
                 }
               }
             },
-            "description": "Rate limited. Codes: rate_limited means this account has reached its limit of new requests a minute to this API, so nothing was run or charged; retry after Retry-After seconds, when the next minute starts. provider_rate_limited means the upstream was rate limited; resend the same request, with the same cursor if one was sent, after Retry-After seconds. lane_capacity_full means the source this request needed was at capacity, so nothing was charged; resend the same request after Retry-After seconds, an estimate sent only when one is known, which holds no place for the request. Inspect `payment` when present before deciding whether to retry. unpaid_limit_reached applies only to calls paid inline: too many such calls are still waiting for their payment to complete, so nothing was run or charged; retry after Retry-After seconds.",
+            "description": "Rate limited. Codes: rate_limited means this account has reached its limit of new requests a minute to this API, so nothing was run or charged; retry after Retry-After seconds, when the next minute starts. provider_rate_limited means the upstream was rate limited; resend the same request, with the same cursor if one was sent, after Retry-After seconds. lane_capacity_full means the source this request needed was at capacity, so nothing was charged; resend the same request after Retry-After seconds, an estimate sent only when one is known, which holds no place for the request. Inspect `payment` when present before deciding whether to retry.",
             "headers": {
               "Retry-After": {
                 "description": "Seconds to wait before retrying. Absent on lane_capacity_full when no estimate is known.",
@@ -230116,7 +229980,7 @@
                 }
               }
             },
-            "description": "An internal error prevented completion. Inspect payment when present before retrying."
+            "description": "An internal error prevented completion."
           },
           "502": {
             "content": {
@@ -230129,62 +229993,13 @@
             "description": "Every provider failed with a server/transport error, or inline payment settlement could not be confirmed; inspect `payment` when present before retrying."
           }
         },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "apiKeyAuth": []
-          },
-          {}
-        ],
         "summary": "Person Enrichment - Lusha",
         "tags": [
           "person-enrichment"
         ],
+        "x-anyapi-availability": "staged",
         "x-mint": {
           "href": "/api-reference/person-enrichment/lusha"
-        },
-        "x-payment-info": {
-          "protocols": [
-            {
-              "x402": {
-                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-                "network": "eip155:8453",
-                "payTo": "0x754BD2A6799e766B1E2b9f1Ae7fBdC0CeD96ef13",
-                "scheme": "exact"
-              }
-            }
-          ],
-          "rails": [
-            {
-              "headers": {
-                "challenge": [
-                  "PAYMENT-REQUIRED"
-                ],
-                "credential": [
-                  "PAYMENT-SIGNATURE",
-                  "X-PAYMENT"
-                ],
-                "receipt": [
-                  "PAYMENT-RESPONSE",
-                  "X-PAYMENT-RESPONSE"
-                ]
-              },
-              "protocol": {
-                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-                "network": "eip155:8453",
-                "payTo": "0x754BD2A6799e766B1E2b9f1Ae7fBdC0CeD96ef13",
-                "scheme": "exact"
-              },
-              "rail": "x402",
-              "settlement": {
-                "onExecutionFailure": "released",
-                "onUnknownFinalization": "indeterminate",
-                "timing": "after_execution"
-              }
-            }
-          ]
         }
       }
     },
@@ -234241,7 +234056,7 @@
                                       "x-anyapi-must-populate": true
                                     },
                                     "isVideo": {
-                                      "description": "True when the pin is a video.",
+                                      "description": "True when the pin is a video, false when it is not, or null when the source cannot tell (an Idea pin whose pages it does not report).",
                                       "type": [
                                         "boolean",
                                         "null"
@@ -234278,7 +234093,7 @@
                                       "type": "string"
                                     },
                                     "videoUrl": {
-                                      "description": "URL of the pin's video, or null when the pin is not a video.",
+                                      "description": "URL of the pin's video, or null when no video URL is available.",
                                       "type": [
                                         "string",
                                         "null"
@@ -234811,7 +234626,7 @@
                                             ]
                                           },
                                           "id": {
-                                            "description": "Usually the numeric Pinterest pin id, the number in https://www.pinterest.com/pin/<id>/, which Pinterest Pin accepts as pinId. Some results carry an opaque token starting with e1_ instead; Pinterest Pin does not accept it, and that result's url may not open the pin.",
+                                            "description": "Pinterest's id for the pin. Most results carry an opaque token starting with e1_, which Pinterest gives in place of the number to visitors who are not logged in; Pinterest Pin does not accept it, and that result's url may not open the pin. An id that is all digits is the number in https://www.pinterest.com/pin/<id>/, which Pinterest Pin accepts as pinId.",
                                             "type": "string"
                                           },
                                           "image": {
@@ -282759,7 +282574,7 @@
     },
     "/v1/run/social.finder": {
       "post": {
-        "description": "Find a person's or brand's profiles across major social networks from a single name, returned as normalized JSON.\n\n**Routing:** one lane serves this API today, so a failed attempt has nowhere to fail over to. Payment outcome follows the selected rail's settlement policy.\n\n**Catalog:** [Social Profile Finder pricing and uptime](https://getanyapi.com/api/social/finder) - live USD price, lane routing, and measured 30-day uptime. [Every Social endpoint](https://getanyapi.com/api/social).",
+        "description": "Find a person's or brand's profiles across major social networks from a single name, returned as normalized JSON.\n\n**Availability:** staged and not customer-callable; no provider request or charge is made.",
         "operationId": "social_finder",
         "parameters": [
           {
@@ -282999,6 +282814,7 @@
                           ],
                           "title": "Social Profile Finder output",
                           "type": "object",
+                          "x-anyapi-off-sale": "social.finder is off sale since December 22, 2026: its only source has failed on every call since December 10. Nothing was charged. To find a name on one network, use instagram.search_profiles, tiktok.search_users, youtube.search_channels, facebook.search_pages or linkedin.search_profiles.",
                           "x-anyapi-serve-imperfect-records": true
                         },
                         {
@@ -283074,18 +282890,6 @@
                   ],
                   "type": "string"
                 }
-              },
-              "PAYMENT-RESPONSE": {
-                "description": "Inline x402 payment receipt.",
-                "schema": {
-                  "type": "string"
-                }
-              },
-              "X-PAYMENT-RESPONSE": {
-                "description": "Inline x402 payment receipt.",
-                "schema": {
-                  "type": "string"
-                }
               }
             }
           },
@@ -283124,15 +282928,7 @@
                 }
               }
             },
-            "description": "Insufficient wallet balance or spend cap, or an inline-payment challenge. Agent trials receive a trial_cap_reached continuation with a live RFC 8628 device authorization.",
-            "headers": {
-              "PAYMENT-REQUIRED": {
-                "description": "Inline x402 payment challenge.",
-                "schema": {
-                  "type": "string"
-                }
-              }
-            }
+            "description": "Insufficient wallet balance or spend cap. Agent trials receive a trial_cap_reached continuation with a live RFC 8628 device authorization."
           },
           "403": {
             "content": {
@@ -283182,7 +282978,7 @@
                 }
               }
             },
-            "description": "Rate limited. Codes: rate_limited means this account has reached its limit of new requests a minute to this API, so nothing was run or charged; retry after Retry-After seconds, when the next minute starts. provider_rate_limited means the upstream was rate limited; resend the same request, with the same cursor if one was sent, after Retry-After seconds. lane_capacity_full means the source this request needed was at capacity, so nothing was charged; resend the same request after Retry-After seconds, an estimate sent only when one is known, which holds no place for the request. Inspect `payment` when present before deciding whether to retry. unpaid_limit_reached applies only to calls paid inline: too many such calls are still waiting for their payment to complete, so nothing was run or charged; retry after Retry-After seconds.",
+            "description": "Rate limited. Codes: rate_limited means this account has reached its limit of new requests a minute to this API, so nothing was run or charged; retry after Retry-After seconds, when the next minute starts. provider_rate_limited means the upstream was rate limited; resend the same request, with the same cursor if one was sent, after Retry-After seconds. lane_capacity_full means the source this request needed was at capacity, so nothing was charged; resend the same request after Retry-After seconds, an estimate sent only when one is known, which holds no place for the request. Inspect `payment` when present before deciding whether to retry.",
             "headers": {
               "Retry-After": {
                 "description": "Seconds to wait before retrying. Absent on lane_capacity_full when no estimate is known.",
@@ -283200,7 +282996,7 @@
                 }
               }
             },
-            "description": "An internal error prevented completion. Inspect payment when present before retrying."
+            "description": "An internal error prevented completion."
           },
           "502": {
             "content": {
@@ -283213,62 +283009,13 @@
             "description": "Every provider failed with a server/transport error, or inline payment settlement could not be confirmed; inspect `payment` when present before retrying."
           }
         },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "apiKeyAuth": []
-          },
-          {}
-        ],
         "summary": "Social Profile Finder",
         "tags": [
           "social"
         ],
+        "x-anyapi-availability": "staged",
         "x-mint": {
           "href": "/api-reference/social/finder"
-        },
-        "x-payment-info": {
-          "protocols": [
-            {
-              "x402": {
-                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-                "network": "eip155:8453",
-                "payTo": "0x754BD2A6799e766B1E2b9f1Ae7fBdC0CeD96ef13",
-                "scheme": "exact"
-              }
-            }
-          ],
-          "rails": [
-            {
-              "headers": {
-                "challenge": [
-                  "PAYMENT-REQUIRED"
-                ],
-                "credential": [
-                  "PAYMENT-SIGNATURE",
-                  "X-PAYMENT"
-                ],
-                "receipt": [
-                  "PAYMENT-RESPONSE",
-                  "X-PAYMENT-RESPONSE"
-                ]
-              },
-              "protocol": {
-                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-                "network": "eip155:8453",
-                "payTo": "0x754BD2A6799e766B1E2b9f1Ae7fBdC0CeD96ef13",
-                "scheme": "exact"
-              },
-              "rail": "x402",
-              "settlement": {
-                "onExecutionFailure": "released",
-                "onUnknownFinalization": "indeterminate",
-                "timing": "after_execution"
-              }
-            }
-          ]
         }
       }
     },
@@ -303116,7 +302863,7 @@
                     "type": "string"
                   },
                   "hashtag": {
-                    "description": "TikTok hashtag to fetch videos for, without the # prefix (e.g. booktok).",
+                    "description": "TikTok hashtag to fetch videos for, without the # prefix (e.g. booktok). Spaces are removed, since a hashtag cannot contain one.",
                     "type": "string"
                   },
                   "ignoreSources": {
@@ -303183,6 +302930,9 @@
                 ],
                 "title": "TikTok hashtag videos input",
                 "type": "object",
+                "x-anyapi-input-normalizers": {
+                  "hashtag": "hashtag"
+                },
                 "x-anyapi-routing": [
                   "requireFields",
                   "preferLatencyUnderMs",
@@ -309195,7 +308945,7 @@
                     "type": "string"
                   },
                   "query": {
-                    "description": "Hashtag or keyword to search for (without the leading #).",
+                    "description": "Hashtag or keyword to search for (without the leading #). Spaces are removed, since a hashtag cannot contain one.",
                     "type": "string"
                   },
                   "requireFields": {
@@ -309226,6 +308976,9 @@
                 "type": "object",
                 "x-aliases": {
                   "hashtag": "query"
+                },
+                "x-anyapi-input-normalizers": {
+                  "query": "hashtag"
                 },
                 "x-anyapi-routing": [
                   "requireFields",
@@ -312337,7 +312090,7 @@
     },
     "/v1/run/tiktok.search_users": {
       "post": {
-        "description": "Search TikTok accounts by keyword (handle, nickname, follower count) with cursor pagination.\n\n**Routing:** 9 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [TikTok User Search pricing and uptime](https://getanyapi.com/api/tiktok/search-users) - live USD price, lane routing, and measured 30-day uptime. [Every TikTok endpoint](https://getanyapi.com/api/tiktok).",
+        "description": "Search TikTok accounts by keyword (handle, nickname, follower count) with cursor pagination.\n\n**Routing:** 8 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [TikTok User Search pricing and uptime](https://getanyapi.com/api/tiktok/search-users) - live USD price, lane routing, and measured 30-day uptime. [Every TikTok endpoint](https://getanyapi.com/api/tiktok).",
         "operationId": "tiktok_search_users",
         "parameters": [
           {
@@ -350061,11 +349814,14 @@
                         "authorLocation",
                         "authorTweetCount",
                         "authorVerificationType",
+                        "inReplyToId",
                         "inReplyToUserId",
                         "inReplyToUsername",
+                        "media",
                         "quotedPost",
                         "retweetedPost",
-                        "source"
+                        "source",
+                        "viewCount"
                       ],
                       "type": "string"
                     },
@@ -350253,7 +350009,7 @@
                                             "x-anyapi-must-populate": true
                                           },
                                           "inReplyToId": {
-                                            "description": "Id of the post this post directly replies to, as a string, or null when the post is not a reply.",
+                                            "description": "Id of the post this post directly replies to, as a string, or null when the post is not a reply or the serving source does not report it.",
                                             "type": [
                                               "string",
                                               "null"
@@ -350285,7 +350041,7 @@
                                             "type": "integer"
                                           },
                                           "media": {
-                                            "description": "Photo, video, and GIF attachments on the post. Empty when the post has none. An attachment the serving source returns with no image or video address is left out.",
+                                            "description": "Photo, video, and GIF attachments on the post. Empty when the post has none, and left out of the post when it has some but the serving source does not report them. An attachment the serving source returns with no image or video address is left out.",
                                             "items": {
                                               "properties": {
                                                 "durationMs": {
@@ -352103,12 +351859,11 @@
                     "type": "string"
                   },
                   "requireFields": {
-                    "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `location`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a profile that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge. On a paginated walk it applies to the first page only; later pages stay with the source that page chose, at the price it was quoted.",
+                    "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `listedCount`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a profile that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge. On a paginated walk it applies to the first page only; later pages stay with the source that page chose, at the price it was quoted.",
                     "items": {
                       "enum": [
                         "canDm",
-                        "listedCount",
-                        "location"
+                        "listedCount"
                       ],
                       "type": "string"
                     },
@@ -358867,7 +358622,7 @@
     },
     "/v1/run/twitter.user_posts": {
       "post": {
-        "description": "Get an X (Twitter) account's profile Posts-tab timeline by handle. Results follow profile order: a pinned post may appear first, followed by otherwise reverse-chronological authored posts, reposts, quotes, and self-thread continuations.\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [X / Twitter User Posts pricing and uptime](https://getanyapi.com/api/x-twitter/user-posts) - live USD price, lane routing, and measured 30-day uptime. [Every X (Twitter) endpoint](https://getanyapi.com/api/x-twitter).",
+        "description": "Get an X (Twitter) account's profile Posts-tab timeline by handle. Results follow profile order: a pinned post may appear first, followed by otherwise reverse-chronological authored posts, reposts, quotes, and self-thread continuations.\n\n**Routing:** 6 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [X / Twitter User Posts pricing and uptime](https://getanyapi.com/api/x-twitter/user-posts) - live USD price, lane routing, and measured 30-day uptime. [Every X (Twitter) endpoint](https://getanyapi.com/api/x-twitter).",
         "operationId": "twitter_user_posts",
         "parameters": [
           {
@@ -361823,8 +361578,10 @@
                         "inReplyToUserId",
                         "inReplyToUsername",
                         "isPinned",
+                        "media",
                         "quotedPost",
-                        "retweetedPost"
+                        "retweetedPost",
+                        "views"
                       ],
                       "type": "string"
                     },
@@ -361995,7 +361752,7 @@
                                             "type": "integer"
                                           },
                                           "media": {
-                                            "description": "Photo, video, and GIF attachments on the post. Empty when the post has none. An attachment the serving source returns with no image or video address is left out.",
+                                            "description": "Photo, video, and GIF attachments on the post. Empty when the post has none, and left out of the post when it has some but the serving source does not report them. An attachment the serving source returns with no image or video address is left out.",
                                             "items": {
                                               "properties": {
                                                 "height": {
@@ -362253,7 +362010,11 @@
                                             "x-anyapi-must-populate": true
                                           },
                                           "views": {
-                                            "type": "integer"
+                                            "description": "Number of views. Null when the serving source does not report it.",
+                                            "type": [
+                                              "integer",
+                                              "null"
+                                            ]
                                           }
                                         },
                                         "required": [
@@ -390426,7 +390187,7 @@
                     "type": "string"
                   },
                   "hashtag": {
-                    "description": "Hashtag to search for (without the leading #).",
+                    "description": "Hashtag to search for (without the leading #). Spaces are removed, since a hashtag cannot contain one.",
                     "type": "string"
                   },
                   "ignoreSources": {
@@ -390490,6 +390251,9 @@
                 ],
                 "title": "YouTube Hashtag Search input",
                 "type": "object",
+                "x-anyapi-input-normalizers": {
+                  "hashtag": "hashtag"
+                },
                 "x-anyapi-routing": [
                   "requireFields",
                   "preferLatencyUnderMs",
@@ -395294,7 +395058,7 @@
     },
     "/v1/run/youtube.video_transcript_full": {
       "post": {
-        "description": "Get a YouTube transcript with timestamps: timed caption segments for a video or Short, and whether they are creator-written or auto-generated.\n\n**Routing:** 8 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [YouTube Video Transcript (Provenance) pricing and uptime](https://getanyapi.com/api/youtube/video-transcript-full) - live USD price, lane routing, and measured 30-day uptime. [Every YouTube endpoint](https://getanyapi.com/api/youtube).",
+        "description": "Get a YouTube transcript with timestamps: timed caption segments for a video or Short, and whether they are creator-written or auto-generated.\n\n**Routing:** 9 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [YouTube Video Transcript (Provenance) pricing and uptime](https://getanyapi.com/api/youtube/video-transcript-full) - live USD price, lane routing, and measured 30-day uptime. [Every YouTube endpoint](https://getanyapi.com/api/youtube).",
         "operationId": "youtube_video_transcript_full",
         "parameters": [
           {
@@ -399327,7 +399091,13 @@
                     "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `monthlyHoaFee`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be null on a property that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.",
                     "items": {
                       "enum": [
-                        "monthlyHoaFee"
+                        "agent",
+                        "facts",
+                        "monthlyHoaFee",
+                        "nearbyHomes",
+                        "priceHistory",
+                        "schools",
+                        "taxHistory"
                       ],
                       "type": "string"
                     },
@@ -399631,7 +399401,7 @@
                                             ]
                                           },
                                           "nearbyHomes": {
-                                            "description": "Homes near the property that Zillow shows on the listing.",
+                                            "description": "Homes near the property that Zillow shows on the listing. Left out when the serving source did not get them.",
                                             "items": {
                                               "properties": {
                                                 "addressLine": {
@@ -399739,7 +399509,7 @@
                                             "type": "number"
                                           },
                                           "priceHistory": {
-                                            "description": "Listing and sale events, newest first.",
+                                            "description": "Listing and sale events, newest first. Left out when the serving source did not get them.",
                                             "items": {
                                               "properties": {
                                                 "event": {
@@ -399808,7 +399578,7 @@
                                             ]
                                           },
                                           "schools": {
-                                            "description": "Schools near the property.",
+                                            "description": "Schools near the property. Left out when the serving source did not get them.",
                                             "items": {
                                               "properties": {
                                                 "distance": {
@@ -399874,7 +399644,7 @@
                                             ]
                                           },
                                           "taxHistory": {
-                                            "description": "Yearly property tax records, newest first.",
+                                            "description": "Yearly property tax records, newest first. Left out when the serving source did not get them.",
                                             "items": {
                                               "properties": {
                                                 "assessedUtc": {
@@ -400256,7 +400026,7 @@
     },
     "/v1/run/zillow.search": {
       "post": {
-        "description": "Search Zillow for-sale, rental, or sold listings by region-level location (city, ZIP, county, or neighborhood) with optional price, bedroom, living-area, home-type, recency, and sort filters and get matching properties (price, address, beds, baths, living area, status, Zestimate) as normalized JSON.\n\n**Routing:** 4 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Zillow Search pricing and uptime](https://getanyapi.com/api/zillow/search) - live USD price, lane routing, and measured 30-day uptime. [Every Zillow endpoint](https://getanyapi.com/api/zillow).",
+        "description": "Search Zillow for-sale, rental, or sold listings by region-level location (city, ZIP, county, or neighborhood) with optional price, bedroom, living-area, home-type, recency, and sort filters and get matching properties (price, address, beds, baths, living area, status, Zestimate) as normalized JSON.\n\n**Routing:** 5 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Zillow Search pricing and uptime](https://getanyapi.com/api/zillow/search) - live USD price, lane routing, and measured 30-day uptime. [Every Zillow endpoint](https://getanyapi.com/api/zillow).",
         "operationId": "zillow_search",
         "parameters": [
           {
@@ -400600,12 +400370,17 @@
                                           "image": {
                                             "description": "URL of the primary listing photo. Populated whenever the provider has data for the entity.",
                                             "type": "string",
+                                            "x-anyapi-domain": [
+                                              "zillowstatic.com",
+                                              "maps.googleapis.com"
+                                            ],
                                             "x-anyapi-must-populate": true
                                           },
                                           "images": {
                                             "description": "Listing photo URLs.",
                                             "items": {
-                                              "type": "string"
+                                              "type": "string",
+                                              "x-anyapi-domain": "zillowstatic.com"
                                             },
                                             "type": "array"
                                           },
@@ -400675,6 +400450,7 @@
                                           "url": {
                                             "description": "Absolute Zillow listing URL. Populated whenever the provider has data for the entity.",
                                             "type": "string",
+                                            "x-anyapi-domain": "zillow.com",
                                             "x-anyapi-must-populate": true
                                           },
                                           "yearBuilt": {

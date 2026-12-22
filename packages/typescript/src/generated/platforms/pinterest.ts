@@ -110,7 +110,7 @@ export interface PinterestPinData {
    */
   image?: string;
   /**
-   * True when the pin is a video.
+   * True when the pin is a video, false when it is not, or null when the source cannot tell (an Idea pin whose pages it does not report).
    */
   isVideo?: boolean | null;
   /**
@@ -135,7 +135,7 @@ export interface PinterestPinData {
    */
   url: string;
   /**
-   * URL of the pin's video, or null when the pin is not a video.
+   * URL of the pin's video, or null when no video URL is available.
    */
   videoUrl?: string | null;
   [extra: string]: unknown;
@@ -212,7 +212,7 @@ export interface PinterestSearchItem {
    */
   description?: string | null;
   /**
-   * Usually the numeric Pinterest pin id, the number in https://www.pinterest.com/pin/<id>/, which Pinterest Pin accepts as pinId. Some results carry an opaque token starting with e1_ instead; Pinterest Pin does not accept it, and that result's url may not open the pin.
+   * Pinterest's id for the pin. Most results carry an opaque token starting with e1_, which Pinterest gives in place of the number to visitors who are not logged in; Pinterest Pin does not accept it, and that result's url may not open the pin. An id that is all digits is the number in https://www.pinterest.com/pin/<id>/, which Pinterest Pin accepts as pinId.
    */
   id: string;
   /**

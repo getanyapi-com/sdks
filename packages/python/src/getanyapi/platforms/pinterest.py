@@ -128,7 +128,9 @@ class PinterestPinData(BaseModel):
         description="URL of the pin's original-size image; for a video pin, its cover image. Populated whenever the provider has data for the entity. Present whenever the upstream returns this record.",
     )
     is_video: bool | None = Field(
-        default=None, alias="isVideo", description="True when the pin is a video."
+        default=None,
+        alias="isVideo",
+        description="True when the pin is a video, false when it is not, or null when the source cannot tell (an Idea pin whose pages it does not report).",
     )
     likes: int | None = Field(
         default=None,
@@ -151,7 +153,7 @@ class PinterestPinData(BaseModel):
     video_url: str | None = Field(
         default=None,
         alias="videoUrl",
-        description="URL of the pin's video, or null when the pin is not a video.",
+        description="URL of the pin's video, or null when no video URL is available.",
     )
 
 
@@ -184,7 +186,7 @@ class PinterestSearchItem(BaseModel):
         description="The pin's full description text, or null when the source does not provide it.",
     )
     id: str = Field(
-        description="Usually the numeric Pinterest pin id, the number in https://www.pinterest.com/pin/<id>/, which Pinterest Pin accepts as pinId. Some results carry an opaque token starting with e1_ instead; Pinterest Pin does not accept it, and that result's url may not open the pin."
+        description="Pinterest's id for the pin. Most results carry an opaque token starting with e1_, which Pinterest gives in place of the number to visitors who are not logged in; Pinterest Pin does not accept it, and that result's url may not open the pin. An id that is all digits is the number in https://www.pinterest.com/pin/<id>/, which Pinterest Pin accepts as pinId."
     )
     image: str | None = Field(
         default=None,

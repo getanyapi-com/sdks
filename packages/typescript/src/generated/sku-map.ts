@@ -167,8 +167,6 @@ import type {
   CompanyEnrichmentCrustdataInput,
   CompanyEnrichmentDatalegionData,
   CompanyEnrichmentDatalegionInput,
-  CompanyEnrichmentLushaData,
-  CompanyEnrichmentLushaInput,
   CompanyEnrichmentPeopledatalabsData,
   CompanyEnrichmentPeopledatalabsInput,
   CompanyEnrichmentProspeoData,
@@ -524,8 +522,6 @@ import type {
   IndeedJobInput,
   IndeedJobsData,
   IndeedJobsInput,
-  IndeedSalariesData,
-  IndeedSalariesInput,
 } from "./platforms/indeed.js";
 import type {
   InstagramAccountAboutData,
@@ -763,8 +759,6 @@ import type {
   PeopleSearchCrustdataV3Input,
   PeopleSearchFullenrichData,
   PeopleSearchFullenrichInput,
-  PeopleSearchLushaData,
-  PeopleSearchLushaInput,
   PeopleSearchPeopledatalabsData,
   PeopleSearchPeopledatalabsInput,
   PeopleSearchProspeoData,
@@ -795,8 +789,6 @@ import type {
   PersonEnrichmentFullenrichBulkInput,
   PersonEnrichmentFullenrichReverseEmailData,
   PersonEnrichmentFullenrichReverseEmailInput,
-  PersonEnrichmentLushaData,
-  PersonEnrichmentLushaInput,
   PersonEnrichmentPeopledatalabsData,
   PersonEnrichmentPeopledatalabsInput,
   PersonEnrichmentProspeoData,
@@ -995,10 +987,6 @@ import type {
   SnapchatSpotlightData,
   SnapchatSpotlightInput,
 } from "./platforms/snapchat.js";
-import type {
-  SocialFinderData,
-  SocialFinderInput,
-} from "./platforms/social.js";
 import type {
   SpotifyAlbumData,
   SpotifyAlbumInput,
@@ -1780,11 +1768,6 @@ export interface SkuMap {
     data: CompanyEnrichmentDatalegionData;
     result: RunResult<CompanyEnrichmentDatalegionData>;
   };
-  "company_enrichment.lusha": {
-    input: CompanyEnrichmentLushaInput;
-    data: CompanyEnrichmentLushaData;
-    result: RunResult<CompanyEnrichmentLushaData>;
-  };
   "company_enrichment.peopledatalabs": {
     input: CompanyEnrichmentPeopledatalabsInput;
     data: CompanyEnrichmentPeopledatalabsData;
@@ -2550,11 +2533,6 @@ export interface SkuMap {
     data: IndeedJobsData;
     result: RunResult<IndeedJobsData>;
   };
-  "indeed.salaries": {
-    input: IndeedSalariesInput;
-    data: IndeedSalariesData;
-    result: RunResult<IndeedSalariesData>;
-  };
   "instagram.account_about": {
     input: InstagramAccountAboutInput;
     data: InstagramAccountAboutData;
@@ -3100,11 +3078,6 @@ export interface SkuMap {
     data: PeopleSearchFullenrichData;
     result: RunResult<PeopleSearchFullenrichData>;
   };
-  "people_search.lusha": {
-    input: PeopleSearchLushaInput;
-    data: PeopleSearchLushaData;
-    result: RunResult<PeopleSearchLushaData>;
-  };
   "people_search.peopledatalabs": {
     input: PeopleSearchPeopledatalabsInput;
     data: PeopleSearchPeopledatalabsData;
@@ -3164,11 +3137,6 @@ export interface SkuMap {
     input: PersonEnrichmentFullenrichReverseEmailInput;
     data: PersonEnrichmentFullenrichReverseEmailData;
     result: RunResult<PersonEnrichmentFullenrichReverseEmailData>;
-  };
-  "person_enrichment.lusha": {
-    input: PersonEnrichmentLushaInput;
-    data: PersonEnrichmentLushaData;
-    result: RunResult<PersonEnrichmentLushaData>;
   };
   "person_enrichment.peopledatalabs": {
     input: PersonEnrichmentPeopledatalabsInput;
@@ -3579,11 +3547,6 @@ export interface SkuMap {
     input: SnapchatSpotlightInput;
     data: SnapchatSpotlightData;
     result: RunResult<SnapchatSpotlightData>;
-  };
-  "social.finder": {
-    input: SocialFinderInput;
-    data: SocialFinderData;
-    result: RunResult<SocialFinderData>;
   };
   "spotify.album": {
     input: SpotifyAlbumInput;

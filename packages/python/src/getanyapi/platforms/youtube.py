@@ -396,7 +396,7 @@ class YoutubeSearchHashtagInput(TypedDict, total=False):
     cursor: NotRequired[str]
     """Continuation token from a previous response for pagination."""
     hashtag: Required[str]
-    """Hashtag to search for (without the leading #)."""
+    """Hashtag to search for (without the leading #). Spaces are removed, since a hashtag cannot contain one."""
     ignoreSources: NotRequired[list[str]]
     """Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way."""
     pages: NotRequired[int]

@@ -230,7 +230,7 @@ class InstagramHashtagAnalyticsInput(TypedDict, total=False):
     allowFallbacks: NotRequired[bool]
     """Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price. Default: true."""
     hashtag: Required[str]
-    """The Instagram hashtag to analyze, with or without the # symbol (e.g. streetphotography)."""
+    """The Instagram hashtag to analyze, with or without the # symbol (e.g. streetphotography). Spaces are removed, since a hashtag cannot contain one."""
     ignoreSources: NotRequired[list[str]]
     """Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way."""
     limit: NotRequired[int]
@@ -251,7 +251,7 @@ class InstagramHashtagRecentPostsInput(TypedDict, total=False):
     cursor: NotRequired[str]
     """Pagination cursor from a previous response's nextCursor."""
     hashtag: Required[str]
-    """Hashtag to monitor, without the leading #."""
+    """Hashtag to monitor, without the leading #. Spaces are removed, since a hashtag cannot contain one."""
     ignoreSources: NotRequired[list[str]]
     """Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way."""
     pages: NotRequired[int]
@@ -272,7 +272,7 @@ class InstagramHashtagTopPostsInput(TypedDict, total=False):
     cursor: NotRequired[str]
     """Pagination cursor from a previous response's nextCursor."""
     hashtag: Required[str]
-    """Hashtag to fetch, without the leading #."""
+    """Hashtag to fetch, without the leading #. Spaces are removed, since a hashtag cannot contain one."""
     ignoreSources: NotRequired[list[str]]
     """Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way."""
     pages: NotRequired[int]
@@ -715,7 +715,7 @@ class InstagramSearchHashtagInput(TypedDict, total=False):
     ]
     """Restrict results to posts published within this window."""
     hashtag: Required[str]
-    """Hashtag to search, without the leading #."""
+    """Hashtag to search, without the leading #. Spaces are removed, since a hashtag cannot contain one."""
     ignoreSources: NotRequired[list[str]]
     """Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way."""
     mediaType: NotRequired[Literal["all", "reel"]]
