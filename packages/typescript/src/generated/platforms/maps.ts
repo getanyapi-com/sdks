@@ -1053,6 +1053,10 @@ export interface MapsSearchItem {
    */
   street?: string;
   /**
+   * IANA time zone of the place, e.g. America/Los_Angeles. Absent or null when the serving source does not report it.
+   */
+  timezone?: string | null;
+  /**
    * Canonical Google Maps URL for the place. Populated whenever the provider has data for the entity.
    */
   url: string;

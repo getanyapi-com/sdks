@@ -3489,7 +3489,7 @@ export interface TiktokTrendingHashtagsItem {
    */
   rank: number;
   /**
-   * Creators TikTok surfaces as leading the hashtag, in its own order.
+   * Creators TikTok surfaces as leading the hashtag, in its own order. Empty when TikTok shows none; absent when the source that served this request does not report them.
    */
   topCreators?: TiktokTrendingHashtagsTopCreator[];
   /**

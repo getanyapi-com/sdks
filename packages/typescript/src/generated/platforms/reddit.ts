@@ -556,7 +556,7 @@ export interface RedditPostCommentsInput {
    */
   source?: string[];
   /**
-   * Subreddit the post is in, without r/, e.g. "IAmA". Optional, used only with id. Send it with id whenever you have it: one source needs the subreddit in the post URL, so an id without it is served by every source but that one.
+   * Subreddit the post is in, without r/, e.g. "IAmA". Optional, used only with id.
    */
   subreddit?: string;
   /**

@@ -1290,6 +1290,14 @@ export interface InstagramHashtagTopPostsCoauthor {
 
 export interface InstagramHashtagTopPostsMedia {
   /**
+   * Video duration of this item in seconds. Absent or null on photos, or when the serving source does not report it.
+   */
+  durationSeconds?: number | null;
+  /**
+   * Pixel height of the media item. Absent or null when the serving source does not report it.
+   */
+  height?: number | null;
+  /**
    * One of photo or video.
    */
   type: string;
@@ -1303,6 +1311,10 @@ export interface InstagramHashtagTopPostsMedia {
    * Format: uri.
    */
   videoUrl?: string;
+  /**
+   * Pixel width of the media item. Absent or null when the serving source does not report it.
+   */
+  width?: number | null;
   [extra: string]: unknown;
 }
 
@@ -1927,7 +1939,7 @@ export interface InstagramPostInput {
    */
   allowFallbacks?: boolean;
   /**
-   * Set true to also get the post's video on a hosted MP4 link that plays without an Instagram session. The file is downloaded and stored for you, and the response adds `hostedUrl`, `expiresUtc` and `bytes`. It is charged as an extra on top of the price, and it never changes which source serves you: every source offers it at the same price. A post with no video, or a post that does not exist, is refused with no charge rather than billed for a file that cannot exist. Omit it and nothing is downloaded, nothing is stored, and nothing extra is charged.
+   * Set true to also get the post's video on a hosted MP4 link that plays without an Instagram session. The file is downloaded and stored for you, and the response adds `hostedUrl`, `expiresUtc` and `bytes`. It is charged as an extra on top of the price, the same on every source that offers it. Only some sources do, so asking for it can change which source serves you and the price of the call. A post with no video, or a post that does not exist, is refused with no charge rather than billed for a file that cannot exist. Omit it and nothing is downloaded, nothing is stored, and nothing extra is charged.
    * Default: false.
    */
   hostVideo?: boolean;
@@ -2489,6 +2501,10 @@ export interface InstagramProfileBioLink {
 
 export interface InstagramProfileLatestPost {
   /**
+   * Instagram's generated accessibility description of the media. Absent or null when the serving source does not report it.
+   */
+  altText?: string | null;
+  /**
    * Instagram audio id of the post's sound, licensed track or original audio, the audioId instagram.audio_reels takes to list other reels using it. Absent when the post has no sound. Null when the serving source does not report it.
    */
   audioId?: string | null;
@@ -2678,6 +2694,10 @@ export interface InstagramProfileTaggedUser {
    * Instagram username without the leading @.
    */
   username: string;
+  /**
+   * Whether the account carries Instagram's verified badge. Absent or null when the serving source does not report it.
+   */
+  verified?: boolean | null;
   [extra: string]: unknown;
 }
 
@@ -5301,6 +5321,10 @@ export interface InstagramUserPostsInput {
 
 export interface InstagramUserPostsPost {
   /**
+   * Instagram's generated accessibility description of the media. Absent or null when the serving source does not report it.
+   */
+  altText?: string | null;
+  /**
    * Instagram audio id of the post's sound, licensed track or original audio, the audioId instagram.audio_reels takes to list other reels using it. Absent when the post has no sound. Null when the serving source does not report it.
    */
   audioId?: string | null;
@@ -5498,6 +5522,10 @@ export interface InstagramUserPostsTaggedUser {
    * Instagram username without the leading @.
    */
   username: string;
+  /**
+   * Whether the account carries Instagram's verified badge. Absent or null when the serving source does not report it.
+   */
+  verified?: boolean | null;
   [extra: string]: unknown;
 }
 
@@ -5587,6 +5615,10 @@ export interface InstagramUserReelsInput {
 }
 
 export interface InstagramUserReelsReel {
+  /**
+   * Instagram audio id of the reel's sound, licensed track or original audio, the audioId instagram.audio_reels takes to list other reels using it. Absent or null when the reel has no sound or the serving source does not report it.
+   */
+  audioId?: string | null;
   /**
    * Profile picture URL of the posting account.
    */
@@ -5708,6 +5740,10 @@ export interface InstagramUserReelsReel {
    */
   taggedUsers?: InstagramUserReelsTaggedUser[] | null;
   /**
+   * Canonical permalink to the reel. Absent or null when the serving source does not report it.
+   */
+  url?: string | null;
+  /**
    * Instagram user id of the posting account.
    */
   userId?: string;
@@ -5789,6 +5825,10 @@ export interface InstagramUserReelsTaggedUser {
    * Instagram username without the leading @.
    */
   username: string;
+  /**
+   * Whether the account carries Instagram's verified badge. Absent or null when the serving source does not report it.
+   */
+  verified?: boolean | null;
   [extra: string]: unknown;
 }
 

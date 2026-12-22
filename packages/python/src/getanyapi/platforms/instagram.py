@@ -397,7 +397,7 @@ class InstagramPostInput(TypedDict, total=False):
     allowFallbacks: NotRequired[bool]
     """Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price. Default: true."""
     hostVideo: NotRequired[bool]
-    """Set true to also get the post's video on a hosted MP4 link that plays without an Instagram session. The file is downloaded and stored for you, and the response adds `hostedUrl`, `expiresUtc` and `bytes`. It is charged as an extra on top of the price, and it never changes which source serves you: every source offers it at the same price. A post with no video, or a post that does not exist, is refused with no charge rather than billed for a file that cannot exist. Omit it and nothing is downloaded, nothing is stored, and nothing extra is charged. Default: false."""
+    """Set true to also get the post's video on a hosted MP4 link that plays without an Instagram session. The file is downloaded and stored for you, and the response adds `hostedUrl`, `expiresUtc` and `bytes`. It is charged as an extra on top of the price, the same on every source that offers it. Only some sources do, so asking for it can change which source serves you and the price of the call. A post with no video, or a post that does not exist, is refused with no charge rather than billed for a file that cannot exist. Omit it and nothing is downloaded, nothing is stored, and nothing extra is charged. Default: false."""
     ignoreSources: NotRequired[list[str]]
     """Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way."""
     preferLatencyUnderMs: NotRequired[int]
@@ -1868,12 +1868,25 @@ class InstagramHashtagTopPostsCoauthor(BaseModel):
 class InstagramHashtagTopPostsMedia(BaseModel):
     model_config = ConfigDict(extra="allow", populate_by_name=True)
 
+    duration_seconds: float | None = Field(
+        default=None,
+        alias="durationSeconds",
+        description="Video duration of this item in seconds. Absent or null on photos, or when the serving source does not report it.",
+    )
+    height: int | None = Field(
+        default=None,
+        description="Pixel height of the media item. Absent or null when the serving source does not report it.",
+    )
     type_: str = Field(alias="type", description="One of photo or video.")
     url: str = Field(description="Image URL. For a video this is the cover frame.")
     video_url: str | None = Field(
         default=None,
         alias="videoUrl",
         description="Playable video file URL. Present only for video items.",
+    )
+    width: int | None = Field(
+        default=None,
+        description="Pixel width of the media item. Absent or null when the serving source does not report it.",
     )
 
 
@@ -2679,6 +2692,11 @@ class InstagramProfileBioLink(BaseModel):
 class InstagramProfileLatestPost(BaseModel):
     model_config = ConfigDict(extra="allow", populate_by_name=True)
 
+    alt_text: str | None = Field(
+        default=None,
+        alias="altText",
+        description="Instagram's generated accessibility description of the media. Absent or null when the serving source does not report it.",
+    )
     audio_id: str | None = Field(
         default=None,
         alias="audioId",
@@ -2878,6 +2896,10 @@ class InstagramProfileTaggedUser(BaseModel):
         description="Instagram's numeric account id, as a string.",
     )
     username: str = Field(description="Instagram username without the leading @.")
+    verified: bool | None = Field(
+        default=None,
+        description="Whether the account carries Instagram's verified badge. Absent or null when the serving source does not report it.",
+    )
 
 
 class InstagramProfileContactData(BaseModel):
@@ -4413,6 +4435,11 @@ class InstagramUserPostsData(BaseModel):
 class InstagramUserPostsPost(BaseModel):
     model_config = ConfigDict(extra="allow", populate_by_name=True)
 
+    alt_text: str | None = Field(
+        default=None,
+        alias="altText",
+        description="Instagram's generated accessibility description of the media. Absent or null when the serving source does not report it.",
+    )
     audio_id: str | None = Field(
         default=None,
         alias="audioId",
@@ -4615,6 +4642,10 @@ class InstagramUserPostsTaggedUser(BaseModel):
         description="Instagram's numeric account id, as a string.",
     )
     username: str = Field(description="Instagram username without the leading @.")
+    verified: bool | None = Field(
+        default=None,
+        description="Whether the account carries Instagram's verified badge. Absent or null when the serving source does not report it.",
+    )
 
 
 class InstagramUserReelsData(BaseModel):
@@ -4632,6 +4663,11 @@ class InstagramUserReelsData(BaseModel):
 class InstagramUserReelsReel(BaseModel):
     model_config = ConfigDict(extra="allow", populate_by_name=True)
 
+    audio_id: str | None = Field(
+        default=None,
+        alias="audioId",
+        description="Instagram audio id of the reel's sound, licensed track or original audio, the audioId instagram.audio_reels takes to list other reels using it. Absent or null when the reel has no sound or the serving source does not report it.",
+    )
     avatar_url: str | None = Field(
         default=None,
         alias="avatarUrl",
@@ -4765,6 +4801,10 @@ class InstagramUserReelsReel(BaseModel):
         alias="taggedUsers",
         description="Accounts tagged in the media. Null when the serving source does not report it.",
     )
+    url: str | None = Field(
+        default=None,
+        description="Canonical permalink to the reel. Absent or null when the serving source does not report it.",
+    )
     user_id: str | None = Field(
         default=None,
         alias="userId",
@@ -4836,6 +4876,10 @@ class InstagramUserReelsTaggedUser(BaseModel):
         description="Instagram's numeric account id, as a string.",
     )
     username: str = Field(description="Instagram username without the leading @.")
+    verified: bool | None = Field(
+        default=None,
+        description="Whether the account carries Instagram's verified badge. Absent or null when the serving source does not report it.",
+    )
 
 
 class InstagramUserReelsLoggedInData(BaseModel):

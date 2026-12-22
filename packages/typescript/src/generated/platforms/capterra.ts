@@ -104,17 +104,17 @@ export interface CapterraReviewsItem {
    */
   createdUtc?: number;
   /**
-   * Reviewer's customer support rating, on a 1 to 5 scale. Populated whenever the provider has data for the entity.
+   * Reviewer's customer support rating, on a 1 to 5 scale; left out when the reviewer gave none. Populated whenever the provider has data for the entity.
    * Present whenever the upstream returns this record.
    */
   customerSupportRating?: number;
   /**
-   * Reviewer's ease of use rating, on a 1 to 5 scale. Populated whenever the provider has data for the entity.
+   * Reviewer's ease of use rating, on a 1 to 5 scale; left out when the reviewer gave none. Populated whenever the provider has data for the entity.
    * Present whenever the upstream returns this record.
    */
   easeOfUseRating?: number;
   /**
-   * Reviewer's functionality rating, on a 1 to 5 scale. Populated whenever the provider has data for the entity.
+   * Reviewer's functionality rating, on a 1 to 5 scale; left out when the reviewer gave none. Populated whenever the provider has data for the entity.
    * Present whenever the upstream returns this record.
    */
   functionalityRating?: number;
@@ -183,7 +183,7 @@ export interface CapterraReviewsItem {
    */
   validated?: boolean;
   /**
-   * Reviewer's value for money rating, on a 1 to 5 scale. Populated whenever the provider has data for the entity.
+   * Reviewer's value for money rating, on a 1 to 5 scale; left out when the reviewer gave none. Populated whenever the provider has data for the entity.
    * Present whenever the upstream returns this record.
    */
   valueForMoneyRating?: number;

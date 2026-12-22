@@ -900,6 +900,10 @@ class MapsSearchItem(BaseModel):
         default=None, description="State or region the place is in."
     )
     street: str | None = Field(default=None, description="Street line of the address.")
+    timezone: str | None = Field(
+        default=None,
+        description="IANA time zone of the place, e.g. America/Los_Angeles. Absent or null when the serving source does not report it.",
+    )
     url: str = Field(
         description="Canonical Google Maps URL for the place. Populated whenever the provider has data for the entity."
     )

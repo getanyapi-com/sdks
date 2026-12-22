@@ -2975,7 +2975,7 @@ class TiktokTrendingHashtagsItem(BaseModel):
     top_creators: list[TiktokTrendingHashtagsTopCreator] | None = Field(
         default=None,
         alias="topCreators",
-        description="Creators TikTok surfaces as leading the hashtag, in its own order.",
+        description="Creators TikTok surfaces as leading the hashtag, in its own order. Empty when TikTok shows none; absent when the source that served this request does not report them.",
     )
     views: int | None = Field(
         default=None,
