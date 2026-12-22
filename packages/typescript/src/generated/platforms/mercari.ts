@@ -652,7 +652,7 @@ export class MercariNamespace {
    * Get one Mercari US or Japan listing by item id or URL: title, description, price, original price, status, condition, brand, category, size, photos, shipping terms (who pays, method, ships-from region, handling days), whether offers are accepted, likes, seller name, rating, listing count and join date, when it was listed, and for a sold US item when it sold. For a sold item the price is the final sale price after any accepted offer.
    *
    * @example
-   * const res = await client.mercari.product({ itemId: "m73121443159" });
+   * const res = await client.mercari.product({ itemId: "m75472295825" });
    */
   product(
     input: MercariProductInput,

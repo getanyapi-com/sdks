@@ -1529,7 +1529,7 @@ export class DouyinNamespace {
    * Fetch a public Douyin video by share URL with normalized author and engagement data.
    *
    * @example
-   * const res = await client.douyin.video({ url: "https://www.douyin.com/video/6894784055775071503" });
+   * const res = await client.douyin.video({ url: "https://www.douyin.com/video/7643786157655014031" });
    */
   video(
     input: DouyinVideoInput,

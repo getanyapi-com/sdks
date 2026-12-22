@@ -761,7 +761,7 @@ export class WeiboNamespace {
    * Fetch a public Weibo profile by user ID with normalized audience and account data.
    *
    * @example
-   * const res = await client.weibo.profile({ userId: "1722594714" });
+   * const res = await client.weibo.profile({ userId: "1655363172" });
    */
   profile(
     input: WeiboProfileInput,
@@ -791,7 +791,7 @@ export class WeiboNamespace {
    * List public posts from a Weibo user with normalized author and engagement data.
    *
    * @example
-   * const res = await client.weibo.userPosts({ userId: "7277477906", feature: 3, page: 1 });
+   * const res = await client.weibo.userPosts({ userId: "1655363172", feature: 3, page: 1 });
    */
   userPosts(
     input: WeiboUserPostsInput,

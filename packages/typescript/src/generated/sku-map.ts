@@ -183,8 +183,6 @@ import type {
   CompanySearchAviatoInput,
   CompanySearchCrustdataData,
   CompanySearchCrustdataInput,
-  CompanySearchCrustdataV3Data,
-  CompanySearchCrustdataV3Input,
   CompanySearchFullenrichData,
   CompanySearchFullenrichInput,
   CompanySearchPeopledatalabsData,
@@ -755,8 +753,6 @@ import type {
   PeopleSearchAviatoInput,
   PeopleSearchCrustdataData,
   PeopleSearchCrustdataInput,
-  PeopleSearchCrustdataV3Data,
-  PeopleSearchCrustdataV3Input,
   PeopleSearchFullenrichData,
   PeopleSearchFullenrichInput,
   PeopleSearchPeopledatalabsData,
@@ -1797,11 +1793,6 @@ export interface SkuMap {
     input: CompanySearchCrustdataInput;
     data: CompanySearchCrustdataData;
     result: RunResult<CompanySearchCrustdataData>;
-  };
-  "company_search.crustdata_v3": {
-    input: CompanySearchCrustdataV3Input;
-    data: CompanySearchCrustdataV3Data;
-    result: RunResult<CompanySearchCrustdataV3Data>;
   };
   "company_search.fullenrich": {
     input: CompanySearchFullenrichInput;
@@ -3067,11 +3058,6 @@ export interface SkuMap {
     input: PeopleSearchCrustdataInput;
     data: PeopleSearchCrustdataData;
     result: RunResult<PeopleSearchCrustdataData>;
-  };
-  "people_search.crustdata_v3": {
-    input: PeopleSearchCrustdataV3Input;
-    data: PeopleSearchCrustdataV3Data;
-    result: RunResult<PeopleSearchCrustdataV3Data>;
   };
   "people_search.fullenrich": {
     input: PeopleSearchFullenrichInput;

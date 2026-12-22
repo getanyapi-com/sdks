@@ -810,7 +810,7 @@ export class ZillowNamespace {
    * Fetch full details for a single Zillow property listing by URL: price, facts and features, photos, price and tax history, schools, listing agent and nearby homes.
    *
    * @example
-   * const res = await client.zillow.property({ url: "https://www.zillow.com/homedetails/4510-Secure-Ln-Austin-TX-78725/83126034_zpid/" });
+   * const res = await client.zillow.property({ url: "https://www.zillow.com/homedetails/1600-Pennsylvania-Ave-NW-Washington-DC-20500/84074482_zpid/" });
    */
   property(
     input: ZillowPropertyInput,

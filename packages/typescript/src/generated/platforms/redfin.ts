@@ -34,7 +34,7 @@ export interface RedfinPropertyInput {
    */
   source?: string[];
   /**
-   * Redfin home details URL (e.g. https://www.redfin.com/TX/Austin/1819-Village-Oak-Ct-78704/home/30981993).
+   * Redfin home details URL (e.g. https://www.redfin.com/TN/Memphis/3764-Elvis-Presley-Blvd-38116/home/163311947).
    */
   url: string;
 }
@@ -362,7 +362,7 @@ export class RedfinNamespace {
    * Fetch full details for a single Redfin home by its listing URL (price, beds, baths, square feet, address, listing agent, description and photos) as normalized JSON.
    *
    * @example
-   * const res = await client.redfin.property({ url: "https://www.redfin.com/TX/Austin/1819-Village-Oak-Ct-78704/home/30981993" });
+   * const res = await client.redfin.property({ url: "https://www.redfin.com/TN/Memphis/3764-Elvis-Presley-Blvd-38116/home/163311947" });
    */
   property(
     input: RedfinPropertyInput,

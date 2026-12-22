@@ -677,11 +677,11 @@ class InstagramSearchFollowersInput(TypedDict, total=False):
     preferQuality: NotRequired[Literal["best_value", "best_quality"]]
     """Optional; omit it and routing is unchanged, with the cheapest source serving. Choose `best_value` to prefer the source with the lowest price per quality-weighted benchmark score, or `best_quality` to prefer the source with the highest published benchmark score, which may choose a dearer source even for a small score difference. This can raise your price: when a dearer source scores better, you are quoted and charged its price. Sources without a current benchmark are tried last, and the request is never refused for lacking one. Cannot be combined with `preferLatencyUnderMs`. Has no effect on an API without a benchmark, and on a paginated walk applies to the first page only: later pages stay with the source that page chose, at the price it was quoted."""
     query: Required[str]
-    """Name or username text to look for among this account's followers (e.g. john). Instagram matches loosely, and on large accounts it does not search followers at all, so the most recent followers come back instead."""
+    """Name or username text to look for among this account's followers (e.g. museum). Instagram matches loosely, and on large accounts it does not search followers at all, so the most recent followers come back instead."""
     source: NotRequired[list[str]]
     """Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is skipped and another source serves, or, with `allowFallbacks` false, the request is refused with no charge. On a paginated walk, later pages must include the source that served page one, or omit `source`, unless no listed source is serving right now."""
     username: Required[str]
-    """The Instagram username whose followers to search, without the leading @ (e.g. milada2788)."""
+    """The Instagram username whose followers to search, without the leading @ (e.g. nysmuseums)."""
 
 
 class InstagramSearchFollowingInput(TypedDict, total=False):
@@ -1194,11 +1194,13 @@ class InstagramAudioReelsReel(BaseModel):
     )
     caption: str | None = Field(default=None, description="Reel caption text.")
     code: str
-    comments: int
+    comments: int = Field(
+        description="Instagram comments on the reel, excluding the Facebook comments of a reel shared to Facebook."
+    )
     created_utc: float | None = Field(
         default=None,
         alias="createdUtc",
-        description="UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+        description="When Instagram says the reel was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.",
     )
     display_name: str | None = Field(
         default=None,
@@ -1606,7 +1608,8 @@ class InstagramHashtagRecentPostsPost(BaseModel):
         description="Number of items in the carousel. Absent on a single-image post.",
     )
     comments: int | None = Field(
-        default=None, description="Comment count. Usually zero on a post this new."
+        default=None,
+        description="Instagram comments on the post, excluding the Facebook comments of a post shared to Facebook, except from a source whose capabilities.fieldMeanings declares comments as includes_facebook: that source's count also includes them, because its data does not separate them. Usually zero on a post this new.",
     )
     counts_hidden: bool | None = Field(
         default=None,
@@ -1616,7 +1619,7 @@ class InstagramHashtagRecentPostsPost(BaseModel):
     created_utc: float | None = Field(
         default=None,
         alias="createdUtc",
-        description="UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Populated whenever the provider has data for the entity. Present whenever the upstream returns this record.",
+        description="When Instagram says the post was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either. Populated whenever the provider has data for the entity. Present whenever the upstream returns this record.",
     )
     display_name: str | None = Field(
         default=None, alias="displayName", description="Display name of the author."
@@ -1744,7 +1747,10 @@ class InstagramHashtagTopPostsPost(BaseModel):
         default=None,
         description="Accounts listed as coauthors of the post. Null when this source does not report it.",
     )
-    comments: int | None = Field(default=None, description="Comment count.")
+    comments: int | None = Field(
+        default=None,
+        description="Instagram comments on the post, excluding the Facebook comments of a post shared to Facebook, except from a source whose capabilities.fieldMeanings declares comments as includes_facebook: that source's count also includes them, because its data does not separate them.",
+    )
     counts_hidden: bool | None = Field(
         default=None,
         alias="countsHidden",
@@ -1753,7 +1759,7 @@ class InstagramHashtagTopPostsPost(BaseModel):
     created_utc: float | None = Field(
         default=None,
         alias="createdUtc",
-        description="UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+        description="When Instagram says the post was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.",
     )
     display_name: str | None = Field(
         default=None,
@@ -2135,7 +2141,9 @@ class InstagramLocationPostsPost(BaseModel):
     coauthors: list[InstagramLocationPostsCoauthor] | None = Field(
         default=None, description="Accounts listed as coauthors of the post."
     )
-    comments: int = Field(description="Number of comments on the post.")
+    comments: int = Field(
+        description="Instagram comments on the post, excluding the Facebook comments of a post shared to Facebook, except from a source whose capabilities.fieldMeanings declares comments as includes_facebook: that source's count also includes them, because its data does not separate them."
+    )
     counts_hidden: bool | None = Field(
         default=None,
         alias="countsHidden",
@@ -2143,7 +2151,7 @@ class InstagramLocationPostsPost(BaseModel):
     )
     created_utc: float = Field(
         alias="createdUtc",
-        description="UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+        description="When Instagram says the post was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.",
     )
     has_audio: bool | None = Field(
         default=None,
@@ -2321,7 +2329,8 @@ class InstagramPostData(BaseModel):
         description="Accounts listed as coauthors of the post. Null when the serving source does not report it.",
     )
     comments: int | None = Field(
-        default=None, description="Number of comments on the post."
+        default=None,
+        description="Instagram comments on the post, excluding the Facebook comments of a post shared to Facebook.",
     )
     counts_hidden: bool | None = Field(
         default=None,
@@ -2331,7 +2340,7 @@ class InstagramPostData(BaseModel):
     created_utc: float | None = Field(
         default=None,
         alias="createdUtc",
-        description="UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+        description="When Instagram says the post was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.",
     )
     display_name: str | None = Field(
         default=None,
@@ -2741,7 +2750,10 @@ class InstagramProfileLatestPost(BaseModel):
         default=None,
         description="Accounts listed as coauthors of the post. Null when the serving source does not report it.",
     )
-    comments: int | None = None
+    comments: int | None = Field(
+        default=None,
+        description="Instagram comments on the post, excluding the Facebook comments of a post shared to Facebook.",
+    )
     counts_hidden: bool | None = Field(
         default=None,
         alias="countsHidden",
@@ -2750,7 +2762,7 @@ class InstagramProfileLatestPost(BaseModel):
     created_utc: float | None = Field(
         default=None,
         alias="createdUtc",
-        description="UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+        description="When Instagram says the post was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.",
     )
     display_name: str | None = Field(
         default=None,
@@ -3178,7 +3190,7 @@ class InstagramReelsSearchReel(BaseModel):
     )
     created_utc: float = Field(
         alias="createdUtc",
-        description="UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+        description="When Instagram says the reel was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.",
     )
     display_name: str | None = Field(
         default=None, alias="displayName", description="Display name of the author."
@@ -3453,11 +3465,14 @@ class InstagramSearchHashtagPost(BaseModel):
         description="Profile picture URL of the posting account.",
     )
     caption: str = Field(description="Post caption text, including its hashtags.")
-    comments: int | None = Field(default=None, description="Comment count.")
+    comments: int | None = Field(
+        default=None,
+        description="Instagram comments on the post, excluding the Facebook comments of a post shared to Facebook.",
+    )
     created_utc: float | None = Field(
         default=None,
         alias="createdUtc",
-        description="UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+        description="When Instagram says the post was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.",
     )
     display_name: str | None = Field(
         default=None,
@@ -4150,7 +4165,9 @@ class InstagramTaggedPostsPost(BaseModel):
         alias="carouselCount",
         description="Number of slides, present on carousel posts only. Null when the serving source does not report it.",
     )
-    comments: int = Field(description="Number of comments on the post.")
+    comments: int = Field(
+        description="Instagram comments on the post, excluding the Facebook comments of a post shared to Facebook."
+    )
     counts_hidden: bool | None = Field(
         default=None,
         alias="countsHidden",
@@ -4158,7 +4175,7 @@ class InstagramTaggedPostsPost(BaseModel):
     )
     created_utc: float = Field(
         alias="createdUtc",
-        description="UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+        description="When Instagram says the post was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.",
     )
     display_name: str | None = Field(
         default=None,
@@ -4352,11 +4369,13 @@ class InstagramTrendingReelsReel(BaseModel):
         description="Profile picture URL of the author.",
     )
     caption: str
-    comments: int
+    comments: int = Field(
+        description="Instagram comments on the reel, excluding the Facebook comments of a reel shared to Facebook."
+    )
     created_utc: float | None = Field(
         default=None,
         alias="createdUtc",
-        description="UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+        description="When Instagram says the reel was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.",
     )
     handle: str = Field(
         description="Populated whenever the provider has data for the entity."
@@ -4495,7 +4514,9 @@ class InstagramUserPostsPost(BaseModel):
         default=None,
         description="Accounts listed as coauthors of the post. Null when the serving source does not report it.",
     )
-    comments: int
+    comments: int = Field(
+        description="Instagram comments on the post, excluding the Facebook comments of a post shared to Facebook."
+    )
     counts_hidden: bool | None = Field(
         default=None,
         alias="countsHidden",
@@ -4503,7 +4524,7 @@ class InstagramUserPostsPost(BaseModel):
     )
     created_utc: float = Field(
         alias="createdUtc",
-        description="UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+        description="When Instagram says the post was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.",
     )
     display_name: str | None = Field(
         default=None,
@@ -4722,7 +4743,9 @@ class InstagramUserReelsReel(BaseModel):
         default=None,
         description="Accounts listed as coauthors of the post. Null when the serving source does not report it.",
     )
-    comments: int
+    comments: int = Field(
+        description="Instagram comments on the reel, excluding the Facebook comments of a reel shared to Facebook."
+    )
     counts_hidden: bool | None = Field(
         default=None,
         alias="countsHidden",
@@ -4730,7 +4753,7 @@ class InstagramUserReelsReel(BaseModel):
     )
     created_utc: float = Field(
         alias="createdUtc",
-        description="UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+        description="When Instagram says the reel was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.",
     )
     display_name: str | None = Field(
         default=None,
@@ -4966,7 +4989,7 @@ class InstagramUserReelsLoggedInReel(BaseModel):
     )
     created_utc: float = Field(
         alias="createdUtc",
-        description="UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+        description="When Instagram says the reel was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.",
     )
     display_name: str | None = Field(
         default=None,
@@ -5222,7 +5245,7 @@ class InstagramUserRepostsPost(BaseModel):
     )
     created_utc: float = Field(
         alias="createdUtc",
-        description="UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+        description="When Instagram says the post was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.",
     )
     facebook_likes: int | None = Field(
         default=None,
@@ -5378,10 +5401,12 @@ class InstagramWebReelsSearchReel(BaseModel):
     caption: str = Field(
         description="Reel caption text. Populated whenever the provider has data for the entity."
     )
-    comments: int = Field(description="Number of comments on the reel.")
+    comments: int = Field(
+        description="Instagram comments on the reel, excluding the Facebook comments of a reel shared to Facebook."
+    )
     created_utc: float = Field(
         alias="createdUtc",
-        description="UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+        description="When Instagram says the reel was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.",
     )
     duration_seconds: float | None = Field(
         alias="durationSeconds",
@@ -6195,7 +6220,7 @@ class InstagramNamespace:
         usernames, names, and profile details.
 
         Example:
-            res = client.instagram.search_followers(query="john", username="milada2788")
+            res = client.instagram.search_followers(query="museum", username="nysmuseums")
         """
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.search_followers", dict(input), options
@@ -7528,7 +7553,7 @@ class AsyncInstagramNamespace:
         usernames, names, and profile details.
 
         Example:
-            res = client.instagram.search_followers(query="john", username="milada2788")
+            res = client.instagram.search_followers(query="museum", username="nysmuseums")
         """
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "instagram.search_followers", dict(input), options

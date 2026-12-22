@@ -696,7 +696,7 @@ class ZillowNamespace:
         nearby homes.
 
         Example:
-            res = client.zillow.property(url="https://www.zillow.com/homedetails/4510-Secure-Ln-Austin-TX-78725/83126034_zpid/")
+            res = client.zillow.property(url="https://www.zillow.com/homedetails/1600-Pennsylvania-Ave-NW-Washington-DC-20500/84074482_zpid/")
         """
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "zillow.property", dict(input), options
@@ -764,7 +764,7 @@ class AsyncZillowNamespace:
         nearby homes.
 
         Example:
-            res = client.zillow.property(url="https://www.zillow.com/homedetails/4510-Secure-Ln-Austin-TX-78725/83126034_zpid/")
+            res = client.zillow.property(url="https://www.zillow.com/homedetails/1600-Pennsylvania-Ave-NW-Washington-DC-20500/84074482_zpid/")
         """
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "zillow.property", dict(input), options

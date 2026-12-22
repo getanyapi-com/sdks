@@ -23945,791 +23945,6 @@
       }
     },
     {
-      "slug": "company_search.crustdata_v3",
-      "platform": "company_search",
-      "action": "crustdata_v3",
-      "operationId": "company_search_crustdata_v3",
-      "name": "Company Search - Crustdata v3 (legacy)",
-      "category": "data",
-      "description": "Search companies by structured filters with cursor pagination.",
-      "tsNamespace": "companySearch",
-      "tsMethod": "crustdataV3",
-      "tsIterMethod": "iterCrustdataV3",
-      "pyNamespace": "company_search",
-      "pyMethod": "crustdata_v3",
-      "pyIterMethod": "iter_crustdata_v3",
-      "inputTypeName": "CompanySearchCrustdataV3Input",
-      "outputTypeName": "CompanySearchCrustdataV3Data",
-      "example": {
-        "filters": [
-          {
-            "filter_type": "company_website_domain",
-            "type": "(.)",
-            "value": "posthog.com"
-          }
-        ],
-        "limit": 1
-      },
-      "input": {
-        "kind": "object",
-        "properties": {
-          "allowFallbacks": {
-            "kind": "boolean",
-            "description": "Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
-            "default": true
-          },
-          "cursor": {
-            "kind": "string",
-            "enum": null,
-            "default": null,
-            "format": null
-          },
-          "fields": {
-            "kind": "unknown"
-          },
-          "filters": {
-            "kind": "unknown",
-            "description": "Crustdata company-database filter expression. A leaf condition is {\"filter_type\": <column>, \"type\": <operator>, \"value\": <match>}; a group is {\"op\": \"and\"|\"or\", \"conditions\": [<leaf>, ...]}. Pass a single leaf, an array of leaves, or a group. See the example for a domain lookup."
-          },
-          "ignoreSources": {
-            "kind": "array",
-            "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
-            "items": {
-              "kind": "string",
-              "enum": null,
-              "default": null,
-              "format": null
-            },
-            "mustPopulate": false
-          },
-          "limit": {
-            "kind": "integer",
-            "description": "Maximum companies to return on this page. Every company returned is billed; the page is capped at 250 to bound the cost of a single call.",
-            "minimum": 1,
-            "maximum": 250,
-            "default": 10
-          },
-          "pages": {
-            "kind": "integer",
-            "description": "Omit for one page at the standard per-page price with nextCursor when available. Send pages: 1 for one final page without nextCursor. This unlocks first-page-only sources, full failover, more capacity and any lower single-page price. Send pages: 2 through 10 with a wallet balance to fetch up to that many pages in one final call without nextCursor. The call stops when results end. You pay only for billable pages returned, at the applicable per-page price including any multi-page discount. Note: pages cannot be combined with cursor, paginationToken, page > 1, requireCursor: true or requireFields containing nextCursor. To continue from a nextCursor, omit pages.",
-            "minimum": 1,
-            "maximum": 10,
-            "default": null
-          },
-          "preferLatencyUnderMs": {
-            "kind": "integer",
-            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
-            "minimum": 1,
-            "maximum": null,
-            "default": null
-          },
-          "preferQuality": {
-            "kind": "string",
-            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Choose `best_value` to prefer the source with the lowest price per quality-weighted benchmark score, or `best_quality` to prefer the source with the highest published benchmark score, which may choose a dearer source even for a small score difference. This can raise your price: when a dearer source scores better, you are quoted and charged its price. Sources without a current benchmark are tried last, and the request is never refused for lacking one. Cannot be combined with `preferLatencyUnderMs`. Has no effect on an API without a benchmark, and on a paginated walk applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
-            "enum": [
-              "best_value",
-              "best_quality"
-            ],
-            "default": null,
-            "format": null
-          },
-          "sorts": {
-            "kind": "array",
-            "items": {
-              "kind": "object",
-              "properties": {},
-              "required": [],
-              "open": true
-            },
-            "mustPopulate": false
-          },
-          "source": {
-            "kind": "array",
-            "description": "Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is skipped and another source serves, or, with `allowFallbacks` false, the request is refused with no charge. On a paginated walk, later pages must include the source that served page one, or omit `source`, unless no listed source is serving right now.",
-            "items": {
-              "kind": "string",
-              "enum": null,
-              "default": null,
-              "format": null
-            },
-            "mustPopulate": false
-          }
-        },
-        "required": [
-          "filters"
-        ],
-        "open": false
-      },
-      "output": {
-        "envelope": "found-data",
-        "data": {
-          "kind": "object",
-          "properties": {
-            "companies": {
-              "kind": "array",
-              "description": "Matching companies.",
-              "items": {
-                "kind": "object",
-                "properties": {
-                  "acquisitionStatus": {
-                    "kind": "string",
-                    "description": "Acquisition status, when the company has been acquired.",
-                    "nullable": true,
-                    "enum": null,
-                    "default": null,
-                    "format": null
-                  },
-                  "companyId": {
-                    "kind": "string",
-                    "description": "Crustdata identifier for the company, accepted by the Company Enrichment endpoint.",
-                    "nullable": true,
-                    "enum": null,
-                    "default": null,
-                    "format": null
-                  },
-                  "companyType": {
-                    "kind": "string",
-                    "description": "Company type, e.g. Privately Held or Public Company.",
-                    "nullable": true,
-                    "enum": null,
-                    "default": null,
-                    "format": null
-                  },
-                  "competitorIds": {
-                    "kind": "array",
-                    "description": "Crustdata identifiers for the companies Crustdata lists as competitors. These are the same identifiers companyId reports, returned here as numbers, and line up positionally with competitorWebsites.",
-                    "nullable": true,
-                    "items": {
-                      "kind": "integer",
-                      "minimum": null,
-                      "maximum": null,
-                      "default": null
-                    },
-                    "mustPopulate": false
-                  },
-                  "competitorWebsites": {
-                    "kind": "array",
-                    "description": "Websites of companies Crustdata considers competitors.",
-                    "nullable": true,
-                    "items": {
-                      "kind": "string",
-                      "enum": null,
-                      "default": null,
-                      "format": null
-                    },
-                    "mustPopulate": false
-                  },
-                  "contactEmail": {
-                    "kind": "string",
-                    "description": "Publicly listed contact email address.",
-                    "nullable": true,
-                    "enum": null,
-                    "default": null,
-                    "format": null
-                  },
-                  "crunchbaseCategories": {
-                    "kind": "array",
-                    "description": "Crunchbase category tags.",
-                    "nullable": true,
-                    "items": {
-                      "kind": "string",
-                      "enum": null,
-                      "default": null,
-                      "format": null
-                    },
-                    "mustPopulate": false
-                  },
-                  "crunchbaseUrl": {
-                    "kind": "string",
-                    "description": "Crunchbase profile URL.",
-                    "nullable": true,
-                    "enum": null,
-                    "default": null,
-                    "format": "uri"
-                  },
-                  "crunchbaseUuid": {
-                    "kind": "string",
-                    "description": "Crunchbase organization UUID.",
-                    "nullable": true,
-                    "enum": null,
-                    "default": null,
-                    "format": null
-                  },
-                  "description": {
-                    "kind": "string",
-                    "description": "Company description from its LinkedIn page.",
-                    "nullable": true,
-                    "enum": null,
-                    "default": null,
-                    "format": null
-                  },
-                  "domain": {
-                    "kind": "string",
-                    "description": "Primary website domain, or null when the upstream holds none for this company.",
-                    "nullable": true,
-                    "enum": null,
-                    "default": null,
-                    "format": null
-                  },
-                  "domains": {
-                    "kind": "array",
-                    "description": "All domains associated with the company.",
-                    "nullable": true,
-                    "items": {
-                      "kind": "string",
-                      "enum": null,
-                      "default": null,
-                      "format": null
-                    },
-                    "mustPopulate": false
-                  },
-                  "employeeCount": {
-                    "kind": "integer",
-                    "description": "Latest observed employee count.",
-                    "nullable": true,
-                    "minimum": null,
-                    "maximum": null,
-                    "default": null
-                  },
-                  "employeeGrowth": {
-                    "kind": "object",
-                    "description": "Headcount change over trailing windows, absolute and percent.",
-                    "nullable": true,
-                    "properties": {
-                      "absolute12m": {
-                        "kind": "integer",
-                        "description": "Net change over the last twelve months.",
-                        "minimum": null,
-                        "maximum": null,
-                        "default": null
-                      },
-                      "absolute1m": {
-                        "kind": "integer",
-                        "description": "Net change over the last month.",
-                        "minimum": null,
-                        "maximum": null,
-                        "default": null
-                      },
-                      "absolute3m": {
-                        "kind": "integer",
-                        "description": "Net change over the last three months.",
-                        "minimum": null,
-                        "maximum": null,
-                        "default": null
-                      },
-                      "absolute6m": {
-                        "kind": "integer",
-                        "description": "Net change over the last six months.",
-                        "minimum": null,
-                        "maximum": null,
-                        "default": null
-                      },
-                      "percent12m": {
-                        "kind": "number",
-                        "description": "Percent change over the last twelve months.",
-                        "minimum": null,
-                        "maximum": null,
-                        "default": null
-                      },
-                      "percent1m": {
-                        "kind": "number",
-                        "description": "Percent change over the last month.",
-                        "minimum": null,
-                        "maximum": null,
-                        "default": null
-                      },
-                      "percent3m": {
-                        "kind": "number",
-                        "description": "Percent change over the last three months.",
-                        "minimum": null,
-                        "maximum": null,
-                        "default": null
-                      },
-                      "percent6m": {
-                        "kind": "number",
-                        "description": "Percent change over the last six months.",
-                        "minimum": null,
-                        "maximum": null,
-                        "default": null
-                      }
-                    },
-                    "required": [],
-                    "open": true
-                  },
-                  "employeeRange": {
-                    "kind": "string",
-                    "description": "Employee count band, e.g. 51-200.",
-                    "nullable": true,
-                    "enum": null,
-                    "default": null,
-                    "format": null
-                  },
-                  "estimatedRevenueHigherUsd": {
-                    "kind": "integer",
-                    "description": "Upper bound of estimated annual revenue in USD.",
-                    "nullable": true,
-                    "minimum": null,
-                    "maximum": null,
-                    "default": null
-                  },
-                  "estimatedRevenueLowerUsd": {
-                    "kind": "integer",
-                    "description": "Lower bound of estimated annual revenue in USD.",
-                    "nullable": true,
-                    "minimum": null,
-                    "maximum": null,
-                    "default": null
-                  },
-                  "fiscalYearEnd": {
-                    "kind": "string",
-                    "description": "Fiscal year end.",
-                    "nullable": true,
-                    "enum": null,
-                    "default": null,
-                    "format": null
-                  },
-                  "followerCount": {
-                    "kind": "integer",
-                    "description": "Latest LinkedIn follower count.",
-                    "nullable": true,
-                    "minimum": null,
-                    "maximum": null,
-                    "default": null
-                  },
-                  "followerGrowth": {
-                    "kind": "object",
-                    "description": "LinkedIn follower change over trailing windows, absolute and percent.",
-                    "nullable": true,
-                    "properties": {
-                      "absolute12m": {
-                        "kind": "integer",
-                        "description": "Net change over the last twelve months.",
-                        "minimum": null,
-                        "maximum": null,
-                        "default": null
-                      },
-                      "absolute1m": {
-                        "kind": "integer",
-                        "description": "Net change over the last month.",
-                        "minimum": null,
-                        "maximum": null,
-                        "default": null
-                      },
-                      "absolute3m": {
-                        "kind": "integer",
-                        "description": "Net change over the last three months.",
-                        "minimum": null,
-                        "maximum": null,
-                        "default": null
-                      },
-                      "absolute6m": {
-                        "kind": "integer",
-                        "description": "Net change over the last six months.",
-                        "minimum": null,
-                        "maximum": null,
-                        "default": null
-                      },
-                      "percent12m": {
-                        "kind": "number",
-                        "description": "Percent change over the last twelve months.",
-                        "minimum": null,
-                        "maximum": null,
-                        "default": null
-                      },
-                      "percent1m": {
-                        "kind": "number",
-                        "description": "Percent change over the last month.",
-                        "minimum": null,
-                        "maximum": null,
-                        "default": null
-                      },
-                      "percent3m": {
-                        "kind": "number",
-                        "description": "Percent change over the last three months.",
-                        "minimum": null,
-                        "maximum": null,
-                        "default": null
-                      },
-                      "percent6m": {
-                        "kind": "number",
-                        "description": "Percent change over the last six months.",
-                        "minimum": null,
-                        "maximum": null,
-                        "default": null
-                      }
-                    },
-                    "required": [],
-                    "open": true
-                  },
-                  "foundedYear": {
-                    "kind": "integer",
-                    "description": "Year the company was founded.",
-                    "nullable": true,
-                    "minimum": null,
-                    "maximum": null,
-                    "default": null
-                  },
-                  "growthCalculatedUtc": {
-                    "kind": "integer",
-                    "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. When the growth metrics on this record were last calculated.",
-                    "nullable": true,
-                    "minimum": null,
-                    "maximum": null,
-                    "default": null
-                  },
-                  "headcountByRegion": {
-                    "kind": "object",
-                    "description": "Employee count per region, keyed by LinkedIn region name.",
-                    "nullable": true,
-                    "properties": {},
-                    "required": [],
-                    "open": true
-                  },
-                  "headcountByRole": {
-                    "kind": "object",
-                    "description": "Employee count per job function, keyed by LinkedIn function name.",
-                    "nullable": true,
-                    "properties": {},
-                    "required": [],
-                    "open": true
-                  },
-                  "headcountByRolePercent": {
-                    "kind": "object",
-                    "description": "Share of employees per job function as a percent, keyed by LinkedIn function name.",
-                    "nullable": true,
-                    "properties": {},
-                    "required": [],
-                    "open": true
-                  },
-                  "headcountBySkill": {
-                    "kind": "object",
-                    "description": "Employee count per listed skill, keyed by skill name.",
-                    "nullable": true,
-                    "properties": {},
-                    "required": [],
-                    "open": true
-                  },
-                  "headcountBySkillPercent": {
-                    "kind": "object",
-                    "description": "Share of employees per listed skill as a percent, keyed by skill name.",
-                    "nullable": true,
-                    "properties": {},
-                    "required": [],
-                    "open": true
-                  },
-                  "headquarters": {
-                    "kind": "string",
-                    "description": "Headquarters location.",
-                    "nullable": true,
-                    "enum": null,
-                    "default": null,
-                    "format": null
-                  },
-                  "hqCountry": {
-                    "kind": "string",
-                    "description": "Country of the headquarters.",
-                    "nullable": true,
-                    "enum": null,
-                    "default": null,
-                    "format": null
-                  },
-                  "hqLocationAddressComponents": {
-                    "kind": "array",
-                    "description": "The headquarters location split into address components (city, state, country). Restates headquarters in parts.",
-                    "nullable": true,
-                    "items": {
-                      "kind": "string",
-                      "enum": null,
-                      "default": null,
-                      "format": null
-                    },
-                    "mustPopulate": false
-                  },
-                  "hqStreetAddressAndCity": {
-                    "kind": "string",
-                    "description": "Headquarters street address and city. Crustdata returns the same string as headquarters for most companies.",
-                    "nullable": true,
-                    "enum": null,
-                    "default": null,
-                    "format": null
-                  },
-                  "image": {
-                    "kind": "string",
-                    "description": "Company logo URL.",
-                    "nullable": true,
-                    "enum": null,
-                    "default": null,
-                    "format": "uri"
-                  },
-                  "indexedUtc": {
-                    "kind": "integer",
-                    "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. When Crustdata last indexed the record for search, which is usually just after updatedUtc.",
-                    "nullable": true,
-                    "minimum": null,
-                    "maximum": null,
-                    "default": null
-                  },
-                  "industries": {
-                    "kind": "array",
-                    "description": "All LinkedIn industries listed for the company.",
-                    "nullable": true,
-                    "items": {
-                      "kind": "string",
-                      "enum": null,
-                      "default": null,
-                      "format": null
-                    },
-                    "mustPopulate": false
-                  },
-                  "industry": {
-                    "kind": "string",
-                    "description": "Primary LinkedIn industry.",
-                    "nullable": true,
-                    "enum": null,
-                    "default": null,
-                    "format": null
-                  },
-                  "investors": {
-                    "kind": "array",
-                    "description": "Investors named on the Crunchbase profile.",
-                    "nullable": true,
-                    "items": {
-                      "kind": "string",
-                      "enum": null,
-                      "default": null,
-                      "format": null
-                    },
-                    "mustPopulate": false
-                  },
-                  "isInvestor": {
-                    "kind": "boolean",
-                    "description": "True when the company itself invests in other companies.",
-                    "nullable": true,
-                    "default": null
-                  },
-                  "largestHeadcountCountry": {
-                    "kind": "string",
-                    "description": "Country holding the largest share of employees.",
-                    "nullable": true,
-                    "enum": null,
-                    "default": null,
-                    "format": null
-                  },
-                  "lastFundingType": {
-                    "kind": "string",
-                    "description": "Type of the most recent funding round, e.g. series_e.",
-                    "nullable": true,
-                    "enum": null,
-                    "default": null,
-                    "format": null
-                  },
-                  "lastFundingUsd": {
-                    "kind": "integer",
-                    "description": "Amount raised in the most recent funding round, in USD.",
-                    "nullable": true,
-                    "minimum": null,
-                    "maximum": null,
-                    "default": null
-                  },
-                  "lastFundingUtc": {
-                    "kind": "integer",
-                    "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Date of the most recent funding round.",
-                    "nullable": true,
-                    "minimum": null,
-                    "maximum": null,
-                    "default": null
-                  },
-                  "linkedinCategories": {
-                    "kind": "array",
-                    "description": "LinkedIn speciality tags listed by the company.",
-                    "nullable": true,
-                    "items": {
-                      "kind": "string",
-                      "enum": null,
-                      "default": null,
-                      "format": null
-                    },
-                    "mustPopulate": false
-                  },
-                  "linkedinCompanyId": {
-                    "kind": "string",
-                    "description": "LinkedIn's own numeric identifier for the company page.",
-                    "nullable": true,
-                    "enum": null,
-                    "default": null,
-                    "format": null
-                  },
-                  "linkedinProfileName": {
-                    "kind": "string",
-                    "description": "Company name as it appears on the LinkedIn page. Usually the same value as name; Crustdata returns both.",
-                    "nullable": true,
-                    "enum": null,
-                    "default": null,
-                    "format": null
-                  },
-                  "linkedinUrl": {
-                    "kind": "string",
-                    "description": "LinkedIn company page URL.",
-                    "nullable": true,
-                    "enum": null,
-                    "default": null,
-                    "format": "uri"
-                  },
-                  "markets": {
-                    "kind": "array",
-                    "description": "Markets the company trades in, e.g. PRIVATE or NASDAQ.",
-                    "nullable": true,
-                    "items": {
-                      "kind": "string",
-                      "enum": null,
-                      "default": null,
-                      "format": null
-                    },
-                    "mustPopulate": false
-                  },
-                  "name": {
-                    "kind": "string",
-                    "description": "Company name.",
-                    "nullable": true,
-                    "enum": null,
-                    "default": null,
-                    "format": null
-                  },
-                  "officeAddresses": {
-                    "kind": "unknown",
-                    "description": "Office addresses exactly as Crustdata returns them. Untyped passthrough: the structure ships verbatim and is not validated, because it was empty for every company we captured."
-                  },
-                  "phone": {
-                    "kind": "string",
-                    "description": "Publicly listed phone number.",
-                    "nullable": true,
-                    "enum": null,
-                    "default": null,
-                    "format": null
-                  },
-                  "roleGrowth6mPercent": {
-                    "kind": "object",
-                    "description": "Six-month percent headcount change per job function, keyed by LinkedIn function name.",
-                    "nullable": true,
-                    "properties": {},
-                    "required": [],
-                    "open": true
-                  },
-                  "roleGrowthYoyPercent": {
-                    "kind": "object",
-                    "description": "Year-over-year percent headcount change per job function, keyed by LinkedIn function name.",
-                    "nullable": true,
-                    "properties": {},
-                    "required": [],
-                    "open": true
-                  },
-                  "stockSymbols": {
-                    "kind": "array",
-                    "description": "Stock ticker symbols.",
-                    "nullable": true,
-                    "items": {
-                      "kind": "string",
-                      "enum": null,
-                      "default": null,
-                      "format": null
-                    },
-                    "mustPopulate": false
-                  },
-                  "totalFundingUsd": {
-                    "kind": "integer",
-                    "description": "Total investment raised to date, in USD.",
-                    "nullable": true,
-                    "minimum": null,
-                    "maximum": null,
-                    "default": null
-                  },
-                  "tracxnInvestors": {
-                    "kind": "unknown",
-                    "description": "Investors sourced from Tracxn, exactly as Crustdata returns them. Untyped passthrough: the structure ships verbatim and is not validated, because it was empty for every company we captured."
-                  },
-                  "twitterUrl": {
-                    "kind": "string",
-                    "description": "X (Twitter) profile URL.",
-                    "nullable": true,
-                    "enum": null,
-                    "default": null,
-                    "format": "uri"
-                  },
-                  "updatedUtc": {
-                    "kind": "integer",
-                    "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. When this company record was last refreshed.",
-                    "nullable": true,
-                    "minimum": null,
-                    "maximum": null,
-                    "default": null
-                  },
-                  "valuationLowerUsd": {
-                    "kind": "integer",
-                    "description": "Lower bound of the reported valuation in USD.",
-                    "nullable": true,
-                    "minimum": null,
-                    "maximum": null,
-                    "default": null
-                  },
-                  "valuationUsd": {
-                    "kind": "integer",
-                    "description": "Reported valuation in USD.",
-                    "nullable": true,
-                    "minimum": null,
-                    "maximum": null,
-                    "default": null
-                  },
-                  "website": {
-                    "kind": "string",
-                    "description": "Company website URL.",
-                    "nullable": true,
-                    "enum": null,
-                    "default": null,
-                    "format": "uri"
-                  }
-                },
-                "required": [
-                  "name"
-                ],
-                "open": true
-              },
-              "mustPopulate": false
-            },
-            "hasMore": {
-              "kind": "boolean",
-              "description": "True when more companies exist beyond this page.",
-              "default": null
-            },
-            "nextCursor": {
-              "kind": "string",
-              "description": "Opaque continuation token; null when the walk is complete.",
-              "nullable": true,
-              "enum": null,
-              "default": null,
-              "format": null
-            },
-            "totalCount": {
-              "kind": "integer",
-              "description": "Total number of companies matching the filters.",
-              "minimum": 0,
-              "maximum": null,
-              "default": null
-            }
-          },
-          "required": [
-            "companies"
-          ],
-          "open": false
-        }
-      },
-      "pagination": {
-        "paginated": true,
-        "itemsField": "companies",
-        "cursorInputField": "cursor",
-        "nextCursorField": "nextCursor"
-      }
-    },
-    {
       "slug": "company_search.fullenrich",
       "platform": "company_search",
       "action": "fullenrich",
@@ -31750,7 +30965,7 @@
       "inputTypeName": "DouyinVideoInput",
       "outputTypeName": "DouyinVideoData",
       "example": {
-        "url": "https://www.douyin.com/video/6894784055775071503"
+        "url": "https://www.douyin.com/video/7643786157655014031"
       },
       "input": {
         "kind": "object",
@@ -35563,9 +34778,9 @@
       "outputTypeName": "EmailFindData",
       "example": {
         "person": {
-          "domain": "google.com",
-          "firstName": "Damien",
-          "surname": "Neil"
+          "domain": "stripe.com",
+          "firstName": "Patrick",
+          "surname": "Collison"
         }
       },
       "input": {
@@ -37179,9 +36394,9 @@
       "inputTypeName": "EmailFindingQuickenrichInput",
       "outputTypeName": "EmailFindingQuickenrichData",
       "example": {
-        "companyDomain": "southmemphisfence.com",
-        "firstName": "Warren",
-        "lastName": "Price"
+        "companyDomain": "microsoft.com",
+        "firstName": "Satya",
+        "lastName": "Nadella"
       },
       "input": {
         "kind": "object",
@@ -41114,7 +40329,7 @@
       "inputTypeName": "FacebookAdTranscriptInput",
       "outputTypeName": "FacebookAdTranscriptData",
       "example": {
-        "id": "3152243841584775"
+        "id": "496484015967240"
       },
       "input": {
         "kind": "object",
@@ -41842,8 +41057,8 @@
       "inputTypeName": "FacebookCommentRepliesInput",
       "outputTypeName": "FacebookCommentRepliesData",
       "example": {
-        "expansionToken": "MjoxNzk0OTY1NTI2OgF_48PgxDtZTfrjUQhIugX44eOMAdmECIWMKjB90eqNjepQ96yP8oclCv0Y3oD-2SwDK29iQXC1QBTY6d2VcsRTPW46EqgITJUFn5Ce5By9kj3HY4AFHPLUm-Fl70UnVSWN3x_ouAL-CEDDHkwftb0msi_dYu3r_oc0CKA6m_tp2yr-JWgmIBriQbBfJIBCP8GIY4OlY2RwFB3tC4WJnZiIvp3oluGCjsPbkZ8THb6MU5LqeQZ1C8QvIMXwhzrJWhSArtXaSFNxXeOgQdCIVRuTN0eUZP4cJzV-BzKkK2u8M1k7uKFjSW3dU9HzELDfAsqpkT9r5AnkYybhYzzgiISYWONjOAK7MWl8fMEgduZdZ_HZIRUrJeVm8P-amftCho2kJ5QnTDB-xIudAIX_v-LymiVy1WL4EazzQHa6oGd4y4haBcnmmRcCv8Sk8Zi98Z7fq4QKpcCybAtPCZXcdSwofUXmFEQCOj-CY2QkReyYIwjNPATpFZvzZEb9cXJmhOovn_toQBL7qzFVWN_7hOqaBDrHT4HnWUnfzU0_ZPrm5ytlY_eaRv1uSt75fuIJIM3BR7lqtoHGyVD93Au8d8DlrfXp1YrNVLYxrCwzhXEaX61qjeRox9rt2R-KXHApANRAoKS9TPlrQMC0T80B9DUEJo_22itbVSC7cis8VqmujfE9O7qDbnSYPZVW6muEp4y8gdd9fhJcix9cTcUQSA0FkGBm4imAIya6c93FrTSp728",
-        "feedbackId": "ZmVlZGJhY2s6cGZiaWQwM2RCSlB4elQ4OXYydmRQNFVVM0VnQWVBQXJWUjJ4dlMzS1VrVHd3NjdDeFV3V1lXMjFTYXBzOXBYVTUyQzdOc0pjUEZ6VDlkajh1VzY5TGpaWG80cWpoM2tnQ0cxZlV5RmRjbA=="
+        "expansionToken": "MjoxNzk3OTQ2Nzg5OgGAFiziM_OE97e7ZfdTWPQNQzZ14e92PHsHPgqgDHlCDuWT9hzn-atoAi8uUkGi3Eilm2xj7RL13lgCNfPb30O6C0-umfltGCTierHH5dKtPyW3tg6XLcGUZNugfAx4uohUIx5YsRWp-Izd0wpc_QXz6A1sPz7rkmRqeWiWLkWr4A2wQZn_bgQ09OlVeurv9HVtoS7dBd4Ux3809kzjwQXrVoYo_HzxI6VtDbMLJx_s2qtT5oUK2Wt6eDe9sevojSSXlVmTZ_Ez2qMELOAGt-DnXZ6eubuNRFfhsCaG2D5Qs3ZmxD4DuuM4pFTnctgf5h6zFf8-uoATG8sqKR0VSRwPKeEs9BzrlMZhszmcICxhZVJddoC30WS3psh8QG5p7VLL8wonnziNAdp7SIMK5a-nDdKNJ1RhyRRF61f-W7W1uJkC8GI8qLe39LP9cvJojMKXqOF0VCl75Gs20hrTSVfkqgQgHkOaouaqkymG0kdVppWAxvJJnzoy_3PVQXZdaXtRq1opvLk8xCoIjHSuF9OY4Os__tLYxSgs4Mmk9INEV4jUDjWKLpH5fefj4OEdyvZv8fckSE1IZN_u2dYuhRLZzNVGUcVmXiUX_IC6BI79a8KnfnGxP4xwdKmrOoms1PbHckQgqVUvJ8bE182CqfxRiacFK-Afb1c7yvIxk8hrOmDD0YHkmxC3PHRs4uW4531tth5vuYnapnQzYryZpS_liU_OEOu8K4kGYduA_Apw3WY",
+        "feedbackId": "ZmVlZGJhY2s6cGZiaWQwVlRmdEFjc2Zkdk1KVFdRTXVwSzl2anduUDZhSnk3bUplVVZNczg0QTYzMThhY294RGFaaDZOZUpnMllyV0N1RkJGN0c2OUtqNVBHY3dVZGdYaXdWQllpYkZpY3A2WXVBNWw="
       },
       "input": {
         "kind": "object",
@@ -41995,7 +41210,7 @@
                   },
                   "id": {
                     "kind": "string",
-                    "description": "Reply identifier. Populated whenever the provider has data for the entity.",
+                    "description": "Reply identifier, as Facebook encodes it: base64 of comment:<post id>_<reply id>. Populated whenever the provider has data for the entity.",
                     "enum": null,
                     "default": null,
                     "format": null
@@ -47859,7 +47074,7 @@
                   },
                   "imageUrl": {
                     "kind": "string",
-                    "description": "Populated whenever the provider has data for the entity.",
+                    "description": "The Page's picture. Empty when Facebook gives none, as for a deleted Page. Populated whenever the provider has data for the entity.",
                     "enum": null,
                     "default": null,
                     "format": null
@@ -66230,13 +65445,14 @@
                   },
                   "comments": {
                     "kind": "integer",
+                    "description": "Instagram comments on the reel, excluding the Facebook comments of a reel shared to Facebook.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
                   },
                   "createdUtc": {
                     "kind": "number",
-                    "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+                    "description": "When Instagram says the reel was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -68053,7 +67269,7 @@
                   },
                   "comments": {
                     "kind": "integer",
-                    "description": "Comment count. Usually zero on a post this new.",
+                    "description": "Instagram comments on the post, excluding the Facebook comments of a post shared to Facebook, except from a source whose capabilities.fieldMeanings declares comments as includes_facebook: that source's count also includes them, because its data does not separate them. Usually zero on a post this new.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -68065,7 +67281,7 @@
                   },
                   "createdUtc": {
                     "kind": "number",
-                    "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Populated whenever the provider has data for the entity.",
+                    "description": "When Instagram says the post was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either. Populated whenever the provider has data for the entity.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -68485,7 +67701,7 @@
                   },
                   "comments": {
                     "kind": "integer",
-                    "description": "Comment count.",
+                    "description": "Instagram comments on the post, excluding the Facebook comments of a post shared to Facebook, except from a source whose capabilities.fieldMeanings declares comments as includes_facebook: that source's count also includes them, because its data does not separate them.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -68498,7 +67714,7 @@
                   },
                   "createdUtc": {
                     "kind": "number",
-                    "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+                    "description": "When Instagram says the post was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -69609,7 +68825,7 @@
                   },
                   "comments": {
                     "kind": "integer",
-                    "description": "Number of comments on the post.",
+                    "description": "Instagram comments on the post, excluding the Facebook comments of a post shared to Facebook, except from a source whose capabilities.fieldMeanings declares comments as includes_facebook: that source's count also includes them, because its data does not separate them.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -69621,7 +68837,7 @@
                   },
                   "createdUtc": {
                     "kind": "number",
-                    "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+                    "description": "When Instagram says the post was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -70236,7 +69452,7 @@
             },
             "comments": {
               "kind": "integer",
-              "description": "Number of comments on the post.",
+              "description": "Instagram comments on the post, excluding the Facebook comments of a post shared to Facebook.",
               "minimum": null,
               "maximum": null,
               "default": null
@@ -70249,7 +69465,7 @@
             },
             "createdUtc": {
               "kind": "number",
-              "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+              "description": "When Instagram says the post was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.",
               "minimum": null,
               "maximum": null,
               "default": null
@@ -71347,6 +70563,7 @@
                   },
                   "comments": {
                     "kind": "integer",
+                    "description": "Instagram comments on the post, excluding the Facebook comments of a post shared to Facebook.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -71359,7 +70576,7 @@
                   },
                   "createdUtc": {
                     "kind": "number",
-                    "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+                    "description": "When Instagram says the post was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -72477,7 +71694,7 @@
                   },
                   "createdUtc": {
                     "kind": "number",
-                    "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+                    "description": "When Instagram says the reel was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -73140,8 +72357,8 @@
       "inputTypeName": "InstagramSearchFollowersInput",
       "outputTypeName": "InstagramSearchFollowersData",
       "example": {
-        "query": "john",
-        "username": "milada2788"
+        "query": "museum",
+        "username": "nysmuseums"
       },
       "input": {
         "kind": "object",
@@ -73181,7 +72398,7 @@
           },
           "query": {
             "kind": "string",
-            "description": "Name or username text to look for among this account's followers (e.g. john). Instagram matches loosely, and on large accounts it does not search followers at all, so the most recent followers come back instead.",
+            "description": "Name or username text to look for among this account's followers (e.g. museum). Instagram matches loosely, and on large accounts it does not search followers at all, so the most recent followers come back instead.",
             "enum": null,
             "default": null,
             "format": null
@@ -73199,7 +72416,7 @@
           },
           "username": {
             "kind": "string",
-            "description": "The Instagram username whose followers to search, without the leading @ (e.g. milada2788).",
+            "description": "The Instagram username whose followers to search, without the leading @ (e.g. nysmuseums).",
             "enum": null,
             "default": null,
             "format": null
@@ -73637,14 +72854,14 @@
                   },
                   "comments": {
                     "kind": "integer",
-                    "description": "Comment count.",
+                    "description": "Instagram comments on the post, excluding the Facebook comments of a post shared to Facebook.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
                   },
                   "createdUtc": {
                     "kind": "number",
-                    "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+                    "description": "When Instagram says the post was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -76037,7 +75254,7 @@
                   },
                   "comments": {
                     "kind": "integer",
-                    "description": "Number of comments on the post.",
+                    "description": "Instagram comments on the post, excluding the Facebook comments of a post shared to Facebook.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -76050,7 +75267,7 @@
                   },
                   "createdUtc": {
                     "kind": "number",
-                    "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+                    "description": "When Instagram says the post was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -76516,13 +75733,14 @@
                   },
                   "comments": {
                     "kind": "integer",
+                    "description": "Instagram comments on the reel, excluding the Facebook comments of a reel shared to Facebook.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
                   },
                   "createdUtc": {
                     "kind": "number",
-                    "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+                    "description": "When Instagram says the reel was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -77105,6 +76323,7 @@
                   },
                   "comments": {
                     "kind": "integer",
+                    "description": "Instagram comments on the post, excluding the Facebook comments of a post shared to Facebook.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -77117,7 +76336,7 @@
                   },
                   "createdUtc": {
                     "kind": "number",
-                    "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+                    "description": "When Instagram says the post was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -77674,6 +76893,7 @@
                   },
                   "comments": {
                     "kind": "integer",
+                    "description": "Instagram comments on the reel, excluding the Facebook comments of a reel shared to Facebook.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -77686,7 +76906,7 @@
                   },
                   "createdUtc": {
                     "kind": "number",
-                    "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+                    "description": "When Instagram says the reel was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -78248,7 +77468,7 @@
                   },
                   "createdUtc": {
                     "kind": "number",
-                    "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+                    "description": "When Instagram says the reel was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -78837,7 +78057,7 @@
                   },
                   "createdUtc": {
                     "kind": "number",
-                    "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+                    "description": "When Instagram says the post was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -79215,14 +78435,14 @@
                   },
                   "comments": {
                     "kind": "integer",
-                    "description": "Number of comments on the reel.",
+                    "description": "Instagram comments on the reel, excluding the Facebook comments of a reel shared to Facebook.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
                   },
                   "createdUtc": {
                     "kind": "number",
-                    "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+                    "description": "When Instagram says the reel was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -99670,7 +98890,7 @@
       "inputTypeName": "MercariProductInput",
       "outputTypeName": "MercariProductData",
       "example": {
-        "itemId": "m73121443159"
+        "itemId": "m75472295825"
       },
       "input": {
         "kind": "object",
@@ -104939,1173 +104159,6 @@
       }
     },
     {
-      "slug": "people_search.crustdata_v3",
-      "platform": "people_search",
-      "action": "crustdata_v3",
-      "operationId": "people_search_crustdata_v3",
-      "name": "People Search - Crustdata v3 (legacy)",
-      "category": "data",
-      "description": "Find up to 100 professional profiles by company domain and title keywords.",
-      "tsNamespace": "peopleSearch",
-      "tsMethod": "crustdataV3",
-      "tsIterMethod": null,
-      "pyNamespace": "people_search",
-      "pyMethod": "crustdata_v3",
-      "pyIterMethod": null,
-      "inputTypeName": "PeopleSearchCrustdataV3Input",
-      "outputTypeName": "PeopleSearchCrustdataV3Data",
-      "example": {
-        "companyDomain": "posthog.com",
-        "limit": 1,
-        "titleKeywords": "engineer"
-      },
-      "input": {
-        "kind": "object",
-        "properties": {
-          "allowFallbacks": {
-            "kind": "boolean",
-            "description": "Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
-            "default": true
-          },
-          "companyDomain": {
-            "kind": "string",
-            "description": "Company domain without a path.",
-            "enum": null,
-            "default": null,
-            "format": null
-          },
-          "country": {
-            "kind": "string",
-            "enum": null,
-            "default": null,
-            "format": null
-          },
-          "fuzzyTitle": {
-            "kind": "boolean",
-            "default": true
-          },
-          "ignoreSources": {
-            "kind": "array",
-            "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
-            "items": {
-              "kind": "string",
-              "enum": null,
-              "default": null,
-              "format": null
-            },
-            "mustPopulate": false
-          },
-          "limit": {
-            "kind": "integer",
-            "minimum": 1,
-            "maximum": 100,
-            "default": 3
-          },
-          "preferLatencyUnderMs": {
-            "kind": "integer",
-            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
-            "minimum": 1,
-            "maximum": null,
-            "default": null
-          },
-          "preferQuality": {
-            "kind": "string",
-            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Choose `best_value` to prefer the source with the lowest price per quality-weighted benchmark score, or `best_quality` to prefer the source with the highest published benchmark score, which may choose a dearer source even for a small score difference. This can raise your price: when a dearer source scores better, you are quoted and charged its price. Sources without a current benchmark are tried last, and the request is never refused for lacking one. Cannot be combined with `preferLatencyUnderMs`. Has no effect on an API without a benchmark, and on a paginated walk applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
-            "enum": [
-              "best_value",
-              "best_quality"
-            ],
-            "default": null,
-            "format": null
-          },
-          "profileKeywords": {
-            "kind": "unknown"
-          },
-          "requireVerifiedEmail": {
-            "kind": "boolean",
-            "default": false
-          },
-          "seniority": {
-            "kind": "unknown"
-          },
-          "source": {
-            "kind": "array",
-            "description": "Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is skipped and another source serves, or, with `allowFallbacks` false, the request is refused with no charge. On a paginated walk, later pages must include the source that served page one, or omit `source`, unless no listed source is serving right now.",
-            "items": {
-              "kind": "string",
-              "enum": null,
-              "default": null,
-              "format": null
-            },
-            "mustPopulate": false
-          },
-          "titleKeywords": {
-            "kind": "unknown"
-          }
-        },
-        "required": [
-          "companyDomain",
-          "titleKeywords"
-        ],
-        "open": false
-      },
-      "output": {
-        "envelope": "found-data",
-        "data": {
-          "kind": "object",
-          "properties": {
-            "hasMore": {
-              "kind": "boolean",
-              "description": "True when more profiles exist beyond this page.",
-              "default": null
-            },
-            "profiles": {
-              "kind": "array",
-              "description": "Matching professional profiles.",
-              "items": {
-                "kind": "object",
-                "properties": {
-                  "allEmployers": {
-                    "kind": "array",
-                    "description": "Every employer on the profile, current and past. Duplicates the contents of currentEmployers and pastEmployers in one combined list.",
-                    "nullable": true,
-                    "items": {
-                      "kind": "object",
-                      "properties": {
-                        "businessEmailVerified": {
-                          "kind": "boolean",
-                          "description": "True when a business email at this employer has been verified.",
-                          "default": null
-                        },
-                        "companyDomain": {
-                          "kind": "string",
-                          "description": "Employer website domain.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "companyHeadcount": {
-                          "kind": "integer",
-                          "description": "Latest observed employee count at the employer.",
-                          "minimum": null,
-                          "maximum": null,
-                          "default": null
-                        },
-                        "companyHeadcountRange": {
-                          "kind": "string",
-                          "description": "Employer headcount band, e.g. 51-200.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "companyHeadquartersCountry": {
-                          "kind": "string",
-                          "description": "Country of the employer's headquarters.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "companyHqLocation": {
-                          "kind": "string",
-                          "description": "Full headquarters location of the employer.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "companyHqLocationAddressComponents": {
-                          "kind": "array",
-                          "description": "The employer's headquarters location split into address components (city, county, state, country). Restates companyHqLocation in parts.",
-                          "nullable": true,
-                          "items": {
-                            "kind": "string",
-                            "enum": null,
-                            "default": null,
-                            "format": null
-                          },
-                          "mustPopulate": false
-                        },
-                        "companyId": {
-                          "kind": "string",
-                          "description": "Crustdata company identifier for this employer, accepted by the Company Enrichment endpoint.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "companyIndustries": {
-                          "kind": "array",
-                          "description": "All LinkedIn industries listed for the employer.",
-                          "nullable": true,
-                          "items": {
-                            "kind": "string",
-                            "enum": null,
-                            "default": null,
-                            "format": null
-                          },
-                          "mustPopulate": false
-                        },
-                        "companyIndustry": {
-                          "kind": "string",
-                          "description": "Primary LinkedIn industry of the employer.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "companyLinkedinId": {
-                          "kind": "string",
-                          "description": "LinkedIn's own numeric identifier for the employer company page.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "companyLinkedinUrl": {
-                          "kind": "string",
-                          "description": "Employer LinkedIn company page URL.",
-                          "enum": null,
-                          "default": null,
-                          "format": "uri"
-                        },
-                        "companyName": {
-                          "kind": "string",
-                          "description": "Employer name.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "companyType": {
-                          "kind": "string",
-                          "description": "Employer company type, e.g. Privately Held or Public Company.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "companyWebsite": {
-                          "kind": "string",
-                          "description": "Employer website URL.",
-                          "enum": null,
-                          "default": null,
-                          "format": "uri"
-                        },
-                        "description": {
-                          "kind": "string",
-                          "description": "Role description as written on the profile.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "employmentType": {
-                          "kind": "string",
-                          "description": "Employment type, e.g. Full-time or Contract.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "endUtc": {
-                          "kind": "integer",
-                          "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. End of the role.",
-                          "minimum": null,
-                          "maximum": null,
-                          "default": null
-                        },
-                        "functionCategory": {
-                          "kind": "string",
-                          "description": "Job function category, e.g. Engineering or Sales.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "linkedinId": {
-                          "kind": "string",
-                          "description": "LinkedIn's own numeric identifier for the employer page. Crustdata returns the same value as companyLinkedinId on this record.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "location": {
-                          "kind": "string",
-                          "description": "Location of the role.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "positionId": {
-                          "kind": "string",
-                          "description": "Crustdata identifier for this specific position record.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "primaryEmployer": {
-                          "kind": "boolean",
-                          "description": "True when this is the profile's primary listed position.",
-                          "default": null
-                        },
-                        "seniority": {
-                          "kind": "string",
-                          "description": "Seniority level of the role, e.g. Entry Level or Owner / Partner.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "startUtc": {
-                          "kind": "integer",
-                          "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Start of the role.",
-                          "minimum": null,
-                          "maximum": null,
-                          "default": null
-                        },
-                        "title": {
-                          "kind": "string",
-                          "description": "Job title held at this employer.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "updatedUtc": {
-                          "kind": "integer",
-                          "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Last time this employment record was refreshed.",
-                          "minimum": null,
-                          "maximum": null,
-                          "default": null
-                        },
-                        "yearsAtCompany": {
-                          "kind": "integer",
-                          "description": "Whole years spent at this employer.",
-                          "minimum": null,
-                          "maximum": null,
-                          "default": null
-                        },
-                        "yearsAtCompanyRange": {
-                          "kind": "string",
-                          "description": "Human-readable tenure band, e.g. 3 to 5 years.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        }
-                      },
-                      "required": [],
-                      "open": true
-                    },
-                    "mustPopulate": false
-                  },
-                  "certifications": {
-                    "kind": "array",
-                    "description": "Certifications listed on the profile.",
-                    "nullable": true,
-                    "items": {
-                      "kind": "object",
-                      "properties": {
-                        "certificationId": {
-                          "kind": "string",
-                          "description": "Crustdata identifier for this certification record.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "expiresUtc": {
-                          "kind": "integer",
-                          "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. When the certification expires.",
-                          "minimum": null,
-                          "maximum": null,
-                          "default": null
-                        },
-                        "issuedUtc": {
-                          "kind": "integer",
-                          "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. When the certification was issued.",
-                          "minimum": null,
-                          "maximum": null,
-                          "default": null
-                        },
-                        "issuer": {
-                          "kind": "string",
-                          "description": "Organization that issued the certification.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "issuerLinkedinId": {
-                          "kind": "string",
-                          "description": "LinkedIn's own numeric identifier for the issuing organization page.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "name": {
-                          "kind": "string",
-                          "description": "Certification name.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "url": {
-                          "kind": "string",
-                          "description": "Link to the certification.",
-                          "enum": null,
-                          "default": null,
-                          "format": "uri"
-                        }
-                      },
-                      "required": [],
-                      "open": true
-                    },
-                    "mustPopulate": false
-                  },
-                  "city": {
-                    "kind": "string",
-                    "description": "City of residence.",
-                    "nullable": true,
-                    "enum": null,
-                    "default": null,
-                    "format": null
-                  },
-                  "connectionCount": {
-                    "kind": "integer",
-                    "description": "Number of LinkedIn connections.",
-                    "nullable": true,
-                    "minimum": null,
-                    "maximum": null,
-                    "default": null
-                  },
-                  "contactUpdatedUtc": {
-                    "kind": "integer",
-                    "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Last time the contact section was refreshed.",
-                    "nullable": true,
-                    "minimum": null,
-                    "maximum": null,
-                    "default": null
-                  },
-                  "continent": {
-                    "kind": "string",
-                    "description": "Continent of residence.",
-                    "nullable": true,
-                    "enum": null,
-                    "default": null,
-                    "format": null
-                  },
-                  "country": {
-                    "kind": "string",
-                    "description": "Country of residence.",
-                    "nullable": true,
-                    "enum": null,
-                    "default": null,
-                    "format": null
-                  },
-                  "currentEmployers": {
-                    "kind": "array",
-                    "description": "Positions the person currently holds.",
-                    "nullable": true,
-                    "items": {
-                      "kind": "object",
-                      "properties": {
-                        "businessEmailVerified": {
-                          "kind": "boolean",
-                          "description": "True when a business email at this employer has been verified.",
-                          "default": null
-                        },
-                        "companyDomain": {
-                          "kind": "string",
-                          "description": "Employer website domain.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "companyHeadcount": {
-                          "kind": "integer",
-                          "description": "Latest observed employee count at the employer.",
-                          "minimum": null,
-                          "maximum": null,
-                          "default": null
-                        },
-                        "companyHeadcountRange": {
-                          "kind": "string",
-                          "description": "Employer headcount band, e.g. 51-200.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "companyHeadquartersCountry": {
-                          "kind": "string",
-                          "description": "Country of the employer's headquarters.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "companyHqLocation": {
-                          "kind": "string",
-                          "description": "Full headquarters location of the employer.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "companyHqLocationAddressComponents": {
-                          "kind": "array",
-                          "description": "The employer's headquarters location split into address components (city, county, state, country). Restates companyHqLocation in parts.",
-                          "nullable": true,
-                          "items": {
-                            "kind": "string",
-                            "enum": null,
-                            "default": null,
-                            "format": null
-                          },
-                          "mustPopulate": false
-                        },
-                        "companyId": {
-                          "kind": "string",
-                          "description": "Crustdata company identifier for this employer, accepted by the Company Enrichment endpoint.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "companyIndustries": {
-                          "kind": "array",
-                          "description": "All LinkedIn industries listed for the employer.",
-                          "nullable": true,
-                          "items": {
-                            "kind": "string",
-                            "enum": null,
-                            "default": null,
-                            "format": null
-                          },
-                          "mustPopulate": false
-                        },
-                        "companyIndustry": {
-                          "kind": "string",
-                          "description": "Primary LinkedIn industry of the employer.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "companyLinkedinId": {
-                          "kind": "string",
-                          "description": "LinkedIn's own numeric identifier for the employer company page.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "companyLinkedinUrl": {
-                          "kind": "string",
-                          "description": "Employer LinkedIn company page URL.",
-                          "enum": null,
-                          "default": null,
-                          "format": "uri"
-                        },
-                        "companyName": {
-                          "kind": "string",
-                          "description": "Employer name.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "companyType": {
-                          "kind": "string",
-                          "description": "Employer company type, e.g. Privately Held or Public Company.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "companyWebsite": {
-                          "kind": "string",
-                          "description": "Employer website URL.",
-                          "enum": null,
-                          "default": null,
-                          "format": "uri"
-                        },
-                        "description": {
-                          "kind": "string",
-                          "description": "Role description as written on the profile.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "employmentType": {
-                          "kind": "string",
-                          "description": "Employment type, e.g. Full-time or Contract.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "functionCategory": {
-                          "kind": "string",
-                          "description": "Job function category, e.g. Engineering or Sales.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "linkedinId": {
-                          "kind": "string",
-                          "description": "LinkedIn's own numeric identifier for the employer page. Crustdata returns the same value as companyLinkedinId on this record.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "location": {
-                          "kind": "string",
-                          "description": "Location of the role.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "positionId": {
-                          "kind": "string",
-                          "description": "Crustdata identifier for this specific position record.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "primaryEmployer": {
-                          "kind": "boolean",
-                          "description": "True when this is the profile's primary listed position.",
-                          "default": null
-                        },
-                        "seniority": {
-                          "kind": "string",
-                          "description": "Seniority level of the role, e.g. Entry Level or Owner / Partner.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "startUtc": {
-                          "kind": "integer",
-                          "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Start of the role.",
-                          "minimum": null,
-                          "maximum": null,
-                          "default": null
-                        },
-                        "title": {
-                          "kind": "string",
-                          "description": "Job title held at this employer.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "updatedUtc": {
-                          "kind": "integer",
-                          "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Last time this employment record was refreshed.",
-                          "minimum": null,
-                          "maximum": null,
-                          "default": null
-                        },
-                        "yearsAtCompany": {
-                          "kind": "integer",
-                          "description": "Whole years spent at this employer.",
-                          "minimum": null,
-                          "maximum": null,
-                          "default": null
-                        },
-                        "yearsAtCompanyRange": {
-                          "kind": "string",
-                          "description": "Human-readable tenure band, e.g. 3 to 5 years.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        }
-                      },
-                      "required": [],
-                      "open": true
-                    },
-                    "mustPopulate": false
-                  },
-                  "educationBackground": {
-                    "kind": "unknown",
-                    "description": "Education history exactly as Crustdata returns it. Untyped passthrough: the structure ships verbatim and is not validated, because it was empty for every profile we captured."
-                  },
-                  "educationUpdatedUtc": {
-                    "kind": "integer",
-                    "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Last time the education section was refreshed.",
-                    "nullable": true,
-                    "minimum": null,
-                    "maximum": null,
-                    "default": null
-                  },
-                  "emails": {
-                    "kind": "array",
-                    "description": "Email addresses found for the person.",
-                    "nullable": true,
-                    "items": {
-                      "kind": "string",
-                      "enum": null,
-                      "default": null,
-                      "format": null
-                    },
-                    "mustPopulate": false
-                  },
-                  "employerUpdatedUtc": {
-                    "kind": "integer",
-                    "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Last time the employment section was refreshed.",
-                    "nullable": true,
-                    "minimum": null,
-                    "maximum": null,
-                    "default": null
-                  },
-                  "firstName": {
-                    "kind": "string",
-                    "description": "Given name of the person.",
-                    "nullable": true,
-                    "enum": null,
-                    "default": null,
-                    "format": null
-                  },
-                  "flagshipProfileUrl": {
-                    "kind": "string",
-                    "description": "LinkedIn flagship profile URL. Usually the same value as linkedinUrl; Crustdata returns both and they can differ when the profile has a vanity URL.",
-                    "nullable": true,
-                    "enum": null,
-                    "default": null,
-                    "format": "uri"
-                  },
-                  "followerCount": {
-                    "kind": "integer",
-                    "description": "Number of LinkedIn followers.",
-                    "nullable": true,
-                    "minimum": null,
-                    "maximum": null,
-                    "default": null
-                  },
-                  "headline": {
-                    "kind": "string",
-                    "description": "LinkedIn headline.",
-                    "nullable": true,
-                    "enum": null,
-                    "default": null,
-                    "format": null
-                  },
-                  "honors": {
-                    "kind": "unknown",
-                    "description": "Honors and awards exactly as Crustdata returns them. Untyped passthrough: the structure ships verbatim and is not validated, because it was empty for every profile we captured."
-                  },
-                  "image": {
-                    "kind": "string",
-                    "description": "Profile picture URL.",
-                    "nullable": true,
-                    "enum": null,
-                    "default": null,
-                    "format": "uri"
-                  },
-                  "indexedUtc": {
-                    "kind": "integer",
-                    "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. When Crustdata last indexed the record for search, which is usually just after recordUpdatedUtc.",
-                    "nullable": true,
-                    "minimum": null,
-                    "maximum": null,
-                    "default": null
-                  },
-                  "languages": {
-                    "kind": "array",
-                    "description": "Languages listed on the profile.",
-                    "nullable": true,
-                    "items": {
-                      "kind": "string",
-                      "enum": null,
-                      "default": null,
-                      "format": null
-                    },
-                    "mustPopulate": false
-                  },
-                  "lastName": {
-                    "kind": "string",
-                    "description": "Family name of the person.",
-                    "nullable": true,
-                    "enum": null,
-                    "default": null,
-                    "format": null
-                  },
-                  "linkedinUrl": {
-                    "kind": "string",
-                    "description": "LinkedIn profile URL.",
-                    "nullable": true,
-                    "enum": null,
-                    "default": null,
-                    "format": "uri"
-                  },
-                  "name": {
-                    "kind": "string",
-                    "description": "Full name of the person.",
-                    "nullable": true,
-                    "enum": null,
-                    "default": null,
-                    "format": null
-                  },
-                  "openToCards": {
-                    "kind": "unknown",
-                    "description": "LinkedIn open-to cards (open to work, hiring, providing services) exactly as Crustdata returns them. Untyped passthrough: the structure ships verbatim and is not validated, because it was empty for every profile we captured."
-                  },
-                  "pastEmployers": {
-                    "kind": "array",
-                    "description": "Positions the person previously held.",
-                    "nullable": true,
-                    "items": {
-                      "kind": "object",
-                      "properties": {
-                        "businessEmailVerified": {
-                          "kind": "boolean",
-                          "description": "True when a business email at this employer has been verified.",
-                          "default": null
-                        },
-                        "companyDomain": {
-                          "kind": "string",
-                          "description": "Employer website domain.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "companyHeadcount": {
-                          "kind": "integer",
-                          "description": "Latest observed employee count at the employer.",
-                          "minimum": null,
-                          "maximum": null,
-                          "default": null
-                        },
-                        "companyHeadcountRange": {
-                          "kind": "string",
-                          "description": "Employer headcount band, e.g. 51-200.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "companyHeadquartersCountry": {
-                          "kind": "string",
-                          "description": "Country of the employer's headquarters.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "companyHqLocation": {
-                          "kind": "string",
-                          "description": "Full headquarters location of the employer.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "companyHqLocationAddressComponents": {
-                          "kind": "array",
-                          "description": "The employer's headquarters location split into address components (city, county, state, country). Restates companyHqLocation in parts.",
-                          "nullable": true,
-                          "items": {
-                            "kind": "string",
-                            "enum": null,
-                            "default": null,
-                            "format": null
-                          },
-                          "mustPopulate": false
-                        },
-                        "companyId": {
-                          "kind": "string",
-                          "description": "Crustdata company identifier for this employer, accepted by the Company Enrichment endpoint.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "companyIndustries": {
-                          "kind": "array",
-                          "description": "All LinkedIn industries listed for the employer.",
-                          "nullable": true,
-                          "items": {
-                            "kind": "string",
-                            "enum": null,
-                            "default": null,
-                            "format": null
-                          },
-                          "mustPopulate": false
-                        },
-                        "companyIndustry": {
-                          "kind": "string",
-                          "description": "Primary LinkedIn industry of the employer.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "companyLinkedinId": {
-                          "kind": "string",
-                          "description": "LinkedIn's own numeric identifier for the employer company page.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "companyLinkedinUrl": {
-                          "kind": "string",
-                          "description": "Employer LinkedIn company page URL.",
-                          "enum": null,
-                          "default": null,
-                          "format": "uri"
-                        },
-                        "companyName": {
-                          "kind": "string",
-                          "description": "Employer name.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "companyType": {
-                          "kind": "string",
-                          "description": "Employer company type, e.g. Privately Held or Public Company.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "companyWebsite": {
-                          "kind": "string",
-                          "description": "Employer website URL.",
-                          "enum": null,
-                          "default": null,
-                          "format": "uri"
-                        },
-                        "description": {
-                          "kind": "string",
-                          "description": "Role description as written on the profile.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "employmentType": {
-                          "kind": "string",
-                          "description": "Employment type, e.g. Full-time or Contract.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "endUtc": {
-                          "kind": "integer",
-                          "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. End of the role.",
-                          "minimum": null,
-                          "maximum": null,
-                          "default": null
-                        },
-                        "functionCategory": {
-                          "kind": "string",
-                          "description": "Job function category, e.g. Engineering or Sales.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "linkedinId": {
-                          "kind": "string",
-                          "description": "LinkedIn's own numeric identifier for the employer page. Crustdata returns the same value as companyLinkedinId on this record.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "location": {
-                          "kind": "string",
-                          "description": "Location of the role.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "positionId": {
-                          "kind": "string",
-                          "description": "Crustdata identifier for this specific position record.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "primaryEmployer": {
-                          "kind": "boolean",
-                          "description": "True when this is the profile's primary listed position.",
-                          "default": null
-                        },
-                        "seniority": {
-                          "kind": "string",
-                          "description": "Seniority level of the role, e.g. Entry Level or Owner / Partner.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "startUtc": {
-                          "kind": "integer",
-                          "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Start of the role.",
-                          "minimum": null,
-                          "maximum": null,
-                          "default": null
-                        },
-                        "title": {
-                          "kind": "string",
-                          "description": "Job title held at this employer.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "updatedUtc": {
-                          "kind": "integer",
-                          "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Last time this employment record was refreshed.",
-                          "minimum": null,
-                          "maximum": null,
-                          "default": null
-                        },
-                        "yearsAtCompany": {
-                          "kind": "integer",
-                          "description": "Whole years spent at this employer.",
-                          "minimum": null,
-                          "maximum": null,
-                          "default": null
-                        },
-                        "yearsAtCompanyRange": {
-                          "kind": "string",
-                          "description": "Human-readable tenure band, e.g. 3 to 5 years.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        }
-                      },
-                      "required": [],
-                      "open": true
-                    },
-                    "mustPopulate": false
-                  },
-                  "personId": {
-                    "kind": "string",
-                    "description": "Crustdata identifier for this person.",
-                    "nullable": true,
-                    "enum": null,
-                    "default": null,
-                    "format": null
-                  },
-                  "profileLanguage": {
-                    "kind": "string",
-                    "description": "Language the profile itself is written in.",
-                    "nullable": true,
-                    "enum": null,
-                    "default": null,
-                    "format": null
-                  },
-                  "profilePictureUrl": {
-                    "kind": "string",
-                    "description": "Profile photo URL as LinkedIn serves it, query string intact because LinkedIn signs these URLs. The image field carries Crustdata's cached copy of the same photo, which does not expire.",
-                    "nullable": true,
-                    "enum": null,
-                    "default": null,
-                    "format": "uri"
-                  },
-                  "profileUpdatedUtc": {
-                    "kind": "integer",
-                    "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Last time the profile section was refreshed.",
-                    "nullable": true,
-                    "minimum": null,
-                    "maximum": null,
-                    "default": null
-                  },
-                  "recentlyChangedJobs": {
-                    "kind": "boolean",
-                    "description": "True when the person changed employer recently.",
-                    "nullable": true,
-                    "default": null
-                  },
-                  "recordUpdatedUtc": {
-                    "kind": "integer",
-                    "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. When Crustdata last wrote the record. Differs from updatedUtc, which reports the profile's own last-updated stamp.",
-                    "nullable": true,
-                    "minimum": null,
-                    "maximum": null,
-                    "default": null
-                  },
-                  "region": {
-                    "kind": "string",
-                    "description": "Region string as published on the profile.",
-                    "nullable": true,
-                    "enum": null,
-                    "default": null,
-                    "format": null
-                  },
-                  "regionAddressComponents": {
-                    "kind": "array",
-                    "description": "The region string split into address components (city, county, state, country). Restates region in parts.",
-                    "nullable": true,
-                    "items": {
-                      "kind": "string",
-                      "enum": null,
-                      "default": null,
-                      "format": null
-                    },
-                    "mustPopulate": false
-                  },
-                  "skills": {
-                    "kind": "array",
-                    "description": "Skills listed on the profile.",
-                    "nullable": true,
-                    "items": {
-                      "kind": "string",
-                      "enum": null,
-                      "default": null,
-                      "format": null
-                    },
-                    "mustPopulate": false
-                  },
-                  "state": {
-                    "kind": "string",
-                    "description": "State or province of residence.",
-                    "nullable": true,
-                    "enum": null,
-                    "default": null,
-                    "format": null
-                  },
-                  "summary": {
-                    "kind": "string",
-                    "description": "Profile summary or About section text.",
-                    "nullable": true,
-                    "enum": null,
-                    "default": null,
-                    "format": null
-                  },
-                  "twitterHandle": {
-                    "kind": "string",
-                    "description": "X (Twitter) handle listed on the profile.",
-                    "nullable": true,
-                    "enum": null,
-                    "default": null,
-                    "format": null
-                  },
-                  "updatedUtc": {
-                    "kind": "integer",
-                    "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Last time any part of this profile record was refreshed.",
-                    "nullable": true,
-                    "minimum": null,
-                    "maximum": null,
-                    "default": null
-                  },
-                  "yearsOfExperience": {
-                    "kind": "integer",
-                    "description": "Total whole years of professional experience.",
-                    "nullable": true,
-                    "minimum": null,
-                    "maximum": null,
-                    "default": null
-                  },
-                  "yearsOfExperienceRange": {
-                    "kind": "string",
-                    "description": "Human-readable experience band, e.g. More than 10 years.",
-                    "nullable": true,
-                    "enum": null,
-                    "default": null,
-                    "format": null
-                  }
-                },
-                "required": [
-                  "name"
-                ],
-                "open": true
-              },
-              "mustPopulate": false
-            },
-            "totalCount": {
-              "kind": "integer",
-              "description": "Total number of profiles matching the search.",
-              "minimum": 0,
-              "maximum": null,
-              "default": null
-            }
-          },
-          "required": [
-            "profiles"
-          ],
-          "open": false
-        }
-      },
-      "pagination": {
-        "paginated": false,
-        "itemsField": null,
-        "cursorInputField": null,
-        "nextCursorField": null
-      }
-    },
-    {
       "slug": "people_search.fullenrich",
       "platform": "people_search",
       "action": "fullenrich",
@@ -110494,7 +108547,8 @@
       "inputTypeName": "PeopleSearchQuickenrichCompanyInput",
       "outputTypeName": "PeopleSearchQuickenrichCompanyData",
       "example": {
-        "companyDomain": "southmemphisfence.com"
+        "companyDomain": "microsoft.com",
+        "title": "Chairman and CEO"
       },
       "input": {
         "kind": "object",
@@ -118133,7 +116187,7 @@
       "inputTypeName": "PersonEnrichmentQuickenrichInput",
       "outputTypeName": "PersonEnrichmentQuickenrichData",
       "example": {
-        "email": "wprice@southmemphisfence.com"
+        "email": "satyan@microsoft.com"
       },
       "input": {
         "kind": "object",
@@ -121365,10 +119419,10 @@
       "inputTypeName": "PropertyRecordsEnformionInput",
       "outputTypeName": "PropertyRecordsEnformionData",
       "example": {
-        "city": "Austin",
-        "state": "TX",
-        "street": "4510 Secure Ln",
-        "zip": "78725"
+        "city": "Cupertino",
+        "state": "CA",
+        "street": "1 Infinite Loop",
+        "zip": "95014"
       },
       "input": {
         "kind": "object",
@@ -121380,7 +119434,7 @@
           },
           "city": {
             "kind": "string",
-            "description": "City of the property, e.g. Austin.",
+            "description": "City of the property, e.g. Cupertino.",
             "enum": null,
             "default": null,
             "format": null
@@ -121426,21 +119480,21 @@
           },
           "state": {
             "kind": "string",
-            "description": "US state of the property, as its two-letter code, e.g. TX.",
+            "description": "US state of the property, as its two-letter code, e.g. CA.",
             "enum": null,
             "default": null,
             "format": null
           },
           "street": {
             "kind": "string",
-            "description": "Street line of one US property address, e.g. 4510 Secure Ln. Include a unit number when there is one.",
+            "description": "Street line of one US property address, e.g. 1 Infinite Loop. Include a unit number when there is one.",
             "enum": null,
             "default": null,
             "format": null
           },
           "zip": {
             "kind": "string",
-            "description": "Five-digit ZIP code, optionally with its four-digit extension, e.g. 78725.",
+            "description": "Five-digit ZIP code, optionally with its four-digit extension, e.g. 95014.",
             "enum": null,
             "default": null,
             "format": null
@@ -121737,7 +119791,7 @@
                   },
                   "street": {
                     "kind": "string",
-                    "description": "Street line of the property address, e.g. 4510 Secure LN.",
+                    "description": "Street line of the property address, e.g. 1 Infinite Loop.",
                     "nullable": true,
                     "enum": null,
                     "default": null,
@@ -126952,7 +125006,7 @@
       "inputTypeName": "RedfinPropertyInput",
       "outputTypeName": "RedfinPropertyData",
       "example": {
-        "url": "https://www.redfin.com/TX/Austin/1819-Village-Oak-Ct-78704/home/30981993"
+        "url": "https://www.redfin.com/TN/Memphis/3764-Elvis-Presley-Blvd-38116/home/163311947"
       },
       "input": {
         "kind": "object",
@@ -127003,7 +125057,7 @@
           },
           "url": {
             "kind": "string",
-            "description": "Redfin home details URL (e.g. https://www.redfin.com/TX/Austin/1819-Village-Oak-Ct-78704/home/30981993).",
+            "description": "Redfin home details URL (e.g. https://www.redfin.com/TN/Memphis/3764-Elvis-Presley-Blvd-38116/home/163311947).",
             "enum": null,
             "default": null,
             "format": null
@@ -142349,7 +140403,7 @@
       "inputTypeName": "SnapchatSpotlightInput",
       "outputTypeName": "SnapchatSpotlightData",
       "example": {
-        "url": "https://www.snapchat.com/@moulayeelmehdi1/spotlight/W7_EDlXWTBiXAEEniNoMPwAAYYXpwaXp5bWpsAZ_PjPNVAZ_PjOwpAAAAAw"
+        "url": "https://www.snapchat.com/@nba/spotlight/W7_EDlXWTBiXAEEniNoMPwAAYY3VxcnZ3eGVsAaKcFpVUAaKcFho4AAAAAA"
       },
       "input": {
         "kind": "object",
@@ -149806,7 +147860,7 @@
       "inputTypeName": "TiktokAdLibraryAdInput",
       "outputTypeName": "TiktokAdLibraryAdData",
       "example": {
-        "adId": "7648493525660270600"
+        "adId": "7184210176052101121"
       },
       "input": {
         "kind": "object",
@@ -152927,7 +150981,7 @@
       "inputTypeName": "TiktokProfileContactInput",
       "outputTypeName": "TiktokProfileContactData",
       "example": {
-        "handle": "gordonramsayofficial"
+        "handle": "thekoreanvegan"
       },
       "input": {
         "kind": "object",
@@ -183071,7 +181125,7 @@
           },
           "blockAds": {
             "kind": "boolean",
-            "description": "When true (upstream default), strip ad and cookie-consent elements before capture. Set false to keep them.",
+            "description": "When true (upstream default), strip ad and cookie-consent elements before capture. Set false to keep them. The page may still be returned with them when every source that can strip them fails or was recently refused by the website.",
             "default": null
           },
           "excludeTags": {
@@ -184809,7 +182863,7 @@
       "inputTypeName": "WeiboProfileInput",
       "outputTypeName": "WeiboProfileData",
       "example": {
-        "userId": "1722594714"
+        "userId": "1655363172"
       },
       "input": {
         "kind": "object",
@@ -185279,7 +183333,7 @@
       "example": {
         "feature": 3,
         "page": 1,
-        "userId": "7277477906"
+        "userId": "1655363172"
       },
       "input": {
         "kind": "object",
@@ -194330,7 +192384,7 @@
       "inputTypeName": "ZillowPropertyInput",
       "outputTypeName": "ZillowPropertyData",
       "example": {
-        "url": "https://www.zillow.com/homedetails/4510-Secure-Ln-Austin-TX-78725/83126034_zpid/"
+        "url": "https://www.zillow.com/homedetails/1600-Pennsylvania-Ave-NW-Washington-DC-20500/84074482_zpid/"
       },
       "input": {
         "kind": "object",

@@ -3654,7 +3654,7 @@ class TiktokNamespace:
         objectives, landing page, and video info).
 
         Example:
-            res = client.tiktok.ad_library_ad(adId="7648493525660270600")
+            res = client.tiktok.ad_library_ad(adId="7184210176052101121")
         """
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.ad_library_ad", dict(input), options
@@ -4043,7 +4043,7 @@ class TiktokNamespace:
         and linked social accounts alongside.
 
         Example:
-            res = client.tiktok.profile_contact(handle="gordonramsayofficial")
+            res = client.tiktok.profile_contact(handle="thekoreanvegan")
         """
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.profile_contact", dict(input), options
@@ -4744,7 +4744,7 @@ class AsyncTiktokNamespace:
         objectives, landing page, and video info).
 
         Example:
-            res = client.tiktok.ad_library_ad(adId="7648493525660270600")
+            res = client.tiktok.ad_library_ad(adId="7184210176052101121")
         """
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.ad_library_ad", dict(input), options
@@ -5133,7 +5133,7 @@ class AsyncTiktokNamespace:
         and linked social accounts alongside.
 
         Example:
-            res = client.tiktok.profile_contact(handle="gordonramsayofficial")
+            res = client.tiktok.profile_contact(handle="thekoreanvegan")
         """
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "tiktok.profile_contact", dict(input), options

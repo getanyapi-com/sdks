@@ -1019,7 +1019,7 @@ export class EmailFindingNamespace {
    * Find a person's work email from their name and company domain, or from a LinkedIn profile URL. Coverage is strongest for small and local businesses and thin for large technology employers.
    *
    * @example
-   * const res = await client.emailFinding.quickenrich({ companyDomain: "southmemphisfence.com", firstName: "Warren", lastName: "Price" });
+   * const res = await client.emailFinding.quickenrich({ companyDomain: "microsoft.com", firstName: "Satya", lastName: "Nadella" });
    */
   quickenrich(
     input: EmailFindingQuickenrichInput,

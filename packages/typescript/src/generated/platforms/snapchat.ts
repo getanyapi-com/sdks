@@ -252,7 +252,7 @@ export class SnapchatNamespace {
    * Fetch a public Snapchat Spotlight video by URL: title, description, views, shares, comments, likes, upload date, duration, creator, thumbnail and video URL.
    *
    * @example
-   * const res = await client.snapchat.spotlight({ url: "https://www.snapchat.com/@moulayeelmehdi1/spotlight/W7_EDlXWTBiXAEEniNoMPwAAYYXpwaXp5bWpsAZ_PjPNVAZ_PjOwpAAAAAw" });
+   * const res = await client.snapchat.spotlight({ url: "https://www.snapchat.com/@nba/spotlight/W7_EDlXWTBiXAEEniNoMPwAAYY3VxcnZ3eGVsAaKcFpVUAaKcFho4AAAAAA" });
    */
   spotlight(
     input: SnapchatSpotlightInput,

@@ -275,7 +275,7 @@ export interface WebScrapeInput {
    */
   allowFallbacks?: boolean;
   /**
-   * When true (upstream default), strip ad and cookie-consent elements before capture. Set false to keep them.
+   * When true (upstream default), strip ad and cookie-consent elements before capture. Set false to keep them. The page may still be returned with them when every source that can strip them fails or was recently refused by the website.
    */
   blockAds?: boolean;
   /**

@@ -136,9 +136,12 @@ export interface InstagramAudioReelsReel {
    */
   caption?: string;
   code: string;
+  /**
+   * Instagram comments on the reel, excluding the Facebook comments of a reel shared to Facebook.
+   */
   comments: number;
   /**
-   * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.
+   * When Instagram says the reel was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.
    */
   createdUtc?: number;
   /**
@@ -954,7 +957,7 @@ export interface InstagramHashtagRecentPostsPost {
    */
   carouselCount?: number;
   /**
-   * Comment count. Usually zero on a post this new.
+   * Instagram comments on the post, excluding the Facebook comments of a post shared to Facebook, except from a source whose capabilities.fieldMeanings declares comments as includes_facebook: that source's count also includes them, because its data does not separate them. Usually zero on a post this new.
    */
   comments?: number;
   /**
@@ -962,7 +965,7 @@ export interface InstagramHashtagRecentPostsPost {
    */
   countsHidden?: boolean;
   /**
-   * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Populated whenever the provider has data for the entity.
+   * When Instagram says the post was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either. Populated whenever the provider has data for the entity.
    * Present whenever the upstream returns this record.
    */
   createdUtc?: number;
@@ -1167,7 +1170,7 @@ export interface InstagramHashtagTopPostsPost {
    */
   coauthors?: InstagramHashtagTopPostsCoauthor[] | null;
   /**
-   * Comment count.
+   * Instagram comments on the post, excluding the Facebook comments of a post shared to Facebook, except from a source whose capabilities.fieldMeanings declares comments as includes_facebook: that source's count also includes them, because its data does not separate them.
    */
   comments?: number;
   /**
@@ -1175,7 +1178,7 @@ export interface InstagramHashtagTopPostsPost {
    */
   countsHidden?: boolean | null;
   /**
-   * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.
+   * When Instagram says the post was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.
    */
   createdUtc?: number;
   /**
@@ -1724,7 +1727,7 @@ export interface InstagramLocationPostsPost {
    */
   coauthors?: InstagramLocationPostsCoauthor[];
   /**
-   * Number of comments on the post.
+   * Instagram comments on the post, excluding the Facebook comments of a post shared to Facebook, except from a source whose capabilities.fieldMeanings declares comments as includes_facebook: that source's count also includes them, because its data does not separate them.
    */
   comments: number;
   /**
@@ -1732,7 +1735,7 @@ export interface InstagramLocationPostsPost {
    */
   countsHidden?: boolean;
   /**
-   * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.
+   * When Instagram says the post was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.
    */
   createdUtc: number;
   /**
@@ -2119,7 +2122,7 @@ export interface InstagramPostData {
    */
   coauthors?: InstagramPostCoauthor[] | null;
   /**
-   * Number of comments on the post.
+   * Instagram comments on the post, excluding the Facebook comments of a post shared to Facebook.
    */
   comments?: number;
   /**
@@ -2127,7 +2130,7 @@ export interface InstagramPostData {
    */
   countsHidden?: boolean | null;
   /**
-   * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.
+   * When Instagram says the post was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.
    */
   createdUtc?: number;
   /**
@@ -2541,13 +2544,16 @@ export interface InstagramProfileLatestPost {
    * Accounts listed as coauthors of the post. Null when the serving source does not report it.
    */
   coauthors?: InstagramProfileCoauthor[] | null;
+  /**
+   * Instagram comments on the post, excluding the Facebook comments of a post shared to Facebook.
+   */
   comments?: number;
   /**
    * Whether the author has hidden the like and view counts. Null when the serving source does not report it.
    */
   countsHidden?: boolean | null;
   /**
-   * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.
+   * When Instagram says the post was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.
    */
   createdUtc?: number;
   /**
@@ -3182,7 +3188,7 @@ export interface InstagramReelsSearchReel {
    */
   countsHidden?: boolean;
   /**
-   * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.
+   * When Instagram says the reel was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.
    */
   createdUtc: number;
   /**
@@ -3518,7 +3524,7 @@ export interface InstagramSearchFollowersInput {
    */
   preferQuality?: "best_value" | "best_quality";
   /**
-   * Name or username text to look for among this account's followers (e.g. john). Instagram matches loosely, and on large accounts it does not search followers at all, so the most recent followers come back instead.
+   * Name or username text to look for among this account's followers (e.g. museum). Instagram matches loosely, and on large accounts it does not search followers at all, so the most recent followers come back instead.
    */
   query: string;
   /**
@@ -3526,7 +3532,7 @@ export interface InstagramSearchFollowersInput {
    */
   source?: string[];
   /**
-   * The Instagram username whose followers to search, without the leading @ (e.g. milada2788).
+   * The Instagram username whose followers to search, without the leading @ (e.g. nysmuseums).
    */
   username: string;
 }
@@ -3720,11 +3726,11 @@ export interface InstagramSearchHashtagPost {
    */
   caption: string;
   /**
-   * Comment count.
+   * Instagram comments on the post, excluding the Facebook comments of a post shared to Facebook.
    */
   comments?: number;
   /**
-   * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.
+   * When Instagram says the post was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.
    */
   createdUtc?: number;
   /**
@@ -4877,7 +4883,7 @@ export interface InstagramTaggedPostsPost {
    */
   carouselCount?: number | null;
   /**
-   * Number of comments on the post.
+   * Instagram comments on the post, excluding the Facebook comments of a post shared to Facebook.
    */
   comments: number;
   /**
@@ -4885,7 +4891,7 @@ export interface InstagramTaggedPostsPost {
    */
   countsHidden?: boolean | null;
   /**
-   * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.
+   * When Instagram says the post was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.
    */
   createdUtc: number;
   /**
@@ -5117,9 +5123,12 @@ export interface InstagramTrendingReelsReel {
    */
   avatarUrl?: string;
   caption: string;
+  /**
+   * Instagram comments on the reel, excluding the Facebook comments of a reel shared to Facebook.
+   */
   comments: number;
   /**
-   * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.
+   * When Instagram says the reel was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.
    */
   createdUtc?: number;
   /**
@@ -5372,13 +5381,16 @@ export interface InstagramUserPostsPost {
    * Accounts listed as coauthors of the post. Null when the serving source does not report it.
    */
   coauthors?: InstagramUserPostsCoauthor[] | null;
+  /**
+   * Instagram comments on the post, excluding the Facebook comments of a post shared to Facebook.
+   */
   comments: number;
   /**
    * Whether the author has hidden the like and view counts. Null when the serving source does not report it.
    */
   countsHidden?: boolean | null;
   /**
-   * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.
+   * When Instagram says the post was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.
    */
   createdUtc: number;
   /**
@@ -5667,13 +5679,16 @@ export interface InstagramUserReelsReel {
    * Accounts listed as coauthors of the post. Null when the serving source does not report it.
    */
   coauthors?: InstagramUserReelsCoauthor[] | null;
+  /**
+   * Instagram comments on the reel, excluding the Facebook comments of a reel shared to Facebook.
+   */
   comments: number;
   /**
    * Whether the author has hidden the like and view counts. Null when the serving source does not report it.
    */
   countsHidden?: boolean | null;
   /**
-   * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.
+   * When Instagram says the reel was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.
    */
   createdUtc: number;
   /**
@@ -5959,7 +5974,7 @@ export interface InstagramUserReelsLoggedInReel {
    */
   countsHidden?: boolean | null;
   /**
-   * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.
+   * When Instagram says the reel was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.
    */
   createdUtc: number;
   /**
@@ -6264,7 +6279,7 @@ export interface InstagramUserRepostsPost {
    */
   countsHidden?: boolean;
   /**
-   * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.
+   * When Instagram says the post was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.
    */
   createdUtc: number;
   /**
@@ -6480,11 +6495,11 @@ export interface InstagramWebReelsSearchReel {
    */
   caption: string;
   /**
-   * Number of comments on the reel.
+   * Instagram comments on the reel, excluding the Facebook comments of a reel shared to Facebook.
    */
   comments: number;
   /**
-   * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.
+   * When Instagram says the reel was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.
    */
   createdUtc: number;
   /**
@@ -7192,7 +7207,7 @@ export class InstagramNamespace {
    * Search the followers of a public Instagram account by name or username, using Instagram's own follower search. On smaller accounts it searches the whole follower list and returns close matches ranked by Instagram. On large accounts Instagram does not support searching followers, so the result is the account's most recent followers instead, whatever the query. Returns usernames, names, and profile details.
    *
    * @example
-   * const res = await client.instagram.searchFollowers({ query: "john", username: "milada2788" });
+   * const res = await client.instagram.searchFollowers({ query: "museum", username: "nysmuseums" });
    */
   searchFollowers(
     input: InstagramSearchFollowersInput,

@@ -176,7 +176,7 @@ export class EmailNamespace {
    * Find a person's work email address from their name and company domain.
    *
    * @example
-   * const res = await client.email.find({ person: { domain: "google.com", firstName: "Damien", surname: "Neil" } });
+   * const res = await client.email.find({ person: { domain: "stripe.com", firstName: "Patrick", surname: "Collison" } });
    */
   find(
     input: EmailFindInput,

@@ -1375,23 +1375,6 @@
     "items": 1,
     "replayed": false
   },
-  "company_search.crustdata_v3": {
-    "output": {
-      "found": true,
-      "data": {
-        "companies": [
-          {
-            "name": "sample",
-            "_extra": "passthrough"
-          }
-        ]
-      }
-    },
-    "provider": "AnyAPI",
-    "costUsd": 0.001,
-    "items": 1,
-    "replayed": false
-  },
   "company_search.fullenrich": {
     "output": {
       "found": true,
@@ -6503,23 +6486,6 @@
     "replayed": false
   },
   "people_search.crustdata": {
-    "output": {
-      "found": true,
-      "data": {
-        "profiles": [
-          {
-            "name": "sample",
-            "_extra": "passthrough"
-          }
-        ]
-      }
-    },
-    "provider": "AnyAPI",
-    "costUsd": 0.001,
-    "items": 1,
-    "replayed": false
-  },
-  "people_search.crustdata_v3": {
     "output": {
       "found": true,
       "data": {

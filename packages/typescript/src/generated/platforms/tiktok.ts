@@ -4552,7 +4552,7 @@ export class TiktokNamespace {
    * Fetch full details for a single TikTok ad (brand, title, spend, CTR, objectives, landing page, and video info).
    *
    * @example
-   * const res = await client.tiktok.adLibraryAd({ adId: "7648493525660270600" });
+   * const res = await client.tiktok.adLibraryAd({ adId: "7184210176052101121" });
    */
   adLibraryAd(
     input: TiktokAdLibraryAdInput,
@@ -4893,7 +4893,7 @@ export class TiktokNamespace {
    * Find the public contact email behind a TikTok creator's profile: the address written into the bio plus any published on the site the profile links to, each labelled with where it came from. Returns the creator's profile stats and linked social accounts alongside.
    *
    * @example
-   * const res = await client.tiktok.profileContact({ handle: "gordonramsayofficial" });
+   * const res = await client.tiktok.profileContact({ handle: "thekoreanvegan" });
    */
   profileContact(
     input: TiktokProfileContactInput,

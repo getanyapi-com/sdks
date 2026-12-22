@@ -1138,7 +1138,7 @@ class DouyinNamespace:
         engagement data.
 
         Example:
-            res = client.douyin.video(url="https://www.douyin.com/video/6894784055775071503")
+            res = client.douyin.video(url="https://www.douyin.com/video/7643786157655014031")
         """
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "douyin.video", dict(input), options
@@ -1334,7 +1334,7 @@ class AsyncDouyinNamespace:
         engagement data.
 
         Example:
-            res = client.douyin.video(url="https://www.douyin.com/video/6894784055775071503")
+            res = client.douyin.video(url="https://www.douyin.com/video/7643786157655014031")
         """
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "douyin.video", dict(input), options

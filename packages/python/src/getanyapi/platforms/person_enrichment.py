@@ -3214,7 +3214,7 @@ class PersonEnrichmentNamespace:
         businesses.
 
         Example:
-            res = client.person_enrichment.quickenrich(email="wprice@southmemphisfence.com")
+            res = client.person_enrichment.quickenrich(email="satyan@microsoft.com")
         """
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "person_enrichment.quickenrich", dict(input), options
@@ -3412,7 +3412,7 @@ class AsyncPersonEnrichmentNamespace:
         businesses.
 
         Example:
-            res = client.person_enrichment.quickenrich(email="wprice@southmemphisfence.com")
+            res = client.person_enrichment.quickenrich(email="satyan@microsoft.com")
         """
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "person_enrichment.quickenrich", dict(input), options

@@ -16,7 +16,7 @@ export interface PropertyRecordsEnformionInput {
    */
   allowFallbacks?: boolean;
   /**
-   * City of the property, e.g. Austin.
+   * City of the property, e.g. Cupertino.
    */
   city: string;
   /**
@@ -38,15 +38,15 @@ export interface PropertyRecordsEnformionInput {
    */
   source?: string[];
   /**
-   * US state of the property, as its two-letter code, e.g. TX.
+   * US state of the property, as its two-letter code, e.g. CA.
    */
   state: string;
   /**
-   * Street line of one US property address, e.g. 4510 Secure Ln. Include a unit number when there is one.
+   * Street line of one US property address, e.g. 1 Infinite Loop. Include a unit number when there is one.
    */
   street: string;
   /**
-   * Five-digit ZIP code, optionally with its four-digit extension, e.g. 78725.
+   * Five-digit ZIP code, optionally with its four-digit extension, e.g. 95014.
    */
   zip?: string;
 }
@@ -165,7 +165,7 @@ export interface PropertyRecordsEnformionRecord {
    */
   state?: string | null;
   /**
-   * Street line of the property address, e.g. 4510 Secure LN.
+   * Street line of the property address, e.g. 1 Infinite Loop.
    */
   street: string | null;
   /**
@@ -246,7 +246,7 @@ export class PropertyRecordsNamespace {
    * Look up the public property records for one US address: current and previous owners, parcel number (APN), last sale, assessed and market values, property tax, beds, baths, living area, lot size, year built, land use, and zoning. One address can match several parcels, and every match is returned, up to 50. Billed once per lookup that finds a record, however many parcels it returns.
    *
    * @example
-   * const res = await client.propertyRecords.enformion({ city: "Austin", state: "TX", street: "4510 Secure Ln", zip: "78725" });
+   * const res = await client.propertyRecords.enformion({ city: "Cupertino", state: "CA", street: "1 Infinite Loop", zip: "95014" });
    */
   enformion(
     input: PropertyRecordsEnformionInput,

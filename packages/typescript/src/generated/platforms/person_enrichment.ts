@@ -3921,7 +3921,7 @@ export class PersonEnrichmentNamespace {
    * Turn a work email into the person behind it: name, title, LinkedIn, and their employer's firmographics. Coverage is strongest for small and local businesses.
    *
    * @example
-   * const res = await client.personEnrichment.quickenrich({ email: "wprice@southmemphisfence.com" });
+   * const res = await client.personEnrichment.quickenrich({ email: "satyan@microsoft.com" });
    */
   quickenrich(
     input: PersonEnrichmentQuickenrichInput,

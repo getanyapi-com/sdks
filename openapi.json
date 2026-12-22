@@ -1784,7 +1784,7 @@
   "paths": {
     "/catalog": {
       "get": {
-        "description": "Every API AnyAPI can serve right now, with its normalized input and output contract's location, its USD pricing, and the sources behind it. Reading the catalog is free and needs no key. Each entry's `method` and `path` are the gateway's own authority on how to call it: use them rather than rebuilding a route from the slug. Schemas are omitted here to keep the response small; GET /v1/apis/{sku} returns them for one API.",
+        "description": "Every API AnyAPI can serve right now, with its normalized input and output contract's location, its USD pricing, and the sources behind it. Reading the catalog is free and needs no key. Each entry's `method` and `path` are the gateway's own authority on how to call it: use them rather than rebuilding a route from the slug. Schemas are omitted here to keep the response small; GET /catalog/{sku} returns them for one API.",
         "operationId": "browseCatalog",
         "parameters": [
           {
@@ -2134,7 +2134,7 @@
     },
     "/catalog/search": {
       "get": {
-        "description": "Find an API by what you need rather than by its slug. Results are ranked, and `ranking` names the ranker that served them. A request must name `q`, `category`, or `platform`: a scope on its own is a complete question (\"everything this platform can do\"), while a request naming none of the three has nothing to answer and is rejected. Searching is free and needs no key. Feed a result's `slug` to GET /v1/apis/{sku} for its input schema before your first run.",
+        "description": "Find an API by what you need rather than by its slug. Results are ranked, and `ranking` names the ranker that served them. A request must name `q`, `category`, or `platform`: a scope on its own is a complete question (\"everything this platform can do\"), while a request naming none of the three has nothing to answer and is rejected. Searching is free and needs no key. Feed a result's `slug` to GET /catalog/{sku} for its input schema before your first run.",
         "operationId": "searchCatalog",
         "parameters": [
           {
@@ -2224,6 +2224,47 @@
         },
         "security": [],
         "summary": "Search the API catalog"
+      }
+    },
+    "/catalog/{sku}": {
+      "get": {
+        "description": "Free and needs no key. One API's full contract: its normalized `inputSchema` and `outputSchema`, its USD pricing, the sources behind it, and its trailing-30-day latency distribution. Each source carries `fills`: the records it returned to customers over the window and, per field, how many of them filled it, counted from `since`. Build your input from `inputSchema` rather than from the description: the schema is strict, so an invented field name fails the call. The latency percentiles are observations of past successful runs, not execution ceilings.",
+        "operationId": "getCatalogApi",
+        "parameters": [
+          {
+            "description": "The API's slug, as published by discovery (for example `reddit.search`).",
+            "in": "path",
+            "name": "sku",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIDetail"
+                }
+              }
+            },
+            "description": "The API's full contract."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unknown slug, or an API no source can serve."
+          }
+        },
+        "security": [],
+        "summary": "Get one API from the catalog"
       }
     },
     "/v1/apis": {
@@ -26714,7 +26755,7 @@
     },
     "/v1/run/bing.search": {
       "post": {
-        "description": "Run a Bing web search and get the ranked organic results (title, URL, snippet, position, display URL, domain) plus Bing's related searches as clean JSON. Returns up to 10 results per call; pick the country Bing searches from.\n\n**Routing:** one lane serves this API today, so a failed attempt has nowhere to fail over to. Payment outcome follows the selected rail's settlement policy.\n\n**Catalog:** [Bing Search pricing and uptime](https://getanyapi.com/api/bing/search) - live USD price, lane routing, and measured 30-day uptime. [Every Bing endpoint](https://getanyapi.com/api/bing).",
+        "description": "Run a Bing web search and get the ranked organic results (title, URL, snippet, position, display URL, domain) plus Bing's related searches as clean JSON. Returns up to 10 results per call; pick the country Bing searches from.\n\n**Routing:** 2 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Bing Search pricing and uptime](https://getanyapi.com/api/bing/search) - live USD price, lane routing, and measured 30-day uptime. [Every Bing endpoint](https://getanyapi.com/api/bing).",
         "operationId": "bing_search",
         "parameters": [
           {
@@ -51850,7 +51891,7 @@
     },
     "/v1/run/company_search.crustdata_v3": {
       "post": {
-        "description": "Search companies by structured filters with cursor pagination.\n\n**Routing:** one lane serves this API today, so a failed attempt has nowhere to fail over to. Payment outcome follows the selected rail's settlement policy.\n\n**Catalog:** [Company Search - Crustdata v3 (legacy) pricing and uptime](https://getanyapi.com/api/company-search/crustdata-v3) - live USD price, lane routing, and measured 30-day uptime. [Every Company_search endpoint](https://getanyapi.com/api/company-search).",
+        "description": "Search companies by structured filters with cursor pagination.\n\n**Availability:** staged and not customer-callable; no provider request or charge is made.",
         "operationId": "company_search_crustdata_v3",
         "parameters": [
           {
@@ -52664,6 +52705,7 @@
                           ],
                           "title": "Company Search - Crustdata v3 output",
                           "type": "object",
+                          "x-anyapi-off-sale": "company_search.crustdata_v3 is off sale since December 22, 2026: Crustdata retired the search behind it. Nothing was charged. Use company_search.crustdata instead. Its filters are written differently.",
                           "x-anyapi-serve-imperfect-records": true
                         },
                         {
@@ -52739,18 +52781,6 @@
                   ],
                   "type": "string"
                 }
-              },
-              "PAYMENT-RESPONSE": {
-                "description": "Inline x402 payment receipt.",
-                "schema": {
-                  "type": "string"
-                }
-              },
-              "X-PAYMENT-RESPONSE": {
-                "description": "Inline x402 payment receipt.",
-                "schema": {
-                  "type": "string"
-                }
               }
             }
           },
@@ -52789,15 +52819,7 @@
                 }
               }
             },
-            "description": "Insufficient wallet balance or spend cap, or an inline-payment challenge. Agent trials receive a trial_cap_reached continuation with a live RFC 8628 device authorization.",
-            "headers": {
-              "PAYMENT-REQUIRED": {
-                "description": "Inline x402 payment challenge.",
-                "schema": {
-                  "type": "string"
-                }
-              }
-            }
+            "description": "Insufficient wallet balance or spend cap. Agent trials receive a trial_cap_reached continuation with a live RFC 8628 device authorization."
           },
           "403": {
             "content": {
@@ -52847,7 +52869,7 @@
                 }
               }
             },
-            "description": "Rate limited. Codes: rate_limited means this account has reached its limit of new requests a minute to this API, so nothing was run or charged; retry after Retry-After seconds, when the next minute starts. provider_rate_limited means the upstream was rate limited; resend the same request, with the same cursor if one was sent, after Retry-After seconds. lane_capacity_full means the source this request needed was at capacity, so nothing was charged; resend the same request after Retry-After seconds, an estimate sent only when one is known, which holds no place for the request. Inspect `payment` when present before deciding whether to retry. unpaid_limit_reached applies only to calls paid inline: too many such calls are still waiting for their payment to complete, so nothing was run or charged; retry after Retry-After seconds.",
+            "description": "Rate limited. Codes: rate_limited means this account has reached its limit of new requests a minute to this API, so nothing was run or charged; retry after Retry-After seconds, when the next minute starts. provider_rate_limited means the upstream was rate limited; resend the same request, with the same cursor if one was sent, after Retry-After seconds. lane_capacity_full means the source this request needed was at capacity, so nothing was charged; resend the same request after Retry-After seconds, an estimate sent only when one is known, which holds no place for the request. Inspect `payment` when present before deciding whether to retry.",
             "headers": {
               "Retry-After": {
                 "description": "Seconds to wait before retrying. Absent on lane_capacity_full when no estimate is known.",
@@ -52865,7 +52887,7 @@
                 }
               }
             },
-            "description": "An internal error prevented completion. Inspect payment when present before retrying."
+            "description": "An internal error prevented completion."
           },
           "502": {
             "content": {
@@ -52888,62 +52910,13 @@
             "description": "cursor_source_paused: the source serving this cursor is temporarily paused. Nothing was run or charged; send the same request with the same cursor again later to continue."
           }
         },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "apiKeyAuth": []
-          },
-          {}
-        ],
         "summary": "Company Search - Crustdata v3 (legacy)",
         "tags": [
           "company-search"
         ],
+        "x-anyapi-availability": "staged",
         "x-mint": {
           "href": "/api-reference/company-search/crustdata-v3"
-        },
-        "x-payment-info": {
-          "protocols": [
-            {
-              "x402": {
-                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-                "network": "eip155:8453",
-                "payTo": "0x754BD2A6799e766B1E2b9f1Ae7fBdC0CeD96ef13",
-                "scheme": "exact"
-              }
-            }
-          ],
-          "rails": [
-            {
-              "headers": {
-                "challenge": [
-                  "PAYMENT-REQUIRED"
-                ],
-                "credential": [
-                  "PAYMENT-SIGNATURE",
-                  "X-PAYMENT"
-                ],
-                "receipt": [
-                  "PAYMENT-RESPONSE",
-                  "X-PAYMENT-RESPONSE"
-                ]
-              },
-              "protocol": {
-                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-                "network": "eip155:8453",
-                "payTo": "0x754BD2A6799e766B1E2b9f1Ae7fBdC0CeD96ef13",
-                "scheme": "exact"
-              },
-              "rail": "x402",
-              "settlement": {
-                "onExecutionFailure": "released",
-                "onUnknownFinalization": "indeterminate",
-                "timing": "after_execution"
-              }
-            }
-          ]
         }
       }
     },
@@ -64863,12 +64836,12 @@
           "content": {
             "application/json": {
               "example": {
-                "url": "https://www.douyin.com/video/6894784055775071503"
+                "url": "https://www.douyin.com/video/7643786157655014031"
               },
               "schema": {
                 "additionalProperties": false,
                 "example": {
-                  "url": "https://www.douyin.com/video/6894784055775071503"
+                  "url": "https://www.douyin.com/video/7643786157655014031"
                 },
                 "properties": {
                   "allowFallbacks": {
@@ -72856,18 +72829,18 @@
             "application/json": {
               "example": {
                 "person": {
-                  "domain": "google.com",
-                  "firstName": "Damien",
-                  "surname": "Neil"
+                  "domain": "stripe.com",
+                  "firstName": "Patrick",
+                  "surname": "Collison"
                 }
               },
               "schema": {
                 "additionalProperties": false,
                 "example": {
                   "person": {
-                    "domain": "google.com",
-                    "firstName": "Damien",
-                    "surname": "Neil"
+                    "domain": "stripe.com",
+                    "firstName": "Patrick",
+                    "surname": "Collison"
                   }
                 },
                 "properties": {
@@ -76533,9 +76506,9 @@
           "content": {
             "application/json": {
               "example": {
-                "companyDomain": "southmemphisfence.com",
-                "firstName": "Warren",
-                "lastName": "Price"
+                "companyDomain": "microsoft.com",
+                "firstName": "Satya",
+                "lastName": "Nadella"
               },
               "schema": {
                 "additionalProperties": false,
@@ -76554,9 +76527,9 @@
                   }
                 ],
                 "example": {
-                  "companyDomain": "southmemphisfence.com",
-                  "firstName": "Warren",
-                  "lastName": "Price"
+                  "companyDomain": "microsoft.com",
+                  "firstName": "Satya",
+                  "lastName": "Nadella"
                 },
                 "properties": {
                   "allowFallbacks": {
@@ -85970,12 +85943,12 @@
           "content": {
             "application/json": {
               "example": {
-                "id": "3152243841584775"
+                "id": "496484015967240"
               },
               "schema": {
                 "additionalProperties": false,
                 "example": {
-                  "id": "3152243841584775"
+                  "id": "496484015967240"
                 },
                 "properties": {
                   "allowFallbacks": {
@@ -87316,14 +87289,14 @@
           "content": {
             "application/json": {
               "example": {
-                "expansionToken": "MjoxNzk0OTY1NTI2OgF_48PgxDtZTfrjUQhIugX44eOMAdmECIWMKjB90eqNjepQ96yP8oclCv0Y3oD-2SwDK29iQXC1QBTY6d2VcsRTPW46EqgITJUFn5Ce5By9kj3HY4AFHPLUm-Fl70UnVSWN3x_ouAL-CEDDHkwftb0msi_dYu3r_oc0CKA6m_tp2yr-JWgmIBriQbBfJIBCP8GIY4OlY2RwFB3tC4WJnZiIvp3oluGCjsPbkZ8THb6MU5LqeQZ1C8QvIMXwhzrJWhSArtXaSFNxXeOgQdCIVRuTN0eUZP4cJzV-BzKkK2u8M1k7uKFjSW3dU9HzELDfAsqpkT9r5AnkYybhYzzgiISYWONjOAK7MWl8fMEgduZdZ_HZIRUrJeVm8P-amftCho2kJ5QnTDB-xIudAIX_v-LymiVy1WL4EazzQHa6oGd4y4haBcnmmRcCv8Sk8Zi98Z7fq4QKpcCybAtPCZXcdSwofUXmFEQCOj-CY2QkReyYIwjNPATpFZvzZEb9cXJmhOovn_toQBL7qzFVWN_7hOqaBDrHT4HnWUnfzU0_ZPrm5ytlY_eaRv1uSt75fuIJIM3BR7lqtoHGyVD93Au8d8DlrfXp1YrNVLYxrCwzhXEaX61qjeRox9rt2R-KXHApANRAoKS9TPlrQMC0T80B9DUEJo_22itbVSC7cis8VqmujfE9O7qDbnSYPZVW6muEp4y8gdd9fhJcix9cTcUQSA0FkGBm4imAIya6c93FrTSp728",
-                "feedbackId": "ZmVlZGJhY2s6cGZiaWQwM2RCSlB4elQ4OXYydmRQNFVVM0VnQWVBQXJWUjJ4dlMzS1VrVHd3NjdDeFV3V1lXMjFTYXBzOXBYVTUyQzdOc0pjUEZ6VDlkajh1VzY5TGpaWG80cWpoM2tnQ0cxZlV5RmRjbA=="
+                "expansionToken": "MjoxNzk3OTQ2Nzg5OgGAFiziM_OE97e7ZfdTWPQNQzZ14e92PHsHPgqgDHlCDuWT9hzn-atoAi8uUkGi3Eilm2xj7RL13lgCNfPb30O6C0-umfltGCTierHH5dKtPyW3tg6XLcGUZNugfAx4uohUIx5YsRWp-Izd0wpc_QXz6A1sPz7rkmRqeWiWLkWr4A2wQZn_bgQ09OlVeurv9HVtoS7dBd4Ux3809kzjwQXrVoYo_HzxI6VtDbMLJx_s2qtT5oUK2Wt6eDe9sevojSSXlVmTZ_Ez2qMELOAGt-DnXZ6eubuNRFfhsCaG2D5Qs3ZmxD4DuuM4pFTnctgf5h6zFf8-uoATG8sqKR0VSRwPKeEs9BzrlMZhszmcICxhZVJddoC30WS3psh8QG5p7VLL8wonnziNAdp7SIMK5a-nDdKNJ1RhyRRF61f-W7W1uJkC8GI8qLe39LP9cvJojMKXqOF0VCl75Gs20hrTSVfkqgQgHkOaouaqkymG0kdVppWAxvJJnzoy_3PVQXZdaXtRq1opvLk8xCoIjHSuF9OY4Os__tLYxSgs4Mmk9INEV4jUDjWKLpH5fefj4OEdyvZv8fckSE1IZN_u2dYuhRLZzNVGUcVmXiUX_IC6BI79a8KnfnGxP4xwdKmrOoms1PbHckQgqVUvJ8bE182CqfxRiacFK-Afb1c7yvIxk8hrOmDD0YHkmxC3PHRs4uW4531tth5vuYnapnQzYryZpS_liU_OEOu8K4kGYduA_Apw3WY",
+                "feedbackId": "ZmVlZGJhY2s6cGZiaWQwVlRmdEFjc2Zkdk1KVFdRTXVwSzl2anduUDZhSnk3bUplVVZNczg0QTYzMThhY294RGFaaDZOZUpnMllyV0N1RkJGN0c2OUtqNVBHY3dVZGdYaXdWQllpYkZpY3A2WXVBNWw="
               },
               "schema": {
                 "additionalProperties": false,
                 "example": {
-                  "expansionToken": "MjoxNzk0OTY1NTI2OgF_48PgxDtZTfrjUQhIugX44eOMAdmECIWMKjB90eqNjepQ96yP8oclCv0Y3oD-2SwDK29iQXC1QBTY6d2VcsRTPW46EqgITJUFn5Ce5By9kj3HY4AFHPLUm-Fl70UnVSWN3x_ouAL-CEDDHkwftb0msi_dYu3r_oc0CKA6m_tp2yr-JWgmIBriQbBfJIBCP8GIY4OlY2RwFB3tC4WJnZiIvp3oluGCjsPbkZ8THb6MU5LqeQZ1C8QvIMXwhzrJWhSArtXaSFNxXeOgQdCIVRuTN0eUZP4cJzV-BzKkK2u8M1k7uKFjSW3dU9HzELDfAsqpkT9r5AnkYybhYzzgiISYWONjOAK7MWl8fMEgduZdZ_HZIRUrJeVm8P-amftCho2kJ5QnTDB-xIudAIX_v-LymiVy1WL4EazzQHa6oGd4y4haBcnmmRcCv8Sk8Zi98Z7fq4QKpcCybAtPCZXcdSwofUXmFEQCOj-CY2QkReyYIwjNPATpFZvzZEb9cXJmhOovn_toQBL7qzFVWN_7hOqaBDrHT4HnWUnfzU0_ZPrm5ytlY_eaRv1uSt75fuIJIM3BR7lqtoHGyVD93Au8d8DlrfXp1YrNVLYxrCwzhXEaX61qjeRox9rt2R-KXHApANRAoKS9TPlrQMC0T80B9DUEJo_22itbVSC7cis8VqmujfE9O7qDbnSYPZVW6muEp4y8gdd9fhJcix9cTcUQSA0FkGBm4imAIya6c93FrTSp728",
-                  "feedbackId": "ZmVlZGJhY2s6cGZiaWQwM2RCSlB4elQ4OXYydmRQNFVVM0VnQWVBQXJWUjJ4dlMzS1VrVHd3NjdDeFV3V1lXMjFTYXBzOXBYVTUyQzdOc0pjUEZ6VDlkajh1VzY5TGpaWG80cWpoM2tnQ0cxZlV5RmRjbA=="
+                  "expansionToken": "MjoxNzk3OTQ2Nzg5OgGAFiziM_OE97e7ZfdTWPQNQzZ14e92PHsHPgqgDHlCDuWT9hzn-atoAi8uUkGi3Eilm2xj7RL13lgCNfPb30O6C0-umfltGCTierHH5dKtPyW3tg6XLcGUZNugfAx4uohUIx5YsRWp-Izd0wpc_QXz6A1sPz7rkmRqeWiWLkWr4A2wQZn_bgQ09OlVeurv9HVtoS7dBd4Ux3809kzjwQXrVoYo_HzxI6VtDbMLJx_s2qtT5oUK2Wt6eDe9sevojSSXlVmTZ_Ez2qMELOAGt-DnXZ6eubuNRFfhsCaG2D5Qs3ZmxD4DuuM4pFTnctgf5h6zFf8-uoATG8sqKR0VSRwPKeEs9BzrlMZhszmcICxhZVJddoC30WS3psh8QG5p7VLL8wonnziNAdp7SIMK5a-nDdKNJ1RhyRRF61f-W7W1uJkC8GI8qLe39LP9cvJojMKXqOF0VCl75Gs20hrTSVfkqgQgHkOaouaqkymG0kdVppWAxvJJnzoy_3PVQXZdaXtRq1opvLk8xCoIjHSuF9OY4Os__tLYxSgs4Mmk9INEV4jUDjWKLpH5fefj4OEdyvZv8fckSE1IZN_u2dYuhRLZzNVGUcVmXiUX_IC6BI79a8KnfnGxP4xwdKmrOoms1PbHckQgqVUvJ8bE182CqfxRiacFK-Afb1c7yvIxk8hrOmDD0YHkmxC3PHRs4uW4531tth5vuYnapnQzYryZpS_liU_OEOu8K4kGYduA_Apw3WY",
+                  "feedbackId": "ZmVlZGJhY2s6cGZiaWQwVlRmdEFjc2Zkdk1KVFdRTXVwSzl2anduUDZhSnk3bUplVVZNczg0QTYzMThhY294RGFaaDZOZUpnMllyV0N1RkJGN0c2OUtqNVBHY3dVZGdYaXdWQllpYkZpY3A2WXVBNWw="
                 },
                 "properties": {
                   "allowFallbacks": {
@@ -87466,7 +87439,12 @@
                                           },
                                           "authorProfilePicture": {
                                             "description": "URL of the author's profile picture.",
-                                            "type": "string"
+                                            "type": "string",
+                                            "x-anyapi-domain": [
+                                              "fbcdn.net",
+                                              "cdninstagram.com",
+                                              "fbsbx.com"
+                                            ]
                                           },
                                           "createdUtc": {
                                             "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Populated whenever the provider has data for the entity.",
@@ -87483,7 +87461,7 @@
                                             "x-anyapi-must-populate": true
                                           },
                                           "id": {
-                                            "description": "Reply identifier. Populated whenever the provider has data for the entity.",
+                                            "description": "Reply identifier, as Facebook encodes it: base64 of comment:<post id>_<reply id>. Populated whenever the provider has data for the entity.",
                                             "type": "string",
                                             "x-anyapi-must-populate": true
                                           },
@@ -91650,7 +91628,7 @@
     },
     "/v1/run/facebook.marketplace": {
       "post": {
-        "description": "Search Facebook Marketplace listings by keyword near a location, filter by price, condition, delivery, recency, and availability, and get title, price, location, and image as normalized JSON.\n\n**Routing:** 3 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Marketplace pricing and uptime](https://getanyapi.com/api/facebook/marketplace) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
+        "description": "Search Facebook Marketplace listings by keyword near a location, filter by price, condition, delivery, recency, and availability, and get title, price, location, and image as normalized JSON.\n\n**Routing:** 4 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Marketplace pricing and uptime](https://getanyapi.com/api/facebook/marketplace) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
         "operationId": "facebook_marketplace",
         "parameters": [
           {
@@ -96473,7 +96451,7 @@
     },
     "/v1/run/facebook.post_comments": {
       "post": {
-        "description": "List the comments on a Facebook post by URL with cursor pagination (text, author, reactions, reply count).\n\n**Routing:** 5 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Post Comments pricing and uptime](https://getanyapi.com/api/facebook/post-comments) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
+        "description": "List the comments on a Facebook post by URL with cursor pagination (text, author, reactions, reply count).\n\n**Routing:** 6 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Post Comments pricing and uptime](https://getanyapi.com/api/facebook/post-comments) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
         "operationId": "facebook_post_comments",
         "parameters": [
           {
@@ -97542,7 +97520,7 @@
     },
     "/v1/run/facebook.profile": {
       "post": {
-        "description": "Fetch a Facebook page's public profile (likes, followers, category, about) by URL or handle.\n\n**Routing:** 6 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Profile pricing and uptime](https://getanyapi.com/api/facebook/profile) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
+        "description": "Fetch a Facebook page's public profile (likes, followers, category, about) by URL or handle.\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Profile pricing and uptime](https://getanyapi.com/api/facebook/profile) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
         "operationId": "facebook_profile",
         "parameters": [
           {
@@ -100239,7 +100217,7 @@
                                             "type": "boolean"
                                           },
                                           "imageUrl": {
-                                            "description": "Populated whenever the provider has data for the entity.",
+                                            "description": "The Page's picture. Empty when Facebook gives none, as for a deleted Page. Populated whenever the provider has data for the entity.",
                                             "type": "string",
                                             "x-anyapi-domain": [
                                               "fbcdn.net",
@@ -143598,10 +143576,11 @@
                                             "type": "string"
                                           },
                                           "comments": {
+                                            "description": "Instagram comments on the reel, excluding the Facebook comments of a reel shared to Facebook.",
                                             "type": "integer"
                                           },
                                           "createdUtc": {
-                                            "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+                                            "description": "When Instagram says the reel was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.",
                                             "type": "number"
                                           },
                                           "displayName": {
@@ -148541,7 +148520,7 @@
                                             "type": "integer"
                                           },
                                           "comments": {
-                                            "description": "Comment count. Usually zero on a post this new.",
+                                            "description": "Instagram comments on the post, excluding the Facebook comments of a post shared to Facebook, except from a source whose capabilities.fieldMeanings declares comments as includes_facebook: that source's count also includes them, because its data does not separate them. Usually zero on a post this new.",
                                             "type": "integer"
                                           },
                                           "countsHidden": {
@@ -148549,7 +148528,7 @@
                                             "type": "boolean"
                                           },
                                           "createdUtc": {
-                                            "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Populated whenever the provider has data for the entity.",
+                                            "description": "When Instagram says the post was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either. Populated whenever the provider has data for the entity.",
                                             "type": "number",
                                             "x-anyapi-must-populate": true
                                           },
@@ -149270,7 +149249,7 @@
                                             ]
                                           },
                                           "comments": {
-                                            "description": "Comment count.",
+                                            "description": "Instagram comments on the post, excluding the Facebook comments of a post shared to Facebook, except from a source whose capabilities.fieldMeanings declares comments as includes_facebook: that source's count also includes them, because its data does not separate them.",
                                             "type": "integer"
                                           },
                                           "countsHidden": {
@@ -149281,7 +149260,7 @@
                                             ]
                                           },
                                           "createdUtc": {
-                                            "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+                                            "description": "When Instagram says the post was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.",
                                             "type": "number"
                                           },
                                           "displayName": {
@@ -151286,7 +151265,7 @@
                                             "type": "array"
                                           },
                                           "comments": {
-                                            "description": "Number of comments on the post.",
+                                            "description": "Instagram comments on the post, excluding the Facebook comments of a post shared to Facebook, except from a source whose capabilities.fieldMeanings declares comments as includes_facebook: that source's count also includes them, because its data does not separate them.",
                                             "type": "integer"
                                           },
                                           "countsHidden": {
@@ -151294,7 +151273,7 @@
                                             "type": "boolean"
                                           },
                                           "createdUtc": {
-                                            "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+                                            "description": "When Instagram says the post was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.",
                                             "type": "number"
                                           },
                                           "hasAudio": {
@@ -152551,7 +152530,7 @@
                                       "x-anyapi-source-dependent": true
                                     },
                                     "comments": {
-                                      "description": "Number of comments on the post.",
+                                      "description": "Instagram comments on the post, excluding the Facebook comments of a post shared to Facebook.",
                                       "type": "integer"
                                     },
                                     "countsHidden": {
@@ -152562,7 +152541,7 @@
                                       ]
                                     },
                                     "createdUtc": {
-                                      "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+                                      "description": "When Instagram says the post was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.",
                                       "type": "number"
                                     },
                                     "displayName": {
@@ -154613,6 +154592,7 @@
                                             ]
                                           },
                                           "comments": {
+                                            "description": "Instagram comments on the post, excluding the Facebook comments of a post shared to Facebook.",
                                             "type": "integer"
                                           },
                                           "countsHidden": {
@@ -154623,7 +154603,7 @@
                                             ]
                                           },
                                           "createdUtc": {
-                                            "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+                                            "description": "When Instagram says the post was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.",
                                             "type": "number"
                                           },
                                           "displayName": {
@@ -156664,7 +156644,7 @@
                                             "type": "boolean"
                                           },
                                           "createdUtc": {
-                                            "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+                                            "description": "When Instagram says the reel was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.",
                                             "type": "number"
                                           },
                                           "displayName": {
@@ -158308,14 +158288,14 @@
           "content": {
             "application/json": {
               "example": {
-                "query": "john",
-                "username": "milada2788"
+                "query": "museum",
+                "username": "nysmuseums"
               },
               "schema": {
                 "additionalProperties": false,
                 "example": {
-                  "query": "john",
-                  "username": "milada2788"
+                  "query": "museum",
+                  "username": "nysmuseums"
                 },
                 "properties": {
                   "allowFallbacks": {
@@ -158346,7 +158326,7 @@
                     "type": "string"
                   },
                   "query": {
-                    "description": "Name or username text to look for among this account's followers (e.g. john). Instagram matches loosely, and on large accounts it does not search followers at all, so the most recent followers come back instead.",
+                    "description": "Name or username text to look for among this account's followers (e.g. museum). Instagram matches loosely, and on large accounts it does not search followers at all, so the most recent followers come back instead.",
                     "minLength": 1,
                     "type": "string"
                   },
@@ -158360,7 +158340,7 @@
                     "uniqueItems": true
                   },
                   "username": {
-                    "description": "The Instagram username whose followers to search, without the leading @ (e.g. milada2788).",
+                    "description": "The Instagram username whose followers to search, without the leading @ (e.g. nysmuseums).",
                     "minLength": 1,
                     "type": "string"
                   }
@@ -159521,11 +159501,11 @@
                                             "type": "string"
                                           },
                                           "comments": {
-                                            "description": "Comment count.",
+                                            "description": "Instagram comments on the post, excluding the Facebook comments of a post shared to Facebook.",
                                             "type": "integer"
                                           },
                                           "createdUtc": {
-                                            "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+                                            "description": "When Instagram says the post was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.",
                                             "type": "number"
                                           },
                                           "displayName": {
@@ -165017,7 +164997,7 @@
     },
     "/v1/run/instagram.tagged_posts": {
       "post": {
-        "description": "List the posts an Instagram user is tagged in, with cursor pagination (author, caption, likes, comments).\n\n**Routing:** 4 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Tagged Posts pricing and uptime](https://getanyapi.com/api/instagram/tagged-posts) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
+        "description": "List the posts an Instagram user is tagged in, with cursor pagination (author, caption, likes, comments).\n\n**Routing:** 5 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Tagged Posts pricing and uptime](https://getanyapi.com/api/instagram/tagged-posts) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
         "operationId": "instagram_tagged_posts",
         "parameters": [
           {
@@ -165276,7 +165256,7 @@
                                             ]
                                           },
                                           "comments": {
-                                            "description": "Number of comments on the post.",
+                                            "description": "Instagram comments on the post, excluding the Facebook comments of a post shared to Facebook.",
                                             "type": "integer"
                                           },
                                           "countsHidden": {
@@ -165288,7 +165268,7 @@
                                             "x-anyapi-source-dependent": true
                                           },
                                           "createdUtc": {
-                                            "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+                                            "description": "When Instagram says the post was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.",
                                             "type": "number"
                                           },
                                           "displayName": {
@@ -166062,10 +166042,11 @@
                                             "type": "string"
                                           },
                                           "comments": {
+                                            "description": "Instagram comments on the reel, excluding the Facebook comments of a reel shared to Facebook.",
                                             "type": "integer"
                                           },
                                           "createdUtc": {
-                                            "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+                                            "description": "When Instagram says the reel was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.",
                                             "type": "number"
                                           },
                                           "handle": {
@@ -167291,6 +167272,7 @@
                                             ]
                                           },
                                           "comments": {
+                                            "description": "Instagram comments on the post, excluding the Facebook comments of a post shared to Facebook.",
                                             "type": "integer"
                                           },
                                           "countsHidden": {
@@ -167301,7 +167283,7 @@
                                             ]
                                           },
                                           "createdUtc": {
-                                            "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+                                            "description": "When Instagram says the post was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.",
                                             "type": "number"
                                           },
                                           "displayName": {
@@ -167873,7 +167855,7 @@
     },
     "/v1/run/instagram.user_reels": {
       "post": {
-        "description": "List an Instagram account's reels by handle with cursor pagination (caption, plays, likes, comments).\n\n**Routing:** 13 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram User Reels pricing and uptime](https://getanyapi.com/api/instagram/user-reels) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
+        "description": "List an Instagram account's reels by handle with cursor pagination (caption, plays, likes, comments).\n\n**Routing:** 14 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram User Reels pricing and uptime](https://getanyapi.com/api/instagram/user-reels) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
         "operationId": "instagram_user_reels",
         "parameters": [
           {
@@ -168178,6 +168160,7 @@
                                             ]
                                           },
                                           "comments": {
+                                            "description": "Instagram comments on the reel, excluding the Facebook comments of a reel shared to Facebook.",
                                             "type": "integer"
                                           },
                                           "countsHidden": {
@@ -168188,7 +168171,7 @@
                                             ]
                                           },
                                           "createdUtc": {
-                                            "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+                                            "description": "When Instagram says the reel was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.",
                                             "type": "number"
                                           },
                                           "displayName": {
@@ -169054,7 +169037,7 @@
                                             ]
                                           },
                                           "createdUtc": {
-                                            "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+                                            "description": "When Instagram says the reel was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.",
                                             "type": "number"
                                           },
                                           "displayName": {
@@ -169897,7 +169880,7 @@
                                             "type": "boolean"
                                           },
                                           "createdUtc": {
-                                            "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+                                            "description": "When Instagram says the post was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.",
                                             "type": "number"
                                           },
                                           "facebookLikes": {
@@ -170561,11 +170544,11 @@
                                             "x-anyapi-must-populate": true
                                           },
                                           "comments": {
-                                            "description": "Number of comments on the reel.",
+                                            "description": "Instagram comments on the reel, excluding the Facebook comments of a reel shared to Facebook.",
                                             "type": "integer"
                                           },
                                           "createdUtc": {
-                                            "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+                                            "description": "When Instagram says the reel was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Instagram holds two dates for some reels, the day the reel first appeared and a later one, and a source can return either.",
                                             "type": "number"
                                           },
                                           "durationSeconds": {
@@ -185984,7 +185967,7 @@
     },
     "/v1/run/linkedin.profile": {
       "post": {
-        "description": "Get a LinkedIn profile by URL: name, headline, location, current job, full work experience, education, and skills for any LinkedIn member.\n\n**Routing:** 4 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Profile pricing and uptime](https://getanyapi.com/api/linkedin/profile) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
+        "description": "Get a LinkedIn profile by URL: name, headline, location, current job, full work experience, education, and skills for any LinkedIn member.\n\n**Routing:** 3 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Profile pricing and uptime](https://getanyapi.com/api/linkedin/profile) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
         "operationId": "linkedin_profile",
         "parameters": [
           {
@@ -190269,7 +190252,7 @@
     },
     "/v1/run/linkedin.profile_thin": {
       "post": {
-        "description": "Lightweight profile: name, avatar, location, about text, followers, public id, current company, and a basic experience/education list (company + dates; headline, job titles, the current-role flag and the connections label only where the source and the profile show them, so name headline or currentPosition in requireFields when you need them; no per-role descriptions or skills; past companies may be redacted). How much work history comes back varies by source and may be only the latest role. This reads LinkedIn signed out: for most members the about text is only its first 80 to 90 characters, and a profile LinkedIn shows only to signed-in members comes back found: false with reason unavailable. For those profiles, the full about text, the full work history, skills, certifications, and verified flags use linkedin.profile.\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Profile (basic) pricing and uptime](https://getanyapi.com/api/linkedin/profile-thin) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
+        "description": "Lightweight profile: name, avatar, location, about text, followers, public id, current company, and a basic experience/education list (company + dates; headline, job titles, the current-role flag and the connections label only where the source and the profile show them, so name headline or currentPosition in requireFields when you need them; no per-role descriptions or skills; past companies may be redacted). How much work history comes back varies by source and may be only the latest role. This reads LinkedIn signed out: for most members the about text is only its first 80 to 90 characters, and a profile LinkedIn shows only to signed-in members comes back found: false with reason unavailable. For those profiles, the full about text, the full work history, skills, certifications, and verified flags use linkedin.profile.\n\n**Routing:** 6 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Profile (basic) pricing and uptime](https://getanyapi.com/api/linkedin/profile-thin) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
         "operationId": "linkedin_profile_thin",
         "parameters": [
           {
@@ -201883,7 +201866,7 @@
     },
     "/v1/run/maps.place": {
       "post": {
-        "description": "Look up a place on Google Maps by name or search query (optionally scoped to a location) and get the best-matching place with available address, contact, rating, and coordinate details as normalized JSON. If no place has that name, the result can be Google's closest match, a different business: compare the returned name before you rely on it.\n\n**Routing:** 6 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Google Maps Place Lookup pricing and uptime](https://getanyapi.com/api/maps/place) - live USD price, lane routing, and measured 30-day uptime. [Every Maps endpoint](https://getanyapi.com/api/maps).",
+        "description": "Look up a place on Google Maps by name or search query (optionally scoped to a location) and get the best-matching place with available address, contact, rating, and coordinate details as normalized JSON. If no place has that name, the result can be Google's closest match, a different business: compare the returned name before you rely on it.\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Google Maps Place Lookup pricing and uptime](https://getanyapi.com/api/maps/place) - live USD price, lane routing, and measured 30-day uptime. [Every Maps endpoint](https://getanyapi.com/api/maps).",
         "operationId": "maps_place",
         "parameters": [
           {
@@ -205152,12 +205135,12 @@
           "content": {
             "application/json": {
               "example": {
-                "itemId": "m73121443159"
+                "itemId": "m75472295825"
               },
               "schema": {
                 "additionalProperties": false,
                 "example": {
-                  "itemId": "m73121443159"
+                  "itemId": "m75472295825"
                 },
                 "properties": {
                   "allowFallbacks": {
@@ -214979,7 +214962,7 @@
     },
     "/v1/run/people_search.crustdata_v3": {
       "post": {
-        "description": "Find up to 100 professional profiles by company domain and title keywords.\n\n**Routing:** one lane serves this API today, so a failed attempt has nowhere to fail over to. Payment outcome follows the selected rail's settlement policy.\n\n**Catalog:** [People Search - Crustdata v3 (legacy) pricing and uptime](https://getanyapi.com/api/people-search/crustdata-v3) - live USD price, lane routing, and measured 30-day uptime. [Every People_search endpoint](https://getanyapi.com/api/people-search).",
+        "description": "Find up to 100 professional profiles by company domain and title keywords.\n\n**Availability:** staged and not customer-callable; no provider request or charge is made.",
         "operationId": "people_search_crustdata_v3",
         "parameters": [
           {
@@ -215983,6 +215966,7 @@
                           ],
                           "title": "People Search - Crustdata v3 output",
                           "type": "object",
+                          "x-anyapi-off-sale": "people_search.crustdata_v3 is off sale since December 22, 2026: Crustdata retired the search behind it. Nothing was charged. Use people_search.crustdata instead.",
                           "x-anyapi-serve-imperfect-records": true
                         },
                         {
@@ -216058,18 +216042,6 @@
                   ],
                   "type": "string"
                 }
-              },
-              "PAYMENT-RESPONSE": {
-                "description": "Inline x402 payment receipt.",
-                "schema": {
-                  "type": "string"
-                }
-              },
-              "X-PAYMENT-RESPONSE": {
-                "description": "Inline x402 payment receipt.",
-                "schema": {
-                  "type": "string"
-                }
               }
             }
           },
@@ -216108,15 +216080,7 @@
                 }
               }
             },
-            "description": "Insufficient wallet balance or spend cap, or an inline-payment challenge. Agent trials receive a trial_cap_reached continuation with a live RFC 8628 device authorization.",
-            "headers": {
-              "PAYMENT-REQUIRED": {
-                "description": "Inline x402 payment challenge.",
-                "schema": {
-                  "type": "string"
-                }
-              }
-            }
+            "description": "Insufficient wallet balance or spend cap. Agent trials receive a trial_cap_reached continuation with a live RFC 8628 device authorization."
           },
           "403": {
             "content": {
@@ -216166,7 +216130,7 @@
                 }
               }
             },
-            "description": "Rate limited. Codes: rate_limited means this account has reached its limit of new requests a minute to this API, so nothing was run or charged; retry after Retry-After seconds, when the next minute starts. provider_rate_limited means the upstream was rate limited; resend the same request, with the same cursor if one was sent, after Retry-After seconds. lane_capacity_full means the source this request needed was at capacity, so nothing was charged; resend the same request after Retry-After seconds, an estimate sent only when one is known, which holds no place for the request. Inspect `payment` when present before deciding whether to retry. unpaid_limit_reached applies only to calls paid inline: too many such calls are still waiting for their payment to complete, so nothing was run or charged; retry after Retry-After seconds.",
+            "description": "Rate limited. Codes: rate_limited means this account has reached its limit of new requests a minute to this API, so nothing was run or charged; retry after Retry-After seconds, when the next minute starts. provider_rate_limited means the upstream was rate limited; resend the same request, with the same cursor if one was sent, after Retry-After seconds. lane_capacity_full means the source this request needed was at capacity, so nothing was charged; resend the same request after Retry-After seconds, an estimate sent only when one is known, which holds no place for the request. Inspect `payment` when present before deciding whether to retry.",
             "headers": {
               "Retry-After": {
                 "description": "Seconds to wait before retrying. Absent on lane_capacity_full when no estimate is known.",
@@ -216184,7 +216148,7 @@
                 }
               }
             },
-            "description": "An internal error prevented completion. Inspect payment when present before retrying."
+            "description": "An internal error prevented completion."
           },
           "502": {
             "content": {
@@ -216197,62 +216161,13 @@
             "description": "Every provider failed with a server/transport error, or inline payment settlement could not be confirmed; inspect `payment` when present before retrying."
           }
         },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "apiKeyAuth": []
-          },
-          {}
-        ],
         "summary": "People Search - Crustdata v3 (legacy)",
         "tags": [
           "people-search"
         ],
+        "x-anyapi-availability": "staged",
         "x-mint": {
           "href": "/api-reference/people-search/crustdata-v3"
-        },
-        "x-payment-info": {
-          "protocols": [
-            {
-              "x402": {
-                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-                "network": "eip155:8453",
-                "payTo": "0x754BD2A6799e766B1E2b9f1Ae7fBdC0CeD96ef13",
-                "scheme": "exact"
-              }
-            }
-          ],
-          "rails": [
-            {
-              "headers": {
-                "challenge": [
-                  "PAYMENT-REQUIRED"
-                ],
-                "credential": [
-                  "PAYMENT-SIGNATURE",
-                  "X-PAYMENT"
-                ],
-                "receipt": [
-                  "PAYMENT-RESPONSE",
-                  "X-PAYMENT-RESPONSE"
-                ]
-              },
-              "protocol": {
-                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-                "network": "eip155:8453",
-                "payTo": "0x754BD2A6799e766B1E2b9f1Ae7fBdC0CeD96ef13",
-                "scheme": "exact"
-              },
-              "rail": "x402",
-              "settlement": {
-                "onExecutionFailure": "released",
-                "onUnknownFinalization": "indeterminate",
-                "timing": "after_execution"
-              }
-            }
-          ]
         }
       }
     },
@@ -221963,12 +221878,14 @@
           "content": {
             "application/json": {
               "example": {
-                "companyDomain": "southmemphisfence.com"
+                "companyDomain": "microsoft.com",
+                "title": "Chairman and CEO"
               },
               "schema": {
                 "additionalProperties": false,
                 "example": {
-                  "companyDomain": "southmemphisfence.com"
+                  "companyDomain": "microsoft.com",
+                  "title": "Chairman and CEO"
                 },
                 "properties": {
                   "allowFallbacks": {
@@ -232915,12 +232832,12 @@
           "content": {
             "application/json": {
               "example": {
-                "email": "wprice@southmemphisfence.com"
+                "email": "satyan@microsoft.com"
               },
               "schema": {
                 "additionalProperties": false,
                 "example": {
-                  "email": "wprice@southmemphisfence.com"
+                  "email": "satyan@microsoft.com"
                 },
                 "properties": {
                   "allowFallbacks": {
@@ -239008,18 +238925,18 @@
           "content": {
             "application/json": {
               "example": {
-                "city": "Austin",
-                "state": "TX",
-                "street": "4510 Secure Ln",
-                "zip": "78725"
+                "city": "Cupertino",
+                "state": "CA",
+                "street": "1 Infinite Loop",
+                "zip": "95014"
               },
               "schema": {
                 "additionalProperties": false,
                 "example": {
-                  "city": "Austin",
-                  "state": "TX",
-                  "street": "4510 Secure Ln",
-                  "zip": "78725"
+                  "city": "Cupertino",
+                  "state": "CA",
+                  "street": "1 Infinite Loop",
+                  "zip": "95014"
                 },
                 "properties": {
                   "allowFallbacks": {
@@ -239028,7 +238945,7 @@
                     "type": "boolean"
                   },
                   "city": {
-                    "description": "City of the property, e.g. Austin.",
+                    "description": "City of the property, e.g. Cupertino.",
                     "minLength": 1,
                     "type": "string"
                   },
@@ -239064,18 +238981,18 @@
                     "uniqueItems": true
                   },
                   "state": {
-                    "description": "US state of the property, as its two-letter code, e.g. TX.",
+                    "description": "US state of the property, as its two-letter code, e.g. CA.",
                     "maxLength": 2,
                     "minLength": 2,
                     "type": "string"
                   },
                   "street": {
-                    "description": "Street line of one US property address, e.g. 4510 Secure Ln. Include a unit number when there is one.",
+                    "description": "Street line of one US property address, e.g. 1 Infinite Loop. Include a unit number when there is one.",
                     "minLength": 1,
                     "type": "string"
                   },
                   "zip": {
-                    "description": "Five-digit ZIP code, optionally with its four-digit extension, e.g. 78725.",
+                    "description": "Five-digit ZIP code, optionally with its four-digit extension, e.g. 95014.",
                     "pattern": "^[0-9]{5}(-[0-9]{4})?$",
                     "type": "string"
                   }
@@ -239378,7 +239295,7 @@
                                             ]
                                           },
                                           "street": {
-                                            "description": "Street line of the property address, e.g. 4510 Secure LN.",
+                                            "description": "Street line of the property address, e.g. 1 Infinite Loop.",
                                             "type": [
                                               "string",
                                               "null"
@@ -251670,12 +251587,12 @@
           "content": {
             "application/json": {
               "example": {
-                "url": "https://www.redfin.com/TX/Austin/1819-Village-Oak-Ct-78704/home/30981993"
+                "url": "https://www.redfin.com/TN/Memphis/3764-Elvis-Presley-Blvd-38116/home/163311947"
               },
               "schema": {
                 "additionalProperties": false,
                 "example": {
-                  "url": "https://www.redfin.com/TX/Austin/1819-Village-Oak-Ct-78704/home/30981993"
+                  "url": "https://www.redfin.com/TN/Memphis/3764-Elvis-Presley-Blvd-38116/home/163311947"
                 },
                 "properties": {
                   "allowFallbacks": {
@@ -251715,7 +251632,7 @@
                     "uniqueItems": true
                   },
                   "url": {
-                    "description": "Redfin home details URL (e.g. https://www.redfin.com/TX/Austin/1819-Village-Oak-Ct-78704/home/30981993).",
+                    "description": "Redfin home details URL (e.g. https://www.redfin.com/TN/Memphis/3764-Elvis-Presley-Blvd-38116/home/163311947).",
                     "minLength": 1,
                     "type": "string"
                   }
@@ -255735,7 +255652,7 @@
     },
     "/v1/run/rednote.user_notes": {
       "post": {
-        "description": "List notes posted by a RedNote (Xiaohongshu) user and return normalized note records with pagination.\n\n**Routing:** 3 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [RedNote (Xiaohongshu) User Notes pricing and uptime](https://getanyapi.com/api/rednote/user-notes) - live USD price, lane routing, and measured 30-day uptime. [Every Rednote endpoint](https://getanyapi.com/api/rednote).",
+        "description": "List notes posted by a RedNote (Xiaohongshu) user and return normalized note records with pagination.\n\n**Routing:** 2 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [RedNote (Xiaohongshu) User Notes pricing and uptime](https://getanyapi.com/api/rednote/user-notes) - live USD price, lane routing, and measured 30-day uptime. [Every Rednote endpoint](https://getanyapi.com/api/rednote).",
         "operationId": "rednote_user_notes",
         "parameters": [
           {
@@ -282360,12 +282277,12 @@
           "content": {
             "application/json": {
               "example": {
-                "url": "https://www.snapchat.com/@moulayeelmehdi1/spotlight/W7_EDlXWTBiXAEEniNoMPwAAYYXpwaXp5bWpsAZ_PjPNVAZ_PjOwpAAAAAw"
+                "url": "https://www.snapchat.com/@nba/spotlight/W7_EDlXWTBiXAEEniNoMPwAAYY3VxcnZ3eGVsAaKcFpVUAaKcFho4AAAAAA"
               },
               "schema": {
                 "additionalProperties": false,
                 "example": {
-                  "url": "https://www.snapchat.com/@moulayeelmehdi1/spotlight/W7_EDlXWTBiXAEEniNoMPwAAYYXpwaXp5bWpsAZ_PjPNVAZ_PjOwpAAAAAw"
+                  "url": "https://www.snapchat.com/@nba/spotlight/W7_EDlXWTBiXAEEniNoMPwAAYY3VxcnZ3eGVsAaKcFpVUAaKcFho4AAAAAA"
                 },
                 "properties": {
                   "allowFallbacks": {
@@ -299059,12 +298976,12 @@
           "content": {
             "application/json": {
               "example": {
-                "adId": "7648493525660270600"
+                "adId": "7184210176052101121"
               },
               "schema": {
                 "additionalProperties": false,
                 "example": {
-                  "adId": "7648493525660270600"
+                  "adId": "7184210176052101121"
                 },
                 "properties": {
                   "adId": {
@@ -299544,7 +299461,7 @@
     },
     "/v1/run/tiktok.ad_library_search": {
       "post": {
-        "description": "Search TikTok's public Ads Library by keyword or advertiser (advertiser, title, audience band, run dates, library link, and video).\n\n**Routing:** 4 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [TikTok Ad Library Search pricing and uptime](https://getanyapi.com/api/tiktok/ad-library-search) - live USD price, lane routing, and measured 30-day uptime. [Every TikTok endpoint](https://getanyapi.com/api/tiktok).",
+        "description": "Search TikTok's public Ads Library by keyword or advertiser (advertiser, title, audience band, run dates, library link, and video).\n\n**Routing:** 3 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [TikTok Ad Library Search pricing and uptime](https://getanyapi.com/api/tiktok/ad-library-search) - live USD price, lane routing, and measured 30-day uptime. [Every TikTok endpoint](https://getanyapi.com/api/tiktok).",
         "operationId": "tiktok_ad_library_search",
         "parameters": [
           {
@@ -301461,6 +301378,9 @@
                 ],
                 "title": "TikTok Comment Replies input",
                 "type": "object",
+                "x-anyapi-input-normalizers": {
+                  "url": "tiktok_id_video_link"
+                },
                 "x-anyapi-routing": [
                   "requireFields",
                   "preferLatencyUnderMs",
@@ -306218,12 +306138,12 @@
           "content": {
             "application/json": {
               "example": {
-                "handle": "gordonramsayofficial"
+                "handle": "thekoreanvegan"
               },
               "schema": {
                 "additionalProperties": false,
                 "example": {
-                  "handle": "gordonramsayofficial"
+                  "handle": "thekoreanvegan"
                 },
                 "properties": {
                   "allowFallbacks": {
@@ -308413,7 +308333,7 @@
     },
     "/v1/run/tiktok.profile_videos": {
       "post": {
-        "description": "Get a TikTok user's videos by username: a creator's recent videos with view, like, and comment counts.\n\n**Routing:** 12 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [TikTok Profile Videos pricing and uptime](https://getanyapi.com/api/tiktok/profile-videos) - live USD price, lane routing, and measured 30-day uptime. [Every TikTok endpoint](https://getanyapi.com/api/tiktok).",
+        "description": "Get a TikTok user's videos by username: a creator's recent videos with view, like, and comment counts.\n\n**Routing:** 11 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [TikTok Profile Videos pricing and uptime](https://getanyapi.com/api/tiktok/profile-videos) - live USD price, lane routing, and measured 30-day uptime. [Every TikTok endpoint](https://getanyapi.com/api/tiktok).",
         "operationId": "tiktok_profile_videos",
         "parameters": [
           {
@@ -309794,7 +309714,7 @@
     },
     "/v1/run/tiktok.search_keyword": {
       "post": {
-        "description": "Search TikTok by keyword and get matching videos (caption, views, likes, comments, shares) as normalized JSON.\n\n**Routing:** 8 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [TikTok Keyword Search pricing and uptime](https://getanyapi.com/api/tiktok/search-keyword) - live USD price, lane routing, and measured 30-day uptime. [Every TikTok endpoint](https://getanyapi.com/api/tiktok).",
+        "description": "Search TikTok by keyword and get matching videos (caption, views, likes, comments, shares) as normalized JSON.\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [TikTok Keyword Search pricing and uptime](https://getanyapi.com/api/tiktok/search-keyword) - live USD price, lane routing, and measured 30-day uptime. [Every TikTok endpoint](https://getanyapi.com/api/tiktok).",
         "operationId": "tiktok_search_keyword",
         "parameters": [
           {
@@ -315346,7 +315266,7 @@
     },
     "/v1/run/tiktok.trending_hashtags": {
       "post": {
-        "description": "Rank TikTok's trending hashtags for one country and industry, with each hashtag's daily popularity curve, post count, video views, and leading creators. Ranks 15 industry categories, or omit industry for the all-industries board. Returns up to the top 100 hashtags of a board in one call. Covers 27 markets: AE, AR, AU, BR, CA, CO, DE, EG, ES, FR, GB, ID, IL, IT, JP, KR, MX, MY, PH, SA, SG, TH, TR, TW, US, VN, ZA.\n\n**Routing:** 2 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [TikTok Trending Hashtags pricing and uptime](https://getanyapi.com/api/tiktok/trending-hashtags) - live USD price, lane routing, and measured 30-day uptime. [Every TikTok endpoint](https://getanyapi.com/api/tiktok).",
+        "description": "Rank TikTok's trending hashtags for one country and industry, with each hashtag's daily popularity curve, post count, video views, and leading creators. Ranks 15 industry categories, or omit industry for the all-industries board. Returns up to the top 100 hashtags of a board in one call. Covers 27 markets: AE, AR, AU, BR, CA, CO, DE, EG, ES, FR, GB, ID, IL, IT, JP, KR, MX, MY, PH, SA, SG, TH, TR, TW, US, VN, ZA.\n\n**Routing:** 3 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [TikTok Trending Hashtags pricing and uptime](https://getanyapi.com/api/tiktok/trending-hashtags) - live USD price, lane routing, and measured 30-day uptime. [Every TikTok endpoint](https://getanyapi.com/api/tiktok).",
         "operationId": "tiktok_trending_hashtags",
         "parameters": [
           {
@@ -315671,7 +315591,15 @@
                                                   "description": "Creator's avatar image URL.",
                                                   "format": "uri",
                                                   "type": "string",
-                                                  "x-anyapi-domain": "tiktokcdn.com"
+                                                  "x-anyapi-domain": [
+                                                    "tiktokcdn.com",
+                                                    "tiktokcdn-us.com",
+                                                    "tiktokcdn-eu.com",
+                                                    "ibyteimg.com",
+                                                    "ibytedtos.com",
+                                                    "ttcdn-us.com",
+                                                    "lh3.googleusercontent.com"
+                                                  ]
                                                 },
                                                 "nickname": {
                                                   "description": "Creator's display name.",
@@ -319348,7 +319276,7 @@
     },
     "/v1/run/tiktok.video_transcript": {
       "post": {
-        "description": "Fetch the caption track TikTok itself published for a video, as TikTok wrote it. It is the cheapest way to get the words, and it is only as good as TikTok's own transcription: it mishears names and uncommon words, and many videos - especially non-English ones - have no caption track at all, which comes back as not found. When you need the words to be right, or there is no track to read, tiktok.video_transcript_full transcribes the audio with AnyAPI's own speech-to-text instead.\n\n**Routing:** 8 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [TikTok Video Transcript (native captions) pricing and uptime](https://getanyapi.com/api/tiktok/video-transcript) - live USD price, lane routing, and measured 30-day uptime. [Every TikTok endpoint](https://getanyapi.com/api/tiktok).",
+        "description": "Fetch the caption track TikTok itself published for a video, as TikTok wrote it. It is the cheapest way to get the words, and it is only as good as TikTok's own transcription: it mishears names and uncommon words, and many videos - especially non-English ones - have no caption track at all, which comes back as not found. When you need the words to be right, or there is no track to read, tiktok.video_transcript_full transcribes the audio with AnyAPI's own speech-to-text instead.\n\n**Routing:** 9 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [TikTok Video Transcript (native captions) pricing and uptime](https://getanyapi.com/api/tiktok/video-transcript) - live USD price, lane routing, and measured 30-day uptime. [Every TikTok endpoint](https://getanyapi.com/api/tiktok).",
         "operationId": "tiktok_video_transcript",
         "parameters": [
           {
@@ -319980,6 +319908,9 @@
                 ],
                 "title": "TikTok Video Transcript (Audio) input",
                 "type": "object",
+                "x-anyapi-input-normalizers": {
+                  "url": "tiktok_id_video_link"
+                },
                 "x-anyapi-routing": [
                   "preferLatencyUnderMs",
                   "preferQuality",
@@ -323074,7 +323005,7 @@
     },
     "/v1/run/tiktok_shop.product_reviews": {
       "post": {
-        "description": "Fetch customer reviews for a TikTok Shop product by URL (rating, text, reviewer, country, and verified-purchase flag).\n\n**Routing:** 3 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [TikTok Shop Product Reviews pricing and uptime](https://getanyapi.com/api/tiktok-shop/product-reviews) - live USD price, lane routing, and measured 30-day uptime. [Every TikTok Shop endpoint](https://getanyapi.com/api/tiktok-shop).",
+        "description": "Fetch customer reviews for a TikTok Shop product by URL (rating, text, reviewer, country, and verified-purchase flag).\n\n**Routing:** 2 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [TikTok Shop Product Reviews pricing and uptime](https://getanyapi.com/api/tiktok-shop/product-reviews) - live USD price, lane routing, and measured 30-day uptime. [Every TikTok Shop endpoint](https://getanyapi.com/api/tiktok-shop).",
         "operationId": "tiktok_shop_product_reviews",
         "parameters": [
           {
@@ -335639,7 +335570,10 @@
                                                   "description": "Playable video file URL. Present only for video and gif items.",
                                                   "format": "uri",
                                                   "type": "string",
-                                                  "x-anyapi-domain": "twimg.com"
+                                                  "x-anyapi-domain": [
+                                                    "twimg.com",
+                                                    "fred-x.global.ssl.fastly.net"
+                                                  ]
                                                 },
                                                 "width": {
                                                   "description": "Pixel width of the media item, when the source reports it.",
@@ -342255,7 +342189,10 @@
                                                   "description": "Playable video file URL. Present only for video and gif items.",
                                                   "format": "uri",
                                                   "type": "string",
-                                                  "x-anyapi-domain": "twimg.com"
+                                                  "x-anyapi-domain": [
+                                                    "twimg.com",
+                                                    "fred-x.global.ssl.fastly.net"
+                                                  ]
                                                 },
                                                 "width": {
                                                   "description": "Pixel width of the media item, when the source reports it.",
@@ -349013,7 +348950,10 @@
                                                   "description": "Playable video file URL. Present only for video and gif items.",
                                                   "format": "uri",
                                                   "type": "string",
-                                                  "x-anyapi-domain": "twimg.com"
+                                                  "x-anyapi-domain": [
+                                                    "twimg.com",
+                                                    "fred-x.global.ssl.fastly.net"
+                                                  ]
                                                 },
                                                 "width": {
                                                   "description": "Pixel width of the media item, when the lane reports it.",
@@ -350395,7 +350335,10 @@
                                                   "description": "Playable video file URL. Present only for video and gif items.",
                                                   "format": "uri",
                                                   "type": "string",
-                                                  "x-anyapi-domain": "twimg.com"
+                                                  "x-anyapi-domain": [
+                                                    "twimg.com",
+                                                    "fred-x.global.ssl.fastly.net"
+                                                  ]
                                                 },
                                                 "width": {
                                                   "description": "Pixel width of the media item, when the lane reports it.",
@@ -350466,7 +350409,10 @@
                                                       "description": "Playable video file URL. Present only for video and gif items.",
                                                       "format": "uri",
                                                       "type": "string",
-                                                      "x-anyapi-domain": "twimg.com"
+                                                      "x-anyapi-domain": [
+                                                        "twimg.com",
+                                                        "fred-x.global.ssl.fastly.net"
+                                                      ]
                                                     },
                                                     "width": {
                                                       "description": "Pixel width of the media item, when the source reports it.",
@@ -350574,7 +350520,10 @@
                                                       "description": "Playable video file URL. Present only for video and gif items.",
                                                       "format": "uri",
                                                       "type": "string",
-                                                      "x-anyapi-domain": "twimg.com"
+                                                      "x-anyapi-domain": [
+                                                        "twimg.com",
+                                                        "fred-x.global.ssl.fastly.net"
+                                                      ]
                                                     },
                                                     "width": {
                                                       "description": "Pixel width of the media item, when the source reports it.",
@@ -354213,7 +354162,10 @@
                                                   "description": "Playable video file URL. Present only for video and gif items.",
                                                   "format": "uri",
                                                   "type": "string",
-                                                  "x-anyapi-domain": "twimg.com"
+                                                  "x-anyapi-domain": [
+                                                    "twimg.com",
+                                                    "fred-x.global.ssl.fastly.net"
+                                                  ]
                                                 },
                                                 "width": {
                                                   "description": "Pixel width of the media item, when the lane reports it.",
@@ -355658,7 +355610,7 @@
     },
     "/v1/run/twitter.tweet": {
       "post": {
-        "description": "Fetch a single Twitter/X tweet by URL with its full text and engagement counts (likes, retweets, replies, quotes, bookmarks, views).\n\n**Routing:** 11 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Twitter Tweet pricing and uptime](https://getanyapi.com/api/x-twitter/tweet) - live USD price, lane routing, and measured 30-day uptime. [Every X (Twitter) endpoint](https://getanyapi.com/api/x-twitter).",
+        "description": "Fetch a single Twitter/X tweet by URL with its full text and engagement counts (likes, retweets, replies, quotes, bookmarks, views).\n\n**Routing:** 10 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Twitter Tweet pricing and uptime](https://getanyapi.com/api/x-twitter/tweet) - live USD price, lane routing, and measured 30-day uptime. [Every X (Twitter) endpoint](https://getanyapi.com/api/x-twitter).",
         "operationId": "twitter_tweet",
         "parameters": [
           {
@@ -355962,7 +355914,10 @@
                                             "description": "Playable video file URL. Present only for video and gif items.",
                                             "format": "uri",
                                             "type": "string",
-                                            "x-anyapi-domain": "twimg.com"
+                                            "x-anyapi-domain": [
+                                              "twimg.com",
+                                              "fred-x.global.ssl.fastly.net"
+                                            ]
                                           },
                                           "width": {
                                             "description": "Pixel width of the media item. Absent when the serving source does not report it.",
@@ -356027,7 +355982,10 @@
                                                 "description": "Playable video file URL. Present only for video and gif items.",
                                                 "format": "uri",
                                                 "type": "string",
-                                                "x-anyapi-domain": "twimg.com"
+                                                "x-anyapi-domain": [
+                                                  "twimg.com",
+                                                  "fred-x.global.ssl.fastly.net"
+                                                ]
                                               },
                                               "width": {
                                                 "description": "Pixel width of the media item, when the source reports it.",
@@ -356132,7 +356090,10 @@
                                                 "description": "Playable video file URL. Present only for video and gif items.",
                                                 "format": "uri",
                                                 "type": "string",
-                                                "x-anyapi-domain": "twimg.com"
+                                                "x-anyapi-domain": [
+                                                  "twimg.com",
+                                                  "fred-x.global.ssl.fastly.net"
+                                                ]
                                               },
                                               "width": {
                                                 "description": "Pixel width of the media item, when the source reports it.",
@@ -357290,7 +357251,10 @@
                                                   "description": "Playable video file URL. Present only for video and gif items.",
                                                   "format": "uri",
                                                   "type": "string",
-                                                  "x-anyapi-domain": "twimg.com"
+                                                  "x-anyapi-domain": [
+                                                    "twimg.com",
+                                                    "fred-x.global.ssl.fastly.net"
+                                                  ]
                                                 },
                                                 "width": {
                                                   "description": "Pixel width of the media item, when the source reports it.",
@@ -358563,7 +358527,10 @@
                                                   "description": "Playable video file URL. Present only for video and gif items.",
                                                   "format": "uri",
                                                   "type": "string",
-                                                  "x-anyapi-domain": "twimg.com"
+                                                  "x-anyapi-domain": [
+                                                    "twimg.com",
+                                                    "fred-x.global.ssl.fastly.net"
+                                                  ]
                                                 },
                                                 "width": {
                                                   "description": "Pixel width of the media item, when the source reports it.",
@@ -358951,7 +358918,7 @@
     },
     "/v1/run/twitter.user_posts": {
       "post": {
-        "description": "Get an X (Twitter) account's profile Posts-tab timeline by handle. Results follow profile order: a pinned post may appear first, followed by otherwise reverse-chronological authored posts, reposts, quotes, and self-thread continuations.\n\n**Routing:** 6 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [X / Twitter User Posts pricing and uptime](https://getanyapi.com/api/x-twitter/user-posts) - live USD price, lane routing, and measured 30-day uptime. [Every X (Twitter) endpoint](https://getanyapi.com/api/x-twitter).",
+        "description": "Get an X (Twitter) account's profile Posts-tab timeline by handle. Results follow profile order: a pinned post may appear first, followed by otherwise reverse-chronological authored posts, reposts, quotes, and self-thread continuations.\n\n**Routing:** 5 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [X / Twitter User Posts pricing and uptime](https://getanyapi.com/api/x-twitter/user-posts) - live USD price, lane routing, and measured 30-day uptime. [Every X (Twitter) endpoint](https://getanyapi.com/api/x-twitter).",
         "operationId": "twitter_user_posts",
         "parameters": [
           {
@@ -359261,7 +359228,10 @@
                                                   "description": "Playable video file URL. Present only for video and gif items.",
                                                   "format": "uri",
                                                   "type": "string",
-                                                  "x-anyapi-domain": "twimg.com"
+                                                  "x-anyapi-domain": [
+                                                    "twimg.com",
+                                                    "fred-x.global.ssl.fastly.net"
+                                                  ]
                                                 },
                                                 "width": {
                                                   "type": "integer"
@@ -359324,7 +359294,10 @@
                                                       "description": "Playable video file URL. Present only for video and gif items.",
                                                       "format": "uri",
                                                       "type": "string",
-                                                      "x-anyapi-domain": "twimg.com"
+                                                      "x-anyapi-domain": [
+                                                        "twimg.com",
+                                                        "fred-x.global.ssl.fastly.net"
+                                                      ]
                                                     },
                                                     "width": {
                                                       "description": "Pixel width of the media item, when the source reports it.",
@@ -359431,7 +359404,10 @@
                                                       "description": "Playable video file URL. Present only for video and gif items.",
                                                       "format": "uri",
                                                       "type": "string",
-                                                      "x-anyapi-domain": "twimg.com"
+                                                      "x-anyapi-domain": [
+                                                        "twimg.com",
+                                                        "fred-x.global.ssl.fastly.net"
+                                                      ]
                                                     },
                                                     "width": {
                                                       "description": "Pixel width of the media item, when the source reports it.",
@@ -360146,7 +360122,10 @@
                                                   "description": "Playable video file URL. Present only for video and gif items.",
                                                   "format": "uri",
                                                   "type": "string",
-                                                  "x-anyapi-domain": "twimg.com"
+                                                  "x-anyapi-domain": [
+                                                    "twimg.com",
+                                                    "fred-x.global.ssl.fastly.net"
+                                                  ]
                                                 },
                                                 "width": {
                                                   "description": "Pixel width of the media item, when the source reports it.",
@@ -360830,7 +360809,10 @@
                                                   "description": "Playable video file URL. Present only for video and gif items.",
                                                   "format": "uri",
                                                   "type": "string",
-                                                  "x-anyapi-domain": "twimg.com"
+                                                  "x-anyapi-domain": [
+                                                    "twimg.com",
+                                                    "fred-x.global.ssl.fastly.net"
+                                                  ]
                                                 },
                                                 "width": {
                                                   "description": "Pixel width of the media item, when the source reports it.",
@@ -362101,7 +362083,10 @@
                                                   "description": "Playable video file URL. Present only for video and gif items.",
                                                   "format": "uri",
                                                   "type": "string",
-                                                  "x-anyapi-domain": "twimg.com"
+                                                  "x-anyapi-domain": [
+                                                    "twimg.com",
+                                                    "fred-x.global.ssl.fastly.net"
+                                                  ]
                                                 },
                                                 "width": {
                                                   "type": "integer"
@@ -362164,7 +362149,10 @@
                                                       "description": "Playable video file URL. Present only for video and gif items.",
                                                       "format": "uri",
                                                       "type": "string",
-                                                      "x-anyapi-domain": "twimg.com"
+                                                      "x-anyapi-domain": [
+                                                        "twimg.com",
+                                                        "fred-x.global.ssl.fastly.net"
+                                                      ]
                                                     },
                                                     "width": {
                                                       "description": "Pixel width of the media item, when the source reports it.",
@@ -362268,7 +362256,10 @@
                                                       "description": "Playable video file URL. Present only for video and gif items.",
                                                       "format": "uri",
                                                       "type": "string",
-                                                      "x-anyapi-domain": "twimg.com"
+                                                      "x-anyapi-domain": [
+                                                        "twimg.com",
+                                                        "fred-x.global.ssl.fastly.net"
+                                                      ]
                                                     },
                                                     "width": {
                                                       "description": "Pixel width of the media item, when the source reports it.",
@@ -369393,7 +369384,7 @@
     },
     "/v1/run/web.crawl": {
       "post": {
-        "description": "Crawl a website and get up to 10 of its pages as separate items, each with its URL, title, description, language, HTTP status, clean Markdown text and page metadata such as headings and structured data, ideal for feeding sites into LLMs and search indexes. Pages that failed or were skipped are listed separately and never billed.\n\n**Routing:** 3 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Website Crawl pricing and uptime](https://getanyapi.com/api/web/crawl) - live USD price, lane routing, and measured 30-day uptime. [Every Web endpoint](https://getanyapi.com/api/web).",
+        "description": "Crawl a website and get up to 10 of its pages as separate items, each with its URL, title, description, language, HTTP status, clean Markdown text and page metadata such as headings and structured data, ideal for feeding sites into LLMs and search indexes. Pages that failed or were skipped are listed separately and never billed.\n\n**Routing:** 2 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Website Crawl pricing and uptime](https://getanyapi.com/api/web/crawl) - live USD price, lane routing, and measured 30-day uptime. [Every Web endpoint](https://getanyapi.com/api/web).",
         "operationId": "web_crawl",
         "parameters": [
           {
@@ -370692,7 +370683,7 @@
                     "type": "boolean"
                   },
                   "blockAds": {
-                    "description": "When true (upstream default), strip ad and cookie-consent elements before capture. Set false to keep them.",
+                    "description": "When true (upstream default), strip ad and cookie-consent elements before capture. Set false to keep them. The page may still be returned with them when every source that can strip them fails or was recently refused by the website.",
                     "type": "boolean"
                   },
                   "excludeTags": {
@@ -375533,12 +375524,12 @@
           "content": {
             "application/json": {
               "example": {
-                "userId": "1722594714"
+                "userId": "1655363172"
               },
               "schema": {
                 "additionalProperties": false,
                 "example": {
-                  "userId": "1722594714"
+                  "userId": "1655363172"
                 },
                 "properties": {
                   "allowFallbacks": {
@@ -376648,14 +376639,14 @@
               "example": {
                 "feature": 3,
                 "page": 1,
-                "userId": "7277477906"
+                "userId": "1655363172"
               },
               "schema": {
                 "additionalProperties": false,
                 "example": {
                   "feature": 3,
                   "page": 1,
-                  "userId": "7277477906"
+                  "userId": "1655363172"
                 },
                 "properties": {
                   "allowFallbacks": {
@@ -381384,7 +381375,7 @@
     },
     "/v1/run/youtube.channel": {
       "post": {
-        "description": "Fetch a YouTube channel's stats (subscribers, video count, total views, description) and the links on its About page, by handle or channel ID.\n\n**Routing:** 11 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [YouTube Channel pricing and uptime](https://getanyapi.com/api/youtube/channel) - live USD price, lane routing, and measured 30-day uptime. [Every YouTube endpoint](https://getanyapi.com/api/youtube).",
+        "description": "Fetch a YouTube channel's stats (subscribers, video count, total views, description) and the links on its About page, by handle or channel ID.\n\n**Routing:** 10 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [YouTube Channel pricing and uptime](https://getanyapi.com/api/youtube/channel) - live USD price, lane routing, and measured 30-day uptime. [Every YouTube endpoint](https://getanyapi.com/api/youtube).",
         "operationId": "youtube_channel",
         "parameters": [
           {
@@ -381602,7 +381593,8 @@
                                     },
                                     "handle": {
                                       "description": "The channel's @handle, for example \"@mkbhd\".",
-                                      "type": "string"
+                                      "type": "string",
+                                      "x-anyapi-source-dependent": true
                                     },
                                     "links": {
                                       "description": "The links the channel lists in the Links section of its About page, in the order shown. Empty when the channel lists none, and absent when the serving source does not report links; name `links` in requireFields to be served only by a source that does.",
@@ -381638,7 +381630,8 @@
                                       "x-anyapi-domain": "youtube.com"
                                     },
                                     "videos": {
-                                      "type": "integer"
+                                      "type": "integer",
+                                      "x-anyapi-source-dependent": true
                                     },
                                     "views": {
                                       "description": "Lifetime view count across the channel's videos, or null when the serving source does not report it.",
@@ -399379,12 +399372,12 @@
           "content": {
             "application/json": {
               "example": {
-                "url": "https://www.zillow.com/homedetails/4510-Secure-Ln-Austin-TX-78725/83126034_zpid/"
+                "url": "https://www.zillow.com/homedetails/1600-Pennsylvania-Ave-NW-Washington-DC-20500/84074482_zpid/"
               },
               "schema": {
                 "additionalProperties": false,
                 "example": {
-                  "url": "https://www.zillow.com/homedetails/4510-Secure-Ln-Austin-TX-78725/83126034_zpid/"
+                  "url": "https://www.zillow.com/homedetails/1600-Pennsylvania-Ave-NW-Washington-DC-20500/84074482_zpid/"
                 },
                 "properties": {
                   "allowFallbacks": {
