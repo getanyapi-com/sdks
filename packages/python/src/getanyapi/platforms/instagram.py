@@ -182,9 +182,9 @@ class InstagramFollowersInput(TypedDict, total=False):
     allowFallbacks: NotRequired[bool]
     """Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price. Default: true."""
     cursor: NotRequired[str]
-    """Opaque pagination cursor from a previous response's nextCursor. Without fullCoverage, every source returns a single page of about 50 followers and nextCursor comes back empty. With fullCoverage:true, nextCursor can lead to one more page; send fullCoverage:true again with the cursor, or the page is refused as invalid input with no charge."""
+    """Opaque pagination cursor from a previous response's nextCursor. Omit it for the first page. A page holds up to 200 followers, depending on the source. Verified accounts usually have only one page. With fullCoverage:true, send fullCoverage:true again with the cursor, or the page is refused as invalid input with no charge."""
     fullCoverage: NotRequired[bool]
-    """Ask for more of the follower list. In tests the first page returned about 80 to 100 followers instead of about 50, and nextCursor sometimes led to one more short page; Instagram limits how far any follower list goes, so this never returns the whole list. Each page is billed separately, at a higher price than a request without fullCoverage. Send it on every page of a walk, including cursor pages. Default: false."""
+    """Ask for more followers of an account whose list stops after one page of about 50, as it usually does for verified accounts. In tests the first page returned about 80 to 100 followers instead, and nextCursor sometimes led to one more short page; this never returns the whole list. For other accounts, leave it off and page with nextCursor, which costs less and goes further. Each page is billed separately, at a higher price than a request without fullCoverage. Send it on every page of a walk, including cursor pages. Default: false."""
     ignoreSources: NotRequired[list[str]]
     """Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way."""
     pages: NotRequired[int]
@@ -207,7 +207,7 @@ class InstagramFollowingInput(TypedDict, total=False):
     allowFallbacks: NotRequired[bool]
     """Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price. Default: true."""
     cursor: NotRequired[str]
-    """Opaque pagination cursor from a previous response's nextCursor. Today every source behind this endpoint returns a single page of about 50 accounts and no continuation cursor, so nextCursor comes back empty and there is no further page to request; this parameter is accepted but has nothing to resume from."""
+    """Opaque pagination cursor from a previous response's nextCursor. Omit it for the first page. A page holds up to 200 accounts, depending on the source."""
     ignoreSources: NotRequired[list[str]]
     """Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way."""
     pages: NotRequired[int]
@@ -1468,12 +1468,12 @@ class InstagramFollowersData(BaseModel):
     model_config = ConfigDict(populate_by_name=True)
 
     items: list[InstagramFollowersItem] = Field(
-        description="Follower records for the target account. About the first 50, in the order the source returns them, not the account's full follower list - see nextCursor. Populated whenever the provider has data for the entity."
+        description="One page of follower records for the target account, up to 200 depending on the source, in the order the source returns them. See nextCursor for the rest. Populated whenever the provider has data for the entity."
     )
     next_cursor: str | None = Field(
         default=None,
         alias="nextCursor",
-        description="Opaque cursor for the next page of followers, or null/empty when there are no more. Some sources return a single page of about 50 followers and no continuation, so it is empty there. Pass it back as cursor whenever it is non-empty.",
+        description="Opaque cursor for the next page of followers; pass it back as cursor. Null or empty when the source has no more followers to give: usually after one page of about 50 for verified accounts, and sometimes before the count shown on the profile.",
     )
 
 
@@ -1510,12 +1510,12 @@ class InstagramFollowingData(BaseModel):
     model_config = ConfigDict(populate_by_name=True)
 
     items: list[InstagramFollowingItem] = Field(
-        description="Records for the accounts the target user follows. About the first 50, in the order the source returns them, not the user's full following list - see nextCursor. Populated whenever the provider has data for the entity."
+        description="One page of the accounts the target user follows, up to 200 depending on the source, in the order the source returns them. See nextCursor for the rest. Populated whenever the provider has data for the entity."
     )
     next_cursor: str | None = Field(
         default=None,
         alias="nextCursor",
-        description="Opaque cursor for the next page of results, or null/empty when there are no more. Some sources return a single page of about 50 accounts and no continuation, so it is empty there. Pass it back as cursor whenever it is non-empty.",
+        description="Opaque cursor for the next page of results; pass it back as cursor. Null or empty when the source has no more accounts to give, which can be before the count shown on the profile.",
     )
 
 
@@ -5615,10 +5615,12 @@ class InstagramNamespace:
     ) -> RunResult[InstagramFollowersData]:
         """Instagram Followers
 
-        List about the first 50 followers of any public Instagram account by
-        username: follower usernames, names, and profile details. Set fullCoverage
-        for more per page (about 80 to 100 in tests), billed per page at a higher
-        price. Instagram caps follower lists, so this never returns the whole list.
+        List the followers of any public Instagram account by username: follower
+        usernames, names, and profile details. Pass nextCursor back as cursor to
+        page through the list. Verified accounts usually return only one page of
+        about 50; set fullCoverage to get more of them (about 80 to 100 in tests),
+        billed per page at a higher price. A long list can end before the count
+        shown on the profile.
 
         Example:
             res = client.instagram.followers(username="nasa")
@@ -5659,9 +5661,9 @@ class InstagramNamespace:
     ) -> RunResult[InstagramFollowingData]:
         """Instagram Following
 
-        List about the first 50 accounts a public Instagram user follows: usernames,
-        names, and profile details. Instagram caps these lists, so this returns one
-        page, not the whole list.
+        List the accounts a public Instagram user follows: usernames, names, and
+        profile details. Pass nextCursor back as cursor to page through the list. A
+        long list can end before the count shown on the profile.
 
         Example:
             res = client.instagram.following(username="nasa")
@@ -6039,7 +6041,7 @@ class InstagramNamespace:
         /tv/ URL or an Instagram CDN media URL you already hold. A video post is
         transcribed exactly like a reel. A photo post comes back found with its
         record and an empty transcript, charged the request price only.
-        Transcription runs on MAI-Transcribe-2, chosen for its accuracy and its
+        Transcription runs on MAI-Transcribe-2.5, chosen for its accuracy and its
         speaker labels. Turn on hostVideo to also get the MP4 on a hosted link that
         plays without an Instagram session. If you only want the text,
         instagram.media_transcript is the cheaper transcript-only option; if you
@@ -6944,10 +6946,12 @@ class AsyncInstagramNamespace:
     ) -> RunResult[InstagramFollowersData]:
         """Instagram Followers
 
-        List about the first 50 followers of any public Instagram account by
-        username: follower usernames, names, and profile details. Set fullCoverage
-        for more per page (about 80 to 100 in tests), billed per page at a higher
-        price. Instagram caps follower lists, so this never returns the whole list.
+        List the followers of any public Instagram account by username: follower
+        usernames, names, and profile details. Pass nextCursor back as cursor to
+        page through the list. Verified accounts usually return only one page of
+        about 50; set fullCoverage to get more of them (about 80 to 100 in tests),
+        billed per page at a higher price. A long list can end before the count
+        shown on the profile.
 
         Example:
             res = client.instagram.followers(username="nasa")
@@ -6988,9 +6992,9 @@ class AsyncInstagramNamespace:
     ) -> RunResult[InstagramFollowingData]:
         """Instagram Following
 
-        List about the first 50 accounts a public Instagram user follows: usernames,
-        names, and profile details. Instagram caps these lists, so this returns one
-        page, not the whole list.
+        List the accounts a public Instagram user follows: usernames, names, and
+        profile details. Pass nextCursor back as cursor to page through the list. A
+        long list can end before the count shown on the profile.
 
         Example:
             res = client.instagram.following(username="nasa")
@@ -7370,7 +7374,7 @@ class AsyncInstagramNamespace:
         /tv/ URL or an Instagram CDN media URL you already hold. A video post is
         transcribed exactly like a reel. A photo post comes back found with its
         record and an empty transcript, charged the request price only.
-        Transcription runs on MAI-Transcribe-2, chosen for its accuracy and its
+        Transcription runs on MAI-Transcribe-2.5, chosen for its accuracy and its
         speaker labels. Turn on hostVideo to also get the MP4 on a hosted link that
         plays without an Instagram session. If you only want the text,
         instagram.media_transcript is the cheaper transcript-only option; if you

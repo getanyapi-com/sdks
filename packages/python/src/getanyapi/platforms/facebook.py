@@ -3493,7 +3493,7 @@ class FacebookNamespace:
         (title, price, location, photos, and attributes) as normalized JSON.
 
         Example:
-            res = client.facebook.marketplace_item(url="https://www.facebook.com/marketplace/item/1656586118821988/")
+            res = client.facebook.marketplace_item(url="https://www.facebook.com/marketplace/item/1426017685896147/")
         """
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.marketplace_item", dict(input), options
@@ -4315,7 +4315,7 @@ class AsyncFacebookNamespace:
         (title, price, location, photos, and attributes) as normalized JSON.
 
         Example:
-            res = client.facebook.marketplace_item(url="https://www.facebook.com/marketplace/item/1656586118821988/")
+            res = client.facebook.marketplace_item(url="https://www.facebook.com/marketplace/item/1426017685896147/")
         """
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "facebook.marketplace_item", dict(input), options

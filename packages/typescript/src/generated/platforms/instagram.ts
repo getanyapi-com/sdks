@@ -645,11 +645,11 @@ export interface InstagramFollowersInput {
    */
   allowFallbacks?: boolean;
   /**
-   * Opaque pagination cursor from a previous response's nextCursor. Without fullCoverage, every source returns a single page of about 50 followers and nextCursor comes back empty. With fullCoverage:true, nextCursor can lead to one more page; send fullCoverage:true again with the cursor, or the page is refused as invalid input with no charge.
+   * Opaque pagination cursor from a previous response's nextCursor. Omit it for the first page. A page holds up to 200 followers, depending on the source. Verified accounts usually have only one page. With fullCoverage:true, send fullCoverage:true again with the cursor, or the page is refused as invalid input with no charge.
    */
   cursor?: string;
   /**
-   * Ask for more of the follower list. In tests the first page returned about 80 to 100 followers instead of about 50, and nextCursor sometimes led to one more short page; Instagram limits how far any follower list goes, so this never returns the whole list. Each page is billed separately, at a higher price than a request without fullCoverage. Send it on every page of a walk, including cursor pages.
+   * Ask for more followers of an account whose list stops after one page of about 50, as it usually does for verified accounts. In tests the first page returned about 80 to 100 followers instead, and nextCursor sometimes led to one more short page; this never returns the whole list. For other accounts, leave it off and page with nextCursor, which costs less and goes further. Each page is billed separately, at a higher price than a request without fullCoverage. Send it on every page of a walk, including cursor pages.
    * Default: false.
    */
   fullCoverage?: boolean;
@@ -723,11 +723,11 @@ export interface InstagramFollowersItem {
  */
 export interface InstagramFollowersData {
   /**
-   * Follower records for the target account. About the first 50, in the order the source returns them, not the account's full follower list - see nextCursor. Populated whenever the provider has data for the entity.
+   * One page of follower records for the target account, up to 200 depending on the source, in the order the source returns them. See nextCursor for the rest. Populated whenever the provider has data for the entity.
    */
   items: InstagramFollowersItem[];
   /**
-   * Opaque cursor for the next page of followers, or null/empty when there are no more. Some sources return a single page of about 50 followers and no continuation, so it is empty there. Pass it back as cursor whenever it is non-empty.
+   * Opaque cursor for the next page of followers; pass it back as cursor. Null or empty when the source has no more followers to give: usually after one page of about 50 for verified accounts, and sometimes before the count shown on the profile.
    */
   nextCursor?: string | null;
 }
@@ -742,7 +742,7 @@ export interface InstagramFollowingInput {
    */
   allowFallbacks?: boolean;
   /**
-   * Opaque pagination cursor from a previous response's nextCursor. Today every source behind this endpoint returns a single page of about 50 accounts and no continuation cursor, so nextCursor comes back empty and there is no further page to request; this parameter is accepted but has nothing to resume from.
+   * Opaque pagination cursor from a previous response's nextCursor. Omit it for the first page. A page holds up to 200 accounts, depending on the source.
    */
   cursor?: string;
   /**
@@ -815,11 +815,11 @@ export interface InstagramFollowingItem {
  */
 export interface InstagramFollowingData {
   /**
-   * Records for the accounts the target user follows. About the first 50, in the order the source returns them, not the user's full following list - see nextCursor. Populated whenever the provider has data for the entity.
+   * One page of the accounts the target user follows, up to 200 depending on the source, in the order the source returns them. See nextCursor for the rest. Populated whenever the provider has data for the entity.
    */
   items: InstagramFollowingItem[];
   /**
-   * Opaque cursor for the next page of results, or null/empty when there are no more. Some sources return a single page of about 50 accounts and no continuation, so it is empty there. Pass it back as cursor whenever it is non-empty.
+   * Opaque cursor for the next page of results; pass it back as cursor. Null or empty when the source has no more accounts to give, which can be before the count shown on the profile.
    */
   nextCursor?: string | null;
 }
@@ -6716,7 +6716,7 @@ export class InstagramNamespace {
   /**
    * Instagram Followers
    *
-   * List about the first 50 followers of any public Instagram account by username: follower usernames, names, and profile details. Set fullCoverage for more per page (about 80 to 100 in tests), billed per page at a higher price. Instagram caps follower lists, so this never returns the whole list.
+   * List the followers of any public Instagram account by username: follower usernames, names, and profile details. Pass nextCursor back as cursor to page through the list. Verified accounts usually return only one page of about 50; set fullCoverage to get more of them (about 80 to 100 in tests), billed per page at a higher price. A long list can end before the count shown on the profile.
    *
    * @example
    * const res = await client.instagram.followers({ username: "nasa" });
@@ -6751,7 +6751,7 @@ export class InstagramNamespace {
   /**
    * Instagram Following
    *
-   * List about the first 50 accounts a public Instagram user follows: usernames, names, and profile details. Instagram caps these lists, so this returns one page, not the whole list.
+   * List the accounts a public Instagram user follows: usernames, names, and profile details. Pass nextCursor back as cursor to page through the list. A long list can end before the count shown on the profile.
    *
    * @example
    * const res = await client.instagram.following({ username: "nasa" });
@@ -7070,7 +7070,7 @@ export class InstagramNamespace {
   /**
    * Instagram Reel Transcript
    *
-   * Transcribe any public Instagram reel or video post: the full speech transcript, speaker labels, and word-level timestamps, from a reel, /p/, or /tv/ URL or an Instagram CDN media URL you already hold. A video post is transcribed exactly like a reel. A photo post comes back found with its record and an empty transcript, charged the request price only. Transcription runs on MAI-Transcribe-2, chosen for its accuracy and its speaker labels. Turn on hostVideo to also get the MP4 on a hosted link that plays without an Instagram session. If you only want the text, instagram.media_transcript is the cheaper transcript-only option; if you only want the file, instagram.post is where you go.
+   * Transcribe any public Instagram reel or video post: the full speech transcript, speaker labels, and word-level timestamps, from a reel, /p/, or /tv/ URL or an Instagram CDN media URL you already hold. A video post is transcribed exactly like a reel. A photo post comes back found with its record and an empty transcript, charged the request price only. Transcription runs on MAI-Transcribe-2.5, chosen for its accuracy and its speaker labels. Turn on hostVideo to also get the MP4 on a hosted link that plays without an Instagram session. If you only want the text, instagram.media_transcript is the cheaper transcript-only option; if you only want the file, instagram.post is where you go.
    *
    * @example
    * const res = await client.instagram.reelTranscript({ url: "https://www.instagram.com/reel/CfY6jCIgH-P/", hostVideo: true, wordTimestamps: false });

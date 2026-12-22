@@ -813,6 +813,10 @@ class DouyinUserPostsPost(BaseModel):
         description="Post identifier. Populated whenever the provider has data for the entity."
     )
     image: str | None = Field(default=None, description="Cover image URL.")
+    is_pinned: bool = Field(
+        alias="isPinned",
+        description="Whether the account has pinned this video to its profile; pinned videos can appear before newer ones.",
+    )
     likes: int | None = Field(default=None, description="Like count.")
     region: str | None = Field(
         default=None, description="Two-letter region code the post was published from."

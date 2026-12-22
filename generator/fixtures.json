@@ -1718,6 +1718,7 @@
         "posts": [
           {
             "id": "sample",
+            "isPinned": true,
             "_extra": "passthrough"
           }
         ],

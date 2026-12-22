@@ -4708,7 +4708,7 @@ class TiktokNamespace:
         speech-to-text: timed sentence-level segments, speaker labels, detected
         language, and optional per-word timings, for videos TikTok publishes no
         caption track for and for videos whose caption track gets the words wrong.
-        AnyAPI downloads the video and runs the audio through MAI-Transcribe-2
+        AnyAPI downloads the video and runs the audio through MAI-Transcribe-2.5
         rather than reading anything TikTok wrote, which is why it handles
         non-English speech and hears words the native captions mishear. The answer
         also carries the video's id, URL, creator handle, and cover image. Turn on
@@ -5798,7 +5798,7 @@ class AsyncTiktokNamespace:
         speech-to-text: timed sentence-level segments, speaker labels, detected
         language, and optional per-word timings, for videos TikTok publishes no
         caption track for and for videos whose caption track gets the words wrong.
-        AnyAPI downloads the video and runs the audio through MAI-Transcribe-2
+        AnyAPI downloads the video and runs the audio through MAI-Transcribe-2.5
         rather than reading anything TikTok wrote, which is why it handles
         non-English speech and hears words the native captions mishear. The answer
         also carries the video's id, URL, creator handle, and cover image. Turn on

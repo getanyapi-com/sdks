@@ -568,7 +568,7 @@ export interface MapsPlaceItem {
    */
   longitude?: number;
   /**
-   * Business or place name. Populated whenever the provider has data for the entity.
+   * Business or place name. If no place has the name you asked for, this can be Google's closest match, a different business: compare it before you rely on the result. Populated whenever the provider has data for the entity.
    */
   name: string;
   neighborhood?: string;
@@ -1318,7 +1318,7 @@ export class MapsNamespace {
   /**
    * Google Maps Place Lookup
    *
-   * Look up a place on Google Maps by name or search query (optionally scoped to a location) and get the best-matching place with available address, contact, rating, and coordinate details as normalized JSON.
+   * Look up a place on Google Maps by name or search query (optionally scoped to a location) and get the best-matching place with available address, contact, rating, and coordinate details as normalized JSON. If no place has that name, the result can be Google's closest match, a different business: compare the returned name before you rely on it.
    *
    * @example
    * const res = await client.maps.place({ query: "Blue Bottle Coffee", location: "San Francisco, CA" });

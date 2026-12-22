@@ -4252,7 +4252,7 @@ export class FacebookNamespace {
    * Fetch full details for a single Facebook Marketplace listing by ID or URL (title, price, location, photos, and attributes) as normalized JSON.
    *
    * @example
-   * const res = await client.facebook.marketplaceItem({ url: "https://www.facebook.com/marketplace/item/1656586118821988/" });
+   * const res = await client.facebook.marketplaceItem({ url: "https://www.facebook.com/marketplace/item/1426017685896147/" });
    */
   marketplaceItem(
     input: FacebookMarketplaceItemInput,

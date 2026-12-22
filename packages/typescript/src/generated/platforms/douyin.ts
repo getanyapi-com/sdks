@@ -1083,6 +1083,10 @@ export interface DouyinUserPostsPost {
    */
   image?: string;
   /**
+   * Whether the account has pinned this video to its profile; pinned videos can appear before newer ones.
+   */
+  isPinned: boolean;
+  /**
    * Like count.
    */
   likes?: number;
