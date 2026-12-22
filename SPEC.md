@@ -33,7 +33,7 @@ These are non-negotiable and enforced in CI where noted.
    `Generated - do not edit. Regenerate with: pnpm generate`
    Handwritten core files do NOT carry this header.
 6. **Zero runtime dependencies in TypeScript.** The published `@getanyapi/sdk` depends on
-   nothing at runtime (global `fetch`). Python depends only on `httpx` and `pydantic>=2.5`.
+   nothing at runtime (global `fetch`). Python depends only on `httpx` and `pydantic>=2.6`.
 
 ## 1. The IR (intermediate representation)
 
@@ -1363,7 +1363,7 @@ packages/python/      # py-runtime + py-emitter agents
 
 - TypeScript: `strict: true`, target ES2022, module ESNext, `moduleResolution: Bundler`.
   Build with tsup to ESM + CJS + `.d.ts`. Package name `@getanyapi/sdk`, zero runtime deps.
-- Python: `requires-python >=3.10`, hatchling build, deps `httpx`, `pydantic>=2.5`,
+- Python: `requires-python >=3.10`, hatchling build, deps `httpx`, `pydantic>=2.6`,
   `typing_extensions>=4.7`. Package name `getanyapi`. Typed (`py.typed`). Gates: `pyright`
   - `mypy --strict`.
 - Node engines: `>=18` (global fetch). ESM + CJS dual export map.
