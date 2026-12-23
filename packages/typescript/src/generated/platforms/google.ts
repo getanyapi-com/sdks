@@ -648,7 +648,7 @@ export interface GoogleJobsInput {
    */
   gl?: string;
   /**
-   * Language code for the listings and their details (e.g. en, de, es).
+   * Language code for the listings and their details (e.g. en, de, es). Outside English-speaking countries, send the local language: with en, a search there often finds no jobs.
    * Default: en.
    */
   hl?: string;

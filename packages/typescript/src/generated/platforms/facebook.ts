@@ -1880,7 +1880,7 @@ export interface FacebookMarketplaceInput {
    */
   query: string;
   /**
-   * Sort order for the returned listings (e.g. price_ascend).
+   * Sort order for the returned listings (e.g. price_ascend). With any order except suggested, Facebook also returns listings that do not match the query, most often when sorting by price.
    * One of: suggested, distance_ascend, creation_time_descend, price_ascend, price_descend.
    */
   sort?:
