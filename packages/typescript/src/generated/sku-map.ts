@@ -233,10 +233,8 @@ import type {
 import type {
   EbayAcceptedOffersData,
   EbayAcceptedOffersInput,
-  EbayProductData,
   EbayProductFullData,
   EbayProductFullInput,
-  EbayProductInput,
   EbayProductReviewsData,
   EbayProductReviewsInput,
   EbaySearchData,
@@ -1893,11 +1891,6 @@ export interface SkuMap {
     input: EbayAcceptedOffersInput;
     data: EbayAcceptedOffersData;
     result: RunResult<EbayAcceptedOffersData>;
-  };
-  "ebay.product": {
-    input: EbayProductInput;
-    data: EbayProductData;
-    result: RunResult<EbayProductData>;
   };
   "ebay.product_full": {
     input: EbayProductFullInput;

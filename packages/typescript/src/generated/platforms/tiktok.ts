@@ -1692,7 +1692,7 @@ export interface TiktokProfileRegionData {
    */
   profileUrl: string;
   /**
-   * Populated whenever the provider has data for the entity.
+   * The country TikTok lists for the account, as a two-letter code, e.g. US. It is not where a video was posted from, and not where the viewer is. Populated whenever the provider has data for the entity.
    */
   region: string;
   [extra: string]: unknown;
@@ -4946,7 +4946,7 @@ export class TiktokNamespace {
   /**
    * TikTok Profile Region
    *
-   * Resolve the home region (country) of a TikTok creator by handle.
+   * Get the country TikTok lists for a creator's account, by handle.
    *
    * @example
    * const res = await client.tiktok.profileRegion({ handle: "stoolpresidente" });

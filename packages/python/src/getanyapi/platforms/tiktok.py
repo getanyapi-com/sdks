@@ -1917,7 +1917,7 @@ class TiktokProfileRegionData(BaseModel):
         description="Populated whenever the provider has data for the entity.",
     )
     region: str = Field(
-        description="Populated whenever the provider has data for the entity."
+        description="The country TikTok lists for the account, as a two-letter code, e.g. US. It is not where a video was posted from, and not where the viewer is. Populated whenever the provider has data for the entity."
     )
 
 
@@ -4100,7 +4100,7 @@ class TiktokNamespace:
     ) -> RunResult[TiktokProfileRegionData]:
         """TikTok Profile Region
 
-        Resolve the home region (country) of a TikTok creator by handle.
+        Get the country TikTok lists for a creator's account, by handle.
 
         Example:
             res = client.tiktok.profile_region(handle="stoolpresidente")
@@ -5190,7 +5190,7 @@ class AsyncTiktokNamespace:
     ) -> RunResult[TiktokProfileRegionData]:
         """TikTok Profile Region
 
-        Resolve the home region (country) of a TikTok creator by handle.
+        Get the country TikTok lists for a creator's account, by handle.
 
         Example:
             res = client.tiktok.profile_region(handle="stoolpresidente")

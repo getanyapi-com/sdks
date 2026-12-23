@@ -426,7 +426,7 @@ export interface IndeedJobsItem {
   applyUrl?: string;
   city?: string;
   /**
-   * Populated whenever the provider has data for the entity.
+   * Employer name, as the posting or the employer's Indeed page gives it. For the same posting, one source can write DoorDash where another writes DoorDash USA, or the brand where another writes the company that hires. Empty or missing when the source reports no name. Populated whenever the provider has data for the entity.
    * Present whenever the upstream returns this record.
    */
   company?: string;

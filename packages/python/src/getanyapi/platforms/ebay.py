@@ -53,23 +53,6 @@ class EbayAcceptedOffersInput(TypedDict, total=False):
     """First sale day to include, as YYYY-MM-DD (e.g. 2026-10-01). History is available back to December 2023. With neither date set, the last 90 days are searched."""
 
 
-class EbayProductInput(TypedDict, total=False):
-    """Input for eBay Product."""
-
-    allowFallbacks: NotRequired[bool]
-    """Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price. Default: true."""
-    ignoreSources: NotRequired[list[str]]
-    """Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way."""
-    preferLatencyUnderMs: NotRequired[int]
-    """Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted. Minimum: 1."""
-    preferQuality: NotRequired[Literal["best_value", "best_quality"]]
-    """Optional; omit it and routing is unchanged, with the cheapest source serving. Choose `best_value` to prefer the source with the lowest price per quality-weighted benchmark score, or `best_quality` to prefer the source with the highest published benchmark score, which may choose a dearer source even for a small score difference. This can raise your price: when a dearer source scores better, you are quoted and charged its price. Sources without a current benchmark are tried last, and the request is never refused for lacking one. Cannot be combined with `preferLatencyUnderMs`. Has no effect on an API without a benchmark, and on a paginated walk applies to the first page only: later pages stay with the source that page chose, at the price it was quoted."""
-    source: NotRequired[list[str]]
-    """Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is skipped and another source serves, or, with `allowFallbacks` false, the request is refused with no charge. On a paginated walk, later pages must include the source that served page one, or omit `source`, unless no listed source is serving right now."""
-    url: Required[str]
-    """Full eBay listing URL (e.g. https://www.ebay.com/itm/133576802017). The marketplace is taken from the host, so an ebay.co.uk or ebay.de URL returns that site's listing and currency. Item ids come back on every row of ebay.search and ebay.sold_listings."""
-
-
 class EbayProductFullInput(TypedDict, total=False):
     """Input for eBay Product Full."""
 
@@ -385,160 +368,6 @@ class EbayAcceptedOffersItem(BaseModel):
     url: str = Field(
         description="Canonical listing URL. Populated whenever the provider has data for the entity."
     )
-
-
-class EbayProductData(BaseModel):
-    items: list[EbayProductItem] = Field(
-        description="Listing detail record (one element, for the requested listing URL). Populated whenever the provider has data for the entity."
-    )
-
-
-class EbayProductItem(BaseModel):
-    model_config = ConfigDict(extra="allow", populate_by_name=True)
-
-    availability: str | None = Field(
-        default=None,
-        description="Stock state as eBay reports it (e.g. InStock, OutOfStock).",
-    )
-    best_offer_enabled: bool | None = Field(
-        default=None,
-        alias="bestOfferEnabled",
-        description="True when the seller accepts Best Offer on this listing.",
-    )
-    bid_count: int | None = Field(
-        default=None,
-        alias="bidCount",
-        description="Bids placed so far, for auction listings.",
-    )
-    brand: str | None = Field(
-        default=None, description="Brand as listed, when the seller filled it in."
-    )
-    categories: list[str] | None = Field(
-        default=None, description="eBay category path the listing sits in."
-    )
-    condition: str | None = Field(
-        default=None,
-        description="Item condition as listed (e.g. New, Used). Populated whenever the provider has data for the entity. Present whenever the upstream returns this record.",
-    )
-    currency: str | None = Field(
-        default=None, description="ISO currency code of the price (e.g. USD, GBP)."
-    )
-    ends_utc: float | None = Field(
-        default=None,
-        alias="endsUtc",
-        description="UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
-    )
-    free_shipping: bool | None = Field(
-        default=None,
-        alias="freeShipping",
-        description="True when the listing ships free.",
-    )
-    gtin: str | None = Field(
-        default=None, description="Global Trade Item Number (UPC/EAN) as listed."
-    )
-    image: str | None = Field(
-        default=None,
-        description="Primary listing image URL. Populated whenever the provider has data for the entity. Present whenever the upstream returns this record.",
-    )
-    images: list[EbayProductImage] | None = Field(
-        default=None, description="All listing images, primary first."
-    )
-    item_id: str = Field(
-        alias="itemId",
-        description="eBay item identifier. Populated whenever the provider has data for the entity.",
-    )
-    item_location: str | None = Field(
-        default=None,
-        alias="itemLocation",
-        description="Where the item ships from, as displayed (e.g. Brooklyn, New York, United States).",
-    )
-    listing_type: str | None = Field(
-        default=None,
-        alias="listingType",
-        description="Sale format (e.g. Buy It Now, Auction).",
-    )
-    model: str | None = Field(
-        default=None, description="Model as listed, when the seller filled it in."
-    )
-    mpn: str | None = Field(
-        default=None,
-        description='Manufacturer part number as listed. eBay sellers frequently set this to the literal "Does Not Apply"; ebay.product_full returns the full item-specifics table instead.',
-    )
-    price: float | None = Field(
-        default=None,
-        description="Current asking price, or the current bid on a live auction, in the site currency. Populated whenever the provider has data for the entity. Present whenever the upstream returns this record.",
-    )
-    product_id: str | None = Field(
-        default=None,
-        alias="productId",
-        description="eBay catalog product identifier the listing is matched to.",
-    )
-    quantity_available: int | None = Field(
-        default=None,
-        alias="quantityAvailable",
-        description="Units the seller still has available, when the listing shows a quantity.",
-    )
-    quantity_sold: int | None = Field(
-        default=None,
-        alias="quantitySold",
-        description="Units sold on this listing, when eBay shows a sold count.",
-    )
-    returns_accepted: bool | None = Field(
-        default=None,
-        alias="returnsAccepted",
-        description="True when the seller accepts returns.",
-    )
-    seller_feedback_count: int | None = Field(
-        default=None,
-        alias="sellerFeedbackCount",
-        description="Seller's lifetime feedback count.",
-    )
-    seller_feedback_percent: float | None = Field(
-        default=None,
-        alias="sellerFeedbackPercent",
-        description="Seller's positive-feedback percentage.",
-    )
-    seller_name: str | None = Field(
-        default=None,
-        alias="sellerName",
-        description="Seller's eBay username, or the store's display name when the seller runs an eBay Store. Populated whenever the provider has data for the entity. Present whenever the upstream returns this record.",
-    )
-    seller_url: str | None = Field(
-        default=None,
-        alias="sellerUrl",
-        description="Seller's eBay store or listings page.",
-    )
-    shipping_cost: float | None = Field(
-        default=None,
-        alias="shippingCost",
-        description="Shipping cost to the default destination as a numeric amount; absent when eBay quotes no flat cost.",
-    )
-    subtitle: str | None = Field(
-        default=None, description="Seller subtitle shown under the listing title."
-    )
-    title: str = Field(
-        description="Listing title as it appears on eBay. Populated whenever the provider has data for the entity."
-    )
-    updated_utc: float | None = Field(
-        default=None,
-        alias="updatedUtc",
-        description="UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. When the listing was last modified.",
-    )
-    url: str = Field(
-        description="Canonical listing URL (tracking query params stripped). Populated whenever the provider has data for the entity."
-    )
-    watchers: int | None = Field(
-        default=None,
-        description="Number of shoppers watching the listing, when eBay shows it.",
-    )
-
-
-class EbayProductImage(BaseModel):
-    model_config = ConfigDict(extra="allow")
-
-    height: int | None = Field(default=None, description="Image height in pixels.")
-    url: str | None = Field(default=None, description="Image URL.")
-    width: int | None = Field(default=None, description="Image width in pixels.")
 
 
 class EbayProductFullData(BaseModel):
@@ -1269,26 +1098,6 @@ class EbayNamespace:
         )
         return parse_run_result(raw, EbayAcceptedOffersData)
 
-    def product(
-        self,
-        *,
-        options: RequestOptions | None = None,
-        **input: Unpack[EbayProductInput],
-    ) -> RunResult[EbayProductData]:
-        """eBay Product
-
-        Fetch one eBay listing by URL and get the full offer record: price,
-        condition, shipping, item location, seller feedback, quantity, watchers, and
-        live auction state (bid count and end time).
-
-        Example:
-            res = client.ebay.product(url="https://www.ebay.com/itm/133576802017")
-        """
-        raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
-            "ebay.product", dict(input), options
-        )
-        return parse_run_result(raw, EbayProductData)
-
     def product_full(
         self,
         *,
@@ -1528,26 +1337,6 @@ class AsyncEbayNamespace:
             "ebay.accepted_offers", dict(input), options
         )
         return parse_run_result(raw, EbayAcceptedOffersData)
-
-    async def product(
-        self,
-        *,
-        options: RequestOptions | None = None,
-        **input: Unpack[EbayProductInput],
-    ) -> RunResult[EbayProductData]:
-        """eBay Product
-
-        Fetch one eBay listing by URL and get the full offer record: price,
-        condition, shipping, item location, seller feedback, quantity, watchers, and
-        live auction state (bid count and end time).
-
-        Example:
-            res = client.ebay.product(url="https://www.ebay.com/itm/133576802017")
-        """
-        raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
-            "ebay.product", dict(input), options
-        )
-        return parse_run_result(raw, EbayProductData)
 
     async def product_full(
         self,

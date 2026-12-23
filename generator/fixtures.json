@@ -1790,25 +1790,6 @@
     "items": 1,
     "replayed": false
   },
-  "ebay.product": {
-    "output": {
-      "found": true,
-      "data": {
-        "items": [
-          {
-            "itemId": "sample",
-            "title": "sample",
-            "url": "sample",
-            "_extra": "passthrough"
-          }
-        ]
-      }
-    },
-    "provider": "AnyAPI",
-    "costUsd": 0.001,
-    "items": 1,
-    "replayed": false
-  },
   "ebay.product_full": {
     "output": {
       "found": true,
