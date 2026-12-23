@@ -1280,7 +1280,7 @@ export interface InstagramHashtagTopPostsPost {
    */
   verified?: boolean;
   /**
-   * Instagram's own play count for the post, without the Facebook plays of a cross-posted reel. This is not the view count Instagram's app shows, which can be much smaller; instagram.post returns that figure as displayedViews. Present on video posts.
+   * Instagram's own play count for the post, without the Facebook plays of a cross-posted reel. On a few reels it can be higher than Instagram's own count, because some sources give only a total here; instagram.post returns the exact count as plays. This is not the view count Instagram's app shows, which can be much smaller; instagram.post returns that figure as displayedViews. Present on video posts.
    */
   views?: number;
   [extra: string]: unknown;
@@ -3305,7 +3305,7 @@ export interface InstagramReelsSearchReel {
    */
   videoUrl?: string;
   /**
-   * Instagram's own play count for the reel, without the Facebook plays of a cross-posted reel. This is not the view count Instagram's app shows, which can be much smaller; instagram.post returns that figure as displayedViews.
+   * Instagram's own play count for the reel, without the Facebook plays of a cross-posted reel. On a few reels it can be higher than Instagram's own count, because some sources give only a total here; instagram.post returns the exact count as plays. This is not the view count Instagram's app shows, which can be much smaller; instagram.post returns that figure as displayedViews.
    */
   views?: number;
   [extra: string]: unknown;
