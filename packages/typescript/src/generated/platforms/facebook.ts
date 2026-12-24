@@ -2074,7 +2074,7 @@ export interface FacebookMarketplaceItemData {
    */
   categoryId: string;
   /**
-   * Populated whenever the provider has data for the entity.
+   * When the listing was posted, ISO 8601 in UTC. Empty where the listing's own page gives only an age in words, as on homes for rent; listingDateText holds the words. Populated whenever the provider has data for the entity.
    */
   creationTime: string;
   /**

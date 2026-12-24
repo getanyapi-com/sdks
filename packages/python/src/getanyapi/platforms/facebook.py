@@ -2003,7 +2003,7 @@ class FacebookMarketplaceItemData(BaseModel):
     )
     creation_time: str = Field(
         alias="creationTime",
-        description="Populated whenever the provider has data for the entity.",
+        description="When the listing was posted, ISO 8601 in UTC. Empty where the listing's own page gives only an age in words, as on homes for rent; listingDateText holds the words. Populated whenever the provider has data for the entity.",
     )
     currency: str = Field(
         description="Populated whenever the provider has data for the entity."
