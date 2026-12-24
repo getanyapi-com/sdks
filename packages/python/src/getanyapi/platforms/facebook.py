@@ -147,7 +147,7 @@ class FacebookCompanyAdsInput(TypedDict, total=False):
     allowFallbacks: NotRequired[bool]
     """Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price. Default: true."""
     companyName: NotRequired[str]
-    """Company name to search (e.g. "nike"). Exact-match and case-sensitive against the Meta Ad Library index; an advertiser with no indexed page returns found:false."""
+    """Company name to look up (e.g. "nike"). The source picks a Facebook page for the name, and that can be another company, or a page that runs no ads. The pageId and pageName on each ad say which page it was. To be sure, send pageId, which facebook.search_companies finds."""
     country: NotRequired[str]
     """Two-letter country code to scope results. Defaults to all countries."""
     cursor: NotRequired[str]

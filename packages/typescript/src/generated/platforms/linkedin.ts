@@ -3683,15 +3683,24 @@ export interface LinkedinProfileCommentsInput {
    */
   allowFallbacks?: boolean;
   /**
+   * Pagination cursor from a previous response's nextCursor. Send it with the same url and postedLimit to get the next page; omit it for the first page.
+   */
+  cursor?: string;
+  /**
    * Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.
    */
   ignoreSources?: string[];
   /**
-   * Maximum number of comments to return.
+   * Page size to ask for (1-100, default 100). Some sources ignore it: each call then returns one full page of up to 50 comments, never trimmed. A page can hold fewer than asked for even when more follow, so go by nextCursor, not by the count.
    * Range: minimum 1, maximum 100.
    * Default: 100.
    */
   limit?: number;
+  /**
+   * Omit for one page at the standard per-page price with nextCursor when available. Send pages: 1 for one final page without nextCursor. This unlocks first-page-only sources, full failover, more capacity and any lower single-page price. Send pages: 2 through 10 with a wallet balance to fetch up to that many pages in one final call without nextCursor. The call stops when results end. You pay only for billable pages returned, at the applicable per-page price including any multi-page discount. Note: pages cannot be combined with cursor, paginationToken, page > 1, requireCursor: true or requireFields containing nextCursor. To continue from a nextCursor, omit pages.
+   * Range: minimum 1, maximum 10.
+   */
+  pages?: number;
   /**
    * Only return comments posted within this window (default any).
    * One of: any, 24h, week, month.
@@ -3891,6 +3900,10 @@ export interface LinkedinProfileCommentsData {
    * Comments this member left on other people's posts, newest first, each with the post it was left on. Populated whenever the provider has data for the entity.
    */
   items: LinkedinProfileCommentsItem[];
+  /**
+   * Opaque cursor for the next page of comments. Pass it back as cursor to continue. The list has ended when it is null, or when a page comes back with found false and data null. LinkedIn does not mark the last page, so a walk usually ends with one such empty page, which is charged like any other page.
+   */
+  nextCursor?: string | null;
 }
 
 /**
@@ -4669,15 +4682,24 @@ export interface LinkedinProfileReactionsInput {
    */
   allowFallbacks?: boolean;
   /**
+   * Pagination cursor from a previous response's nextCursor. Send it with the same url to get the next page; omit it for the first page.
+   */
+  cursor?: string;
+  /**
    * Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.
    */
   ignoreSources?: string[];
   /**
-   * Maximum number of reactions to return. One upstream page holds 100.
+   * Page size to ask for (1-100, default 100). Some sources ignore it: each call then returns one full page of up to 50 reactions, never trimmed. A page can hold fewer than asked for even when more follow, so go by nextCursor, not by the count.
    * Range: minimum 1, maximum 100.
    * Default: 100.
    */
   limit?: number;
+  /**
+   * Omit for one page at the standard per-page price with nextCursor when available. Send pages: 1 for one final page without nextCursor. This unlocks first-page-only sources, full failover, more capacity and any lower single-page price. Send pages: 2 through 10 with a wallet balance to fetch up to that many pages in one final call without nextCursor. The call stops when results end. You pay only for billable pages returned, at the applicable per-page price including any multi-page discount. Note: pages cannot be combined with cursor, paginationToken, page > 1, requireCursor: true or requireFields containing nextCursor. To continue from a nextCursor, omit pages.
+   * Range: minimum 1, maximum 10.
+   */
+  pages?: number;
   /**
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
    * Range: minimum 1.
@@ -4861,6 +4883,10 @@ export interface LinkedinProfileReactionsData {
    * Posts the member has reacted to, newest first. One record per reaction, carrying both the reaction itself and the post it was made on. Populated whenever the provider has data for the entity.
    */
   items: LinkedinProfileReactionsItem[];
+  /**
+   * Opaque cursor for the next page of reactions. Pass it back as cursor to continue. The list has ended when it is null, or when a page comes back with found false and data null. LinkedIn does not mark the last page, so a walk usually ends with one such empty page, which is charged like any other page.
+   */
+  nextCursor?: string | null;
 }
 
 /**
@@ -8722,6 +8748,32 @@ export class LinkedinNamespace {
   }
 
   /**
+   * Iterate every result of LinkedIn Profile Comments across pages.
+   *
+   * Yields items directly; call `.pages()` on the return value to walk whole
+   * result pages instead (each carries its own costUsd).
+   */
+  iterProfileComments(
+    input: LinkedinProfileCommentsInput,
+    options?: RequestOptions,
+  ): Paginator<
+    LinkedinProfileCommentsItem,
+    RunResult<LinkedinProfileCommentsData>
+  > {
+    return paginate<
+      LinkedinProfileCommentsItem,
+      RunResult<LinkedinProfileCommentsData>
+    >(
+      this._core,
+      "linkedin.profile_comments",
+      input as unknown as Record<string, unknown>,
+      "items",
+      false,
+      options,
+    );
+  }
+
+  /**
    * LinkedIn Profile Posts (full)
    *
    * Fetch recent public LinkedIn profile posts with enriched author, engagement, article, newsletter, media, annotation, repost, and social activity details.
@@ -8816,6 +8868,32 @@ export class LinkedinNamespace {
     options?: RequestOptions,
   ): Promise<RunResult<LinkedinProfileReactionsData>> {
     return this._core.run("linkedin.profile_reactions", input, options);
+  }
+
+  /**
+   * Iterate every result of LinkedIn Profile Reactions across pages.
+   *
+   * Yields items directly; call `.pages()` on the return value to walk whole
+   * result pages instead (each carries its own costUsd).
+   */
+  iterProfileReactions(
+    input: LinkedinProfileReactionsInput,
+    options?: RequestOptions,
+  ): Paginator<
+    LinkedinProfileReactionsItem,
+    RunResult<LinkedinProfileReactionsData>
+  > {
+    return paginate<
+      LinkedinProfileReactionsItem,
+      RunResult<LinkedinProfileReactionsData>
+    >(
+      this._core,
+      "linkedin.profile_reactions",
+      input as unknown as Record<string, unknown>,
+      "items",
+      false,
+      options,
+    );
   }
 
   /**

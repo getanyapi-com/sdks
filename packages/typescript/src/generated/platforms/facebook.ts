@@ -912,7 +912,7 @@ export interface FacebookCompanyAdsInput {
    */
   allowFallbacks?: boolean;
   /**
-   * Company name to search (e.g. "nike"). Exact-match and case-sensitive against the Meta Ad Library index; an advertiser with no indexed page returns found:false.
+   * Company name to look up (e.g. "nike"). The source picks a Facebook page for the name, and that can be another company, or a page that runs no ads. The pageId and pageName on each ad say which page it was. To be sure, send pageId, which facebook.search_companies finds.
    */
   companyName?: string;
   /**

@@ -41325,7 +41325,7 @@
           },
           "companyName": {
             "kind": "string",
-            "description": "Company name to search (e.g. \"nike\"). Exact-match and case-sensitive against the Meta Ad Library index; an advertiser with no indexed page returns found:false.",
+            "description": "Company name to look up (e.g. \"nike\"). The source picks a Facebook page for the name, and that can be another company, or a page that runs no ads. The pageId and pageName on each ad say which page it was. To be sure, send pageId, which facebook.search_companies finds.",
             "enum": null,
             "default": null,
             "format": null
@@ -88077,10 +88077,10 @@
       "description": "List the comments a LinkedIn member has left on other people's posts - the comment text, its permalink and timestamp, plus the post it was left on and that post's author and engagement.",
       "tsNamespace": "linkedin",
       "tsMethod": "profileComments",
-      "tsIterMethod": null,
+      "tsIterMethod": "iterProfileComments",
       "pyNamespace": "linkedin",
       "pyMethod": "profile_comments",
-      "pyIterMethod": null,
+      "pyIterMethod": "iter_profile_comments",
       "inputTypeName": "LinkedinProfileCommentsInput",
       "outputTypeName": "LinkedinProfileCommentsData",
       "example": {
@@ -88095,6 +88095,13 @@
             "description": "Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
             "default": true
           },
+          "cursor": {
+            "kind": "string",
+            "description": "Pagination cursor from a previous response's nextCursor. Send it with the same url and postedLimit to get the next page; omit it for the first page.",
+            "enum": null,
+            "default": null,
+            "format": null
+          },
           "ignoreSources": {
             "kind": "array",
             "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
@@ -88108,10 +88115,17 @@
           },
           "limit": {
             "kind": "integer",
-            "description": "Maximum number of comments to return.",
+            "description": "Page size to ask for (1-100, default 100). Some sources ignore it: each call then returns one full page of up to 50 comments, never trimmed. A page can hold fewer than asked for even when more follow, so go by nextCursor, not by the count.",
             "minimum": 1,
             "maximum": 100,
             "default": 100
+          },
+          "pages": {
+            "kind": "integer",
+            "description": "Omit for one page at the standard per-page price with nextCursor when available. Send pages: 1 for one final page without nextCursor. This unlocks first-page-only sources, full failover, more capacity and any lower single-page price. Send pages: 2 through 10 with a wallet balance to fetch up to that many pages in one final call without nextCursor. The call stops when results end. You pay only for billable pages returned, at the applicable per-page price including any multi-page discount. Note: pages cannot be combined with cursor, paginationToken, page > 1, requireCursor: true or requireFields containing nextCursor. To continue from a nextCursor, omit pages.",
+            "minimum": 1,
+            "maximum": 10,
+            "default": null
           },
           "postedLimit": {
             "kind": "string",
@@ -88449,6 +88463,14 @@
                 ]
               },
               "mustPopulate": true
+            },
+            "nextCursor": {
+              "kind": "string",
+              "description": "Opaque cursor for the next page of comments. Pass it back as cursor to continue. The list has ended when it is null, or when a page comes back with found false and data null. LinkedIn does not mark the last page, so a walk usually ends with one such empty page, which is charged like any other page.",
+              "nullable": true,
+              "enum": null,
+              "default": null,
+              "format": null
             }
           },
           "required": [
@@ -88461,10 +88483,10 @@
         }
       },
       "pagination": {
-        "paginated": false,
-        "itemsField": null,
-        "cursorInputField": null,
-        "nextCursorField": null
+        "paginated": true,
+        "itemsField": "items",
+        "cursorInputField": "cursor",
+        "nextCursorField": "nextCursor"
       }
     },
     {
@@ -89779,10 +89801,10 @@
       "description": "List the posts a LinkedIn member has reacted to - the reaction, its timestamp, and the full post it was made on with author and engagement.",
       "tsNamespace": "linkedin",
       "tsMethod": "profileReactions",
-      "tsIterMethod": null,
+      "tsIterMethod": "iterProfileReactions",
       "pyNamespace": "linkedin",
       "pyMethod": "profile_reactions",
-      "pyIterMethod": null,
+      "pyIterMethod": "iter_profile_reactions",
       "inputTypeName": "LinkedinProfileReactionsInput",
       "outputTypeName": "LinkedinProfileReactionsData",
       "example": {
@@ -89797,6 +89819,13 @@
             "description": "Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
             "default": true
           },
+          "cursor": {
+            "kind": "string",
+            "description": "Pagination cursor from a previous response's nextCursor. Send it with the same url to get the next page; omit it for the first page.",
+            "enum": null,
+            "default": null,
+            "format": null
+          },
           "ignoreSources": {
             "kind": "array",
             "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
@@ -89810,10 +89839,17 @@
           },
           "limit": {
             "kind": "integer",
-            "description": "Maximum number of reactions to return. One upstream page holds 100.",
+            "description": "Page size to ask for (1-100, default 100). Some sources ignore it: each call then returns one full page of up to 50 reactions, never trimmed. A page can hold fewer than asked for even when more follow, so go by nextCursor, not by the count.",
             "minimum": 1,
             "maximum": 100,
             "default": 100
+          },
+          "pages": {
+            "kind": "integer",
+            "description": "Omit for one page at the standard per-page price with nextCursor when available. Send pages: 1 for one final page without nextCursor. This unlocks first-page-only sources, full failover, more capacity and any lower single-page price. Send pages: 2 through 10 with a wallet balance to fetch up to that many pages in one final call without nextCursor. The call stops when results end. You pay only for billable pages returned, at the applicable per-page price including any multi-page discount. Note: pages cannot be combined with cursor, paginationToken, page > 1, requireCursor: true or requireFields containing nextCursor. To continue from a nextCursor, omit pages.",
+            "minimum": 1,
+            "maximum": 10,
+            "default": null
           },
           "preferLatencyUnderMs": {
             "kind": "integer",
@@ -90120,6 +90156,14 @@
                 ]
               },
               "mustPopulate": true
+            },
+            "nextCursor": {
+              "kind": "string",
+              "description": "Opaque cursor for the next page of reactions. Pass it back as cursor to continue. The list has ended when it is null, or when a page comes back with found false and data null. LinkedIn does not mark the last page, so a walk usually ends with one such empty page, which is charged like any other page.",
+              "nullable": true,
+              "enum": null,
+              "default": null,
+              "format": null
             }
           },
           "required": [
@@ -90132,10 +90176,10 @@
         }
       },
       "pagination": {
-        "paginated": false,
-        "itemsField": null,
-        "cursorInputField": null,
-        "nextCursorField": null
+        "paginated": true,
+        "itemsField": "items",
+        "cursorInputField": "cursor",
+        "nextCursorField": "nextCursor"
       }
     },
     {
