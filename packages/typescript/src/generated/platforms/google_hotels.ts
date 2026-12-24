@@ -374,7 +374,7 @@ export interface GoogleHotelsDetailsData {
    */
   phone?: string | null;
   /**
-   * Lowest nightly price for the requested dates and guests, in the response currency, or null when no price is offered. Populated whenever the provider has data for the entity.
+   * Lowest nightly price for the requested dates and guests, in the response currency, or null when no price is offered. It can be with or without local taxes and fees, and the answer does not say which: Google shows it either way, so the same hotel can cost more on one request than on the next. Populated whenever the provider has data for the entity.
    * Present whenever the upstream returns this record.
    */
   pricePerNight?: number | null;
@@ -402,7 +402,7 @@ export interface GoogleHotelsDetailsData {
    */
   stars?: number | null;
   /**
-   * Lowest total price for the whole stay, in the response currency, or null when unknown.
+   * Lowest total price for the whole stay, in the response currency, or null when unknown. With or without local taxes and fees, like pricePerNight.
    */
   totalPrice?: number | null;
   /**
@@ -722,7 +722,7 @@ export interface GoogleHotelsSearchHotel {
    */
   name: string;
   /**
-   * Lowest nightly price for the requested dates and guests, in the response currency, or null when no price is offered. Populated whenever the provider has data for the entity.
+   * Lowest nightly price for the requested dates and guests, in the response currency, or null when no price is offered. It can be with or without local taxes and fees, and the answer does not say which: Google shows it either way, so the same hotel can cost more on one request than on the next. Populated whenever the provider has data for the entity.
    * Present whenever the upstream returns this record.
    */
   pricePerNight?: number | null;
@@ -745,7 +745,7 @@ export interface GoogleHotelsSearchHotel {
    */
   stars?: number | null;
   /**
-   * Lowest total price for the whole stay, in the response currency, or null when unknown.
+   * Lowest total price for the whole stay, in the response currency, or null when unknown. With or without local taxes and fees, like pricePerNight.
    */
   totalPrice?: number | null;
   [extra: string]: unknown;

@@ -4156,7 +4156,7 @@ class LinkedinPostData(BaseModel):
     model_config = ConfigDict(extra="allow", populate_by_name=True)
 
     author: str = Field(
-        description="Name of the post author. Populated whenever the provider has data for the entity."
+        description="Name of the post author. For a link to a repost without added text, this is either the account that reposted it or the author of the original post, depending on the source. Populated whenever the provider has data for the entity."
     )
     author_image: str | None = Field(
         default=None,
@@ -4164,12 +4164,14 @@ class LinkedinPostData(BaseModel):
         description="Author avatar or company logo image URL, or null when the serving source does not carry one. The query string is a signed token, so keep the URL intact.",
     )
     author_url: str | None = Field(
-        default=None, alias="authorUrl", description="LinkedIn URL of the post author."
+        default=None,
+        alias="authorUrl",
+        description="LinkedIn URL of the account named in author.",
     )
     comments: int = Field(description="Number of comments on the post.")
     created_utc: float = Field(
         alias="createdUtc",
-        description="UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Populated whenever the provider has data for the entity.",
+        description="When the post behind the link you asked for was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. For a repost this is when it was reposted, also where author names the author of the original post. Populated whenever the provider has data for the entity.",
     )
     image: str | None = Field(
         default=None,
@@ -4219,7 +4221,7 @@ class LinkedinPostCommentsItem(BaseModel):
     )
     url: str | None = Field(
         default=None,
-        description="Canonical permalink URL of the comment. Populated whenever the provider has data for the entity. Present whenever the upstream returns this record.",
+        description="LinkedIn's permalink of the comment. Its dashCommentUrn parameter holds this comment's own id and the post LinkedIn keeps the comment under, which can be a different id from the one in the post's own link (a ugcPost instead of an activity). Pass the link unchanged as the url of linkedin.comment_replies or linkedin.comment_reactions. Populated whenever the provider has data for the entity. Present whenever the upstream returns this record.",
     )
 
 

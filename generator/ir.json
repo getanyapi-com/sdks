@@ -58974,7 +58974,7 @@
       "operationId": "google_search_100",
       "name": "Google Search Top 30",
       "category": "search",
-      "description": "Run a Google web search and get up to about 30 ranked organic results in one call, with true absolute positions rather than per-page numbering. Google now requires sign-in from page 4 of its results, so this reads its first three pages and results stop around position 30. One charge per call; when the backup source has to answer, the call costs more. It is slower than google.search, so use google.search when you want the first page back in a second.",
+      "description": "Run a Google web search and get up to about 30 ranked organic results in one call, with true absolute positions rather than per-page numbering. Google now requires sign-in from page 4 of its results, so this reads its first three pages and results stop around position 30. One charge per call; when a backup source has to answer, the call costs more. Three pages take longer than one, often half a minute, so use google.search when you want the first page back in a second. To get Google's AI Overview, add aiOverview to requireFields: not every source can return it.",
       "tsNamespace": "google",
       "tsMethod": "search100",
       "tsIterMethod": null,
@@ -59050,6 +59050,19 @@
             "default": null,
             "format": null
           },
+          "requireFields": {
+            "kind": "array",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `aiOverview`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a search that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.",
+            "items": {
+              "kind": "string",
+              "enum": [
+                "aiOverview"
+              ],
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
           "source": {
             "kind": "array",
             "description": "Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is skipped and another source serves, or, with `allowFallbacks` false, the request is refused with no charge. On a paginated walk, later pages must include the source that served page one, or omit `source`, unless no listed source is serving right now.",
@@ -59087,7 +59100,7 @@
           "properties": {
             "aiOverview": {
               "kind": "string",
-              "description": "Google's AI Overview text for this query, when Google showed one. Absent when it did not.",
+              "description": "Google's AI Overview text for this query, when Google showed one. Absent when it did not, or when the source that served this call cannot return it; name aiOverview in requireFields to be served only by a source that can.",
               "enum": null,
               "default": null,
               "format": null
@@ -62200,7 +62213,7 @@
             },
             "pricePerNight": {
               "kind": "number",
-              "description": "Lowest nightly price for the requested dates and guests, in the response currency, or null when no price is offered. Populated whenever the provider has data for the entity.",
+              "description": "Lowest nightly price for the requested dates and guests, in the response currency, or null when no price is offered. It can be with or without local taxes and fees, and the answer does not say which: Google shows it either way, so the same hotel can cost more on one request than on the next. Populated whenever the provider has data for the entity.",
               "nullable": true,
               "minimum": null,
               "maximum": null,
@@ -62288,7 +62301,7 @@
             },
             "totalPrice": {
               "kind": "number",
-              "description": "Lowest total price for the whole stay, in the response currency, or null when unknown.",
+              "description": "Lowest total price for the whole stay, in the response currency, or null when unknown. With or without local taxes and fees, like pricePerNight.",
               "nullable": true,
               "minimum": null,
               "maximum": null,
@@ -62767,7 +62780,7 @@
                   },
                   "pricePerNight": {
                     "kind": "number",
-                    "description": "Lowest nightly price for the requested dates and guests, in the response currency, or null when no price is offered. Populated whenever the provider has data for the entity.",
+                    "description": "Lowest nightly price for the requested dates and guests, in the response currency, or null when no price is offered. It can be with or without local taxes and fees, and the answer does not say which: Google shows it either way, so the same hotel can cost more on one request than on the next. Populated whenever the provider has data for the entity.",
                     "nullable": true,
                     "minimum": null,
                     "maximum": null,
@@ -62806,7 +62819,7 @@
                   },
                   "totalPrice": {
                     "kind": "number",
-                    "description": "Lowest total price for the whole stay, in the response currency, or null when unknown.",
+                    "description": "Lowest total price for the whole stay, in the response currency, or null when unknown. With or without local taxes and fees, like pricePerNight.",
                     "nullable": true,
                     "minimum": null,
                     "maximum": null,
@@ -86320,7 +86333,7 @@
           "properties": {
             "author": {
               "kind": "string",
-              "description": "Name of the post author. Populated whenever the provider has data for the entity.",
+              "description": "Name of the post author. For a link to a repost without added text, this is either the account that reposted it or the author of the original post, depending on the source. Populated whenever the provider has data for the entity.",
               "enum": null,
               "default": null,
               "format": null
@@ -86335,7 +86348,7 @@
             },
             "authorUrl": {
               "kind": "string",
-              "description": "LinkedIn URL of the post author.",
+              "description": "LinkedIn URL of the account named in author.",
               "enum": null,
               "default": null,
               "format": null
@@ -86349,7 +86362,7 @@
             },
             "createdUtc": {
               "kind": "number",
-              "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Populated whenever the provider has data for the entity.",
+              "description": "When the post behind the link you asked for was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. For a repost this is when it was reposted, also where author names the author of the original post. Populated whenever the provider has data for the entity.",
               "minimum": null,
               "maximum": null,
               "default": null
@@ -86640,7 +86653,7 @@
                   },
                   "url": {
                     "kind": "string",
-                    "description": "Canonical permalink URL of the comment. Populated whenever the provider has data for the entity.",
+                    "description": "LinkedIn's permalink of the comment. Its dashCommentUrn parameter holds this comment's own id and the post LinkedIn keeps the comment under, which can be a different id from the one in the post's own link (a ugcPost instead of an activity). Pass the link unchanged as the url of linkedin.comment_replies or linkedin.comment_reactions. Populated whenever the provider has data for the entity.",
                     "enum": null,
                     "default": null,
                     "format": null
@@ -121527,7 +121540,7 @@
       "operationId": "reddit_post_comments",
       "name": "Reddit Post Comments",
       "category": "social",
-      "description": "List the comments on a Reddit post by URL (author, body, score, timestamp, parent comment), page by page. Pages go through the post's top-level comments in Reddit's order, and nextCursor is null only once every top-level comment has been returned. Some replies may come inline, carrying the parentId of the comment they answer; for all replies under a comment, use reddit.comment_replies.",
+      "description": "List the comments on a Reddit post by URL (author, body, score, timestamp, parent comment), page by page. Pages go through the post's top-level comments, in the order Reddit shows for the post or by score, depending on the source, and nextCursor is null only once every top-level comment has been returned. Some replies may come inline, carrying the parentId of the comment they answer; for all replies under a comment, use reddit.comment_replies.",
       "tsNamespace": "reddit",
       "tsMethod": "postComments",
       "tsIterMethod": "iterPostComments",
@@ -149609,7 +149622,7 @@
       "operationId": "tiktok_hashtag_videos",
       "name": "TikTok Hashtag Videos",
       "category": "video",
-      "description": "List recent TikTok videos for a hashtag (creator, caption, views, likes, shares).",
+      "description": "List TikTok videos for a hashtag, new and old ones mixed (creator, caption, views, likes, shares).",
       "tsNamespace": "tiktok",
       "tsMethod": "hashtagVideos",
       "tsIterMethod": "iterHashtagVideos",
@@ -149728,7 +149741,7 @@
           "properties": {
             "items": {
               "kind": "array",
-              "description": "Recent TikTok video records for the hashtag. Populated whenever the provider has data for the entity.",
+              "description": "TikTok video records for the hashtag. New and old videos are mixed and not sorted by date; createdUtc says when each was posted. Populated whenever the provider has data for the entity.",
               "items": {
                 "kind": "object",
                 "properties": {
@@ -153958,7 +153971,7 @@
       "operationId": "tiktok_search_users",
       "name": "TikTok User Search",
       "category": "social",
-      "description": "Search TikTok accounts by keyword (handle, nickname, follower count) with cursor pagination.",
+      "description": "Search TikTok accounts by keyword (handle, nickname, follower count) with cursor pagination. A first page holds up to 30 accounts, depending on the source.",
       "tsNamespace": "tiktok",
       "tsMethod": "searchUsers",
       "tsIterMethod": "iterSearchUsers",
@@ -156592,7 +156605,7 @@
       "operationId": "tiktok_video_comments",
       "name": "TikTok Video Comments",
       "category": "social",
-      "description": "Get TikTok comments: list the comments on a TikTok video by URL, with text, author, likes, and reply count.",
+      "description": "Get TikTok comments: list the comments on a TikTok video by URL, with text, author, likes, and reply count. A page holds up to 50 comments, depending on the source.",
       "tsNamespace": "tiktok",
       "tsMethod": "videoComments",
       "tsIterMethod": "iterVideoComments",
@@ -157822,7 +157835,7 @@
       "operationId": "tiktok_shop_creator",
       "name": "TikTok Shop Creator",
       "category": "shop",
-      "description": "TikTok Shop creator performance by handle: GMV range, promoted product count, brand collaborations, follower age/gender/location demographics, category GMV split, and video versus live engagement.",
+      "description": "TikTok Shop creator performance by handle: GMV range, promoted product count, brand collaborations, follower age/gender/location demographics, category GMV split, and video versus live engagement. A creator nobody has looked up before can fail while the data is still being collected; that call is charged at cost, a little less than a found creator.",
       "tsNamespace": "tiktokShop",
       "tsMethod": "creator",
       "tsIterMethod": null,
@@ -186955,7 +186968,7 @@
                   },
                   "duration": {
                     "kind": "string",
-                    "description": "Published duration when supplied by the upstream response.",
+                    "description": "Length of the Short as a clock, HH:MM:SS, e.g. 00:00:45. Some sources send plain seconds instead, e.g. 45. Empty when the source reports none.",
                     "enum": null,
                     "default": null,
                     "format": null
@@ -187136,6 +187149,7 @@
               "enum": [
                 "createdUtc",
                 "lengthText",
+                "publishedTime",
                 "views"
               ],
               "default": null,
@@ -187189,7 +187203,7 @@
                 "properties": {
                   "createdUtc": {
                     "kind": "number",
-                    "description": "UTC epoch timestamp in seconds (Unix time). Some sources only show a relative age such as \"4 days ago\", so the value is estimated from it and can be off by up to the label's unit (a day, a week, a month); name `createdUtc` in requireFields to be served only by a source that returns the exact time. Multiply by 1000 for a JS Date in milliseconds.",
+                    "description": "UTC epoch timestamp in seconds (Unix time). It may be worked out from the text in `publishedTime`, such as \"4 days ago\", and can then be off by up to that text's unit (a day, a week, a month); name `createdUtc` in requireFields to be served only by a source that returns the exact time. Multiply by 1000 for a JS Date in milliseconds.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -187218,7 +187232,7 @@
                   },
                   "publishedTime": {
                     "kind": "string",
-                    "description": "Populated whenever the provider has data for the entity.",
+                    "description": "How long ago the video was published, as YouTube shows it, such as \"4 days ago\". Some sources give the date and time instead; name `publishedTime` in requireFields to be served by a source that returns the age. Populated whenever the provider has data for the entity.",
                     "enum": null,
                     "default": null,
                     "format": null
@@ -190882,7 +190896,7 @@
             },
             "category": {
               "kind": "string",
-              "description": "YouTube category the video is filed under, for example \"Music\".",
+              "description": "YouTube category the video is filed under, for example \"Music\". Only some sources report it; name it in requireFields to be served by one that does.",
               "enum": null,
               "default": null,
               "format": null
@@ -190896,7 +190910,7 @@
             },
             "createdUtc": {
               "kind": "number",
-              "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+              "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Only some sources report it; name it in requireFields to be served by one that does.",
               "minimum": null,
               "maximum": null,
               "default": null
@@ -190953,7 +190967,7 @@
             },
             "likes": {
               "kind": "integer",
-              "description": "Number of likes.",
+              "description": "Number of likes. Only some sources report it; name it in requireFields to be served by one that does.",
               "minimum": null,
               "maximum": null,
               "default": null

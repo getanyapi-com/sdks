@@ -910,7 +910,7 @@ export interface TiktokHashtagVideosItem {
  */
 export interface TiktokHashtagVideosData {
   /**
-   * Recent TikTok video records for the hashtag. Populated whenever the provider has data for the entity.
+   * TikTok video records for the hashtag. New and old videos are mixed and not sorted by date; createdUtc says when each was posted. Populated whenever the provider has data for the entity.
    */
   items: TiktokHashtagVideosItem[];
   /**
@@ -4769,7 +4769,7 @@ export class TiktokNamespace {
   /**
    * TikTok Hashtag Videos
    *
-   * List recent TikTok videos for a hashtag (creator, caption, views, likes, shares).
+   * List TikTok videos for a hashtag, new and old ones mixed (creator, caption, views, likes, shares).
    *
    * @example
    * const res = await client.tiktok.hashtagVideos({ hashtag: "cooking", limit: 3 });
@@ -5198,7 +5198,7 @@ export class TiktokNamespace {
   /**
    * TikTok User Search
    *
-   * Search TikTok accounts by keyword (handle, nickname, follower count) with cursor pagination.
+   * Search TikTok accounts by keyword (handle, nickname, follower count) with cursor pagination. A first page holds up to 30 accounts, depending on the source.
    *
    * @example
    * const res = await client.tiktok.searchUsers({ query: "chef" });
@@ -5373,7 +5373,7 @@ export class TiktokNamespace {
   /**
    * TikTok Video Comments
    *
-   * Get TikTok comments: list the comments on a TikTok video by URL, with text, author, likes, and reply count.
+   * Get TikTok comments: list the comments on a TikTok video by URL, with text, author, likes, and reply count. A page holds up to 50 comments, depending on the source.
    *
    * @example
    * const res = await client.tiktok.videoComments({ url: "https://www.tiktok.com/@zachking/video/7650468599424945422?_r=1&u_code=f0hj7d780760m9&preview_pb=0&sharer_language=en&_d=f0hj7blh067h71&share_item_id=7650468599424945422&source=h5_m" });

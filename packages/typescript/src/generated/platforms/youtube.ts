@@ -658,7 +658,7 @@ export interface YoutubeChannelShortsShort {
    */
   createdUtc?: number;
   /**
-   * Published duration when supplied by the upstream response.
+   * Length of the Short as a clock, HH:MM:SS, e.g. 00:00:45. Some sources send plain seconds instead, e.g. 45. Empty when the source reports none.
    */
   duration: string;
   /**
@@ -753,7 +753,9 @@ export interface YoutubeChannelVideosInput {
   /**
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `views`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a video that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge. On a paginated walk it applies to the first page only; later pages stay with the source that page chose, at the price it was quoted. A source that returns only a rounded or shortened value for a field does not count as returning it.
    */
-  requireFields?: ("createdUtc" | "lengthText" | "views" | (string & {}))[];
+  requireFields?: (
+    "createdUtc" | "lengthText" | "publishedTime" | "views" | (string & {})
+  )[];
   /**
    * Sort order.
    * One of: latest, popular.
@@ -767,7 +769,7 @@ export interface YoutubeChannelVideosInput {
 
 export interface YoutubeChannelVideosVideo {
   /**
-   * UTC epoch timestamp in seconds (Unix time). Some sources only show a relative age such as "4 days ago", so the value is estimated from it and can be off by up to the label's unit (a day, a week, a month); name `createdUtc` in requireFields to be served only by a source that returns the exact time. Multiply by 1000 for a JS Date in milliseconds.
+   * UTC epoch timestamp in seconds (Unix time). It may be worked out from the text in `publishedTime`, such as "4 days ago", and can then be off by up to that text's unit (a day, a week, a month); name `createdUtc` in requireFields to be served only by a source that returns the exact time. Multiply by 1000 for a JS Date in milliseconds.
    */
   createdUtc?: number;
   /**
@@ -783,7 +785,7 @@ export interface YoutubeChannelVideosVideo {
    */
   lengthText: string | null;
   /**
-   * Populated whenever the provider has data for the entity.
+   * How long ago the video was published, as YouTube shows it, such as "4 days ago". Some sources give the date and time instead; name `publishedTime` in requireFields to be served by a source that returns the age. Populated whenever the provider has data for the entity.
    */
   publishedTime: string;
   /**
@@ -2434,7 +2436,7 @@ export interface YoutubeVideoTranscriptFullData {
    */
   authorUrl?: string;
   /**
-   * YouTube category the video is filed under, for example "Music".
+   * YouTube category the video is filed under, for example "Music". Only some sources report it; name it in requireFields to be served by one that does.
    */
   category?: string;
   /**
@@ -2442,7 +2444,7 @@ export interface YoutubeVideoTranscriptFullData {
    */
   channel?: string;
   /**
-   * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.
+   * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Only some sources report it; name it in requireFields to be served by one that does.
    */
   createdUtc?: number;
   /**
@@ -2475,7 +2477,7 @@ export interface YoutubeVideoTranscriptFullData {
    */
   language: string;
   /**
-   * Number of likes.
+   * Number of likes. Only some sources report it; name it in requireFields to be served by one that does.
    */
   likes?: number;
   /**

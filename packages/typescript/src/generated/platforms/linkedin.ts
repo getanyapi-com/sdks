@@ -2770,7 +2770,7 @@ export interface LinkedinPostInput {
  */
 export interface LinkedinPostData {
   /**
-   * Name of the post author. Populated whenever the provider has data for the entity.
+   * Name of the post author. For a link to a repost without added text, this is either the account that reposted it or the author of the original post, depending on the source. Populated whenever the provider has data for the entity.
    */
   author: string;
   /**
@@ -2778,7 +2778,7 @@ export interface LinkedinPostData {
    */
   authorImage?: string | null;
   /**
-   * LinkedIn URL of the post author.
+   * LinkedIn URL of the account named in author.
    */
   authorUrl?: string;
   /**
@@ -2786,7 +2786,7 @@ export interface LinkedinPostData {
    */
   comments: number;
   /**
-   * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Populated whenever the provider has data for the entity.
+   * When the post behind the link you asked for was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. For a repost this is when it was reposted, also where author names the author of the original post. Populated whenever the provider has data for the entity.
    */
   createdUtc: number;
   /**
@@ -2926,7 +2926,7 @@ export interface LinkedinPostCommentsItem {
    */
   pinned?: boolean;
   /**
-   * Canonical permalink URL of the comment. Populated whenever the provider has data for the entity.
+   * LinkedIn's permalink of the comment. Its dashCommentUrn parameter holds this comment's own id and the post LinkedIn keeps the comment under, which can be a different id from the one in the post's own link (a ugcPost instead of an activity). Pass the link unchanged as the url of linkedin.comment_replies or linkedin.comment_reactions. Populated whenever the provider has data for the entity.
    * Present whenever the upstream returns this record.
    */
   url?: string;

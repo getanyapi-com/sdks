@@ -1876,7 +1876,7 @@ export class TiktokShopNamespace {
   /**
    * TikTok Shop Creator
    *
-   * TikTok Shop creator performance by handle: GMV range, promoted product count, brand collaborations, follower age/gender/location demographics, category GMV split, and video versus live engagement.
+   * TikTok Shop creator performance by handle: GMV range, promoted product count, brand collaborations, follower age/gender/location demographics, category GMV split, and video versus live engagement. A creator nobody has looked up before can fail while the data is still being collected; that call is charged at cost, a little less than a found creator.
    *
    * @example
    * const res = await client.tiktokShop.creator({ handle: "golinutrition" });
