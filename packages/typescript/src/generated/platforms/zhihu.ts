@@ -34,6 +34,10 @@ export interface ZhihuAnswerInput {
    */
   preferQuality?: "best_value" | "best_quality";
   /**
+   * Optional; omit it and routing is unchanged. Name the output fields this request must be able to return, for example `updatedUtc`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. A named field can still be absent on an answer that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.
+   */
+  requireFields?: ("updatedUtc" | (string & {}))[];
+  /**
    * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is skipped and another source serves, or, with `allowFallbacks` false, the request is refused with no charge. On a paginated walk, later pages must include the source that served page one, or omit `source`, unless no listed source is serving right now.
    */
   source?: string[];
@@ -98,9 +102,9 @@ export interface ZhihuAnswerData {
    */
   text?: string;
   /**
-   * Last update UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.
+   * Last update UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Null when the serving source does not report it.
    */
-  updatedUtc?: number;
+  updatedUtc?: number | null;
   /**
    * Canonical answer URL. Populated whenever the provider has data for the entity.
    * Format: uri.
@@ -133,6 +137,10 @@ export interface ZhihuProfileInput {
    */
   preferQuality?: "best_value" | "best_quality";
   /**
+   * Optional; omit it and routing is unchanged. Name the output fields this request must be able to return, for example `ipLocation`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. A named field can still be absent on a user that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.
+   */
+  requireFields?: ("gender" | "ipLocation" | "organization" | (string & {}))[];
+  /**
    * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is skipped and another source serves, or, with `allowFallbacks` false, the request is refused with no charge. On a paginated walk, later pages must include the source that served page one, or omit `source`, unless no listed source is serving right now.
    */
   source?: string[];
@@ -159,9 +167,9 @@ export interface ZhihuProfileData {
    */
   followers?: number;
   /**
-   * Gender code reported by Zhihu.
+   * Gender code reported by Zhihu. Null when the serving source does not report it.
    */
-  gender?: number;
+  gender?: number | null;
   /**
    * Profile headline. Populated whenever the provider has data for the entity.
    * Present whenever the upstream returns this record.
@@ -178,18 +186,18 @@ export interface ZhihuProfileData {
    */
   image?: string;
   /**
-   * IP location label reported by Zhihu.
+   * IP location label reported by Zhihu. Null when the serving source does not report it.
    */
-  ipLocation?: string;
+  ipLocation?: string | null;
   /**
    * Display name. Populated whenever the provider has data for the entity.
    * Present whenever the upstream returns this record.
    */
   name?: string;
   /**
-   * Whether this is an organization profile.
+   * Whether this is an organization profile. Null when the serving source does not report it.
    */
-  organization?: boolean;
+  organization?: boolean | null;
   /**
    * Canonical profile URL. Populated whenever the provider has data for the entity.
    * Format: uri.
@@ -304,7 +312,7 @@ export interface ZhihuQuestionAnswersInput {
    */
   ignoreSources?: string[];
   /**
-   * Number of answers requested on the first page. Pagination is not supported.
+   * Number of answers requested on the first page. Fewer can come back, even when the question has more. Pagination is not supported.
    * Default: 5.
    */
   limit?: number;
@@ -463,6 +471,10 @@ export interface ZhihuSearchArticlesInput {
    */
   query: string;
   /**
+   * Optional; omit it and routing is unchanged. Name the output fields this request must be able to return, for example `text`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. A named field can still be absent on an article that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.
+   */
+  requireFields?: ("text" | "updatedUtc" | (string & {}))[];
+  /**
    * Search hash identifier returned in the previous response.
    * Default: .
    */
@@ -547,18 +559,18 @@ export interface ZhihuSearchArticlesArticle {
    */
   saves?: number;
   /**
-   * Full body text of the article, with HTML markup stripped.
+   * Full body text of the article, with HTML markup stripped. Null when the serving source returns only the excerpt; name `text` in `requireFields` to reach one that returns it.
    */
-  text?: string;
+  text?: string | null;
   /**
    * Article title. Populated whenever the provider has data for the entity.
    * Present whenever the upstream returns this record.
    */
   title?: string;
   /**
-   * Last update UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.
+   * Last update UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Null when the serving source does not report it.
    */
-  updatedUtc?: number;
+  updatedUtc?: number | null;
   /**
    * Canonical article URL. Populated whenever the provider has data for the entity.
    * Format: uri.
@@ -652,7 +664,7 @@ export class ZhihuNamespace {
   /**
    * Zhihu Question Answers
    *
-   * List the first page of public answers to a Zhihu question with normalized authors and engagement data. Pagination is not supported.
+   * List the first page of public answers to a Zhihu question with normalized authors and engagement data. It can return fewer answers than requested, even when the question has more. Pagination is not supported.
    *
    * @example
    * const res = await client.zhihu.questionAnswers({ questionId: "37811449", limit: 5, order: "default" });
@@ -667,7 +679,7 @@ export class ZhihuNamespace {
   /**
    * Zhihu Article Search
    *
-   * Search public Zhihu articles by keyword with normalized author and engagement data.
+   * Search public Zhihu articles by keyword with normalized author and engagement data. Each article comes with its full text or, when that is not available, with an excerpt only.
    *
    * @example
    * const res = await client.zhihu.searchArticles({ query: "deepseek", limit: "20", showAllTopics: 0 });

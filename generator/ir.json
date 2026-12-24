@@ -66587,7 +66587,7 @@
       "operationId": "instagram_followers",
       "name": "Instagram Followers",
       "category": "social",
-      "description": "List the followers of any public Instagram account by username: follower usernames, names, and profile details. Pass nextCursor back as cursor to page through the list. Verified accounts usually return only one page of about 50; set fullCoverage to get more of them (about 80 to 100 in tests), billed per page at a higher price. A long list can end before the count shown on the profile.",
+      "description": "List the followers of any public Instagram account by username: follower usernames, names, and profile details. Pass nextCursor back as cursor to page through the list. Verified accounts usually return only one page of about 50; set fullCoverage to get more of them (about 80 to 100 in tests), billed per page at a higher price. A long list can end before the count shown on the profile. From December 27, 2026, 12:00 UTC, a request that names no `source` and does not set fullCoverage costs $1.88 per 1,000 calls instead of $1.73.",
       "tsNamespace": "instagram",
       "tsMethod": "followers",
       "tsIterMethod": "iterFollowers",
@@ -66680,7 +66680,7 @@
           },
           "username": {
             "kind": "string",
-            "description": "The Instagram username, user ID, or profile URL whose followers to list (e.g. natgeo).",
+            "description": "The Instagram username, user ID, or profile URL whose followers to list (e.g. natgeo). From December 27, 2026, 12:00 UTC, a request that names no `source` and does not set fullCoverage costs $1.88 per 1,000 calls instead of $1.73.",
             "enum": null,
             "default": null,
             "format": null
@@ -66792,7 +66792,7 @@
       "operationId": "instagram_following",
       "name": "Instagram Following",
       "category": "social",
-      "description": "List the accounts a public Instagram user follows: usernames, names, and profile details. Pass nextCursor back as cursor to page through the list. A long list can end before the count shown on the profile.",
+      "description": "List the accounts a public Instagram user follows: usernames, names, and profile details. Pass nextCursor back as cursor to page through the list. A long list can end before the count shown on the profile. From December 27, 2026, 12:00 UTC, a request that names no `source` costs $1.88 per 1,000 calls instead of $1.73.",
       "tsNamespace": "instagram",
       "tsMethod": "following",
       "tsIterMethod": "iterFollowing",
@@ -66880,7 +66880,7 @@
           },
           "username": {
             "kind": "string",
-            "description": "The Instagram username, user ID, or profile URL whose following list to fetch (e.g. natgeo).",
+            "description": "The Instagram username, user ID, or profile URL whose following list to fetch (e.g. natgeo). From December 27, 2026, 12:00 UTC, a request that names no `source` costs $1.88 per 1,000 calls instead of $1.73.",
             "enum": null,
             "default": null,
             "format": null
@@ -85454,7 +85454,7 @@
           },
           "employmentType": {
             "kind": "string",
-            "description": "Filter by employment type.",
+            "description": "Filter by employment type. LinkedIn no longer offers temporary: no source applies it. For the others, from December 27, 2026, 12:00 UTC, a source that applies this filter serves the request, at $0.0312 a call instead of $0.0195. Until then results can include jobs outside it.",
             "enum": [
               "full-time",
               "part-time",
@@ -85467,7 +85467,7 @@
           },
           "experienceLevel": {
             "kind": "string",
-            "description": "Filter by required seniority/experience level.",
+            "description": "Filter by required seniority/experience level. LinkedIn no longer offers internship, associate and mid-senior: no source applies them. For the others, from December 27, 2026, 12:00 UTC, a source that applies this filter serves the request, at $0.0312 a call instead of $0.0195. Until then results can include jobs outside it.",
             "enum": [
               "internship",
               "entry",
@@ -85592,7 +85592,7 @@
           },
           "workplaceType": {
             "kind": "string",
-            "description": "Filter by workplace type (remote, hybrid, or onsite).",
+            "description": "Filter by workplace type (remote, hybrid, or onsite). From December 27, 2026, 12:00 UTC, a source that applies this filter serves the request, at $0.0312 a call instead of $0.0195. Until then results can include jobs outside it.",
             "enum": [
               "remote",
               "hybrid",
@@ -191114,6 +191114,19 @@
             "default": null,
             "format": null
           },
+          "requireFields": {
+            "kind": "array",
+            "description": "Optional; omit it and routing is unchanged. Name the output fields this request must be able to return, for example `updatedUtc`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. A named field can still be absent on an answer that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.",
+            "items": {
+              "kind": "string",
+              "enum": [
+                "updatedUtc"
+              ],
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
           "source": {
             "kind": "array",
             "description": "Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is skipped and another source serves, or, with `allowFallbacks` false, the request is refused with no charge. On a paginated walk, later pages must include the source that served page one, or omit `source`, unless no listed source is serving right now.",
@@ -191222,7 +191235,8 @@
             },
             "updatedUtc": {
               "kind": "number",
-              "description": "Last update UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+              "description": "Last update UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Null when the serving source does not report it.",
+              "nullable": true,
               "minimum": null,
               "maximum": null,
               "default": null
@@ -191313,6 +191327,21 @@
             "default": null,
             "format": null
           },
+          "requireFields": {
+            "kind": "array",
+            "description": "Optional; omit it and routing is unchanged. Name the output fields this request must be able to return, for example `ipLocation`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. A named field can still be absent on a user that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.",
+            "items": {
+              "kind": "string",
+              "enum": [
+                "gender",
+                "ipLocation",
+                "organization"
+              ],
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
           "source": {
             "kind": "array",
             "description": "Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is skipped and another source serves, or, with `allowFallbacks` false, the request is refused with no charge. On a paginated walk, later pages must include the source that served page one, or omit `source`, unless no listed source is serving right now.",
@@ -191365,7 +191394,8 @@
             },
             "gender": {
               "kind": "integer",
-              "description": "Gender code reported by Zhihu.",
+              "description": "Gender code reported by Zhihu. Null when the serving source does not report it.",
+              "nullable": true,
               "minimum": null,
               "maximum": null,
               "default": null
@@ -191393,7 +191423,8 @@
             },
             "ipLocation": {
               "kind": "string",
-              "description": "IP location label reported by Zhihu.",
+              "description": "IP location label reported by Zhihu. Null when the serving source does not report it.",
+              "nullable": true,
               "enum": null,
               "default": null,
               "format": null
@@ -191407,7 +191438,8 @@
             },
             "organization": {
               "kind": "boolean",
-              "description": "Whether this is an organization profile.",
+              "description": "Whether this is an organization profile. Null when the serving source does not report it.",
+              "nullable": true,
               "default": null
             },
             "url": {
@@ -191638,7 +191670,7 @@
       "operationId": "zhihu_question_answers",
       "name": "Zhihu Question Answers",
       "category": "social",
-      "description": "List the first page of public answers to a Zhihu question with normalized authors and engagement data. Pagination is not supported.",
+      "description": "List the first page of public answers to a Zhihu question with normalized authors and engagement data. It can return fewer answers than requested, even when the question has more. Pagination is not supported.",
       "tsNamespace": "zhihu",
       "tsMethod": "questionAnswers",
       "tsIterMethod": null,
@@ -191673,7 +191705,7 @@
           },
           "limit": {
             "kind": "integer",
-            "description": "Number of answers requested on the first page. Pagination is not supported.",
+            "description": "Number of answers requested on the first page. Fewer can come back, even when the question has more. Pagination is not supported.",
             "minimum": null,
             "maximum": null,
             "default": 5
@@ -191906,7 +191938,7 @@
       "operationId": "zhihu_search_articles",
       "name": "Zhihu Article Search",
       "category": "search",
-      "description": "Search public Zhihu articles by keyword with normalized author and engagement data.",
+      "description": "Search public Zhihu articles by keyword with normalized author and engagement data. Each article comes with its full text or, when that is not available, with an excerpt only.",
       "tsNamespace": "zhihu",
       "tsMethod": "searchArticles",
       "tsIterMethod": null,
@@ -191976,6 +192008,20 @@
             "enum": null,
             "default": null,
             "format": null
+          },
+          "requireFields": {
+            "kind": "array",
+            "description": "Optional; omit it and routing is unchanged. Name the output fields this request must be able to return, for example `text`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. A named field can still be absent on an article that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.",
+            "items": {
+              "kind": "string",
+              "enum": [
+                "text",
+                "updatedUtc"
+              ],
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
           },
           "searchHashId": {
             "kind": "string",
@@ -192124,7 +192170,8 @@
                   },
                   "text": {
                     "kind": "string",
-                    "description": "Full body text of the article, with HTML markup stripped.",
+                    "description": "Full body text of the article, with HTML markup stripped. Null when the serving source returns only the excerpt; name `text` in `requireFields` to reach one that returns it.",
+                    "nullable": true,
                     "enum": null,
                     "default": null,
                     "format": null
@@ -192138,7 +192185,8 @@
                   },
                   "updatedUtc": {
                     "kind": "number",
-                    "description": "Last update UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+                    "description": "Last update UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Null when the serving source does not report it.",
+                    "nullable": true,
                     "minimum": null,
                     "maximum": null,
                     "default": null

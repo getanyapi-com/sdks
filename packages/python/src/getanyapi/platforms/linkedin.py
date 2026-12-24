@@ -374,13 +374,13 @@ class LinkedinJobsInput(TypedDict, total=False):
     employmentType: NotRequired[
         Literal["full-time", "part-time", "contract", "internship", "temporary"]
     ]
-    """Filter by employment type."""
+    """Filter by employment type. LinkedIn no longer offers temporary: no source applies it. For the others, from December 27, 2026, 12:00 UTC, a source that applies this filter serves the request, at $0.0312 a call instead of $0.0195. Until then results can include jobs outside it."""
     experienceLevel: NotRequired[
         Literal[
             "internship", "entry", "associate", "mid-senior", "director", "executive"
         ]
     ]
-    """Filter by required seniority/experience level."""
+    """Filter by required seniority/experience level. LinkedIn no longer offers internship, associate and mid-senior: no source applies them. For the others, from December 27, 2026, 12:00 UTC, a source that applies this filter serves the request, at $0.0312 a call instead of $0.0195. Until then results can include jobs outside it."""
     ignoreSources: NotRequired[list[str]]
     """Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way."""
     limit: NotRequired[int]
@@ -410,7 +410,7 @@ class LinkedinJobsInput(TypedDict, total=False):
     under10Applicants: NotRequired[bool]
     """When true, only return jobs with fewer than 10 applicants (lower competition)."""
     workplaceType: NotRequired[Literal["remote", "hybrid", "onsite"]]
-    """Filter by workplace type (remote, hybrid, or onsite)."""
+    """Filter by workplace type (remote, hybrid, or onsite). From December 27, 2026, 12:00 UTC, a source that applies this filter serves the request, at $0.0312 a call instead of $0.0195. Until then results can include jobs outside it."""
 
 
 class LinkedinJobsThinInput(TypedDict, total=False):

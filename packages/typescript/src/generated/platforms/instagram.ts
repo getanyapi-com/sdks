@@ -684,7 +684,7 @@ export interface InstagramFollowersInput {
    */
   source?: string[];
   /**
-   * The Instagram username, user ID, or profile URL whose followers to list (e.g. natgeo).
+   * The Instagram username, user ID, or profile URL whose followers to list (e.g. natgeo). From December 27, 2026, 12:00 UTC, a request that names no `source` and does not set fullCoverage costs $1.88 per 1,000 calls instead of $1.73.
    */
   username: string;
 }
@@ -776,7 +776,7 @@ export interface InstagramFollowingInput {
    */
   source?: string[];
   /**
-   * The Instagram username, user ID, or profile URL whose following list to fetch (e.g. natgeo).
+   * The Instagram username, user ID, or profile URL whose following list to fetch (e.g. natgeo). From December 27, 2026, 12:00 UTC, a request that names no `source` costs $1.88 per 1,000 calls instead of $1.73.
    */
   username: string;
 }
@@ -6767,7 +6767,7 @@ export class InstagramNamespace {
   /**
    * Instagram Followers
    *
-   * List the followers of any public Instagram account by username: follower usernames, names, and profile details. Pass nextCursor back as cursor to page through the list. Verified accounts usually return only one page of about 50; set fullCoverage to get more of them (about 80 to 100 in tests), billed per page at a higher price. A long list can end before the count shown on the profile.
+   * List the followers of any public Instagram account by username: follower usernames, names, and profile details. Pass nextCursor back as cursor to page through the list. Verified accounts usually return only one page of about 50; set fullCoverage to get more of them (about 80 to 100 in tests), billed per page at a higher price. A long list can end before the count shown on the profile. From December 27, 2026, 12:00 UTC, a request that names no `source` and does not set fullCoverage costs $1.88 per 1,000 calls instead of $1.73.
    *
    * @example
    * const res = await client.instagram.followers({ username: "nasa" });
@@ -6802,7 +6802,7 @@ export class InstagramNamespace {
   /**
    * Instagram Following
    *
-   * List the accounts a public Instagram user follows: usernames, names, and profile details. Pass nextCursor back as cursor to page through the list. A long list can end before the count shown on the profile.
+   * List the accounts a public Instagram user follows: usernames, names, and profile details. Pass nextCursor back as cursor to page through the list. A long list can end before the count shown on the profile. From December 27, 2026, 12:00 UTC, a request that names no `source` costs $1.88 per 1,000 calls instead of $1.73.
    *
    * @example
    * const res = await client.instagram.following({ username: "nasa" });

@@ -2323,13 +2323,13 @@ export interface LinkedinJobsInput {
    */
   easyApply?: boolean;
   /**
-   * Filter by employment type.
+   * Filter by employment type. LinkedIn no longer offers temporary: no source applies it. For the others, from December 27, 2026, 12:00 UTC, a source that applies this filter serves the request, at $0.0312 a call instead of $0.0195. Until then results can include jobs outside it.
    * One of: full-time, part-time, contract, internship, temporary.
    */
   employmentType?:
     "full-time" | "part-time" | "contract" | "internship" | "temporary";
   /**
-   * Filter by required seniority/experience level.
+   * Filter by required seniority/experience level. LinkedIn no longer offers internship, associate and mid-senior: no source applies them. For the others, from December 27, 2026, 12:00 UTC, a source that applies this filter serves the request, at $0.0312 a call instead of $0.0195. Until then results can include jobs outside it.
    * One of: internship, entry, associate, mid-senior, director, executive.
    */
   experienceLevel?:
@@ -2404,7 +2404,7 @@ export interface LinkedinJobsInput {
    */
   under10Applicants?: boolean;
   /**
-   * Filter by workplace type (remote, hybrid, or onsite).
+   * Filter by workplace type (remote, hybrid, or onsite). From December 27, 2026, 12:00 UTC, a source that applies this filter serves the request, at $0.0312 a call instead of $0.0195. Until then results can include jobs outside it.
    * One of: remote, hybrid, onsite.
    */
   workplaceType?: "remote" | "hybrid" | "onsite";
