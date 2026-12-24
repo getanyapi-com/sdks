@@ -64,10 +64,13 @@ export interface ChatgptSearchInput {
     | "description"
     | "domain"
     | "entities"
+    | "image"
+    | "merchants"
     | "name"
     | "phone"
     | "places"
     | "position"
+    | "rating"
     | "reviewCount"
     | "snippet"
     | "webSearchTriggered"
@@ -89,7 +92,7 @@ export interface ChatgptSearchInput {
    */
   source?: string[];
   /**
-   * Whether to insist ChatGPT browses the web. force instructs it to search and is the default; auto lets ChatGPT decide, which is cheaper and answers from memory roughly half the time. When the cheaper source cannot answer, an auto request is served by a source that always searches, at that source's higher price. Check webSearchTriggered for what actually happened - an answer written without a search is not web-grounded.
+   * Whether to insist ChatGPT browses the web. force instructs it to search and is the default; auto lets ChatGPT decide, and it answers from memory roughly half the time. When the source that lets it decide cannot answer, an auto request is served by a source that always searches, at that source's higher price. Check webSearchTriggered for what actually happened - an answer written without a search is not web-grounded.
    * One of: force, auto.
    * Default: force.
    */

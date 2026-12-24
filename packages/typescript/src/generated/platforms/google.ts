@@ -546,6 +546,10 @@ export interface GoogleJobInput {
    */
   preferQuality?: "best_value" | "best_quality";
   /**
+   * Optional. Name companyRatings when the listing is no use to you without the employer's ratings. A listing whose google.jobs search was served by a backup source comes without ratings, and is then refused with no charge. An employer that Google shows no ratings for still comes back without them.
+   */
+  requireFields?: ("companyRatings" | "rating" | "source" | (string & {}))[];
+  /**
    * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is skipped and another source serves, or, with `allowFallbacks` false, the request is refused with no charge. On a paginated walk, later pages must include the source that served page one, or omit `source`, unless no listed source is serving right now.
    */
   source?: string[];
@@ -598,11 +602,11 @@ export interface GoogleJobData {
    */
   companyName?: string;
   /**
-   * The employer's ratings on review sites, as Google shows them; empty when Google shows none.
+   * The employer's ratings on review sites, as Google shows them; empty or missing when Google shows none or a backup source served the google.jobs search.
    */
   companyRatings?: GoogleJobCompanyRating[];
   /**
-   * The whole job description Google holds, as plain text. A few postings reach Google already shortened by the job board and end in [...]. Populated whenever the provider has data for the entity.
+   * The job description as plain text, usually the whole one Google holds. When a backup source served the google.jobs search, it is the text that search gave, which can be an excerpt of about 400 characters. A few postings reach Google already shortened by the job board and end in [...]. Populated whenever the provider has data for the entity.
    * Present whenever the upstream returns this record.
    */
   description?: string;
@@ -700,7 +704,7 @@ export interface GoogleJobsItem {
    */
   companyName?: string;
   /**
-   * Job description as plain text. Usually the full text, but for some listings (seen on German searches) Google shows only an excerpt of about 400 characters that can stop mid-word; google.job with this listing's listingToken returns the whole description Google holds. Populated whenever the provider has data for the entity.
+   * Job description as plain text. Usually the full text, but for some listings (seen on German searches) Google shows only an excerpt of about 400 characters that can stop mid-word; google.job with this listing's listingToken usually returns the whole description Google holds, but only this same text when a backup source served the search. Populated whenever the provider has data for the entity.
    * Present whenever the upstream returns this record.
    */
   description?: string;
@@ -715,7 +719,7 @@ export interface GoogleJobsItem {
    */
   jobId?: string;
   /**
-   * Token for this listing; pass it to google.job as listingToken for the listing with employer ratings. Populated whenever the provider has data for the entity.
+   * Token for this listing; pass it to google.job as listingToken for the listing with employer ratings. A listing from a backup source never comes with ratings. Populated whenever the provider has data for the entity.
    * Present whenever the upstream returns this record.
    */
   listingToken?: string;
@@ -725,7 +729,7 @@ export interface GoogleJobsItem {
    */
   location?: string;
   /**
-   * 1-based rank of the listing across pages (page 2 starts at 11).
+   * 1-based rank of the listing across pages (page 2 starts at 11). When a backup source served the search, it starts at 1 again on every page.
    */
   position?: number | null;
   /**
@@ -1998,7 +2002,7 @@ export class GoogleNamespace {
   /**
    * Google Job
    *
-   * Fetch one Google Jobs listing by the listingToken that google.jobs returns: title, company, location, the site it was found on, the full description, apply links on every board that carries it, the posting details Google shows (posted, pay, job type, benefits), and the employer's ratings on review sites such as Glassdoor and Indeed when Google shows them.
+   * Fetch one Google Jobs listing by the listingToken that google.jobs returns: title, company, location, the site it was found on, the description, apply links on every board that carries it, the posting details Google shows (posted, pay, job type, benefits), and the employer's ratings on review sites such as Glassdoor and Indeed when Google shows them. The description is usually the full text. When the search was served by a backup source, it is the text the search gave, without ratings.
    *
    * @example
    * const res = await client.google.job({ listingToken: "gcb1.eyJ2IjoxLCJvcCI6Imdvb2dsZV9qb2JzX2xpc3RpbmciLCJzY29wZSI6InctN2lTM2lzV09LSUhqZTMwaVR5NkEiLCJxIjoicmVnaXN0ZXJlZCBudXJzZSIsImZjIjoiRXN3QkNvd0JRVXBwVkRSMFRGVnBlamxoVFdaQ2FVZHpiMWh4Y0cxVE1TMDBlV2c1UWxWSFZpMWpjelpYVmtOaFpUSjBXbmRQT0ZCQ01VWXlURFl5TWs0NFgyOVFTM1pEVjFSaU5VRkZhR1JzYTBGTU1IUnRPR0Z2V1ZaemFGUk5XRlJRVTFSU2JETkZSaTFOVUV4eVkwcDJTbGd0YkZWUlZXTktjMHhMYjBWdWFHWjFPRFpZUldoUFFtVnlaRk5tYlhVU0YzbHNYMU5oZEdvM1FYRmhjbWt0WjFBME9UTlJMVkZ6R2lKQlJITnlPV1pVV2pGS05XbENSMnRyUTJkelNqbGhkelpIVnkxT1RscE1NbU5CIiwiZWkiOiJ5bF9TYXRqN0FxYXJpLWdQNDkzUS1RcyIsImlkIjoiMFRHZ0p6WW1XT0drWFZCR0FBQUFBQT09IiwidmVkIjoiMmFoVUtFd2pZaUlQeGlMLVhBeFdtMVFJSEhlTXVOTDhRcDR3Q2VnUUlKUkFCIn0" });
@@ -2013,7 +2017,7 @@ export class GoogleNamespace {
   /**
    * Google Jobs
    *
-   * Search Google Jobs, the job listings Google gathers from LinkedIn, Indeed, ZipRecruiter, company career sites and other boards, and get about 10 listings per call: title, company, location, the site it was found on, the full description, apply links on every board that carries it, and the posting details Google shows (posted, pay, job type, benefits). Each listing carries a listingToken you can pass to google.job for employer ratings. Send nextCursor back as cursor to walk further pages.
+   * Search Google Jobs, the job listings Google gathers from LinkedIn, Indeed, ZipRecruiter, company career sites and other boards, and get about 10 listings per call: title, company, location, the site it was found on, the full description, apply links on every board that carries it, and the posting details Google shows (posted, pay, job type, benefits). Each listing carries a listingToken you can pass to google.job for the full description and employer ratings. When a backup source served the search, the description can be shortened and google.job adds neither the rest nor ratings. Send nextCursor back as cursor to walk further pages.
    *
    * @example
    * const res = await client.google.jobs({ query: "registered nurse", gl: "us", hl: "en", location: "Chicago, IL" });
