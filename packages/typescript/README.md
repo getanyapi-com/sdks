@@ -24,6 +24,9 @@ if (res.output.found) {
 console.log("charged", res.costUsd, "USD");
 ```
 
+To try an API before you have a key, use `new AnyAPI({ keyless: true })`: runs are free, from a small
+daily allowance per network. A run beyond it throws with a sign-up link. Do not ship code on it.
+
 Every SKU is a typed method under its platform namespace (`client.amazon.reviews(...)`,
 `client.google.search(...)`). You can also call any SKU generically by slug with full typing:
 

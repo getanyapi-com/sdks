@@ -84,6 +84,19 @@ describe("run: success envelope", () => {
     );
   });
 
+  it("runs without a key only when asked to, and never reads the env key then", async () => {
+    process.env["ANYAPI_API_KEY"] = "sk_env";
+    const { fetch, calls } = mockFetch([{ body: foundEnvelope({}) }, { body: foundEnvelope({}) }]);
+    await new AnyAPI({ keyless: true, fetch }).run("x.y", {});
+    await new AnyAPI({ fetch }).run("x.y", {});
+    const [free, keyed] = calls.map((call) => call.init.headers as Record<string, string>);
+    expect(free!["X-Anyapi-Keyless"]).toBe("1");
+    expect(free!["Authorization"]).toBeUndefined();
+    expect(keyed!["X-Anyapi-Keyless"]).toBeUndefined();
+    expect(() => new AnyAPI({ keyless: true, apiKey: "k", fetch })).toThrow(TypeError);
+    delete process.env["ANYAPI_API_KEY"];
+  });
+
   it("reads ANYAPI_API_KEY from env when apiKey omitted", async () => {
     process.env["ANYAPI_API_KEY"] = "sk_env";
     const { fetch, calls } = mockFetch([{ body: foundEnvelope({}) }]);

@@ -305,6 +305,12 @@ per-platform namespaces attach to the client. `import { AnyAPI } from "@getanyap
 export interface ClientOptions {
   /** Your AnyAPI key. Falls back to process.env.ANYAPI_API_KEY when omitted. */
   apiKey?: string;
+  /**
+   * Run without an API key, free, from a small daily allowance per network. For trying an
+   * API, not for shipped code: runs beyond the allowance are refused with a sign-up link,
+   * and account methods need a key. ANYAPI_API_KEY is not read. Cannot be set with `apiKey`.
+   */
+  keyless?: boolean;
   /** Gateway base URL. Defaults to "https://api.getanyapi.com". */
   baseUrl?: string;
   /** Custom fetch implementation. Defaults to globalThis.fetch. */
