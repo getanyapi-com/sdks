@@ -2323,22 +2323,16 @@ export interface LinkedinJobsInput {
    */
   easyApply?: boolean;
   /**
-   * Filter by employment type. LinkedIn no longer offers temporary: no source applies it. For the others, from December 27, 2026, 12:00 UTC, a source that applies this filter serves the request, at $0.0312 a call instead of $0.0195. Until then results can include jobs outside it.
-   * One of: full-time, part-time, contract, internship, temporary.
+   * Filter by employment type. From December 27, 2026, 12:00 UTC, a source that applies this filter serves the request, at $0.0312 a call instead of $0.0195. Until then results can include jobs outside it.
+   * One of: full-time, part-time, contract, internship.
    */
-  employmentType?:
-    "full-time" | "part-time" | "contract" | "internship" | "temporary";
+  employmentType?: "full-time" | "part-time" | "contract" | "internship";
   /**
-   * Filter by required seniority/experience level. LinkedIn no longer offers internship, associate and mid-senior: no source applies them. For the others, from December 27, 2026, 12:00 UTC, a source that applies this filter serves the request, at $0.0312 a call instead of $0.0195. Until then results can include jobs outside it.
-   * One of: internship, entry, associate, mid-senior, director, executive.
+   * Filter by required seniority/experience level. LinkedIn no longer offers internship and mid-senior: no source applies them. For the others, from December 27, 2026, 12:00 UTC, a source that applies this filter serves the request, at $0.0312 a call instead of $0.0195. Until then results can include jobs outside it.
+   * One of: internship, entry, mid-senior, director, executive.
    */
   experienceLevel?:
-    | "internship"
-    | "entry"
-    | "associate"
-    | "mid-senior"
-    | "director"
-    | "executive";
+    "internship" | "entry" | "mid-senior" | "director" | "executive";
   /**
    * Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.
    */
@@ -2391,7 +2385,7 @@ export interface LinkedinJobsInput {
     | "180k+"
     | "200k+";
   /**
-   * Sort order: best match (relevance). The value date will be removed from December 27, 2026: no source applies it, so it changes nothing. A request that still sends it is then refused without charge. For recent jobs, set postedLimit.
+   * Sort order: best match (relevance). The value date will be removed from December 27, 2026: no source applies it, so it changes nothing. A request that still sends it then runs without it. For recent jobs, set postedLimit.
    * One of: date, relevance.
    */
   sortBy?: "date" | "relevance";
@@ -2601,13 +2595,13 @@ export interface LinkedinJobsThinInput {
    */
   cursor?: string;
   /**
-   * Filter by employment type. Will be removed from December 27, 2026: no source of this API applies it, so results can include jobs outside it. A request that still sends it is then refused without charge. From that day on, linkedin.jobs applies every value but temporary.
+   * Filter by employment type. Will be removed from December 27, 2026: no source of this API applies it, so results can include jobs outside it. A request that still sends it then runs without it. From that day on, linkedin.jobs applies all of them but temporary.
    * One of: full-time, part-time, contract, internship, temporary.
    */
   employmentType?:
     "full-time" | "part-time" | "contract" | "internship" | "temporary";
   /**
-   * Filter by required seniority/experience level. Will be removed from December 27, 2026: no source of this API applies it, so results can include jobs outside it. A request that still sends it is then refused without charge. From that day on, linkedin.jobs applies entry, director and executive.
+   * Filter by required seniority/experience level. Will be removed from December 27, 2026: no source of this API applies it, so results can include jobs outside it. A request that still sends it then runs without it. From that day on, linkedin.jobs applies entry, director and executive.
    * One of: internship, entry, associate, mid-senior, director, executive.
    */
   experienceLevel?:
@@ -2667,7 +2661,7 @@ export interface LinkedinJobsThinInput {
    */
   source?: string[];
   /**
-   * Filter by workplace type (remote, hybrid, or onsite). Until December 27, 2026, results can include jobs outside it. From that day on, remote goes only to a source that applies it. hybrid and onsite will be removed then, because no source of this API applies them: a request that still sends one is refused without charge. linkedin.jobs applies all three from that day on.
+   * Filter by workplace type (remote, hybrid, or onsite). Until December 27, 2026, results can include jobs outside it. From that day on, remote goes only to a source that applies it. hybrid and onsite will be removed then, because no source of this API applies them: a request that still sends one then runs without it. linkedin.jobs applies all three from that day on.
    * One of: remote, hybrid, onsite.
    */
   workplaceType?: "remote" | "hybrid" | "onsite";
@@ -6876,16 +6870,10 @@ export interface LinkedinSearchPostsFullInput {
   authorUrls?: string[];
   /**
    * Only return posts carrying this content type.
-   * One of: all, videos, images, jobs, live-videos, documents, collaborative-articles.
+   * One of: all, videos, images, jobs, live-videos, documents.
    */
   contentType?:
-    | "all"
-    | "videos"
-    | "images"
-    | "jobs"
-    | "live-videos"
-    | "documents"
-    | "collaborative-articles";
+    "all" | "videos" | "images" | "jobs" | "live-videos" | "documents";
   /**
    * Only return posts published within this relative time window. Last-hour and windows beyond one month route to the provider that supports them.
    * One of: last-hour, last-day, last-week, last-month, last-three-months, last-six-months, last-year.

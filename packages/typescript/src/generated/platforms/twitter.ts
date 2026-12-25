@@ -7209,7 +7209,7 @@ export class TwitterNamespace {
   /**
    * Twitter Tweet Transcript
    *
-   * Extract the spoken transcript from a Twitter/X video tweet by URL.
+   * Extract the spoken transcript from a Twitter/X video tweet by URL, for videos of up to two minutes. A longer video can come back not found with reason too_long.
    *
    * @example
    * const res = await client.twitter.tweetTranscript({ url: "https://x.com/TheoVon/status/1916982720317821050" });

@@ -7005,7 +7005,7 @@ export class InstagramNamespace {
   /**
    * Instagram Media Transcript
    *
-   * Get the spoken-audio transcript text for an Instagram post or reel by URL.
+   * Get the spoken-audio transcript text for an Instagram post or reel by URL, for videos of up to two minutes. For longer videos, use instagram.reel_transcript.
    *
    * @example
    * const res = await client.instagram.mediaTranscript({ url: "https://www.instagram.com/reel/DHsD6HGqJhp/" });
