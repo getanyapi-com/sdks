@@ -136,7 +136,7 @@ export class SecNamespace {
   /**
    * SEC EDGAR Filings
    *
-   * List a public company's SEC EDGAR filings - form type, filing date, accession number, and document links - by ticker, company name, or CIK, with optional form-type and date filters.
+   * List a public company's SEC EDGAR filings - form type, filing date, accession number, and document links - by ticker or company name, with optional form-type and date filters.
    *
    * @example
    * const res = await client.sec.filings({ limit: 3, ticker: "AAPL" });

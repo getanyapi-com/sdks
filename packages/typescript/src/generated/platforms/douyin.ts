@@ -1008,6 +1008,20 @@ export interface DouyinUserPostsInput {
    */
   preferQuality?: "best_value" | "best_quality";
   /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `isPinned`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. Naming a combination that no single source returns together is refused as invalid input, with no charge.
+   */
+  requireFields?: (
+    | "authorImage"
+    | "authorUniqueId"
+    | "authorVerified"
+    | "durationMs"
+    | "height"
+    | "isPinned"
+    | "region"
+    | "width"
+    | (string & {})
+  )[];
+  /**
    * Douyin sec_user_id for the public account.
    */
   secUserId: string;
@@ -1025,9 +1039,9 @@ export interface DouyinUserPostsInput {
 
 export interface DouyinUserPostsPost {
   /**
-   * Author's avatar image URL.
+   * Author's avatar image URL. Null when the serving source does not report it.
    */
-  authorImage?: string;
+  authorImage?: string | null;
   /**
    * Author display name. Populated whenever the provider has data for the entity.
    * Present whenever the upstream returns this record.
@@ -1039,18 +1053,18 @@ export interface DouyinUserPostsPost {
    */
   authorSecUserId?: string;
   /**
-   * Author's Douyin handle (unique id).
+   * Author's Douyin handle (unique id). Null when the serving source does not report it.
    */
-  authorUniqueId?: string;
+  authorUniqueId?: string | null;
   /**
    * Author user identifier. Populated whenever the provider has data for the entity.
    * Present whenever the upstream returns this record.
    */
   authorUserId?: string;
   /**
-   * Whether the author's account is verified.
+   * Whether the author's account is verified. Null when the serving source does not report it.
    */
-  authorVerified?: boolean;
+  authorVerified?: boolean | null;
   /**
    * Post caption. Populated whenever the provider has data for the entity.
    * Present whenever the upstream returns this record.
@@ -1066,13 +1080,13 @@ export interface DouyinUserPostsPost {
    */
   createdUtc?: number;
   /**
-   * Media duration in milliseconds.
+   * Media duration in milliseconds. One source knows it only to the whole second.
    */
   durationMs?: number;
   /**
-   * Pixel height of the media.
+   * Pixel height of the media. Null when the serving source does not report it.
    */
-  height?: number;
+  height?: number | null;
   /**
    * Post identifier. Populated whenever the provider has data for the entity.
    */
@@ -1083,17 +1097,17 @@ export interface DouyinUserPostsPost {
    */
   image?: string;
   /**
-   * Whether the account has pinned this video to its profile; pinned videos can appear before newer ones.
+   * Whether the account has pinned this video to its profile; pinned videos can appear before newer ones. Null when the serving source does not report it.
    */
-  isPinned: boolean;
+  isPinned?: boolean | null;
   /**
    * Like count.
    */
   likes?: number;
   /**
-   * Two-letter region code the post was published from.
+   * Two-letter region code the post was published from. Null when the serving source does not report it.
    */
-  region?: string;
+  region?: string | null;
   /**
    * Save count.
    */
@@ -1113,9 +1127,9 @@ export interface DouyinUserPostsPost {
    */
   views?: number;
   /**
-   * Pixel width of the media.
+   * Pixel width of the media. Null when the serving source does not report it.
    */
-  width?: number;
+  width?: number | null;
   [extra: string]: unknown;
 }
 
