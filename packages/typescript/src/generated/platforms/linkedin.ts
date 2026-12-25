@@ -2391,7 +2391,7 @@ export interface LinkedinJobsInput {
     | "180k+"
     | "200k+";
   /**
-   * Sort order: most recent (date) or best match (relevance).
+   * Sort order: best match (relevance). The value date will be removed from December 27, 2026: no source applies it, so it changes nothing. A request that still sends it is then refused without charge. For recent jobs, set postedLimit.
    * One of: date, relevance.
    */
   sortBy?: "date" | "relevance";
@@ -2601,13 +2601,13 @@ export interface LinkedinJobsThinInput {
    */
   cursor?: string;
   /**
-   * Filter by employment type.
+   * Filter by employment type. Will be removed from December 27, 2026: no source of this API applies it, so results can include jobs outside it. A request that still sends it is then refused without charge. From that day on, linkedin.jobs applies every value but temporary.
    * One of: full-time, part-time, contract, internship, temporary.
    */
   employmentType?:
     "full-time" | "part-time" | "contract" | "internship" | "temporary";
   /**
-   * Filter by required seniority/experience level.
+   * Filter by required seniority/experience level. Will be removed from December 27, 2026: no source of this API applies it, so results can include jobs outside it. A request that still sends it is then refused without charge. From that day on, linkedin.jobs applies entry, director and executive.
    * One of: internship, entry, associate, mid-senior, director, executive.
    */
   experienceLevel?:
@@ -2667,7 +2667,7 @@ export interface LinkedinJobsThinInput {
    */
   source?: string[];
   /**
-   * Filter by workplace type (remote, hybrid, or onsite).
+   * Filter by workplace type (remote, hybrid, or onsite). Will be removed from December 27, 2026: no source of this API applies it, so results can include jobs outside it. A request that still sends it is then refused without charge. From that day on, linkedin.jobs applies it.
    * One of: remote, hybrid, onsite.
    */
   workplaceType?: "remote" | "hybrid" | "onsite";

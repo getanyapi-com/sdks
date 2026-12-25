@@ -13880,8 +13880,8 @@
       "outputTypeName": "BookingSearchData",
       "example": {
         "adults": 2,
-        "checkIn": "2027-01-23",
-        "checkOut": "2027-01-25",
+        "checkIn": "2027-01-24",
+        "checkOut": "2027-01-26",
         "limit": 3,
         "query": "New York"
       },
@@ -61078,8 +61078,8 @@
       "inputTypeName": "GoogleFlightsCalendarInput",
       "outputTypeName": "GoogleFlightsCalendarData",
       "example": {
-        "departureDateFrom": "2027-01-23",
-        "departureDateTo": "2027-02-21",
+        "departureDateFrom": "2027-01-24",
+        "departureDateTo": "2027-02-22",
         "destination": "LHR",
         "origin": "JFK"
       },
@@ -61373,7 +61373,7 @@
       "inputTypeName": "GoogleFlightsSearchInput",
       "outputTypeName": "GoogleFlightsSearchData",
       "example": {
-        "departureDate": "2027-01-23",
+        "departureDate": "2027-01-24",
         "destination": "LHR",
         "origin": "JFK"
       },
@@ -61778,8 +61778,8 @@
       "inputTypeName": "GoogleHotelsDetailsInput",
       "outputTypeName": "GoogleHotelsDetailsData",
       "example": {
-        "checkIn": "2027-01-23",
-        "checkOut": "2027-01-25",
+        "checkIn": "2027-01-24",
+        "checkOut": "2027-01-26",
         "country": "us",
         "propertyToken": "ChcImaG28Zbom8uuARoKL20vMDNncTd2NBAB"
       },
@@ -62380,8 +62380,8 @@
       "inputTypeName": "GoogleHotelsSearchInput",
       "outputTypeName": "GoogleHotelsSearchData",
       "example": {
-        "checkIn": "2027-01-23",
-        "checkOut": "2027-01-25",
+        "checkIn": "2027-01-24",
+        "checkOut": "2027-01-26",
         "country": "us",
         "query": "hotels near times square new york"
       },
@@ -71257,7 +71257,7 @@
       "operationId": "instagram_reel_transcript",
       "name": "Instagram Reel Transcript",
       "category": "social",
-      "description": "Transcribe any public Instagram reel or video post: the full speech transcript, speaker labels, and word-level timestamps, from a reel, /p/, or /tv/ URL or an Instagram CDN media URL you already hold. A video post is transcribed exactly like a reel. A photo post comes back found with its record and an empty transcript, charged the request price only. Transcription runs on MAI-Transcribe-2.5, chosen for its accuracy and its speaker labels. Turn on hostVideo to also get the MP4 on a hosted link that plays without an Instagram session. If you only want the text, instagram.media_transcript is the cheaper transcript-only option; if you only want the file, instagram.post is where you go.",
+      "description": "Transcribe any public Instagram reel or video post: the full speech transcript, speaker labels, and word-level timestamps, from a reel, /p/, or /tv/ URL or an Instagram CDN media URL you already hold. A video post is transcribed exactly like a reel. A photo post comes back found with its record and an empty transcript, charged the request price only. Transcription runs on MAI-Transcribe, chosen for its accuracy and its speaker labels. Turn on hostVideo to also get the MP4 on a hosted link that plays without an Instagram session. If you only want the text, instagram.media_transcript is the cheaper transcript-only option; if you only want the file, instagram.post is where you go.",
       "tsNamespace": "instagram",
       "tsMethod": "reelTranscript",
       "tsIterMethod": null,
@@ -85597,7 +85597,7 @@
           },
           "sortBy": {
             "kind": "string",
-            "description": "Sort order: most recent (date) or best match (relevance).",
+            "description": "Sort order: best match (relevance). The value date will be removed from December 27, 2026: no source applies it, so it changes nothing. A request that still sends it is then refused without charge. For recent jobs, set postedLimit.",
             "enum": [
               "date",
               "relevance"
@@ -86003,7 +86003,7 @@
           },
           "employmentType": {
             "kind": "string",
-            "description": "Filter by employment type.",
+            "description": "Filter by employment type. Will be removed from December 27, 2026: no source of this API applies it, so results can include jobs outside it. A request that still sends it is then refused without charge. From that day on, linkedin.jobs applies every value but temporary.",
             "enum": [
               "full-time",
               "part-time",
@@ -86016,7 +86016,7 @@
           },
           "experienceLevel": {
             "kind": "string",
-            "description": "Filter by required seniority/experience level.",
+            "description": "Filter by required seniority/experience level. Will be removed from December 27, 2026: no source of this API applies it, so results can include jobs outside it. A request that still sends it is then refused without charge. From that day on, linkedin.jobs applies entry, director and executive.",
             "enum": [
               "internship",
               "entry",
@@ -86128,7 +86128,7 @@
           },
           "workplaceType": {
             "kind": "string",
-            "description": "Filter by workplace type (remote, hybrid, or onsite).",
+            "description": "Filter by workplace type (remote, hybrid, or onsite). Will be removed from December 27, 2026: no source of this API applies it, so results can include jobs outside it. A request that still sends it is then refused without charge. From that day on, linkedin.jobs applies it.",
             "enum": [
               "remote",
               "hybrid",
@@ -154069,6 +154069,7 @@
                 "nextCursor",
                 "region",
                 "secUid",
+                "verified",
                 "youtubeUrl"
               ],
               "default": null,
@@ -157370,7 +157371,7 @@
       "operationId": "tiktok_video_transcript_full",
       "name": "TikTok Video Transcript (AnyAPI speech to text)",
       "category": "social",
-      "description": "Transcribe the spoken audio of a TikTok video with AnyAPI's own speech-to-text: timed sentence-level segments, speaker labels, detected language, and optional per-word timings, for videos TikTok publishes no caption track for and for videos whose caption track gets the words wrong. AnyAPI downloads the video and runs the audio through MAI-Transcribe-2.5 rather than reading anything TikTok wrote, which is why it handles non-English speech and hears words the native captions mishear. The answer also carries the video's id, URL, creator handle, and cover image. Turn on hostVideo to also get the MP4 on a hosted link that plays without TikTok's signed, short-lived CDN URL expiring on you. If you only want whatever TikTok itself published and you want it for a tenth of the price, tiktok.video_transcript is that.",
+      "description": "Transcribe the spoken audio of a TikTok video with AnyAPI's own speech-to-text: timed sentence-level segments, speaker labels, detected language, and optional per-word timings, for videos TikTok publishes no caption track for and for videos whose caption track gets the words wrong. AnyAPI downloads the video and runs the audio through MAI-Transcribe rather than reading anything TikTok wrote, which is why it handles non-English speech and hears words the native captions mishear. The answer also carries the video's id, URL, creator handle, and cover image. Turn on hostVideo to also get the MP4 on a hosted link that plays without TikTok's signed, short-lived CDN URL expiring on you. If you only want whatever TikTok itself published and you want it for a tenth of the price, tiktok.video_transcript is that.",
       "tsNamespace": "tiktok",
       "tsMethod": "videoTranscriptFull",
       "tsIterMethod": null,
@@ -177856,8 +177857,8 @@
       "outputTypeName": "VrboListingData",
       "example": {
         "adults": 2,
-        "checkIn": "2027-01-23",
-        "checkOut": "2027-01-26",
+        "checkIn": "2027-01-24",
+        "checkOut": "2027-01-27",
         "propertyId": "69764328"
       },
       "input": {
@@ -178634,8 +178635,8 @@
       "outputTypeName": "VrboSearchData",
       "example": {
         "adults": 2,
-        "checkIn": "2027-01-23",
-        "checkOut": "2027-01-26",
+        "checkIn": "2027-01-24",
+        "checkOut": "2027-01-27",
         "location": "Lake Tahoe"
       },
       "input": {

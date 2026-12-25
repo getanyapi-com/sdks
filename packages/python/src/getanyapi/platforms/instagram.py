@@ -6114,7 +6114,7 @@ class InstagramNamespace:
         /tv/ URL or an Instagram CDN media URL you already hold. A video post is
         transcribed exactly like a reel. A photo post comes back found with its
         record and an empty transcript, charged the request price only.
-        Transcription runs on MAI-Transcribe-2.5, chosen for its accuracy and its
+        Transcription runs on MAI-Transcribe, chosen for its accuracy and its
         speaker labels. Turn on hostVideo to also get the MP4 on a hosted link that
         plays without an Instagram session. If you only want the text,
         instagram.media_transcript is the cheaper transcript-only option; if you
@@ -7452,7 +7452,7 @@ class AsyncInstagramNamespace:
         /tv/ URL or an Instagram CDN media URL you already hold. A video post is
         transcribed exactly like a reel. A photo post comes back found with its
         record and an empty transcript, charged the request price only.
-        Transcription runs on MAI-Transcribe-2.5, chosen for its accuracy and its
+        Transcription runs on MAI-Transcribe, chosen for its accuracy and its
         speaker labels. Turn on hostVideo to also get the MP4 on a hosted link that
         plays without an Instagram session. If you only want the text,
         instagram.media_transcript is the cheaper transcript-only option; if you
