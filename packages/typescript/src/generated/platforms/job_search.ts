@@ -180,11 +180,11 @@ export interface JobSearchTheirstackInput {
    */
   industryIdOr?: number[];
   /**
-   * Names of industries, case-insensitive. Results will exclude companies that belong to any of the industries specified in this parameter. Available values: GET /v0/catalog/industries WARNING: Deprecated parameter. Use the industry_id_not field instead.
+   * Leave out companies in any of these industries, by LinkedIn industry name, such as `Software Development`. Upper and lower case do not matter. To filter by number, use industryIdNot.
    */
   industryNot?: string[];
   /**
-   * Names of industries, case-insensitive. Results will only include companies that belong to any of the industries specified in this parameter. Available values: GET /v0/catalog/industries WARNING: Deprecated parameter. Use the industry_id_or field instead.
+   * Only return companies in any of these industries, by LinkedIn industry name, such as `Software Development`. Upper and lower case do not matter. To filter by number, use industryIdOr; if you send both, companies in either list are returned.
    */
   industryOr?: string[];
   /**
@@ -232,7 +232,7 @@ export interface JobSearchTheirstackInput {
    */
   jobIdOr?: number[];
   /**
-   * Get jobs with these IDs only. Deprecated parameter, use job_id_or instead.
+   * Get jobs with these IDs only. Works the same as jobIdOr; if you send both, jobs in either list are returned.
    */
   jobIds?: number[];
   /**
@@ -248,11 +248,11 @@ export interface JobSearchTheirstackInput {
    */
   jobKeywordSlugOr?: string[];
   /**
-   * Filter jobs by location. Returns jobs whose locations DO NOT match ANY of the specified location criteria. Each location criteria is specified using a JobLocationFilter object. (You can find location IDs using the locations catalog endpoint)
+   * Leave out jobs in any of these places, given as GeoNames ids: `6252001` is the United States. To filter by place name, use jobLocationPatternNot.
    */
   jobLocationNot?: string[];
   /**
-   * Filter jobs by location. Returns jobs whose locations match ANY of the specified location criteria. Each location criteria is specified using a JobLocationFilter object. (You can find location IDs using the locations catalog endpoint)
+   * Only return jobs in any of these places, given as GeoNames ids: `6252001` is the United States. To filter by place name, use jobLocationPatternOr.
    */
   jobLocationOr?: string[];
   /**
@@ -362,7 +362,7 @@ export interface JobSearchTheirstackInput {
    */
   onlyJobsWithHiringManagers?: boolean;
   /**
-   * Only return jobs where we identified the role the hired person would report to. Deprecated field, use reports_to_exists instead.
+   * The source no longer filters on who the hired person would report to, so `true` is refused, free of charge.
    */
   onlyJobsWithReportsTo?: boolean;
   /**
@@ -370,7 +370,7 @@ export interface JobSearchTheirstackInput {
    */
   onlyYcCompanies?: boolean;
   /**
-   * List of column objects. You can pass several columns to order by, in order of priority. Only `field` is required, `desc` is True by default.
+   * Jobs always come back newest first. Send `date_posted` or leave this out: any other order is refused, free of charge, because the source no longer sorts jobs another way.
    */
   orderBy?: string[];
   /**
@@ -409,7 +409,7 @@ export interface JobSearchTheirstackInput {
    */
   remote?: boolean;
   /**
-   * Only return jobs where we identified the role the hired person would report to. If True, only return jobs where we identified the role the hired person would report to. If False, only return jobs where we didn't identify the role the hired person would report to. If None, return all jobs.
+   * The source no longer filters on who the hired person would report to, so a request with this field is refused, free of charge.
    */
   reportsToExists?: boolean;
   /**

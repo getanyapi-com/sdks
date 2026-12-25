@@ -13,7 +13,7 @@ import { paginate } from "../../core/index.js";
  */
 export interface TiktokAdLibraryAdInput {
   /**
-   * TikTok Top Ads material/ad ID, or a Top Ads detail URL (e.g. 7648493525660270600).
+   * ID or link of the ad: a Creative Center Top Ads ad (19 digits, e.g. 7184210176052101121) or an Ads Library ad (16 digits, e.g. 1823872659482674). Likes, comments, shares, CTR and cost exist only for Creative Center ads and are 0 for Ads Library ads.
    */
   adId: string;
   /**

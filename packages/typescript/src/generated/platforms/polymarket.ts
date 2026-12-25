@@ -39,7 +39,7 @@ export interface PolymarketMarketsInput {
    */
   query: string;
   /**
-   * How discovered markets are ordered before results are returned (e.g. volume_24hr for recent momentum).
+   * How discovered markets are ordered before results are returned (e.g. volume_24hr for recent momentum). The order compares whole events; the markets of one event stay together.
    * One of: volume_24hr, volume, liquidity, start_date, ending_soon, competitive.
    * Default: volume_24hr.
    */

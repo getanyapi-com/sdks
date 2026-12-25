@@ -1909,7 +1909,7 @@ export interface InstagramMediaTranscriptInput {
    */
   source?: string[];
   /**
-   * Instagram post or reel URL.
+   * Instagram post or reel URL. A link to the video file itself (cdninstagram.com or fbcdn.net) names no post, so it is refused as invalid input, with no charge: send the post's link, or send the file link to instagram.reel_transcript, which reads it.
    */
   url: string;
 }

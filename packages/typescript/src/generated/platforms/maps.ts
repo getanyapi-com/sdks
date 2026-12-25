@@ -755,7 +755,7 @@ export interface MapsReviewsInput {
    */
   ignoreSources?: string[];
   /**
-   * Two-letter language code for the review details (e.g. en).
+   * Two-letter language code for the wording of `publishedAgo` and `ownerResponseAgo` (e.g. en). A source may still word them in English. Review texts keep the language they were written in.
    * Default: en.
    */
   language?: string;
@@ -791,6 +791,7 @@ export interface MapsReviewsInput {
     | "isLocalGuide"
     | "likes"
     | "origin"
+    | "ownerResponseAgo"
     | "ownerResponseAt"
     | "placeId"
     | "publishedAgo"
@@ -847,6 +848,10 @@ export interface MapsReviewsItem {
    * Owner's reply text; empty when there is none.
    */
   ownerResponse?: string;
+  /**
+   * How long ago the owner replied, as Google shows it (e.g. '4 days ago'). Left out when there is no reply or the source does not report it.
+   */
+  ownerResponseAgo?: string;
   /**
    * ISO 8601 timestamp of the owner's reply; empty when there is none. One source knows it only for the first few reviews of a call and omits it on later replies; name it in requireFields to be served by a source that returns it for every reply.
    */

@@ -83,7 +83,7 @@ export interface ShopifyProductItem {
    */
   onSale: boolean;
   /**
-   * Options the variants differ by, e.g. Size or Color, each with its values; empty when the product has a single variant.
+   * Options a buyer chooses between, e.g. Size or Color, each with its values; empty when the product has none.
    */
   options?: ShopifyProductOption[];
   /**

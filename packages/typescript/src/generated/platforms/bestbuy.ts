@@ -338,12 +338,12 @@ export interface BestbuySearchInput {
    */
   ignoreSources?: string[];
   /**
-   * Optional maximum product price in USD.
+   * Optional maximum product price in USD, up to 2999.99. Best Buy filters in price steps of its own (such as $250 to $499.99), so a few results can lie above it.
    * Range: minimum 0.
    */
   maxPrice?: number;
   /**
-   * Optional minimum product price in USD.
+   * Optional minimum product price in USD. Best Buy filters in price steps of its own (such as $250 to $499.99), so a few results can lie outside your limits. With a price limit, products from $3,000 up are left out.
    * Range: minimum 0.
    */
   minPrice?: number;

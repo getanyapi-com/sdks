@@ -2667,7 +2667,7 @@ export interface LinkedinJobsThinInput {
    */
   source?: string[];
   /**
-   * Filter by workplace type (remote, hybrid, or onsite). Will be removed from December 27, 2026: no source of this API applies it, so results can include jobs outside it. A request that still sends it is then refused without charge. From that day on, linkedin.jobs applies it.
+   * Filter by workplace type (remote, hybrid, or onsite). Until December 27, 2026, results can include jobs outside it. From that day on, remote goes only to a source that applies it. hybrid and onsite will be removed then, because no source of this API applies them: a request that still sends one is refused without charge. linkedin.jobs applies all three from that day on.
    * One of: remote, hybrid, onsite.
    */
   workplaceType?: "remote" | "hybrid" | "onsite";

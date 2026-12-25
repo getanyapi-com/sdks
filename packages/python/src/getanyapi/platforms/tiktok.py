@@ -26,7 +26,7 @@ class TiktokAdLibraryAdInput(TypedDict, total=False):
     """Input for TikTok Ad Library Ad."""
 
     adId: Required[str]
-    """TikTok Top Ads material/ad ID, or a Top Ads detail URL (e.g. 7648493525660270600)."""
+    """ID or link of the ad: a Creative Center Top Ads ad (19 digits, e.g. 7184210176052101121) or an Ads Library ad (16 digits, e.g. 1823872659482674). Likes, comments, shares, CTR and cost exist only for Creative Center ads and are 0 for Ads Library ads."""
     allowFallbacks: NotRequired[bool]
     """Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price. Default: true."""
     ignoreSources: NotRequired[list[str]]

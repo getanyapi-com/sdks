@@ -203,7 +203,7 @@ export interface AmazonBestsellersItem {
    */
   rating?: number;
   /**
-   * Number of customer reviews; 0 when none.
+   * Number of customer ratings Amazon shows beside the stars. Left out when the serving source could not read it, as on books and Kindle lists.
    */
   reviewsCount?: number;
   /**

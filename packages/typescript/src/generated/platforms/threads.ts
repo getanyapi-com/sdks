@@ -66,7 +66,7 @@ export interface ThreadsPostData {
    */
   isVerified?: boolean;
   /**
-   * Number of likes on the post.
+   * Likes on Threads itself. For a post that was also shared to Instagram, Threads' page adds the Instagram likes and can show a much larger number; those are not included here.
    */
   likeCount: number;
   /**
@@ -239,7 +239,7 @@ export interface ThreadsSearchPost {
    */
   isVerified?: boolean;
   /**
-   * Number of likes on the post.
+   * Likes on Threads itself. For a post that was also shared to Instagram, Threads' page adds the Instagram likes and can show a much larger number; those are not included here.
    */
   likeCount: number;
   /**
@@ -415,7 +415,7 @@ export interface ThreadsUserPostsPost {
    */
   isVerified?: boolean;
   /**
-   * Number of likes on the post.
+   * Likes on Threads itself. For a post that was also shared to Instagram, Threads' page adds the Instagram likes and can show a much larger number; those are not included here.
    */
   likeCount: number;
   /**

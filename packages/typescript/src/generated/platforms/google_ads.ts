@@ -197,7 +197,7 @@ export interface GoogleAdsCompanyAdsInput {
    */
   domain?: string;
   /**
-   * Only return ads first shown on or before this date, format YYYY-MM-DD (e.g. 2024-12-31).
+   * Only return ads first shown on or before this date, format YYYY-MM-DD (e.g. 2026-10-31).
    */
   endDate?: string;
   /**

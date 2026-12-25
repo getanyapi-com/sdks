@@ -313,11 +313,11 @@ export interface YoutubeChannelLivesLive {
    */
   image?: string;
   /**
-   * Stream length as YouTube shows it, such as 3:29:31, or LIVE while it is streaming; null when the serving source does not report it.
+   * Stream length as YouTube shows it, such as 3:29:31, LIVE while it is streaming, or Upcoming before it starts; null when the serving source does not report it.
    */
   lengthText: string | null;
   /**
-   * Populated whenever the provider has data for the entity.
+   * When the stream took place, as YouTube shows it, such as "Streamed 2 days ago", or "Scheduled for" and its start before it begins; empty while it is live. Some sources give a date and time instead. Populated whenever the provider has data for the entity.
    */
   publishedTime: string;
   /**
@@ -329,7 +329,7 @@ export interface YoutubeChannelLivesLive {
    */
   url: string;
   /**
-   * Views of a past stream, or people watching a stream that is live now. Every source reads it from YouTube's rounded label ("60K watching" is 60000), so it is approximate.
+   * Views of a past stream, or people watching a stream that is live now. Every source reads it from YouTube's rounded label ("60K watching" is 60000), so it is approximate; 0 where YouTube shows no count, as on a members-only stream or one that has not started.
    */
   views: number;
   [extra: string]: unknown;
@@ -899,6 +899,9 @@ export interface YoutubeCommentRepliesData {
    * Populated whenever the provider has data for the entity.
    */
   comments: YoutubeCommentRepliesComment[];
+  /**
+   * YouTube's own token for the next page of replies. Pass it back as continuationToken to continue. Empty on the last page.
+   */
   nextCursor: string;
 }
 
@@ -1015,7 +1018,7 @@ export interface YoutubeCommunityPostCommentsInput {
    */
   preferQuality?: "best_value" | "best_quality";
   /**
-   * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `likes` or `replies`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. Naming a combination that no single source returns together is refused as invalid input, with no charge.
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `replies`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. Naming a combination that no single source returns together is refused as invalid input, with no charge.
    */
   requireFields?: ("replies" | (string & {}))[];
   /**
@@ -1548,7 +1551,7 @@ export interface YoutubeSearchHashtagInput {
    */
   source?: string[];
   /**
-   * Content filter. Only "all" is served: no source we buy returns a Shorts row with the channel and publish time this endpoint requires.
+   * Content filter. Only "all" is served: the videos YouTube lists under the hashtag, Shorts among them where the serving source has them.
    * One of: all.
    */
   type?: "all";
@@ -2800,7 +2803,7 @@ export class YoutubeNamespace {
    * List replies to a YouTube comment using a continuation token with cursor pagination (text, author, likes, publish time).
    *
    * @example
-   * const res = await client.youtube.commentReplies({ continuationToken: "Eg0SC19fZm1EajBaSjFRGAYygwEaUBIaVWd3aXRjRk9fdmtpM0x4LUNfZDRBYUFCQWciAggAKhhVQ1g2T1EzRGtjc2JZTkU2SDh1UVF1VkEyC19fZm1EajBaSjFRQABICoIBAggBQi9jb21tZW50LXJlcGxpZXMtaXRlbS1VZ3dpdGNGT192a2kzTHgtQ19kNEFhQUJBZw==" });
+   * const res = await client.youtube.commentReplies({ continuationToken: "Eg0SC1dMRGFTUS00aTBFGAYygwEaUBIaVWd3cEM3Q3Z4UTgzazVHYWNkQjRBYUFCQWciAggAKhhVQ2JsZnVXXzRyYWtJZjJoNmFxQU5lZkEyC1dMRGFTUS00aTBFQAFICoIBAggBQi9jb21tZW50LXJlcGxpZXMtaXRlbS1VZ3dwQzdDdnhRODNrNUdhY2RCNEFhQUJBZw==" });
    */
   commentReplies(
     input: YoutubeCommentRepliesInput,
@@ -3020,7 +3023,7 @@ export class YoutubeNamespace {
    * Search YouTube videos by hashtag with cursor pagination (title, channel, views, length, publish time).
    *
    * @example
-   * const res = await client.youtube.searchHashtag({ hashtag: "funny" });
+   * const res = await client.youtube.searchHashtag({ hashtag: "nasa" });
    */
   searchHashtag(
     input: YoutubeSearchHashtagInput,

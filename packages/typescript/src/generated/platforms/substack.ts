@@ -119,7 +119,7 @@ export interface SubstackPostsItem {
    */
   authorUrl?: string;
   /**
-   * Number of top-level comments on the post.
+   * Number of comments on the post, replies included.
    */
   commentCount?: number;
   /**
@@ -232,7 +232,7 @@ export interface SubstackPostsItem {
    */
   reactionCount?: number;
   /**
-   * Number of replies to comments on the post.
+   * Number of those comments that are replies to another comment. Subtract it from 'commentCount' for the top-level comments.
    */
   replyCount?: number;
   /**

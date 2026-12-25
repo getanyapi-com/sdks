@@ -346,7 +346,7 @@ export interface WebScrapeData {
    */
   description: string;
   /**
-   * The page HTML exactly as the browser received it, head and script tags included. Present when 'html' is among the requested formats (the default).
+   * The page HTML exactly as the browser received it, head and script tags included; with `blockAds` true, without its ads. Present when 'html' is among the requested formats (the default).
    */
   html?: string;
   /**
