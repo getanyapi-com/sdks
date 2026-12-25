@@ -85474,7 +85474,7 @@
           },
           "employmentType": {
             "kind": "string",
-            "description": "Filter by employment type. From December 27, 2026, 12:00 UTC, a source that applies this filter serves the request, at $0.0312 a call instead of $0.0195. Until then results can include jobs outside it.",
+            "description": "Filter by employment type. From December 27, 2026, 12:00 UTC, a source that applies this filter serves the request, at up to $0.0312 a call instead of $0.0195. Until then results can include jobs outside it.",
             "enum": [
               "full-time",
               "part-time",
@@ -85486,7 +85486,7 @@
           },
           "experienceLevel": {
             "kind": "string",
-            "description": "Filter by required seniority/experience level. LinkedIn no longer offers internship and mid-senior: no source applies them. For the others, from December 27, 2026, 12:00 UTC, a source that applies this filter serves the request, at $0.0312 a call instead of $0.0195. Until then results can include jobs outside it.",
+            "description": "Filter by required seniority/experience level. From December 27, 2026, 12:00 UTC, a source that applies this filter serves the request, at up to $0.0312 a call instead of $0.0195. Until then results can include jobs outside it. From that day on, internship and mid-senior go only to a source that applies them: while none can answer, the request is refused without charge.",
             "enum": [
               "internship",
               "entry",
@@ -85565,6 +85565,20 @@
             "default": null,
             "format": null
           },
+          "requireFields": {
+            "kind": "array",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `applyUrl` or `workplaceType`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a listing that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.",
+            "items": {
+              "kind": "string",
+              "enum": [
+                "applyUrl",
+                "workplaceType"
+              ],
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
           "salary": {
             "kind": "string",
             "description": "Filter by minimum base salary band (US dollars).",
@@ -85610,7 +85624,7 @@
           },
           "workplaceType": {
             "kind": "string",
-            "description": "Filter by workplace type (remote, hybrid, or onsite). From December 27, 2026, 12:00 UTC, a source that applies this filter serves the request, at $0.0312 a call instead of $0.0195. Until then results can include jobs outside it.",
+            "description": "Filter by workplace type (remote, hybrid, or onsite). From December 27, 2026, 12:00 UTC, a source that applies this filter serves the request, at up to $0.0312 a call instead of $0.0195. Until then results can include jobs outside it.",
             "enum": [
               "remote",
               "hybrid",
@@ -85653,7 +85667,7 @@
                   },
                   "applyUrl": {
                     "kind": "string",
-                    "description": "External company apply URL when the job applies off-site.",
+                    "description": "External company apply URL when the job applies off-site. Some sources report it for few jobs only; name `applyUrl` in requireFields to leave them out.",
                     "enum": null,
                     "default": null,
                     "format": null
@@ -85901,7 +85915,7 @@
                   },
                   "workplaceType": {
                     "kind": "string",
-                    "description": "Workplace type (e.g. remote, on_site, hybrid).",
+                    "description": "Workplace type (e.g. remote, on_site, hybrid). Some sources report it for few jobs only; name `workplaceType` in requireFields to leave them out.",
                     "enum": null,
                     "default": null,
                     "format": null
@@ -85990,7 +86004,7 @@
           },
           "employmentType": {
             "kind": "string",
-            "description": "Filter by employment type. Will be removed from December 27, 2026: no source of this API applies it, so results can include jobs outside it. A request that still sends it then runs without it. From that day on, linkedin.jobs applies all of them but temporary.",
+            "description": "Filter by employment type. Until December 27, 2026, results can include jobs outside it. From that day on, full-time goes only to a source that applies it. The other values will be removed then, because no source of this API applies them: a request that still sends one then runs without it. linkedin.jobs applies all of them but temporary from that day on.",
             "enum": [
               "full-time",
               "part-time",
@@ -86003,7 +86017,7 @@
           },
           "experienceLevel": {
             "kind": "string",
-            "description": "Filter by required seniority/experience level. Will be removed from December 27, 2026: no source of this API applies it, so results can include jobs outside it. A request that still sends it then runs without it. From that day on, linkedin.jobs applies entry, director and executive.",
+            "description": "Filter by required seniority/experience level. Will be removed from December 27, 2026: no source of this API applies it, so results can include jobs outside it. A request that still sends it then runs without it. From that day on, linkedin.jobs applies all of them but associate.",
             "enum": [
               "internship",
               "entry",
@@ -141414,7 +141428,7 @@
           "properties": {
             "items": {
               "kind": "array",
-              "description": "Play-count records for the requested Spotify entity (one per track). Populated whenever the provider has data for the entity.",
+              "description": "Play-count records, one per track: the track itself for a track link, every track of the album for an album link, and the artist's top tracks (10 at most) for an artist link. Populated whenever the provider has data for the entity.",
               "items": {
                 "kind": "object",
                 "properties": {

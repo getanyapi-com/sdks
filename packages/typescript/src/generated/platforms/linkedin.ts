@@ -2323,12 +2323,12 @@ export interface LinkedinJobsInput {
    */
   easyApply?: boolean;
   /**
-   * Filter by employment type. From December 27, 2026, 12:00 UTC, a source that applies this filter serves the request, at $0.0312 a call instead of $0.0195. Until then results can include jobs outside it.
+   * Filter by employment type. From December 27, 2026, 12:00 UTC, a source that applies this filter serves the request, at up to $0.0312 a call instead of $0.0195. Until then results can include jobs outside it.
    * One of: full-time, part-time, contract, internship.
    */
   employmentType?: "full-time" | "part-time" | "contract" | "internship";
   /**
-   * Filter by required seniority/experience level. LinkedIn no longer offers internship and mid-senior: no source applies them. For the others, from December 27, 2026, 12:00 UTC, a source that applies this filter serves the request, at $0.0312 a call instead of $0.0195. Until then results can include jobs outside it.
+   * Filter by required seniority/experience level. From December 27, 2026, 12:00 UTC, a source that applies this filter serves the request, at up to $0.0312 a call instead of $0.0195. Until then results can include jobs outside it. From that day on, internship and mid-senior go only to a source that applies them: while none can answer, the request is refused without charge.
    * One of: internship, entry, mid-senior, director, executive.
    */
   experienceLevel?:
@@ -2371,6 +2371,10 @@ export interface LinkedinJobsInput {
    */
   query: string;
   /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `applyUrl` or `workplaceType`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a listing that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.
+   */
+  requireFields?: ("applyUrl" | "workplaceType" | (string & {}))[];
+  /**
    * Filter by minimum base salary band (US dollars).
    * One of: 40k+, 60k+, 80k+, 100k+, 120k+, 140k+, 160k+, 180k+, 200k+.
    */
@@ -2398,7 +2402,7 @@ export interface LinkedinJobsInput {
    */
   under10Applicants?: boolean;
   /**
-   * Filter by workplace type (remote, hybrid, or onsite). From December 27, 2026, 12:00 UTC, a source that applies this filter serves the request, at $0.0312 a call instead of $0.0195. Until then results can include jobs outside it.
+   * Filter by workplace type (remote, hybrid, or onsite). From December 27, 2026, 12:00 UTC, a source that applies this filter serves the request, at up to $0.0312 a call instead of $0.0195. Until then results can include jobs outside it.
    * One of: remote, hybrid, onsite.
    */
   workplaceType?: "remote" | "hybrid" | "onsite";
@@ -2418,7 +2422,7 @@ export interface LinkedinJobsItem {
    */
   applicants?: number;
   /**
-   * External company apply URL when the job applies off-site.
+   * External company apply URL when the job applies off-site. Some sources report it for few jobs only; name `applyUrl` in requireFields to leave them out.
    */
   applyUrl?: string;
   /**
@@ -2557,7 +2561,7 @@ export interface LinkedinJobsItem {
    */
   views?: number;
   /**
-   * Workplace type (e.g. remote, on_site, hybrid).
+   * Workplace type (e.g. remote, on_site, hybrid). Some sources report it for few jobs only; name `workplaceType` in requireFields to leave them out.
    */
   workplaceType?: string;
   [extra: string]: unknown;
@@ -2595,13 +2599,13 @@ export interface LinkedinJobsThinInput {
    */
   cursor?: string;
   /**
-   * Filter by employment type. Will be removed from December 27, 2026: no source of this API applies it, so results can include jobs outside it. A request that still sends it then runs without it. From that day on, linkedin.jobs applies all of them but temporary.
+   * Filter by employment type. Until December 27, 2026, results can include jobs outside it. From that day on, full-time goes only to a source that applies it. The other values will be removed then, because no source of this API applies them: a request that still sends one then runs without it. linkedin.jobs applies all of them but temporary from that day on.
    * One of: full-time, part-time, contract, internship, temporary.
    */
   employmentType?:
     "full-time" | "part-time" | "contract" | "internship" | "temporary";
   /**
-   * Filter by required seniority/experience level. Will be removed from December 27, 2026: no source of this API applies it, so results can include jobs outside it. A request that still sends it then runs without it. From that day on, linkedin.jobs applies entry, director and executive.
+   * Filter by required seniority/experience level. Will be removed from December 27, 2026: no source of this API applies it, so results can include jobs outside it. A request that still sends it then runs without it. From that day on, linkedin.jobs applies all of them but associate.
    * One of: internship, entry, associate, mid-senior, director, executive.
    */
   experienceLevel?:
