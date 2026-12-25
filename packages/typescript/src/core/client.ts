@@ -340,6 +340,7 @@ function messageFromBody(
  * lazy getters on subclasses/augmentations. Handwritten; see SPEC 2.1/2.2.
  */
 export class AnyAPI implements ClientCore {
+  /** Undefined only on a client created with `keyless: true`. */
   private readonly apiKey: string | undefined;
   private readonly baseUrl: string;
   private readonly fetchImpl: typeof fetch;
@@ -356,9 +357,15 @@ export class AnyAPI implements ClientCore {
   protected readonly _core: ClientCore = this;
 
   constructor(options: ClientOptions = {}) {
-    this.apiKey = options.apiKey ?? envApiKey();
-    if (!this.apiKey) {
-      throw new AnyAPIError("no API key: pass apiKey or set ANYAPI_API_KEY", 0);
+    if (options.keyless && options.apiKey !== undefined) {
+      throw new TypeError("pass either apiKey or keyless, not both");
+    }
+    this.apiKey = options.keyless ? undefined : (options.apiKey ?? envApiKey());
+    if (!this.apiKey && !options.keyless) {
+      throw new AnyAPIError(
+        "no API key: pass apiKey or set ANYAPI_API_KEY, or pass keyless: true to try a few runs free",
+        0,
+      );
     }
     this.baseUrl = options.baseUrl ?? DEFAULT_BASE_URL;
     const resolvedFetch = options.fetch ?? globalThis.fetch;
@@ -610,6 +617,8 @@ export class AnyAPI implements ClientCore {
     }
     if (this.apiKey) {
       headers["Authorization"] = `Bearer ${this.apiKey}`;
+    } else {
+      headers["X-Anyapi-Keyless"] = "1";
     }
     Object.assign(headers, opts.headers);
     headers = withUserAgent(headers);

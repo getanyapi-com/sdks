@@ -30,6 +30,9 @@ async with AsyncAnyAPI() as client:
     res = await client.google.search(query="best coffee maker")
 ```
 
+To try an API before you have a key, use `AnyAPI(keyless=True)`: runs are free, from a small daily
+allowance per network. A run beyond it raises with a sign-up link. Do not ship code on it.
+
 ## Inputs vs outputs (naming asymmetry)
 
 Input keyword arguments mirror the wire API verbatim (camelCase where the API uses it), because
