@@ -52,6 +52,9 @@ export interface SpotifyAlbumTrack {
   artistName?: string;
   durationMs: number;
   name: string;
+  /**
+   * Total plays of the track, as Spotify shows them.
+   */
   playcount: number;
   /**
    * Position of the track within the album.
@@ -85,17 +88,20 @@ export interface SpotifyAlbumData {
    * Populated whenever the provider has data for the entity.
    */
   name: string;
+  /**
+   * Spotify's popularity score for the album, from 0 to 100.
+   */
   popularity: number;
   /**
-   * Populated whenever the provider has data for the entity.
+   * Release date in ISO 8601, such as 2015-09-25T00:00:00Z. Populated whenever the provider has data for the entity.
    */
   releaseDate: string;
   /**
-   * Populated whenever the provider has data for the entity.
+   * The album's tracks in order. On an album with more than 50 tracks, only the first 50 may be returned. Populated whenever the provider has data for the entity.
    */
   tracks: SpotifyAlbumTrack[];
   /**
-   * Populated whenever the provider has data for the entity.
+   * Kind of release in upper case, such as ALBUM, SINGLE or COMPILATION. Populated whenever the provider has data for the entity.
    */
   type: string;
   /**

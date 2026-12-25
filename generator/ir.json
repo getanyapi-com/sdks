@@ -30305,7 +30305,7 @@
                   },
                   "views": {
                     "kind": "integer",
-                    "description": "Play count.",
+                    "description": "Play count. Absent when the source does not report it, which means unknown rather than 0.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -30902,7 +30902,7 @@
                   },
                   "views": {
                     "kind": "integer",
-                    "description": "Play count.",
+                    "description": "Play count. Absent when the source does not report it, which means unknown rather than 0.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -31168,7 +31168,7 @@
             },
             "views": {
               "kind": "integer",
-              "description": "Play count.",
+              "description": "Play count. Absent when the source does not report it, which means unknown rather than 0.",
               "minimum": null,
               "maximum": null,
               "default": null
@@ -82433,7 +82433,7 @@
           },
           "url": {
             "kind": "string",
-            "description": "Full LinkedIn company page URL.",
+            "description": "Full LinkedIn company page URL. A company name with a space in it is no link, so it is rejected instead of charged: look the company up with linkedin.search_companies first.",
             "enum": null,
             "default": null,
             "format": null
@@ -85402,7 +85402,7 @@
             },
             "views": {
               "kind": "integer",
-              "description": "Number of views LinkedIn reports for the posting.",
+              "description": "Number of views LinkedIn reports for the posting. Absent when the source does not report it, which means unknown rather than 0.",
               "minimum": null,
               "maximum": null,
               "default": null
@@ -85907,7 +85907,7 @@
                   },
                   "views": {
                     "kind": "integer",
-                    "description": "Number of views LinkedIn reports for the posting.",
+                    "description": "Number of views LinkedIn reports for the posting. Absent when the source does not report it, which means unknown rather than 0.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -140867,20 +140867,21 @@
             },
             "popularity": {
               "kind": "integer",
+              "description": "Spotify's popularity score for the album, from 0 to 100.",
               "minimum": null,
               "maximum": null,
               "default": null
             },
             "releaseDate": {
               "kind": "string",
-              "description": "Populated whenever the provider has data for the entity.",
+              "description": "Release date in ISO 8601, such as 2015-09-25T00:00:00Z. Populated whenever the provider has data for the entity.",
               "enum": null,
               "default": null,
               "format": null
             },
             "tracks": {
               "kind": "array",
-              "description": "Populated whenever the provider has data for the entity.",
+              "description": "The album's tracks in order. On an album with more than 50 tracks, only the first 50 may be returned. Populated whenever the provider has data for the entity.",
               "items": {
                 "kind": "object",
                 "properties": {
@@ -140905,6 +140906,7 @@
                   },
                   "playcount": {
                     "kind": "integer",
+                    "description": "Total plays of the track, as Spotify shows them.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -140935,7 +140937,7 @@
             },
             "type": {
               "kind": "string",
-              "description": "Populated whenever the provider has data for the entity.",
+              "description": "Kind of release in upper case, such as ALBUM, SINGLE or COMPILATION. Populated whenever the provider has data for the entity.",
               "enum": null,
               "default": null,
               "format": null
@@ -159422,11 +159424,10 @@
           },
           "requireFields": {
             "kind": "array",
-            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `currency`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a product that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `reviewCount`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a product that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.",
             "items": {
               "kind": "string",
               "enum": [
-                "currency",
                 "reviewCount"
               ],
               "default": null,
@@ -187931,7 +187932,7 @@
       "inputTypeName": "YoutubePlaylistInput",
       "outputTypeName": "YoutubePlaylistData",
       "example": {
-        "playlistId": "PLMC9KNkIncKtPzgY-5rmhvj7fax8fdxoj"
+        "playlistId": "PLSQl0a2vh4HAIu1ZvUEjn1xWBBa7RPQFL"
       },
       "input": {
         "kind": "object",
@@ -188093,7 +188094,7 @@
                   },
                   "lengthText": {
                     "kind": "string",
-                    "description": "Populated whenever the provider has data for the entity.",
+                    "description": "Video length as YouTube shows it, such as 11:56; empty while a video is live or not yet started. Populated whenever the provider has data for the entity.",
                     "enum": null,
                     "default": null,
                     "format": null

@@ -726,7 +726,7 @@ export interface LinkedinCompanyInput {
    */
   source?: string[];
   /**
-   * Full LinkedIn company page URL.
+   * Full LinkedIn company page URL. A company name with a space in it is no link, so it is rejected instead of charged: look the company up with linkedin.search_companies first.
    */
   url: string;
 }
@@ -2291,7 +2291,7 @@ export interface LinkedinJobData {
    */
   url: string;
   /**
-   * Number of views LinkedIn reports for the posting.
+   * Number of views LinkedIn reports for the posting. Absent when the source does not report it, which means unknown rather than 0.
    */
   views?: number;
   /**
@@ -2559,7 +2559,7 @@ export interface LinkedinJobsItem {
    */
   url: string;
   /**
-   * Number of views LinkedIn reports for the posting.
+   * Number of views LinkedIn reports for the posting. Absent when the source does not report it, which means unknown rather than 0.
    */
   views?: number;
   /**

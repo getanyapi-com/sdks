@@ -787,7 +787,7 @@ export interface DouyinSearchVideosVideo {
    */
   videoUrl?: string;
   /**
-   * Play count.
+   * Play count. Absent when the source does not report it, which means unknown rather than 0.
    */
   views?: number;
   /**
@@ -1109,7 +1109,7 @@ export interface DouyinUserPostsPost {
    */
   url?: string;
   /**
-   * Play count.
+   * Play count. Absent when the source does not report it, which means unknown rather than 0.
    */
   views?: number;
   /**
@@ -1260,7 +1260,7 @@ export interface DouyinVideoData {
    */
   videoUrl?: string;
   /**
-   * Play count.
+   * Play count. Absent when the source does not report it, which means unknown rather than 0.
    */
   views?: number;
   /**

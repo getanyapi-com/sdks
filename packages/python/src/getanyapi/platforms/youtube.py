@@ -1163,7 +1163,7 @@ class YoutubePlaylistVideo(BaseModel):
     length_seconds: int = Field(alias="lengthSeconds")
     length_text: str = Field(
         alias="lengthText",
-        description="Populated whenever the provider has data for the entity.",
+        description="Video length as YouTube shows it, such as 11:56; empty while a video is live or not yet started. Populated whenever the provider has data for the entity.",
     )
     thumbnail: str = Field(
         description="Populated whenever the provider has data for the entity."
@@ -2265,7 +2265,7 @@ class YoutubeNamespace:
         plus playlist owner and totals).
 
         Example:
-            res = client.youtube.playlist(playlistId="PLMC9KNkIncKtPzgY-5rmhvj7fax8fdxoj")
+            res = client.youtube.playlist(playlistId="PLSQl0a2vh4HAIu1ZvUEjn1xWBBa7RPQFL")
         """
         raw = self._client._run_raw(  # pyright: ignore[reportPrivateUsage]
             "youtube.playlist", dict(input), options
@@ -3119,7 +3119,7 @@ class AsyncYoutubeNamespace:
         plus playlist owner and totals).
 
         Example:
-            res = client.youtube.playlist(playlistId="PLMC9KNkIncKtPzgY-5rmhvj7fax8fdxoj")
+            res = client.youtube.playlist(playlistId="PLSQl0a2vh4HAIu1ZvUEjn1xWBBa7RPQFL")
         """
         raw = await self._client._arun_raw(  # pyright: ignore[reportPrivateUsage]
             "youtube.playlist", dict(input), options

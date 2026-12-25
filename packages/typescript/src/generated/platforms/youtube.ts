@@ -1131,7 +1131,7 @@ export interface YoutubePlaylistVideo {
   id: string;
   lengthSeconds: number;
   /**
-   * Populated whenever the provider has data for the entity.
+   * Video length as YouTube shows it, such as 11:56; empty while a video is live or not yet started. Populated whenever the provider has data for the entity.
    */
   lengthText: string;
   /**
@@ -2871,7 +2871,7 @@ export class YoutubeNamespace {
    * List every video in a YouTube playlist (title, length, and channel per video plus playlist owner and totals).
    *
    * @example
-   * const res = await client.youtube.playlist({ playlistId: "PLMC9KNkIncKtPzgY-5rmhvj7fax8fdxoj" });
+   * const res = await client.youtube.playlist({ playlistId: "PLSQl0a2vh4HAIu1ZvUEjn1xWBBa7RPQFL" });
    */
   playlist(
     input: YoutubePlaylistInput,
