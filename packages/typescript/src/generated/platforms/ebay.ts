@@ -1198,10 +1198,6 @@ export interface EbaySoldListingsInput {
    */
   endDate?: string;
   /**
-   * Not supported by the current sources: only false (no filter) is accepted; true is refused without charge.
-   */
-  freeShipping?: boolean;
-  /**
    * Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.
    */
   ignoreSources?: string[];
@@ -1246,10 +1242,6 @@ export interface EbaySoldListingsInput {
    * Search keyword for sold items (e.g. iphone 13 pro).
    */
   query: string;
-  /**
-   * Not supported by the current sources: only false (no filter) is accepted; true is refused without charge.
-   */
-  returnsAccepted?: boolean;
   /**
    * Only this eBay seller's sold listings (eBay username).
    */

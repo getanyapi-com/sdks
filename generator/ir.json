@@ -34194,11 +34194,6 @@
             "default": null,
             "format": null
           },
-          "freeShipping": {
-            "kind": "boolean",
-            "description": "Not supported by the current sources: only false (no filter) is accepted; true is refused without charge.",
-            "default": null
-          },
           "ignoreSources": {
             "kind": "array",
             "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
@@ -34272,11 +34267,6 @@
             "enum": null,
             "default": null,
             "format": null
-          },
-          "returnsAccepted": {
-            "kind": "boolean",
-            "description": "Not supported by the current sources: only false (no filter) is accepted; true is refused without charge.",
-            "default": null
           },
           "seller": {
             "kind": "string",
@@ -79495,26 +79485,10 @@
             "description": "Only return jobs with a hiring manager. If True, only return jobs with a hiring manager. If False, only return jobs without a hiring manager. If None, return all jobs.",
             "default": null
           },
-          "onlyJobsWithReportsTo": {
-            "kind": "boolean",
-            "description": "The source no longer filters on who the hired person would report to, so `true` is refused, free of charge.",
-            "default": null
-          },
           "onlyYcCompanies": {
             "kind": "boolean",
             "description": "Only return YC companies",
             "default": null
-          },
-          "orderBy": {
-            "kind": "array",
-            "description": "Jobs always come back newest first. Send `date_posted` or leave this out: any other order is refused, free of charge, because the source no longer sorts jobs another way.",
-            "items": {
-              "kind": "string",
-              "enum": null,
-              "default": null,
-              "format": null
-            },
-            "mustPopulate": false
           },
           "page": {
             "kind": "integer",
@@ -79585,11 +79559,6 @@
           "remote": {
             "kind": "boolean",
             "description": "True: only show remote jobs. False: only show non-remote jobs. None: show all jobs.",
-            "default": null
-          },
-          "reportsToExists": {
-            "kind": "boolean",
-            "description": "The source no longer filters on who the hired person would report to, so a request with this field is refused, free of charge.",
             "default": null
           },
           "scraperNamePatternOr": {

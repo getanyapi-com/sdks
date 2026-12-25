@@ -17114,7 +17114,7 @@
     },
     "/v1/run/appstore.app": {
       "post": {
-        "description": "Get an iOS app's App Store listing by app ID, in any storefront country: title, developer, rating, price, version, description, screenshots, and more.\n\n**Routing:** 5 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [App Store App Details pricing and uptime](https://getanyapi.com/api/appstore/app) - live USD price, lane routing, and measured 30-day uptime. [Every Appstore endpoint](https://getanyapi.com/api/appstore).",
+        "description": "Get an iOS app's App Store listing by app ID, in any storefront country: title, developer, rating, price, version, description, screenshots, and more.\n\n**Routing:** 6 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [App Store App Details pricing and uptime](https://getanyapi.com/api/appstore/app) - live USD price, lane routing, and measured 30-day uptime. [Every Appstore endpoint](https://getanyapi.com/api/appstore).",
         "operationId": "appstore_app",
         "parameters": [
           {
@@ -71707,10 +71707,6 @@
                     "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
                     "type": "string"
                   },
-                  "freeShipping": {
-                    "description": "Not supported by the current sources: only false (no filter) is accepted; true is refused without charge.",
-                    "type": "boolean"
-                  },
                   "ignoreSources": {
                     "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
                     "items": {
@@ -71769,10 +71765,6 @@
                     "description": "Search keyword for sold items (e.g. iphone 13 pro).",
                     "type": "string"
                   },
-                  "returnsAccepted": {
-                    "description": "Not supported by the current sources: only false (no filter) is accepted; true is refused without charge.",
-                    "type": "boolean"
-                  },
                   "seller": {
                     "description": "Only this eBay seller's sold listings (eBay username).",
                     "type": "string"
@@ -71814,6 +71806,16 @@
                 ],
                 "title": "eBay sold listings input",
                 "type": "object",
+                "x-anyapi-compat-inputs": {
+                  "freeShipping": {
+                    "ignore": true,
+                    "note": "freeShipping had no effect on this answer: no source filters sold listings by shipping, so this API no longer offers it."
+                  },
+                  "returnsAccepted": {
+                    "ignore": true,
+                    "note": "returnsAccepted had no effect on this answer: no source filters sold listings by returns, so this API no longer offers it."
+                  }
+                },
                 "x-anyapi-routing": [
                   "preferLatencyUnderMs",
                   "preferQuality",
@@ -149176,7 +149178,7 @@
     },
     "/v1/run/instagram.hashtag_top_posts": {
       "post": {
-        "description": "Instagram's own top-ranked posts for a hashtag, read from its live hashtag feed rather than a web search index, with view, like, and comment counts. Reels-heavy and engagement-ranked, so it answers what is performing on a tag right now. For older relevance-ranked results with date and media-type filters use instagram.search_hashtag; for the chronological feed use instagram.hashtag_recent_posts.\n\n**Routing:** 3 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Hashtag Top Posts pricing and uptime](https://getanyapi.com/api/instagram/hashtag-top-posts) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
+        "description": "Instagram's own top-ranked posts for a hashtag, read from its live hashtag feed rather than a web search index, with view, like, and comment counts. Reels-heavy and engagement-ranked, so it answers what is performing on a tag right now. For older relevance-ranked results with date and media-type filters use instagram.search_hashtag; for the chronological feed use instagram.hashtag_recent_posts.\n\n**Routing:** 4 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Hashtag Top Posts pricing and uptime](https://getanyapi.com/api/instagram/hashtag-top-posts) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
         "operationId": "instagram_hashtag_top_posts",
         "parameters": [
           {
@@ -171790,20 +171792,9 @@
                     "description": "Only return jobs with a hiring manager. If True, only return jobs with a hiring manager. If False, only return jobs without a hiring manager. If None, return all jobs.",
                     "type": "boolean"
                   },
-                  "onlyJobsWithReportsTo": {
-                    "description": "The source no longer filters on who the hired person would report to, so `true` is refused, free of charge.",
-                    "type": "boolean"
-                  },
                   "onlyYcCompanies": {
                     "description": "Only return YC companies",
                     "type": "boolean"
-                  },
-                  "orderBy": {
-                    "description": "Jobs always come back newest first. Send `date_posted` or leave this out: any other order is refused, free of charge, because the source no longer sorts jobs another way.",
-                    "items": {
-                      "type": "string"
-                    },
-                    "type": "array"
                   },
                   "page": {
                     "description": "Page number. Required when using page-based pagination.",
@@ -171853,10 +171844,6 @@
                     "description": "True: only show remote jobs. False: only show non-remote jobs. None: show all jobs.",
                     "type": "boolean"
                   },
-                  "reportsToExists": {
-                    "description": "The source no longer filters on who the hired person would report to, so a request with this field is refused, free of charge.",
-                    "type": "boolean"
-                  },
                   "scraperNamePatternOr": {
                     "description": "Regex patterns to match job sources. Case-insensitive.",
                     "items": {
@@ -171890,10 +171877,23 @@
                 },
                 "title": "Job Search - TheirStack input",
                 "type": "object",
+                "x-anyapi-compat-inputs": {
+                  "onlyJobsWithReportsTo": {
+                    "ignore": true,
+                    "note": "onlyJobsWithReportsTo had no effect on this answer: the source no longer filters on who the hired person would report to, so this API no longer offers it."
+                  },
+                  "orderBy": {
+                    "ignore": true,
+                    "note": "orderBy had no effect on this answer: the source returns jobs newest first and no longer sorts them another way, so this API no longer offers it."
+                  },
+                  "reportsToExists": {
+                    "ignore": true,
+                    "note": "reportsToExists had no effect on this answer: the source no longer filters on who the hired person would report to, so this API no longer offers it."
+                  }
+                },
                 "x-anyapi-input-normalizers": {
                   "industryNot": "linkedin_industry_id",
-                  "industryOr": "linkedin_industry_id",
-                  "orderBy": "sort_key"
+                  "industryOr": "linkedin_industry_id"
                 },
                 "x-anyapi-routing": [
                   "preferLatencyUnderMs",
@@ -390940,7 +390940,7 @@
     },
     "/v1/run/youtube.search_hashtag": {
       "post": {
-        "description": "Search YouTube videos by hashtag with cursor pagination (title, channel, views, length, publish time).\n\n**Routing:** 4 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [YouTube Hashtag Search pricing and uptime](https://getanyapi.com/api/youtube/search-hashtag) - live USD price, lane routing, and measured 30-day uptime. [Every YouTube endpoint](https://getanyapi.com/api/youtube).",
+        "description": "Search YouTube videos by hashtag with cursor pagination (title, channel, views, length, publish time).\n\n**Routing:** 5 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [YouTube Hashtag Search pricing and uptime](https://getanyapi.com/api/youtube/search-hashtag) - live USD price, lane routing, and measured 30-day uptime. [Every YouTube endpoint](https://getanyapi.com/api/youtube).",
         "operationId": "youtube_search_hashtag",
         "parameters": [
           {

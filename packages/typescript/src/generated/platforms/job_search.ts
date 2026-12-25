@@ -362,17 +362,9 @@ export interface JobSearchTheirstackInput {
    */
   onlyJobsWithHiringManagers?: boolean;
   /**
-   * The source no longer filters on who the hired person would report to, so `true` is refused, free of charge.
-   */
-  onlyJobsWithReportsTo?: boolean;
-  /**
    * Only return YC companies
    */
   onlyYcCompanies?: boolean;
-  /**
-   * Jobs always come back newest first. Send `date_posted` or leave this out: any other order is refused, free of charge, because the source no longer sorts jobs another way.
-   */
-  orderBy?: string[];
   /**
    * Page number. Required when using page-based pagination.
    */
@@ -408,10 +400,6 @@ export interface JobSearchTheirstackInput {
    * True: only show remote jobs. False: only show non-remote jobs. None: show all jobs.
    */
   remote?: boolean;
-  /**
-   * The source no longer filters on who the hired person would report to, so a request with this field is refused, free of charge.
-   */
-  reportsToExists?: boolean;
   /**
    * Regex patterns to match job sources. Case-insensitive.
    */
