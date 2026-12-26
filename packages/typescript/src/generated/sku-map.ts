@@ -501,6 +501,10 @@ import type {
   GoogleShoppingSearchInput,
 } from "./platforms/google_shopping.js";
 import type {
+  GroundTravelSearchData,
+  GroundTravelSearchInput,
+} from "./platforms/ground_travel.js";
+import type {
   HackernewsProfileData,
   HackernewsProfileInput,
   HackernewsSearchData,
@@ -2478,6 +2482,11 @@ export interface SkuMap {
     input: GoogleShoppingSearchInput;
     data: GoogleShoppingSearchData;
     result: RunResult<GoogleShoppingSearchData>;
+  };
+  "ground_travel.search": {
+    input: GroundTravelSearchInput;
+    data: GroundTravelSearchData;
+    result: RunResult<GroundTravelSearchData>;
   };
   "hackernews.profile": {
     input: HackernewsProfileInput;

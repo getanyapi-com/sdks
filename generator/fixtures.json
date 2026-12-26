@@ -4219,6 +4219,40 @@
     "items": 1,
     "replayed": false
   },
+  "ground_travel.search": {
+    "output": {
+      "found": true,
+      "data": {
+        "trips": [
+          {
+            "mode": "train",
+            "operator": "sample",
+            "departureDate": "sample",
+            "departureTime": "sample",
+            "departureStation": "sample",
+            "arrivalDate": "sample",
+            "arrivalTime": "sample",
+            "arrivalStation": "sample",
+            "legs": [
+              {
+                "mode": "train",
+                "departureDate": "sample",
+                "departureTime": "sample",
+                "arrivalDate": "sample",
+                "arrivalTime": "sample",
+                "_extra": "passthrough"
+              }
+            ],
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
   "hackernews.profile": {
     "output": {
       "found": true,

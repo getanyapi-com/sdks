@@ -573,7 +573,7 @@ export interface MapsPlaceItem {
   name: string;
   neighborhood?: string;
   /**
-   * Whether the place is permanently closed.
+   * Whether the place is permanently closed. Absent when the source that answered does not report it.
    */
   permanentlyClosed?: boolean;
   /**
@@ -591,7 +591,7 @@ export interface MapsPlaceItem {
   plusCode?: string;
   postalCode?: string;
   /**
-   * Price level indicator (e.g. a price range).
+   * Price level indicator (e.g. a price range). Absent when the source that answered does not report it.
    */
   priceLevel?: string;
   /**

@@ -50,6 +50,7 @@ export * from "./platforms/google_finance.js";
 export * from "./platforms/google_flights.js";
 export * from "./platforms/google_hotels.js";
 export * from "./platforms/google_shopping.js";
+export * from "./platforms/ground_travel.js";
 export * from "./platforms/hackernews.js";
 export * from "./platforms/ikea.js";
 export * from "./platforms/indeed.js";

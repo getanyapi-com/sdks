@@ -49,6 +49,7 @@ import { GoogleFinanceNamespace } from "./platforms/google_finance.js";
 import { GoogleFlightsNamespace } from "./platforms/google_flights.js";
 import { GoogleHotelsNamespace } from "./platforms/google_hotels.js";
 import { GoogleShoppingNamespace } from "./platforms/google_shopping.js";
+import { GroundTravelNamespace } from "./platforms/ground_travel.js";
 import { HackernewsNamespace } from "./platforms/hackernews.js";
 import { IkeaNamespace } from "./platforms/ikea.js";
 import { IndeedNamespace } from "./platforms/indeed.js";
@@ -525,6 +526,15 @@ export class AnyAPI extends AnyAPIBase {
     return (this._namespaces["googleShopping"] ??= new GoogleShoppingNamespace(
       this._core,
     )) as GoogleShoppingNamespace;
+  }
+
+  /**
+   * Typed methods for the ground_travel platform.
+   */
+  get groundTravel(): GroundTravelNamespace {
+    return (this._namespaces["groundTravel"] ??= new GroundTravelNamespace(
+      this._core,
+    )) as GroundTravelNamespace;
   }
 
   /**

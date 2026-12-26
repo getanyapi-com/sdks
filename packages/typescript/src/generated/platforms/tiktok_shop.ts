@@ -328,7 +328,7 @@ export interface TiktokShopProductInput {
    */
   preferQuality?: "best_value" | "best_quality";
   /**
-   * Two-letter country code for the proxy location used to access region-specific products (e.g. US, GB, FR). Defaults to US.
+   * Two-letter code of the country the product is sold in (e.g. US, GB, FR). Without it we look in the US shop only, and a product sold elsewhere comes back as not found.
    */
   region?: string;
   /**
@@ -754,7 +754,7 @@ export interface TiktokShopProductReviewsInput {
    */
   preferQuality?: "best_value" | "best_quality";
   /**
-   * Two-letter country code of the product's shop region (e.g. US). Strongly recommended for correct results.
+   * Two-letter code of the country the product is sold in (e.g. US, GB, FR). Without it we look in the US shop only, and a product sold elsewhere comes back as not found.
    */
   region?: string;
   /**
@@ -851,7 +851,7 @@ export interface TiktokShopSearchInput {
    */
   allowFallbacks?: boolean;
   /**
-   * Country code of the TikTok Shop market to search (e.g. US).
+   * Country code of the TikTok Shop market to search (e.g. US). Without it we search the US shop only.
    * One of: US, VN, TH, PH, MY, ID, GB, SG, ES, MX, DE, IT, FR, BR, JP.
    * Default: US.
    */
@@ -1277,7 +1277,7 @@ export interface TiktokShopSearchSuggestionsInput {
    */
   allowFallbacks?: boolean;
   /**
-   * Two-letter country code of the TikTok Shop market (e.g. US).
+   * Two-letter country code of the TikTok Shop market (e.g. US). Without it we return suggestions for the US shop only.
    * Default: US.
    */
   country?: string;
