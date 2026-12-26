@@ -13880,8 +13880,8 @@
       "outputTypeName": "BookingSearchData",
       "example": {
         "adults": 2,
-        "checkIn": "2027-01-24",
-        "checkOut": "2027-01-26",
+        "checkIn": "2027-01-25",
+        "checkOut": "2027-01-27",
         "limit": 3,
         "query": "New York"
       },
@@ -61088,8 +61088,8 @@
       "inputTypeName": "GoogleFlightsCalendarInput",
       "outputTypeName": "GoogleFlightsCalendarData",
       "example": {
-        "departureDateFrom": "2027-01-24",
-        "departureDateTo": "2027-02-22",
+        "departureDateFrom": "2027-01-25",
+        "departureDateTo": "2027-02-23",
         "destination": "LHR",
         "origin": "JFK"
       },
@@ -61383,7 +61383,7 @@
       "inputTypeName": "GoogleFlightsSearchInput",
       "outputTypeName": "GoogleFlightsSearchData",
       "example": {
-        "departureDate": "2027-01-24",
+        "departureDate": "2027-01-25",
         "destination": "LHR",
         "origin": "JFK"
       },
@@ -61788,8 +61788,8 @@
       "inputTypeName": "GoogleHotelsDetailsInput",
       "outputTypeName": "GoogleHotelsDetailsData",
       "example": {
-        "checkIn": "2027-01-24",
-        "checkOut": "2027-01-26",
+        "checkIn": "2027-01-25",
+        "checkOut": "2027-01-27",
         "country": "us",
         "propertyToken": "ChcImaG28Zbom8uuARoKL20vMDNncTd2NBAB"
       },
@@ -62390,8 +62390,8 @@
       "inputTypeName": "GoogleHotelsSearchInput",
       "outputTypeName": "GoogleHotelsSearchData",
       "example": {
-        "checkIn": "2027-01-24",
-        "checkOut": "2027-01-26",
+        "checkIn": "2027-01-25",
+        "checkOut": "2027-01-27",
         "country": "us",
         "query": "hotels near times square new york"
       },
@@ -97717,7 +97717,7 @@
       "inputTypeName": "MapsPostsInput",
       "outputTypeName": "MapsPostsData",
       "example": {
-        "placeId": "ChIJQUDJNjzEyIAR_BJ0mv20ZIg"
+        "placeId": "ChIJByq0twMKlVQRL5HMcgiC2GA"
       },
       "input": {
         "kind": "object",
@@ -97754,7 +97754,7 @@
           },
           "placeId": {
             "kind": "string",
-            "description": "The Google Maps place ID of the business (e.g. ChIJQUDJNjzEyIAR_BJ0mv20ZIg). The Google Maps Search and Place SKUs return it as placeId.",
+            "description": "The Google Maps place ID of the business (e.g. ChIJByq0twMKlVQRL5HMcgiC2GA). The Google Maps Search and Place SKUs return it as placeId.",
             "enum": null,
             "default": null,
             "format": null
@@ -177864,8 +177864,8 @@
       "outputTypeName": "VrboListingData",
       "example": {
         "adults": 2,
-        "checkIn": "2027-01-24",
-        "checkOut": "2027-01-27",
+        "checkIn": "2027-01-25",
+        "checkOut": "2027-01-28",
         "propertyId": "69764328"
       },
       "input": {
@@ -178642,8 +178642,8 @@
       "outputTypeName": "VrboSearchData",
       "example": {
         "adults": 2,
-        "checkIn": "2027-01-24",
-        "checkOut": "2027-01-27",
+        "checkIn": "2027-01-25",
+        "checkOut": "2027-01-28",
         "location": "Lake Tahoe"
       },
       "input": {

@@ -666,7 +666,7 @@ export interface MapsPostsInput {
    */
   pages?: number;
   /**
-   * The Google Maps place ID of the business (e.g. ChIJQUDJNjzEyIAR_BJ0mv20ZIg). The Google Maps Search and Place SKUs return it as placeId.
+   * The Google Maps place ID of the business (e.g. ChIJByq0twMKlVQRL5HMcgiC2GA). The Google Maps Search and Place SKUs return it as placeId.
    */
   placeId: string;
   /**
@@ -1341,7 +1341,7 @@ export class MapsNamespace {
    * Get the posts, offers and events a business has published on its Google Maps profile, newest first, by place ID: text, title, date, images, offer or event dates and the call-to-action link, a page at a time.
    *
    * @example
-   * const res = await client.maps.posts({ placeId: "ChIJQUDJNjzEyIAR_BJ0mv20ZIg" });
+   * const res = await client.maps.posts({ placeId: "ChIJByq0twMKlVQRL5HMcgiC2GA" });
    */
   posts(
     input: MapsPostsInput,
