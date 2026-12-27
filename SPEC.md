@@ -436,13 +436,15 @@ export interface RunResult<T> {
  *  accepted and kept as sent (Python: `Literal[...] | str`). `not_found`: the source states
  *  the target does not exist, or returned nothing for it. `suspended`: the platform has
  *  suspended the account. `unavailable`: the platform did not show this to the source: it may
- *  not exist, or it may be visible only to signed-in users. `too_long`: the video is too long
- *  to transcribe. `banned`: the platform has banned the community. `private`: the community
- *  is private, so only its approved members can see it. */
+ *  not exist, or it may be visible only to signed-in users. `sign_in_required`: the platform
+ *  shows this only to signed-in users, so the source could not read it. `too_long`: the video
+ *  is too long to transcribe. `banned`: the platform has banned the community. `private`: the
+ *  community is private, so only its approved members can see it. */
 export type NotFoundReason =
   | "not_found"
   | "suspended"
   | "unavailable"
+  | "sign_in_required"
   | "too_long"
   | "banned"
   | "private"
