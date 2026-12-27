@@ -845,7 +845,7 @@ export interface FacebookCommentRepliesInput {
 
 export interface FacebookCommentRepliesReplie {
   /**
-   * Identifier of the reply author. Populated whenever the provider has data for the entity.
+   * Facebook id of the reply's author, as a string. A number, or for some personal profiles an encoded id that starts with "pfbid". Populated whenever the provider has data for the entity.
    */
   authorId: string;
   /**
@@ -1725,7 +1725,7 @@ export interface FacebookGroupPostsInput {
 
 export interface FacebookGroupPostsPost {
   /**
-   * Populated whenever the provider has data for the entity.
+   * Facebook id of the page or profile that posted, as a string. Usually a number; for some personal profiles it is an encoded id that starts with "pfbid". Populated whenever the provider has data for the entity.
    */
   authorId: string;
   /**
@@ -2521,7 +2521,7 @@ export interface FacebookPageReviewsReview {
    */
   author?: string;
   /**
-   * Reviewer's Facebook id.
+   * Facebook id of the reviewer. A number, or for some personal profiles an encoded id that starts with "pfbid".
    */
   authorId?: string | null;
   /**
@@ -2747,7 +2747,7 @@ export interface FacebookPostData {
    */
   authorHandle?: string | null;
   /**
-   * Numeric Facebook id of the page or profile that posted.
+   * Facebook id of the page or profile that posted, as a string. Usually a number; for some personal profiles it is an encoded id that starts with "pfbid".
    */
   authorId?: string;
   /**
@@ -2909,7 +2909,7 @@ export interface FacebookPostCommentsComment {
    */
   author: string;
   /**
-   * Facebook id of the commenter, as a string.
+   * Facebook id of the commenter, as a string. A number, or for some personal profiles an encoded id that starts with "pfbid".
    */
   authorId?: string;
   /**
@@ -3260,7 +3260,7 @@ export interface FacebookProfilePostsPost {
    */
   author: string;
   /**
-   * Numeric Facebook id of the page or profile that posted, as a string.
+   * Facebook id of the page or profile that posted, as a string. Usually a number; for some personal profiles it is an encoded id that starts with "pfbid".
    */
   authorId?: string;
   /**
@@ -3447,7 +3447,7 @@ export interface FacebookProfileReelsReel {
    */
   authorHandle?: string | null;
   /**
-   * Numeric Facebook id of the page or profile that posted the reel, as a string.
+   * Facebook id of the page or profile that posted the reel, as a string. Usually a number; for some personal profiles it is an encoded id that starts with "pfbid".
    */
   authorId?: string;
   /**
@@ -3813,7 +3813,7 @@ export interface FacebookSearchPostsItem {
    */
   albumPreview?: FacebookSearchPostsAlbumPreview[];
   /**
-   * Numeric Facebook id of the page or profile that posted, as a string.
+   * Facebook id of the page or profile that posted, as a string. Usually a number; for some personal profiles it is an encoded id that starts with "pfbid".
    */
   authorId?: string;
   /**

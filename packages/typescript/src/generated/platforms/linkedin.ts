@@ -6777,14 +6777,6 @@ export interface LinkedinSearchPostsPost {
    */
   text: string;
   /**
-   * A few of the post's top comments. No source of this search returns comments today, so it is null; use linkedin.web_search_posts for posts with top comments, or linkedin.post_comments for every comment on one post.
-   */
-  topComments?: LinkedinSearchPostsTopComment[] | null;
-  /**
-   * Transcript of the post's video. No source of this search returns transcripts today, so it is null; use linkedin.web_search_posts for posts with transcripts.
-   */
-  transcript?: string | null;
-  /**
    * Canonical URL of the post. Populated whenever the provider has data for the entity.
    */
   url: string;
@@ -6814,22 +6806,6 @@ export interface LinkedinSearchPostsPollOption {
    * Range: minimum 0.
    */
   votes: number;
-  [extra: string]: unknown;
-}
-
-export interface LinkedinSearchPostsTopComment {
-  /**
-   * Display name of the commenter.
-   */
-  authorName?: string;
-  /**
-   * LinkedIn profile URL of the commenter.
-   */
-  authorUrl?: string | null;
-  /**
-   * Text of the comment.
-   */
-  text?: string;
   [extra: string]: unknown;
 }
 

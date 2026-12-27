@@ -3540,7 +3540,7 @@ class TiktokVideoTranscriptData(BaseModel):
         description="Language of the caption track, or null when the serving source does not report it.",
     )
     transcript: str = Field(
-        description="Populated whenever the provider has data for the entity."
+        description="The text of TikTok's own caption file for the video, as WebVTT. TikTok sometimes gives its app and its website different files for the same video; either one may be returned. Populated whenever the provider has data for the entity."
     )
     url: str | None = Field(
         default=None, description="Canonical TikTok URL of the video."

@@ -4377,7 +4377,7 @@ export interface TiktokVideoTranscriptData {
    */
   language?: string | null;
   /**
-   * Populated whenever the provider has data for the entity.
+   * The text of TikTok's own caption file for the video, as WebVTT. TikTok sometimes gives its app and its website different files for the same video; either one may be returned. Populated whenever the provider has data for the entity.
    */
   transcript: string;
   /**

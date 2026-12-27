@@ -41204,7 +41204,7 @@
                 "properties": {
                   "authorId": {
                     "kind": "string",
-                    "description": "Identifier of the reply author. Populated whenever the provider has data for the entity.",
+                    "description": "Facebook id of the reply's author, as a string. A number, or for some personal profiles an encoded id that starts with \"pfbid\". Populated whenever the provider has data for the entity.",
                     "enum": null,
                     "default": null,
                     "format": null
@@ -43098,7 +43098,7 @@
                 "properties": {
                   "authorId": {
                     "kind": "string",
-                    "description": "Populated whenever the provider has data for the entity.",
+                    "description": "Facebook id of the page or profile that posted, as a string. Usually a number; for some personal profiles it is an encoded id that starts with \"pfbid\". Populated whenever the provider has data for the entity.",
                     "enum": null,
                     "default": null,
                     "format": null
@@ -44781,7 +44781,7 @@
                   },
                   "authorId": {
                     "kind": "string",
-                    "description": "Reviewer's Facebook id.",
+                    "description": "Facebook id of the reviewer. A number, or for some personal profiles an encoded id that starts with \"pfbid\".",
                     "nullable": true,
                     "enum": null,
                     "default": null,
@@ -45266,7 +45266,7 @@
             },
             "authorId": {
               "kind": "string",
-              "description": "Numeric Facebook id of the page or profile that posted.",
+              "description": "Facebook id of the page or profile that posted, as a string. Usually a number; for some personal profiles it is an encoded id that starts with \"pfbid\".",
               "enum": null,
               "default": null,
               "format": null
@@ -45619,7 +45619,7 @@
                   },
                   "authorId": {
                     "kind": "string",
-                    "description": "Facebook id of the commenter, as a string.",
+                    "description": "Facebook id of the commenter, as a string. A number, or for some personal profiles an encoded id that starts with \"pfbid\".",
                     "enum": null,
                     "default": null,
                     "format": null
@@ -46441,7 +46441,7 @@
                   },
                   "authorId": {
                     "kind": "string",
-                    "description": "Numeric Facebook id of the page or profile that posted, as a string.",
+                    "description": "Facebook id of the page or profile that posted, as a string. Usually a number; for some personal profiles it is an encoded id that starts with \"pfbid\".",
                     "enum": null,
                     "default": null,
                     "format": null
@@ -46808,7 +46808,7 @@
                   },
                   "authorId": {
                     "kind": "string",
-                    "description": "Numeric Facebook id of the page or profile that posted the reel, as a string.",
+                    "description": "Facebook id of the page or profile that posted the reel, as a string. Usually a number; for some personal profiles it is an encoded id that starts with \"pfbid\".",
                     "enum": null,
                     "default": null,
                     "format": null
@@ -47634,7 +47634,7 @@
                   },
                   "authorId": {
                     "kind": "string",
-                    "description": "Numeric Facebook id of the page or profile that posted, as a string.",
+                    "description": "Facebook id of the page or profile that posted, as a string. Usually a number; for some personal profiles it is an encoded id that starts with \"pfbid\".",
                     "enum": null,
                     "default": null,
                     "format": null
@@ -93472,49 +93472,6 @@
                   "text": {
                     "kind": "string",
                     "description": "Text content of the post. Populated whenever the provider has data for the entity.",
-                    "enum": null,
-                    "default": null,
-                    "format": null
-                  },
-                  "topComments": {
-                    "kind": "array",
-                    "description": "A few of the post's top comments. No source of this search returns comments today, so it is null; use linkedin.web_search_posts for posts with top comments, or linkedin.post_comments for every comment on one post.",
-                    "nullable": true,
-                    "items": {
-                      "kind": "object",
-                      "properties": {
-                        "authorName": {
-                          "kind": "string",
-                          "description": "Display name of the commenter.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "authorUrl": {
-                          "kind": "string",
-                          "description": "LinkedIn profile URL of the commenter.",
-                          "nullable": true,
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        },
-                        "text": {
-                          "kind": "string",
-                          "description": "Text of the comment.",
-                          "enum": null,
-                          "default": null,
-                          "format": null
-                        }
-                      },
-                      "required": [],
-                      "open": true
-                    },
-                    "mustPopulate": false
-                  },
-                  "transcript": {
-                    "kind": "string",
-                    "description": "Transcript of the post's video. No source of this search returns transcripts today, so it is null; use linkedin.web_search_posts for posts with transcripts.",
-                    "nullable": true,
                     "enum": null,
                     "default": null,
                     "format": null
@@ -157664,7 +157621,7 @@
             },
             "transcript": {
               "kind": "string",
-              "description": "Populated whenever the provider has data for the entity.",
+              "description": "The text of TikTok's own caption file for the video, as WebVTT. TikTok sometimes gives its app and its website different files for the same video; either one may be returned. Populated whenever the provider has data for the entity.",
               "enum": null,
               "default": null,
               "format": null

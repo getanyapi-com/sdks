@@ -6204,15 +6204,6 @@ class LinkedinSearchPostsPost(BaseModel):
     text: str = Field(
         description="Text content of the post. Populated whenever the provider has data for the entity."
     )
-    top_comments: list[LinkedinSearchPostsTopComment] | None = Field(
-        default=None,
-        alias="topComments",
-        description="A few of the post's top comments. No source of this search returns comments today, so it is null; use linkedin.web_search_posts for posts with top comments, or linkedin.post_comments for every comment on one post.",
-    )
-    transcript: str | None = Field(
-        default=None,
-        description="Transcript of the post's video. No source of this search returns transcripts today, so it is null; use linkedin.web_search_posts for posts with transcripts.",
-    )
     url: str = Field(
         description="Canonical URL of the post. Populated whenever the provider has data for the entity."
     )
@@ -6236,20 +6227,6 @@ class LinkedinSearchPostsPollOption(BaseModel):
 
     text: str = Field(description="Poll option text.")
     votes: int = Field(description="Votes recorded for this option. Minimum: 0.")
-
-
-class LinkedinSearchPostsTopComment(BaseModel):
-    model_config = ConfigDict(extra="allow", populate_by_name=True)
-
-    author_name: str | None = Field(
-        default=None, alias="authorName", description="Display name of the commenter."
-    )
-    author_url: str | None = Field(
-        default=None,
-        alias="authorUrl",
-        description="LinkedIn profile URL of the commenter.",
-    )
-    text: str | None = Field(default=None, description="Text of the comment.")
 
 
 class LinkedinSearchPostsFullData(BaseModel):
