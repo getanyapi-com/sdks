@@ -1407,6 +1407,8 @@ import type {
   YoutubeVideoDownloadData,
   YoutubeVideoDownloadInput,
   YoutubeVideoInput,
+  YoutubeVideoMostReplayedData,
+  YoutubeVideoMostReplayedInput,
   YoutubeVideoSponsorsData,
   YoutubeVideoSponsorsInput,
   YoutubeVideoTranscriptData,
@@ -4476,6 +4478,11 @@ export interface SkuMap {
     input: YoutubeVideoDownloadInput;
     data: YoutubeVideoDownloadData;
     result: RunResult<YoutubeVideoDownloadData>;
+  };
+  "youtube.video_most_replayed": {
+    input: YoutubeVideoMostReplayedInput;
+    data: YoutubeVideoMostReplayedData;
+    result: RunResult<YoutubeVideoMostReplayedData>;
   };
   "youtube.video_sponsors": {
     input: YoutubeVideoSponsorsInput;

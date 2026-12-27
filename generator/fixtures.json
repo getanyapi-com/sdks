@@ -12061,6 +12061,36 @@
     "items": 1,
     "replayed": false
   },
+  "youtube.video_most_replayed": {
+    "output": {
+      "found": true,
+      "data": {
+        "id": "sample",
+        "title": "sample",
+        "curve": [
+          {
+            "startMs": 1,
+            "durationMs": 1,
+            "intensity": 1.5,
+            "_extra": "passthrough"
+          }
+        ],
+        "peaks": [
+          {
+            "startMs": 1,
+            "endMs": 1,
+            "peakMs": 1,
+            "_extra": "passthrough"
+          }
+        ],
+        "_extra": "passthrough"
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
   "youtube.video_sponsors": {
     "output": {
       "found": true,

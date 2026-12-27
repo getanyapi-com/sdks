@@ -2161,6 +2161,108 @@ export interface YoutubeVideoDownloadData {
 }
 
 /**
+ * Input for YouTube Most Replayed (youtube.video_most_replayed).
+ */
+export interface YoutubeVideoMostReplayedInput {
+  /**
+   * Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.
+   * Default: true.
+   */
+  allowFallbacks?: boolean;
+  /**
+   * YouTube video ID. A Short uses the same ID as any other video.
+   */
+  id?: string;
+  /**
+   * Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.
+   */
+  ignoreSources?: string[];
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
+   * Range: minimum 1.
+   */
+  preferLatencyUnderMs?: number;
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Choose `best_value` to prefer the source with the lowest price per quality-weighted benchmark score, or `best_quality` to prefer the source with the highest published benchmark score, which may choose a dearer source even for a small score difference. This can raise your price: when a dearer source scores better, you are quoted and charged its price. Sources without a current benchmark are tried last, and the request is never refused for lacking one. Cannot be combined with `preferLatencyUnderMs`. Has no effect on an API without a benchmark, and on a paginated walk applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
+   * One of: best_value, best_quality.
+   */
+  preferQuality?: "best_value" | "best_quality";
+  /**
+   * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is skipped and another source serves, or, with `allowFallbacks` false, the request is refused with no charge. On a paginated walk, later pages must include the source that served page one, or omit `source`, unless no listed source is serving right now.
+   */
+  source?: string[];
+  /**
+   * Full YouTube video URL. Shorts (youtube.com/shorts/...), youtu.be, live, and embed URLs all work.
+   */
+  url?: string;
+}
+
+export interface YoutubeVideoMostReplayedCurve {
+  /**
+   * Length of this part in milliseconds.
+   */
+  durationMs: number;
+  /**
+   * How often this part is replayed compared with the rest of the same video, from 0 (least) to 1 (most). It is not a number of views and cannot be compared between videos.
+   * Range: minimum 0, maximum 1.
+   */
+  intensity: number;
+  /**
+   * Where this part starts, in milliseconds from the start of the video.
+   */
+  startMs: number;
+  [extra: string]: unknown;
+}
+
+export interface YoutubeVideoMostReplayedPeak {
+  /**
+   * Where the marked part ends, in milliseconds from the start of the video.
+   */
+  endMs: number;
+  /**
+   * Where YouTube places the "Most replayed" label, in milliseconds from the start of the video.
+   */
+  peakMs: number;
+  /**
+   * Where the marked part starts, in milliseconds from the start of the video.
+   */
+  startMs: number;
+  [extra: string]: unknown;
+}
+
+/**
+ * The `data` payload of YouTube Most Replayed (youtube.video_most_replayed).
+ */
+export interface YoutubeVideoMostReplayedData {
+  /**
+   * Name of the channel that published the video. Populated whenever the provider has data for the entity.
+   * Present whenever the upstream returns this record.
+   */
+  channel?: string;
+  /**
+   * How often each part of the video is replayed, in playing order: YouTube splits the video into 100 equal parts. Empty when YouTube shows no curve for the video. Populated whenever the provider has data for the entity.
+   */
+  curve: YoutubeVideoMostReplayedCurve[];
+  /**
+   * YouTube video ID. Populated whenever the provider has data for the entity.
+   */
+  id: string;
+  /**
+   * The parts YouTube marks as "Most replayed". Empty when YouTube marks none. Populated whenever the provider has data for the entity.
+   */
+  peaks: YoutubeVideoMostReplayedPeak[];
+  /**
+   * Title of the video. Populated whenever the provider has data for the entity.
+   */
+  title: string;
+  /**
+   * Number of views. Less watched videos often have no curve.
+   */
+  views?: number | null;
+  [extra: string]: unknown;
+}
+
+/**
  * Input for YouTube Video Sponsors (youtube.video_sponsors).
  */
 export interface YoutubeVideoSponsorsInput {
@@ -3192,6 +3294,21 @@ export class YoutubeNamespace {
     options?: RequestOptions,
   ): Promise<RunResult<YoutubeVideoDownloadData>> {
     return this._core.run("youtube.video_download", input, options);
+  }
+
+  /**
+   * YouTube Most Replayed
+   *
+   * Get the parts of a YouTube video people watch again: the "most replayed" curve above the progress bar and its marked peaks. Less watched videos often have no curve.
+   *
+   * @example
+   * const res = await client.youtube.videoMostReplayed({ url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ" });
+   */
+  videoMostReplayed(
+    input: YoutubeVideoMostReplayedInput,
+    options?: RequestOptions,
+  ): Promise<RunResult<YoutubeVideoMostReplayedData>> {
+    return this._core.run("youtube.video_most_replayed", input, options);
   }
 
   /**
