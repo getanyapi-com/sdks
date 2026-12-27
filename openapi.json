@@ -72309,6 +72309,632 @@
         }
       }
     },
+    "/v1/run/ebay.sold_listings_full": {
+      "post": {
+        "description": "Search recently sold eBay listings and get each one's item specifics, every photo and the seller's description in the same answer, with the sold price, sale date, condition and seller; ideal for checking the exact model and condition of comps without a second call.\n\n**Routing:** 2 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [eBay Sold Listings Full pricing and uptime](https://getanyapi.com/api/ebay/sold-listings-full) - live USD price, lane routing, and measured 30-day uptime. [Every Ebay endpoint](https://getanyapi.com/api/ebay).",
+        "operationId": "ebay_sold_listings_full",
+        "parameters": [
+          {
+            "description": "Optional. Comma-separated keys (dotted paths like `author.name` descend into nested objects) to keep on each result item: each row of the API's result list, or the `data` object itself for an API that returns one record. Keys are matched relative to that item, not against the top-level response envelope, so use `jq` to reshape the whole envelope. Shrinks the response without changing cost.",
+            "in": "query",
+            "name": "fields",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Optional. Cap the number of result rows returned; a `_truncated` note reports how many were withheld so you can page via the API's own `limit`. An API that returns one record is not trimmed. Does not change cost.",
+            "in": "query",
+            "name": "max_items",
+            "required": false,
+            "schema": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Optional. Return only a structural outline (top-level keys, item counts, and per-field byte sizes) instead of the full data. Does not change cost.",
+            "in": "query",
+            "name": "summary",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Optional. A jq expression applied to the result envelope; its output replaces `output` (multiple outputs collect into an array). Reshape freely, e.g. `jq=.data | {title, description, md: .markdown[:3500]}`. Runs sandboxed with a 250ms / 2MB budget; on failure the full result is returned with a `jqError`. Does not change cost.",
+            "in": "query",
+            "name": "jq",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Optional. The most you are willing to pay for this one request, in US dollars (for example 0.05). Any route that would charge more than this is not used, so a request only ever runs on something you can afford. If nothing is available at or below your amount, the request is refused before it runs, nothing is charged, and the message tells you the cheapest price per request so you can raise it. Leave it out to accept the normal price.",
+            "in": "query",
+            "name": "max_cost_usd",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Optional wallet idempotency key, scoped to this customer for 24 hours. When the gateway honors the key, this synchronous in-process execution can continue after the caller disconnects, bounded by its execution deadline. A completed replayable result charges normally exactly once and can be replayed without another provider run or charge. A pending duplicate returns 409 idempotency_in_progress; reuse with different request semantics returns 409 idempotency_conflict.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "condition": "used",
+                "limit": 5,
+                "query": "fender stratocaster american professional ii"
+              },
+              "schema": {
+                "additionalProperties": false,
+                "example": {
+                  "condition": "used",
+                  "limit": 5,
+                  "query": "fender stratocaster american professional ii"
+                },
+                "properties": {
+                  "allowFallbacks": {
+                    "default": true,
+                    "description": "Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
+                    "type": "boolean"
+                  },
+                  "categoryId": {
+                    "description": "Optional numeric eBay category id to search within (e.g. 9355 for Cell Phones & Smartphones, 9394 for Cell Phone Accessories).",
+                    "pattern": "^[0-9]+$",
+                    "type": "string"
+                  },
+                  "condition": {
+                    "default": "any",
+                    "description": "Item condition filter (e.g. used).",
+                    "enum": [
+                      "any",
+                      "new",
+                      "used"
+                    ],
+                    "type": "string"
+                  },
+                  "endDate": {
+                    "description": "Only return listings sold on or before this date, inclusive, in YYYY-MM-DD format (e.g. 2026-09-15). This bound is applied to each page after it is fetched, so a page can hold fewer than limit listings, or none, while hasMore is still true: keep requesting the next page until hasMore is false.",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                    "type": "string"
+                  },
+                  "ignoreSources": {
+                    "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
+                    "items": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "type": "array",
+                    "uniqueItems": true
+                  },
+                  "limit": {
+                    "default": 20,
+                    "description": "Maximum number of sold listings to return with their details (1-60, default 20). You pay per listing whose details came back, and a larger limit takes longer.",
+                    "maximum": 60,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "listingType": {
+                    "description": "Restrict to a listing format; omit or use all for both (e.g. auction for auction sales only).",
+                    "enum": [
+                      "all",
+                      "auction",
+                      "buy_it_now"
+                    ],
+                    "type": "string"
+                  },
+                  "maxPrice": {
+                    "description": "Optional maximum sold price in the site currency (e.g. 500).",
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  "minPrice": {
+                    "description": "Optional minimum sold price in the site currency (e.g. 200).",
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  "page": {
+                    "default": 1,
+                    "description": "1-based results page. Use with hasMore in the output to paginate, and keep query, filters, and limit the same while walking pages, because limit sets the page size.",
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "preferLatencyUnderMs": {
+                    "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "preferQuality": {
+                    "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Choose `best_value` to prefer the source with the lowest price per quality-weighted benchmark score, or `best_quality` to prefer the source with the highest published benchmark score, which may choose a dearer source even for a small score difference. This can raise your price: when a dearer source scores better, you are quoted and charged its price. Sources without a current benchmark are tried last, and the request is never refused for lacking one. Cannot be combined with `preferLatencyUnderMs`. Has no effect on an API without a benchmark, and on a paginated walk applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+                    "enum": [
+                      "best_value",
+                      "best_quality"
+                    ],
+                    "type": "string"
+                  },
+                  "query": {
+                    "description": "Search keyword for sold items (e.g. iphone 13 pro).",
+                    "type": "string"
+                  },
+                  "seller": {
+                    "description": "Only this eBay seller's sold listings (eBay username).",
+                    "type": "string"
+                  },
+                  "site": {
+                    "default": "ebay.com",
+                    "description": "eBay country site to search. Sold-listing coverage is currently US only.",
+                    "enum": [
+                      "ebay.com"
+                    ],
+                    "type": "string"
+                  },
+                  "sort": {
+                    "description": "Result sort order; omitted means ended_recently (e.g. price_high sorts by highest sold price plus shipping first).",
+                    "enum": [
+                      "ended_recently",
+                      "price_low",
+                      "price_high"
+                    ],
+                    "type": "string"
+                  },
+                  "source": {
+                    "description": "Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is skipped and another source serves, or, with `allowFallbacks` false, the request is refused with no charge. On a paginated walk, later pages must include the source that served page one, or omit `source`, unless no listed source is serving right now.",
+                    "items": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "type": "array",
+                    "uniqueItems": true
+                  },
+                  "startDate": {
+                    "description": "Only return listings sold on or after this date, inclusive, in YYYY-MM-DD format (e.g. 2026-09-01).",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "query"
+                ],
+                "title": "eBay sold listings full input",
+                "type": "object",
+                "x-anyapi-routing": [
+                  "preferLatencyUnderMs",
+                  "preferQuality",
+                  "source",
+                  "allowFallbacks",
+                  "ignoreSources"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "costUsd": {
+                      "description": "USD charged on the original run. On a replay this value is echoed for parity; the replay itself is free.",
+                      "type": "number"
+                    },
+                    "hint": {
+                      "description": "Optional one-line nudge, absent when there is nothing to say. `large_result:` suggests the fields/max_items/summary/jq controls for a big response. `paging_unavailable:` means this result came from a source that cannot return a `nextCursor`, so it may be INCOMPLETE and cannot be continued - re-run with `requireFields: [\"nextCursor\"]` to be served only by a source that can page, which may cost more per request. `first_page:` suggests pages: 1 for more capacity and full failover when only the first page is needed. `multi_page:` suggests starting a new wallet call with pages: 2 to 10 instead of following cursors one at a time. It shows the starting price per page when that price is lower. `malformed_query:` means X read your search query differently than it looks (adjacent bare words are ANDed and OR binds tighter, so a multi-word alternative is not a phrase, and an operator after an unbracketed OR list applies to its last alternative only); the run was served and billed as X read it, and the hint carries the corrected query to send instead. `date_adjusted:` means a date you sent was outside the range the platform accepts, so the run used the nearest accepted date the hint names. `input_ignored:` means an option you sent had no effect on this answer: no source applies it, so the API no longer offers it and the run went ahead without it.",
+                      "type": "string"
+                    },
+                    "items": {
+                      "description": "Number of result rows returned; an API that returns one record counts it as one row. For per-result APIs the per-item cost is charged against this count; for input-priced APIs the charge is per submitted input, independent of this count.",
+                      "type": "integer"
+                    },
+                    "jqError": {
+                      "description": "Present only when a `jq` expression failed; `output` then carries the full unshaped result and this explains why the reshape did not apply.",
+                      "type": "string"
+                    },
+                    "output": {
+                      "anyOf": [
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "data": {
+                              "oneOf": [
+                                {
+                                  "type": "null"
+                                },
+                                {
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "hasMore": {
+                                      "description": "True when another results page exists. With endDate set a page can be short or empty while this is still true; request page + 1 to continue.",
+                                      "type": "boolean"
+                                    },
+                                    "items": {
+                                      "description": "Sold listing records: title, sold price, sale date, condition and seller, with the listing's item specifics, photos and description. Populated whenever the provider has data for the entity.",
+                                      "items": {
+                                        "properties": {
+                                          "bestOfferAccepted": {
+                                            "description": "True when eBay marked the sale as Best Offer accepted. Absent when the source could not tell.",
+                                            "type": "boolean"
+                                          },
+                                          "bidCount": {
+                                            "description": "Number of bids the listing received, for auction sales.",
+                                            "type": "integer"
+                                          },
+                                          "brand": {
+                                            "description": "Brand as listed, when the seller filled it in.",
+                                            "type": "string"
+                                          },
+                                          "category": {
+                                            "description": "Full category path, e.g. \"Electronics>Cell Phones & Accessories>Cell Phones & Smartphones\".",
+                                            "type": "string"
+                                          },
+                                          "condition": {
+                                            "description": "Item condition as listed (e.g. Pre-Owned).",
+                                            "type": "string"
+                                          },
+                                          "countryCode": {
+                                            "description": "ISO country code of the eBay marketplace the sale happened on.",
+                                            "type": "string"
+                                          },
+                                          "description": {
+                                            "description": "The seller's own listing description, as plain text.",
+                                            "type": "string"
+                                          },
+                                          "detailsFound": {
+                                            "description": "True when the listing's own page was read, so specifications, all photos and the description are included. False when eBay did not serve that page in time: the sold record is still returned, and the listing is not charged.",
+                                            "type": "boolean"
+                                          },
+                                          "epid": {
+                                            "description": "eBay catalog product identifier (ePID), when the listing is matched to a catalog product.",
+                                            "type": "string"
+                                          },
+                                          "image": {
+                                            "description": "Primary listing image URL. Populated whenever the provider has data for the entity.",
+                                            "type": "string",
+                                            "x-anyapi-domain": [
+                                              "ebayimg.com",
+                                              "ebaystatic.com"
+                                            ],
+                                            "x-anyapi-must-populate": true
+                                          },
+                                          "images": {
+                                            "description": "All listing photos, full size, main photo first. Only the main photo when detailsFound is false.",
+                                            "items": {
+                                              "type": "string",
+                                              "x-anyapi-domain": [
+                                                "ebayimg.com",
+                                                "ebaystatic.com"
+                                              ]
+                                            },
+                                            "type": "array"
+                                          },
+                                          "itemId": {
+                                            "description": "eBay item identifier. Populated whenever the provider has data for the entity.",
+                                            "type": "string",
+                                            "x-anyapi-must-populate": true
+                                          },
+                                          "itemLocation": {
+                                            "description": "Where the item ships from, as displayed (e.g. Brooklyn, New York, United States).",
+                                            "type": "string"
+                                          },
+                                          "listingType": {
+                                            "description": "Sale format: Auction or Fixed price.",
+                                            "type": "string"
+                                          },
+                                          "sellerFeedbackCount": {
+                                            "description": "Seller's lifetime feedback count. Populated whenever the provider has data for the entity.",
+                                            "type": "integer",
+                                            "x-anyapi-must-populate": true
+                                          },
+                                          "sellerFeedbackPercent": {
+                                            "description": "Seller's positive-feedback percentage. Populated whenever the provider has data for the entity.",
+                                            "type": "number",
+                                            "x-anyapi-must-populate": true
+                                          },
+                                          "sellerUsername": {
+                                            "description": "Seller's eBay username. Populated whenever the provider has data for the entity.",
+                                            "type": "string",
+                                            "x-anyapi-must-populate": true
+                                          },
+                                          "shippingCost": {
+                                            "description": "Shipping the buyer paid, in the site currency (e.g. \"$5.55\"; \"$0\" is free shipping).",
+                                            "type": "string"
+                                          },
+                                          "soldCurrency": {
+                                            "description": "ISO currency code of the sold price (e.g. USD).",
+                                            "type": "string"
+                                          },
+                                          "soldPrice": {
+                                            "description": "Final sold price in the site currency. When bestOfferAccepted is true this is the listing's asking price: eBay does not publish the accepted offer amount.",
+                                            "type": "number"
+                                          },
+                                          "soldUtc": {
+                                            "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. When the sale ended. Most sales carry the time to the minute; some carry only the day, as midnight UTC.",
+                                            "type": "number"
+                                          },
+                                          "specifications": {
+                                            "description": "The listing's item-specifics table, as the seller filled it in. This is where MPN, Model, Storage Capacity, Compatible Brand and every other per-category attribute lives; the set of names varies by category. eBay's boilerplate condition blurb is removed.",
+                                            "items": {
+                                              "properties": {
+                                                "name": {
+                                                  "description": "Attribute name as eBay labels it (e.g. MPN, Storage Capacity).",
+                                                  "type": "string"
+                                                },
+                                                "value": {
+                                                  "description": "Attribute value as the seller entered it.",
+                                                  "type": "string"
+                                                }
+                                              },
+                                              "type": "object"
+                                            },
+                                            "type": "array"
+                                          },
+                                          "title": {
+                                            "description": "Listing title as it appeared on eBay. Populated whenever the provider has data for the entity.",
+                                            "type": "string",
+                                            "x-anyapi-must-populate": true
+                                          },
+                                          "url": {
+                                            "description": "Canonical listing URL. Populated whenever the provider has data for the entity.",
+                                            "type": "string",
+                                            "x-anyapi-domain": "ebay.com",
+                                            "x-anyapi-must-populate": true
+                                          }
+                                        },
+                                        "required": [
+                                          "itemId",
+                                          "title",
+                                          "url",
+                                          "detailsFound"
+                                        ],
+                                        "type": "object"
+                                      },
+                                      "type": "array",
+                                      "x-anyapi-must-populate": true
+                                    }
+                                  },
+                                  "required": [
+                                    "items"
+                                  ],
+                                  "type": "object"
+                                }
+                              ]
+                            },
+                            "found": {
+                              "type": "boolean"
+                            },
+                            "reason": {
+                              "description": "Present only when `found` is false, and says why there is no result. `not_found`: the source states the target does not exist, or returned nothing for it. A `found: false` answer is a successful call, not an error, and `costUsd` is what it actually cost.",
+                              "enum": [
+                                "not_found"
+                              ],
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "found",
+                            "data"
+                          ],
+                          "title": "eBay sold listings full output",
+                          "type": "object",
+                          "x-anyapi-heavy": true
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Normalized output, or null when the replay payload was not retained."
+                    },
+                    "provider": {
+                      "description": "Always \"AnyAPI\".",
+                      "type": "string"
+                    },
+                    "replayed": {
+                      "description": "True when this response replays the durable result of an earlier run without billing or upstream execution.",
+                      "type": "boolean"
+                    },
+                    "resultId": {
+                      "description": "Opaque handle to the full unshaped result, cached ~15 min. Re-shape it for free (fields/max_items/summary/jq) via GET /v1/results/{id}, no re-billing. Absent when the result was too large to cache.",
+                      "type": "string"
+                    },
+                    "source": {
+                      "description": "The source that served this run. Its `id` is the value `source` and `ignoreSources` accept; leave `source` out to keep automatic routing and failover. Absent when no source identity applies to the run.",
+                      "properties": {
+                        "artworkKey": {
+                          "description": "Key for this source's artwork.",
+                          "type": "string"
+                        },
+                        "id": {
+                          "description": "Stable identifier for this source.",
+                          "type": "string"
+                        },
+                        "kind": {
+                          "description": "anonymous is a stable identity for an unattributed source; brand names the dataset that supplies the data.",
+                          "enum": [
+                            "anonymous",
+                            "brand"
+                          ],
+                          "type": "string"
+                        },
+                        "name": {
+                          "description": "Display name for this source.",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "kind",
+                        "artworkKey"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "output",
+                    "provider",
+                    "costUsd",
+                    "items",
+                    "replayed"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Normalized result.",
+            "headers": {
+              "Idempotency-Replayed": {
+                "description": "Present only when the request carried an Idempotency-Key this gateway honored. \"false\" means the key was claimed and the run executed freshly; \"true\" means it replayed a prior identical run and was NOT charged again. Absent means either no key was sent or this gateway does not honor keys, so a retry could be charged twice.",
+                "schema": {
+                  "enum": [
+                    "false",
+                    "true"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Input did not match the schema, or the upstream rejected the request."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Missing or invalid API key."
+          },
+          "402": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/PaymentRequiredError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/TrialCapReached"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Insufficient wallet balance or spend cap. Agent trials receive a trial_cap_reached continuation with a live RFC 8628 device authorization."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "This API key's access (run only or read only) does not allow this operation."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unknown API. A target that does not exist is not a 404: the call succeeds with `output.found` false and `data` null."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Idempotency collision. Codes: idempotency_in_progress means retry after the Retry-After delay; idempotency_conflict means use a new key for different request semantics; idempotency_needs_review means stop retrying and contact AnyAPI support with X-Anyapi-Request-Id."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The request was well formed but this API cannot serve the requested target site; the body's `alternatives` array lists the AnyAPI APIs that can."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Rate limited. Codes: rate_limited means this account has reached its limit of new requests a minute to this API, so nothing was run or charged; retry after Retry-After seconds, when the next minute starts. provider_rate_limited means the upstream was rate limited; resend the same request, with the same cursor if one was sent, after Retry-After seconds. lane_capacity_full means the source this request needed was at capacity, so nothing was charged; resend the same request after Retry-After seconds, an estimate sent only when one is known, which holds no place for the request. Inspect `payment` when present before deciding whether to retry.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before retrying. Absent on lane_capacity_full when no estimate is known.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "An internal error prevented completion."
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Every provider failed with a server/transport error, or inline payment settlement could not be confirmed; inspect `payment` when present before retrying."
+          }
+        },
+        "summary": "eBay Sold Listings Full",
+        "tags": [
+          "ebay"
+        ],
+        "x-mint": {
+          "href": "/api-reference/ebay/sold-listings-full"
+        }
+      }
+    },
     "/v1/run/ebay.sold_listings_thin": {
       "post": {
         "description": "Retrieve recently sold eBay listings for any keyword with the sold price, sale date, condition, format, bids, and whether a Best Offer was accepted, without seller details; the lighter sibling of eBay Sold Listings for price comps.\n\n**Routing:** 3 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [eBay Sold Listings (Basic) pricing and uptime](https://getanyapi.com/api/ebay/sold-listings-thin) - live USD price, lane routing, and measured 30-day uptime. [Every Ebay endpoint](https://getanyapi.com/api/ebay).",
@@ -127992,7 +128618,7 @@
     },
     "/v1/run/google.search": {
       "post": {
-        "description": "Search Google and get the organic search results (SERP): title, link, snippet, and position for each result, about 10 per page.\n\n**Routing:** 8 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Google Search pricing and uptime](https://getanyapi.com/api/google/search) - live USD price, lane routing, and measured 30-day uptime. [Every Google endpoint](https://getanyapi.com/api/google).",
+        "description": "Search Google and get the organic search results (SERP): title, link, snippet, and position for each result, about 10 per page.\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Google Search pricing and uptime](https://getanyapi.com/api/google/search) - live USD price, lane routing, and measured 30-day uptime. [Every Google endpoint](https://getanyapi.com/api/google).",
         "operationId": "google_search",
         "parameters": [
           {
@@ -153785,7 +154411,7 @@
     },
     "/v1/run/instagram.post": {
       "post": {
-        "description": "Fetch a single Instagram post or reel by URL (media URLs, like count, owner, type) as normalized JSON. Turn on hostVideo to also get the post's video on a hosted MP4 link that plays without an Instagram session, charged as an extra on top of the price. If you want the spoken words as well, instagram.reel_transcript transcribes the same reel.\n\n**Routing:** 9 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Post pricing and uptime](https://getanyapi.com/api/instagram/post) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
+        "description": "Fetch a single Instagram post or reel by URL (media URLs, like count, owner, type) as normalized JSON. Turn on hostVideo to also get the post's video on a hosted MP4 link that plays without an Instagram session, charged as an extra on top of the price. If you want the spoken words as well, instagram.reel_transcript transcribes the same reel.\n\n**Routing:** 10 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Post pricing and uptime](https://getanyapi.com/api/instagram/post) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
         "operationId": "instagram_post",
         "parameters": [
           {
@@ -154394,9 +155020,10 @@
                               "type": "boolean"
                             },
                             "reason": {
-                              "description": "Present only when `found` is false, and says why there is no result. `not_found`: the source states the target does not exist, or returned nothing for it. A `found: false` answer is a successful call, not an error, and `costUsd` is what it actually cost.",
+                              "description": "Present only when `found` is false, and says why there is no result. `not_found`: the source states the target does not exist, or returned nothing for it. `sign_in_required`: the platform shows this only to signed-in users, so the source could not read it. A `found: false` answer is a successful call, not an error, and `costUsd` is what it actually cost.",
                               "enum": [
-                                "not_found"
+                                "not_found",
+                                "sign_in_required"
                               ],
                               "type": "string"
                             }
@@ -156440,9 +157067,10 @@
                               "type": "boolean"
                             },
                             "reason": {
-                              "description": "Present only when `found` is false, and says why there is no result. `not_found`: the source states the target does not exist, or returned nothing for it. A `found: false` answer is a successful call, not an error, and `costUsd` is what it actually cost.",
+                              "description": "Present only when `found` is false, and says why there is no result. `not_found`: the source states the target does not exist, or returned nothing for it. `sign_in_required`: the platform shows this only to signed-in users, so the source could not read it. A `found: false` answer is a successful call, not an error, and `costUsd` is what it actually cost.",
                               "enum": [
-                                "not_found"
+                                "not_found",
+                                "sign_in_required"
                               ],
                               "type": "string"
                             }
@@ -163805,7 +164433,7 @@
     },
     "/v1/run/instagram.similar_profiles": {
       "post": {
-        "description": "List the related profiles Instagram's website shows for a public profile, with each account's handle, display name, verified flag and avatar. This is Instagram's shorter web list: it often holds only a few accounts and can be empty even for a large profile. For the full list of accounts Instagram suggests as similar, use instagram.suggested_profiles.\n\n**Routing:** 5 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Similar Profiles pricing and uptime](https://getanyapi.com/api/instagram/similar-profiles) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
+        "description": "List the related profiles Instagram's website shows for a public profile, with each account's handle, display name, verified flag and avatar. This is Instagram's shorter web list: it often holds only a few accounts and can be empty even for a large profile. For the full list of accounts Instagram suggests as similar, use instagram.suggested_profiles.\n\n**Routing:** 6 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Similar Profiles pricing and uptime](https://getanyapi.com/api/instagram/similar-profiles) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
         "operationId": "instagram_similar_profiles",
         "parameters": [
           {
@@ -170016,9 +170644,10 @@
                               "type": "boolean"
                             },
                             "reason": {
-                              "description": "Present only when `found` is false, and says why there is no result. `not_found`: the source states the target does not exist, or returned nothing for it. A `found: false` answer is a successful call, not an error, and `costUsd` is what it actually cost.",
+                              "description": "Present only when `found` is false, and says why there is no result. `not_found`: the source states the target does not exist, or returned nothing for it. `sign_in_required`: the platform shows this only to signed-in users, so the source could not read it. A `found: false` answer is a successful call, not an error, and `costUsd` is what it actually cost.",
                               "enum": [
-                                "not_found"
+                                "not_found",
+                                "sign_in_required"
                               ],
                               "type": "string"
                             }
@@ -194133,7 +194762,7 @@
     },
     "/v1/run/linkedin.search_companies": {
       "post": {
-        "description": "Search LinkedIn companies by keyword with optional location filtering, returning normalized company records.\n\n**Routing:** 2 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Company Search pricing and uptime](https://getanyapi.com/api/linkedin/search-companies) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
+        "description": "Search LinkedIn companies by keyword with optional location filtering, returning normalized company records. Search matches keywords against company names, so for broader results try \"architecture\" instead of \"architecture firm\".\n\n**Routing:** 2 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Company Search pricing and uptime](https://getanyapi.com/api/linkedin/search-companies) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
         "operationId": "linkedin_search_companies",
         "parameters": [
           {
@@ -194247,7 +194876,7 @@
                     "type": "string"
                   },
                   "query": {
-                    "description": "Keyword to search LinkedIn companies for (e.g. marketing agency).",
+                    "description": "Keyword to search LinkedIn company names for (e.g. architecture).",
                     "type": "string"
                   },
                   "source": {
@@ -298936,7 +299565,7 @@
     },
     "/v1/run/threads.search": {
       "post": {
-        "description": "Search public Threads posts by keyword or hashtag and get normalized post records: text, author, and engagement.\n\n**Routing:** 4 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Threads Search pricing and uptime](https://getanyapi.com/api/threads/search) - live USD price, lane routing, and measured 30-day uptime. [Every Threads endpoint](https://getanyapi.com/api/threads).",
+        "description": "Search public Threads posts by keyword or hashtag and get normalized post records: text, author, and engagement.\n\n**Routing:** 5 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Threads Search pricing and uptime](https://getanyapi.com/api/threads/search) - live USD price, lane routing, and measured 30-day uptime. [Every Threads endpoint](https://getanyapi.com/api/threads).",
         "operationId": "threads_search",
         "parameters": [
           {
@@ -300640,7 +301269,7 @@
     },
     "/v1/run/tiktok.ad_library_ad": {
       "post": {
-        "description": "Fetch full details for a single TikTok ad (brand, title, spend, CTR, objectives, landing page, and video info).\n\n**Routing:** 3 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [TikTok Ad Library Ad pricing and uptime](https://getanyapi.com/api/tiktok/ad-library-ad) - live USD price, lane routing, and measured 30-day uptime. [Every TikTok endpoint](https://getanyapi.com/api/tiktok).",
+        "description": "Fetch full details for a single TikTok ad (brand, title, spend, CTR, objectives, landing page, and video info).\n\n**Routing:** 4 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [TikTok Ad Library Ad pricing and uptime](https://getanyapi.com/api/tiktok/ad-library-ad) - live USD price, lane routing, and measured 30-day uptime. [Every TikTok endpoint](https://getanyapi.com/api/tiktok).",
         "operationId": "tiktok_ad_library_ad",
         "parameters": [
           {
@@ -318801,9 +319430,10 @@
                               "type": "boolean"
                             },
                             "reason": {
-                              "description": "Present only when `found` is false, and says why there is no result. `not_found`: the source states the target does not exist, or returned nothing for it. A `found: false` answer is a successful call, not an error, and `costUsd` is what it actually cost.",
+                              "description": "Present only when `found` is false, and says why there is no result. `not_found`: the source states the target does not exist, or returned nothing for it. `sign_in_required`: the platform shows this only to signed-in users, so the source could not read it. A `found: false` answer is a successful call, not an error, and `costUsd` is what it actually cost.",
                               "enum": [
-                                "not_found"
+                                "not_found",
+                                "sign_in_required"
                               ],
                               "type": "string"
                             }
@@ -383728,7 +384358,7 @@
     },
     "/v1/run/youtube.channel_community_posts": {
       "post": {
-        "description": "List a YouTube channel's community posts by handle or channel ID with cursor pagination (text, likes, image, publish time).\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [YouTube Channel Community Posts pricing and uptime](https://getanyapi.com/api/youtube/channel-community-posts) - live USD price, lane routing, and measured 30-day uptime. [Every YouTube endpoint](https://getanyapi.com/api/youtube).",
+        "description": "List a YouTube channel's community posts by handle or channel ID with cursor pagination (text, likes, image, publish time).\n\n**Routing:** 8 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [YouTube Channel Community Posts pricing and uptime](https://getanyapi.com/api/youtube/channel-community-posts) - live USD price, lane routing, and measured 30-day uptime. [Every YouTube endpoint](https://getanyapi.com/api/youtube).",
         "operationId": "youtube_channel_community_posts",
         "parameters": [
           {
@@ -392258,7 +392888,7 @@
     },
     "/v1/run/youtube.search_hashtag": {
       "post": {
-        "description": "Search YouTube videos by hashtag with cursor pagination (title, channel, views, length, publish time).\n\n**Routing:** 4 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [YouTube Hashtag Search pricing and uptime](https://getanyapi.com/api/youtube/search-hashtag) - live USD price, lane routing, and measured 30-day uptime. [Every YouTube endpoint](https://getanyapi.com/api/youtube).",
+        "description": "Search YouTube videos by hashtag with cursor pagination (title, channel, views, length, publish time).\n\n**Routing:** 6 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [YouTube Hashtag Search pricing and uptime](https://getanyapi.com/api/youtube/search-hashtag) - live USD price, lane routing, and measured 30-day uptime. [Every YouTube endpoint](https://getanyapi.com/api/youtube).",
         "operationId": "youtube_search_hashtag",
         "parameters": [
           {
@@ -394439,7 +395069,7 @@
     },
     "/v1/run/youtube.video": {
       "post": {
-        "description": "Fetch a YouTube video or Short's metadata (title, channel, views, likes, duration, publish date) by URL or ID.\n\n**Routing:** 8 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [YouTube Video pricing and uptime](https://getanyapi.com/api/youtube/video) - live USD price, lane routing, and measured 30-day uptime. [Every YouTube endpoint](https://getanyapi.com/api/youtube).",
+        "description": "Fetch a YouTube video or Short's metadata (title, channel, views, likes, duration, publish date) by URL or ID.\n\n**Routing:** 10 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [YouTube Video pricing and uptime](https://getanyapi.com/api/youtube/video) - live USD price, lane routing, and measured 30-day uptime. [Every YouTube endpoint](https://getanyapi.com/api/youtube).",
         "operationId": "youtube_video",
         "parameters": [
           {

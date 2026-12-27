@@ -6139,7 +6139,7 @@ export interface LinkedinSearchCompaniesInput {
    */
   preferQuality?: "best_value" | "best_quality";
   /**
-   * Keyword to search LinkedIn companies for (e.g. marketing agency).
+   * Keyword to search LinkedIn company names for (e.g. architecture).
    */
   query: string;
   /**
@@ -8897,7 +8897,7 @@ export class LinkedinNamespace {
   /**
    * LinkedIn Company Search
    *
-   * Search LinkedIn companies by keyword with optional location filtering, returning normalized company records.
+   * Search LinkedIn companies by keyword with optional location filtering, returning normalized company records. Search matches keywords against company names, so for broader results try "architecture" instead of "architecture firm".
    *
    * @example
    * const res = await client.linkedin.searchCompanies({ query: "fintech", limit: 3 });

@@ -1362,6 +1362,229 @@ export interface EbaySoldListingsData {
 }
 
 /**
+ * Input for eBay Sold Listings Full (ebay.sold_listings_full).
+ */
+export interface EbaySoldListingsFullInput {
+  /**
+   * Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.
+   * Default: true.
+   */
+  allowFallbacks?: boolean;
+  /**
+   * Optional numeric eBay category id to search within (e.g. 9355 for Cell Phones & Smartphones, 9394 for Cell Phone Accessories).
+   */
+  categoryId?: string;
+  /**
+   * Item condition filter (e.g. used).
+   * One of: any, new, used.
+   * Default: any.
+   */
+  condition?: "any" | "new" | "used";
+  /**
+   * Only return listings sold on or before this date, inclusive, in YYYY-MM-DD format (e.g. 2026-09-15). This bound is applied to each page after it is fetched, so a page can hold fewer than limit listings, or none, while hasMore is still true: keep requesting the next page until hasMore is false.
+   */
+  endDate?: string;
+  /**
+   * Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.
+   */
+  ignoreSources?: string[];
+  /**
+   * Maximum number of sold listings to return with their details (1-60, default 20). You pay per listing whose details came back, and a larger limit takes longer.
+   * Range: minimum 1, maximum 60.
+   * Default: 20.
+   */
+  limit?: number;
+  /**
+   * Restrict to a listing format; omit or use all for both (e.g. auction for auction sales only).
+   * One of: all, auction, buy_it_now.
+   */
+  listingType?: "all" | "auction" | "buy_it_now";
+  /**
+   * Optional maximum sold price in the site currency (e.g. 500).
+   * Range: minimum 0.
+   */
+  maxPrice?: number;
+  /**
+   * Optional minimum sold price in the site currency (e.g. 200).
+   * Range: minimum 0.
+   */
+  minPrice?: number;
+  /**
+   * 1-based results page. Use with hasMore in the output to paginate, and keep query, filters, and limit the same while walking pages, because limit sets the page size.
+   * Range: minimum 1.
+   * Default: 1.
+   */
+  page?: number;
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
+   * Range: minimum 1.
+   */
+  preferLatencyUnderMs?: number;
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Choose `best_value` to prefer the source with the lowest price per quality-weighted benchmark score, or `best_quality` to prefer the source with the highest published benchmark score, which may choose a dearer source even for a small score difference. This can raise your price: when a dearer source scores better, you are quoted and charged its price. Sources without a current benchmark are tried last, and the request is never refused for lacking one. Cannot be combined with `preferLatencyUnderMs`. Has no effect on an API without a benchmark, and on a paginated walk applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
+   * One of: best_value, best_quality.
+   */
+  preferQuality?: "best_value" | "best_quality";
+  /**
+   * Search keyword for sold items (e.g. iphone 13 pro).
+   */
+  query: string;
+  /**
+   * Only this eBay seller's sold listings (eBay username).
+   */
+  seller?: string;
+  /**
+   * eBay country site to search. Sold-listing coverage is currently US only.
+   * One of: ebay.com.
+   * Default: ebay.com.
+   */
+  site?: "ebay.com";
+  /**
+   * Result sort order; omitted means ended_recently (e.g. price_high sorts by highest sold price plus shipping first).
+   * One of: ended_recently, price_low, price_high.
+   */
+  sort?: "ended_recently" | "price_low" | "price_high";
+  /**
+   * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is skipped and another source serves, or, with `allowFallbacks` false, the request is refused with no charge. On a paginated walk, later pages must include the source that served page one, or omit `source`, unless no listed source is serving right now.
+   */
+  source?: string[];
+  /**
+   * Only return listings sold on or after this date, inclusive, in YYYY-MM-DD format (e.g. 2026-09-01).
+   */
+  startDate?: string;
+}
+
+export interface EbaySoldListingsFullItem {
+  /**
+   * True when eBay marked the sale as Best Offer accepted. Absent when the source could not tell.
+   */
+  bestOfferAccepted?: boolean;
+  /**
+   * Number of bids the listing received, for auction sales.
+   */
+  bidCount?: number;
+  /**
+   * Brand as listed, when the seller filled it in.
+   */
+  brand?: string;
+  /**
+   * Full category path, e.g. "Electronics>Cell Phones & Accessories>Cell Phones & Smartphones".
+   */
+  category?: string;
+  /**
+   * Item condition as listed (e.g. Pre-Owned).
+   */
+  condition?: string;
+  /**
+   * ISO country code of the eBay marketplace the sale happened on.
+   */
+  countryCode?: string;
+  /**
+   * The seller's own listing description, as plain text.
+   */
+  description?: string;
+  /**
+   * True when the listing's own page was read, so specifications, all photos and the description are included. False when eBay did not serve that page in time: the sold record is still returned, and the listing is not charged.
+   */
+  detailsFound: boolean;
+  /**
+   * eBay catalog product identifier (ePID), when the listing is matched to a catalog product.
+   */
+  epid?: string;
+  /**
+   * Primary listing image URL. Populated whenever the provider has data for the entity.
+   * Present whenever the upstream returns this record.
+   */
+  image?: string;
+  /**
+   * All listing photos, full size, main photo first. Only the main photo when detailsFound is false.
+   */
+  images?: string[];
+  /**
+   * eBay item identifier. Populated whenever the provider has data for the entity.
+   */
+  itemId: string;
+  /**
+   * Where the item ships from, as displayed (e.g. Brooklyn, New York, United States).
+   */
+  itemLocation?: string;
+  /**
+   * Sale format: Auction or Fixed price.
+   */
+  listingType?: string;
+  /**
+   * Seller's lifetime feedback count. Populated whenever the provider has data for the entity.
+   * Present whenever the upstream returns this record.
+   */
+  sellerFeedbackCount?: number;
+  /**
+   * Seller's positive-feedback percentage. Populated whenever the provider has data for the entity.
+   * Present whenever the upstream returns this record.
+   */
+  sellerFeedbackPercent?: number;
+  /**
+   * Seller's eBay username. Populated whenever the provider has data for the entity.
+   * Present whenever the upstream returns this record.
+   */
+  sellerUsername?: string;
+  /**
+   * Shipping the buyer paid, in the site currency (e.g. "$5.55"; "$0" is free shipping).
+   */
+  shippingCost?: string;
+  /**
+   * ISO currency code of the sold price (e.g. USD).
+   */
+  soldCurrency?: string;
+  /**
+   * Final sold price in the site currency. When bestOfferAccepted is true this is the listing's asking price: eBay does not publish the accepted offer amount.
+   */
+  soldPrice?: number;
+  /**
+   * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. When the sale ended. Most sales carry the time to the minute; some carry only the day, as midnight UTC.
+   */
+  soldUtc?: number;
+  /**
+   * The listing's item-specifics table, as the seller filled it in. This is where MPN, Model, Storage Capacity, Compatible Brand and every other per-category attribute lives; the set of names varies by category. eBay's boilerplate condition blurb is removed.
+   */
+  specifications?: EbaySoldListingsFullSpecification[];
+  /**
+   * Listing title as it appeared on eBay. Populated whenever the provider has data for the entity.
+   */
+  title: string;
+  /**
+   * Canonical listing URL. Populated whenever the provider has data for the entity.
+   */
+  url: string;
+  [extra: string]: unknown;
+}
+
+export interface EbaySoldListingsFullSpecification {
+  /**
+   * Attribute name as eBay labels it (e.g. MPN, Storage Capacity).
+   */
+  name?: string;
+  /**
+   * Attribute value as the seller entered it.
+   */
+  value?: string;
+  [extra: string]: unknown;
+}
+
+/**
+ * The `data` payload of eBay Sold Listings Full (ebay.sold_listings_full).
+ */
+export interface EbaySoldListingsFullData {
+  /**
+   * True when another results page exists. With endDate set a page can be short or empty while this is still true; request page + 1 to continue.
+   */
+  hasMore?: boolean;
+  /**
+   * Sold listing records: title, sold price, sale date, condition and seller, with the listing's item specifics, photos and description. Populated whenever the provider has data for the entity.
+   */
+  items: EbaySoldListingsFullItem[];
+}
+
+/**
  * Input for eBay Sold Listings (Basic) (ebay.sold_listings_thin).
  */
 export interface EbaySoldListingsThinInput {
@@ -1675,6 +1898,21 @@ export class EbayNamespace {
     options?: RequestOptions,
   ): Promise<RunResult<EbaySoldListingsData>> {
     return this._core.run("ebay.sold_listings", input, options);
+  }
+
+  /**
+   * eBay Sold Listings Full
+   *
+   * Search recently sold eBay listings and get each one's item specifics, every photo and the seller's description in the same answer, with the sold price, sale date, condition and seller; ideal for checking the exact model and condition of comps without a second call.
+   *
+   * @example
+   * const res = await client.ebay.soldListingsFull({ query: "fender stratocaster american professional ii", condition: "used", limit: 5 });
+   */
+  soldListingsFull(
+    input: EbaySoldListingsFullInput,
+    options?: RequestOptions,
+  ): Promise<RunResult<EbaySoldListingsFullData>> {
+    return this._core.run("ebay.sold_listings_full", input, options);
   }
 
   /**

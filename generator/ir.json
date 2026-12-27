@@ -34526,6 +34526,425 @@
       }
     },
     {
+      "slug": "ebay.sold_listings_full",
+      "platform": "ebay",
+      "action": "sold_listings_full",
+      "operationId": "ebay_sold_listings_full",
+      "name": "eBay Sold Listings Full",
+      "category": "shop",
+      "description": "Search recently sold eBay listings and get each one's item specifics, every photo and the seller's description in the same answer, with the sold price, sale date, condition and seller; ideal for checking the exact model and condition of comps without a second call.",
+      "tsNamespace": "ebay",
+      "tsMethod": "soldListingsFull",
+      "tsIterMethod": null,
+      "pyNamespace": "ebay",
+      "pyMethod": "sold_listings_full",
+      "pyIterMethod": null,
+      "inputTypeName": "EbaySoldListingsFullInput",
+      "outputTypeName": "EbaySoldListingsFullData",
+      "example": {
+        "condition": "used",
+        "limit": 5,
+        "query": "fender stratocaster american professional ii"
+      },
+      "input": {
+        "kind": "object",
+        "properties": {
+          "allowFallbacks": {
+            "kind": "boolean",
+            "description": "Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
+            "default": true
+          },
+          "categoryId": {
+            "kind": "string",
+            "description": "Optional numeric eBay category id to search within (e.g. 9355 for Cell Phones & Smartphones, 9394 for Cell Phone Accessories).",
+            "enum": null,
+            "default": null,
+            "format": null
+          },
+          "condition": {
+            "kind": "string",
+            "description": "Item condition filter (e.g. used).",
+            "enum": [
+              "any",
+              "new",
+              "used"
+            ],
+            "default": "any",
+            "format": null
+          },
+          "endDate": {
+            "kind": "string",
+            "description": "Only return listings sold on or before this date, inclusive, in YYYY-MM-DD format (e.g. 2026-09-15). This bound is applied to each page after it is fetched, so a page can hold fewer than limit listings, or none, while hasMore is still true: keep requesting the next page until hasMore is false.",
+            "enum": null,
+            "default": null,
+            "format": null
+          },
+          "ignoreSources": {
+            "kind": "array",
+            "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
+          "limit": {
+            "kind": "integer",
+            "description": "Maximum number of sold listings to return with their details (1-60, default 20). You pay per listing whose details came back, and a larger limit takes longer.",
+            "minimum": 1,
+            "maximum": 60,
+            "default": 20
+          },
+          "listingType": {
+            "kind": "string",
+            "description": "Restrict to a listing format; omit or use all for both (e.g. auction for auction sales only).",
+            "enum": [
+              "all",
+              "auction",
+              "buy_it_now"
+            ],
+            "default": null,
+            "format": null
+          },
+          "maxPrice": {
+            "kind": "number",
+            "description": "Optional maximum sold price in the site currency (e.g. 500).",
+            "minimum": 0,
+            "maximum": null,
+            "default": null
+          },
+          "minPrice": {
+            "kind": "number",
+            "description": "Optional minimum sold price in the site currency (e.g. 200).",
+            "minimum": 0,
+            "maximum": null,
+            "default": null
+          },
+          "page": {
+            "kind": "integer",
+            "description": "1-based results page. Use with hasMore in the output to paginate, and keep query, filters, and limit the same while walking pages, because limit sets the page size.",
+            "minimum": 1,
+            "maximum": null,
+            "default": 1
+          },
+          "preferLatencyUnderMs": {
+            "kind": "integer",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+            "minimum": 1,
+            "maximum": null,
+            "default": null
+          },
+          "preferQuality": {
+            "kind": "string",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Choose `best_value` to prefer the source with the lowest price per quality-weighted benchmark score, or `best_quality` to prefer the source with the highest published benchmark score, which may choose a dearer source even for a small score difference. This can raise your price: when a dearer source scores better, you are quoted and charged its price. Sources without a current benchmark are tried last, and the request is never refused for lacking one. Cannot be combined with `preferLatencyUnderMs`. Has no effect on an API without a benchmark, and on a paginated walk applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+            "enum": [
+              "best_value",
+              "best_quality"
+            ],
+            "default": null,
+            "format": null
+          },
+          "query": {
+            "kind": "string",
+            "description": "Search keyword for sold items (e.g. iphone 13 pro).",
+            "enum": null,
+            "default": null,
+            "format": null
+          },
+          "seller": {
+            "kind": "string",
+            "description": "Only this eBay seller's sold listings (eBay username).",
+            "enum": null,
+            "default": null,
+            "format": null
+          },
+          "site": {
+            "kind": "string",
+            "description": "eBay country site to search. Sold-listing coverage is currently US only.",
+            "enum": [
+              "ebay.com"
+            ],
+            "default": "ebay.com",
+            "format": null
+          },
+          "sort": {
+            "kind": "string",
+            "description": "Result sort order; omitted means ended_recently (e.g. price_high sorts by highest sold price plus shipping first).",
+            "enum": [
+              "ended_recently",
+              "price_low",
+              "price_high"
+            ],
+            "default": null,
+            "format": null
+          },
+          "source": {
+            "kind": "array",
+            "description": "Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is skipped and another source serves, or, with `allowFallbacks` false, the request is refused with no charge. On a paginated walk, later pages must include the source that served page one, or omit `source`, unless no listed source is serving right now.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
+          "startDate": {
+            "kind": "string",
+            "description": "Only return listings sold on or after this date, inclusive, in YYYY-MM-DD format (e.g. 2026-09-01).",
+            "enum": null,
+            "default": null,
+            "format": null
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "open": false
+      },
+      "output": {
+        "envelope": "found-data",
+        "data": {
+          "kind": "object",
+          "properties": {
+            "hasMore": {
+              "kind": "boolean",
+              "description": "True when another results page exists. With endDate set a page can be short or empty while this is still true; request page + 1 to continue.",
+              "default": null
+            },
+            "items": {
+              "kind": "array",
+              "description": "Sold listing records: title, sold price, sale date, condition and seller, with the listing's item specifics, photos and description. Populated whenever the provider has data for the entity.",
+              "items": {
+                "kind": "object",
+                "properties": {
+                  "bestOfferAccepted": {
+                    "kind": "boolean",
+                    "description": "True when eBay marked the sale as Best Offer accepted. Absent when the source could not tell.",
+                    "default": null
+                  },
+                  "bidCount": {
+                    "kind": "integer",
+                    "description": "Number of bids the listing received, for auction sales.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "brand": {
+                    "kind": "string",
+                    "description": "Brand as listed, when the seller filled it in.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "category": {
+                    "kind": "string",
+                    "description": "Full category path, e.g. \"Electronics>Cell Phones & Accessories>Cell Phones & Smartphones\".",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "condition": {
+                    "kind": "string",
+                    "description": "Item condition as listed (e.g. Pre-Owned).",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "countryCode": {
+                    "kind": "string",
+                    "description": "ISO country code of the eBay marketplace the sale happened on.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "description": {
+                    "kind": "string",
+                    "description": "The seller's own listing description, as plain text.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "detailsFound": {
+                    "kind": "boolean",
+                    "description": "True when the listing's own page was read, so specifications, all photos and the description are included. False when eBay did not serve that page in time: the sold record is still returned, and the listing is not charged.",
+                    "default": null
+                  },
+                  "epid": {
+                    "kind": "string",
+                    "description": "eBay catalog product identifier (ePID), when the listing is matched to a catalog product.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "image": {
+                    "kind": "string",
+                    "description": "Primary listing image URL. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "images": {
+                    "kind": "array",
+                    "description": "All listing photos, full size, main photo first. Only the main photo when detailsFound is false.",
+                    "items": {
+                      "kind": "string",
+                      "enum": null,
+                      "default": null,
+                      "format": null
+                    },
+                    "mustPopulate": false
+                  },
+                  "itemId": {
+                    "kind": "string",
+                    "description": "eBay item identifier. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "itemLocation": {
+                    "kind": "string",
+                    "description": "Where the item ships from, as displayed (e.g. Brooklyn, New York, United States).",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "listingType": {
+                    "kind": "string",
+                    "description": "Sale format: Auction or Fixed price.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "sellerFeedbackCount": {
+                    "kind": "integer",
+                    "description": "Seller's lifetime feedback count. Populated whenever the provider has data for the entity.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "sellerFeedbackPercent": {
+                    "kind": "number",
+                    "description": "Seller's positive-feedback percentage. Populated whenever the provider has data for the entity.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "sellerUsername": {
+                    "kind": "string",
+                    "description": "Seller's eBay username. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "shippingCost": {
+                    "kind": "string",
+                    "description": "Shipping the buyer paid, in the site currency (e.g. \"$5.55\"; \"$0\" is free shipping).",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "soldCurrency": {
+                    "kind": "string",
+                    "description": "ISO currency code of the sold price (e.g. USD).",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "soldPrice": {
+                    "kind": "number",
+                    "description": "Final sold price in the site currency. When bestOfferAccepted is true this is the listing's asking price: eBay does not publish the accepted offer amount.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "soldUtc": {
+                    "kind": "number",
+                    "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. When the sale ended. Most sales carry the time to the minute; some carry only the day, as midnight UTC.",
+                    "minimum": null,
+                    "maximum": null,
+                    "default": null
+                  },
+                  "specifications": {
+                    "kind": "array",
+                    "description": "The listing's item-specifics table, as the seller filled it in. This is where MPN, Model, Storage Capacity, Compatible Brand and every other per-category attribute lives; the set of names varies by category. eBay's boilerplate condition blurb is removed.",
+                    "items": {
+                      "kind": "object",
+                      "properties": {
+                        "name": {
+                          "kind": "string",
+                          "description": "Attribute name as eBay labels it (e.g. MPN, Storage Capacity).",
+                          "enum": null,
+                          "default": null,
+                          "format": null
+                        },
+                        "value": {
+                          "kind": "string",
+                          "description": "Attribute value as the seller entered it.",
+                          "enum": null,
+                          "default": null,
+                          "format": null
+                        }
+                      },
+                      "required": [],
+                      "open": true
+                    },
+                    "mustPopulate": false
+                  },
+                  "title": {
+                    "kind": "string",
+                    "description": "Listing title as it appeared on eBay. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "url": {
+                    "kind": "string",
+                    "description": "Canonical listing URL. Populated whenever the provider has data for the entity.",
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  }
+                },
+                "required": [
+                  "itemId",
+                  "title",
+                  "url",
+                  "detailsFound"
+                ],
+                "open": true,
+                "mustPopulate": [
+                  "image",
+                  "itemId",
+                  "sellerFeedbackCount",
+                  "sellerFeedbackPercent",
+                  "sellerUsername",
+                  "title",
+                  "url"
+                ]
+              },
+              "mustPopulate": true
+            }
+          },
+          "required": [
+            "items"
+          ],
+          "open": false,
+          "mustPopulate": [
+            "items"
+          ]
+        }
+      },
+      "pagination": {
+        "paginated": false,
+        "itemsField": null,
+        "cursorInputField": null,
+        "nextCursorField": null
+      }
+    },
+    {
       "slug": "ebay.sold_listings_thin",
       "platform": "ebay",
       "action": "sold_listings_thin",
@@ -92382,7 +92801,7 @@
       "operationId": "linkedin_search_companies",
       "name": "LinkedIn Company Search",
       "category": "social",
-      "description": "Search LinkedIn companies by keyword with optional location filtering, returning normalized company records.",
+      "description": "Search LinkedIn companies by keyword with optional location filtering, returning normalized company records. Search matches keywords against company names, so for broader results try \"architecture\" instead of \"architecture firm\".",
       "tsNamespace": "linkedin",
       "tsMethod": "searchCompanies",
       "tsIterMethod": null,
@@ -92447,7 +92866,7 @@
           },
           "query": {
             "kind": "string",
-            "description": "Keyword to search LinkedIn companies for (e.g. marketing agency).",
+            "description": "Keyword to search LinkedIn company names for (e.g. architecture).",
             "enum": null,
             "default": null,
             "format": null

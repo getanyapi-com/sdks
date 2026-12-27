@@ -248,6 +248,8 @@ import type {
   EbaySellerListingsData,
   EbaySellerListingsInput,
   EbaySoldListingsData,
+  EbaySoldListingsFullData,
+  EbaySoldListingsFullInput,
   EbaySoldListingsInput,
   EbaySoldListingsThinData,
   EbaySoldListingsThinInput,
@@ -1939,6 +1941,11 @@ export interface SkuMap {
     input: EbaySoldListingsInput;
     data: EbaySoldListingsData;
     result: RunResult<EbaySoldListingsData>;
+  };
+  "ebay.sold_listings_full": {
+    input: EbaySoldListingsFullInput;
+    data: EbaySoldListingsFullData;
+    result: RunResult<EbaySoldListingsFullData>;
   };
   "ebay.sold_listings_thin": {
     input: EbaySoldListingsThinInput;
