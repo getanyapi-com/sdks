@@ -2323,12 +2323,12 @@ export interface LinkedinJobsInput {
    */
   easyApply?: boolean;
   /**
-   * Filter by employment type. From December 27, 2026, 12:00 UTC, a source that applies this filter serves the request, at up to $0.0312 a call instead of $0.0195. Until then results can include jobs outside it.
+   * Filter by employment type. This can raise your price: the cheapest source cannot apply it, so a dearer source serves, and you are quoted and charged its price. LinkedIn matches it by meaning, so a result can carry another employment type.
    * One of: full-time, part-time, contract, internship.
    */
   employmentType?: "full-time" | "part-time" | "contract" | "internship";
   /**
-   * Filter by required seniority/experience level. From December 27, 2026, 12:00 UTC, a source that applies this filter serves the request, at up to $0.0312 a call instead of $0.0195. Until then results can include jobs outside it. From that day on, internship and mid-senior go only to a source that applies them: while none can answer, the request is refused without charge.
+   * Filter by required seniority/experience level. This can raise your price: the cheapest source cannot apply it, so a dearer source serves, and you are quoted and charged its price. internship and mid-senior go only to a source that applies them: while none can answer, the request is refused without charge. The others are matched by meaning, and many results name no level.
    * One of: internship, entry, mid-senior, director, executive.
    */
   experienceLevel?:
@@ -2389,10 +2389,10 @@ export interface LinkedinJobsInput {
     | "180k+"
     | "200k+";
   /**
-   * Sort order: best match (relevance). The value date will be removed from December 27, 2026: no source applies it, so it changes nothing. A request that still sends it then runs without it. For recent jobs, set postedLimit.
-   * One of: date, relevance.
+   * Sort order: best match (relevance), the only one a source offers. For recent jobs, set postedLimit.
+   * One of: relevance.
    */
-  sortBy?: "date" | "relevance";
+  sortBy?: "relevance";
   /**
    * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is skipped and another source serves, or, with `allowFallbacks` false, the request is refused with no charge. On a paginated walk, later pages must include the source that served page one, or omit `source`, unless no listed source is serving right now.
    */
@@ -2402,7 +2402,7 @@ export interface LinkedinJobsInput {
    */
   under10Applicants?: boolean;
   /**
-   * Filter by workplace type (remote, hybrid, or onsite). From December 27, 2026, 12:00 UTC, a source that applies this filter serves the request, at up to $0.0312 a call instead of $0.0195. Until then results can include jobs outside it.
+   * Filter by workplace type (remote, hybrid, or onsite). This can raise your price: the cheapest source cannot apply it, so a dearer source serves, and you are quoted and charged its price.
    * One of: remote, hybrid, onsite.
    */
   workplaceType?: "remote" | "hybrid" | "onsite";
@@ -2599,22 +2599,10 @@ export interface LinkedinJobsThinInput {
    */
   cursor?: string;
   /**
-   * Filter by employment type. Until December 27, 2026, results can include jobs outside it. From that day on, full-time goes only to a source that applies it. The other values will be removed then, because no source of this API applies them: a request that still sends one then runs without it. linkedin.jobs applies all of them but temporary from that day on.
-   * One of: full-time, part-time, contract, internship, temporary.
+   * Filter by employment type. Only full-time is offered: it goes only to a source that applies it, and while none can answer, the request is refused without charge. LinkedIn matches it by meaning, so results can include other types. For those, use linkedin.jobs.
+   * One of: full-time.
    */
-  employmentType?:
-    "full-time" | "part-time" | "contract" | "internship" | "temporary";
-  /**
-   * Filter by required seniority/experience level. Will be removed from December 27, 2026: no source of this API applies it, so results can include jobs outside it. A request that still sends it then runs without it. From that day on, linkedin.jobs applies all of them but associate.
-   * One of: internship, entry, associate, mid-senior, director, executive.
-   */
-  experienceLevel?:
-    | "internship"
-    | "entry"
-    | "associate"
-    | "mid-senior"
-    | "director"
-    | "executive";
+  employmentType?: "full-time";
   /**
    * LinkedIn geo id to target a precise location (e.g. 103644278 for the United States); more exact than the free-text location.
    */
@@ -2665,10 +2653,10 @@ export interface LinkedinJobsThinInput {
    */
   source?: string[];
   /**
-   * Filter by workplace type (remote, hybrid, or onsite). Until December 27, 2026, results can include jobs outside it. From that day on, remote goes only to a source that applies it. hybrid and onsite will be removed then, because no source of this API applies them: a request that still sends one then runs without it. linkedin.jobs applies all three from that day on.
-   * One of: remote, hybrid, onsite.
+   * Only remote jobs. Served only by a source that applies it; while none can, the request is refused without charge. For hybrid or on-site jobs, use linkedin.jobs.
+   * One of: remote.
    */
-  workplaceType?: "remote" | "hybrid" | "onsite";
+  workplaceType?: "remote";
 }
 
 /**
@@ -8561,7 +8549,7 @@ export class LinkedinNamespace {
    * Search LinkedIn jobs by title and location: full job listings with description, salary, seniority, applicant count, and company, up to 25 per call.
    *
    * @example
-   * const res = await client.linkedin.jobs({ query: "software engineer", limit: 3, location: "United States", workplaceType: "remote" });
+   * const res = await client.linkedin.jobs({ query: "software engineer", limit: 3, location: "United States" });
    */
   jobs(
     input: LinkedinJobsInput,
@@ -8596,7 +8584,7 @@ export class LinkedinNamespace {
    * Cheap job index: title, company, location, posted date, URL. No description, salary, applicant counts, or seniority - for those use linkedin.jobs.
    *
    * @example
-   * const res = await client.linkedin.jobsThin({ query: "software engineer", limit: 3, location: "United States", workplaceType: "remote" });
+   * const res = await client.linkedin.jobsThin({ query: "software engineer", limit: 3, location: "United States" });
    */
   jobsThin(
     input: LinkedinJobsThinInput,

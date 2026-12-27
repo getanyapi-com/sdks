@@ -86826,8 +86826,7 @@
       "example": {
         "limit": 3,
         "location": "United States",
-        "query": "software engineer",
-        "workplaceType": "remote"
+        "query": "software engineer"
       },
       "input": {
         "kind": "object",
@@ -86858,7 +86857,7 @@
           },
           "employmentType": {
             "kind": "string",
-            "description": "Filter by employment type. From December 27, 2026, 12:00 UTC, a source that applies this filter serves the request, at up to $0.0312 a call instead of $0.0195. Until then results can include jobs outside it.",
+            "description": "Filter by employment type. This can raise your price: the cheapest source cannot apply it, so a dearer source serves, and you are quoted and charged its price. LinkedIn matches it by meaning, so a result can carry another employment type.",
             "enum": [
               "full-time",
               "part-time",
@@ -86870,7 +86869,7 @@
           },
           "experienceLevel": {
             "kind": "string",
-            "description": "Filter by required seniority/experience level. From December 27, 2026, 12:00 UTC, a source that applies this filter serves the request, at up to $0.0312 a call instead of $0.0195. Until then results can include jobs outside it. From that day on, internship and mid-senior go only to a source that applies them: while none can answer, the request is refused without charge.",
+            "description": "Filter by required seniority/experience level. This can raise your price: the cheapest source cannot apply it, so a dearer source serves, and you are quoted and charged its price. internship and mid-senior go only to a source that applies them: while none can answer, the request is refused without charge. The others are matched by meaning, and many results name no level.",
             "enum": [
               "internship",
               "entry",
@@ -86982,9 +86981,8 @@
           },
           "sortBy": {
             "kind": "string",
-            "description": "Sort order: best match (relevance). The value date will be removed from December 27, 2026: no source applies it, so it changes nothing. A request that still sends it then runs without it. For recent jobs, set postedLimit.",
+            "description": "Sort order: best match (relevance), the only one a source offers. For recent jobs, set postedLimit.",
             "enum": [
-              "date",
               "relevance"
             ],
             "default": null,
@@ -87008,7 +87006,7 @@
           },
           "workplaceType": {
             "kind": "string",
-            "description": "Filter by workplace type (remote, hybrid, or onsite). From December 27, 2026, 12:00 UTC, a source that applies this filter serves the request, at up to $0.0312 a call instead of $0.0195. Until then results can include jobs outside it.",
+            "description": "Filter by workplace type (remote, hybrid, or onsite). This can raise your price: the cheapest source cannot apply it, so a dearer source serves, and you are quoted and charged its price.",
             "enum": [
               "remote",
               "hybrid",
@@ -87361,8 +87359,7 @@
       "example": {
         "limit": 3,
         "location": "United States",
-        "query": "software engineer",
-        "workplaceType": "remote"
+        "query": "software engineer"
       },
       "input": {
         "kind": "object",
@@ -87388,27 +87385,9 @@
           },
           "employmentType": {
             "kind": "string",
-            "description": "Filter by employment type. Until December 27, 2026, results can include jobs outside it. From that day on, full-time goes only to a source that applies it. The other values will be removed then, because no source of this API applies them: a request that still sends one then runs without it. linkedin.jobs applies all of them but temporary from that day on.",
+            "description": "Filter by employment type. Only full-time is offered: it goes only to a source that applies it, and while none can answer, the request is refused without charge. LinkedIn matches it by meaning, so results can include other types. For those, use linkedin.jobs.",
             "enum": [
-              "full-time",
-              "part-time",
-              "contract",
-              "internship",
-              "temporary"
-            ],
-            "default": null,
-            "format": null
-          },
-          "experienceLevel": {
-            "kind": "string",
-            "description": "Filter by required seniority/experience level. Will be removed from December 27, 2026: no source of this API applies it, so results can include jobs outside it. A request that still sends it then runs without it. From that day on, linkedin.jobs applies all of them but associate.",
-            "enum": [
-              "internship",
-              "entry",
-              "associate",
-              "mid-senior",
-              "director",
-              "executive"
+              "full-time"
             ],
             "default": null,
             "format": null
@@ -87513,11 +87492,9 @@
           },
           "workplaceType": {
             "kind": "string",
-            "description": "Filter by workplace type (remote, hybrid, or onsite). Until December 27, 2026, results can include jobs outside it. From that day on, remote goes only to a source that applies it. hybrid and onsite will be removed then, because no source of this API applies them: a request that still sends one then runs without it. linkedin.jobs applies all three from that day on.",
+            "description": "Only remote jobs. Served only by a source that applies it; while none can, the request is refused without charge. For hybrid or on-site jobs, use linkedin.jobs.",
             "enum": [
-              "remote",
-              "hybrid",
-              "onsite"
+              "remote"
             ],
             "default": null,
             "format": null

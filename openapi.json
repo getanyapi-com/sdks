@@ -18031,7 +18031,7 @@
     },
     "/v1/run/appstore.reviews": {
       "post": {
-        "description": "Get App Store reviews for any iOS app by app ID, in any storefront country: ratings, titles, and review text.\n\n**Routing:** 4 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [App Store Reviews pricing and uptime](https://getanyapi.com/api/appstore/reviews) - live USD price, lane routing, and measured 30-day uptime. [Every Appstore endpoint](https://getanyapi.com/api/appstore).",
+        "description": "Get App Store reviews for any iOS app by app ID, in any storefront country: ratings, titles, and review text.\n\n**Routing:** 3 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [App Store Reviews pricing and uptime](https://getanyapi.com/api/appstore/reviews) - live USD price, lane routing, and measured 30-day uptime. [Every Appstore endpoint](https://getanyapi.com/api/appstore).",
         "operationId": "appstore_reviews",
         "parameters": [
           {
@@ -85743,7 +85743,7 @@
     },
     "/v1/run/facebook.ad_details": {
       "post": {
-        "description": "Look up a single Meta Ad Library ad by ID or URL and get the advertiser, creative text, call-to-action, platforms, and run dates as clean JSON.\n\n**Routing:** 6 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Ad Details pricing and uptime](https://getanyapi.com/api/facebook/ad-details) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
+        "description": "Look up a single Meta Ad Library ad by ID or URL and get the advertiser, creative text, call-to-action, platforms, and run dates as clean JSON.\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Ad Details pricing and uptime](https://getanyapi.com/api/facebook/ad-details) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
         "operationId": "facebook_ad_details",
         "parameters": [
           {
@@ -93626,7 +93626,7 @@
     },
     "/v1/run/facebook.marketplace_item": {
       "post": {
-        "description": "Fetch full details for a single Facebook Marketplace listing by ID or URL (title, price, location, photos, and attributes) as normalized JSON.\n\n**Routing:** 4 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Marketplace Item pricing and uptime](https://getanyapi.com/api/facebook/marketplace-item) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
+        "description": "Fetch full details for a single Facebook Marketplace listing by ID or URL (title, price, location, photos, and attributes) as normalized JSON.\n\n**Routing:** 3 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Marketplace Item pricing and uptime](https://getanyapi.com/api/facebook/marketplace-item) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
         "operationId": "facebook_marketplace_item",
         "parameters": [
           {
@@ -99409,7 +99409,7 @@
     },
     "/v1/run/facebook.profile_events": {
       "post": {
-        "description": "List upcoming and past events hosted by any public Facebook page by URL (name, schedule, venue, and host) as normalized JSON.\n\n**Routing:** 4 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Page Events pricing and uptime](https://getanyapi.com/api/facebook/profile-events) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
+        "description": "List upcoming and past events hosted by any public Facebook page by URL (name, schedule, venue, and host) as normalized JSON.\n\n**Routing:** 5 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Page Events pricing and uptime](https://getanyapi.com/api/facebook/profile-events) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
         "operationId": "facebook_profile_events",
         "parameters": [
           {
@@ -128604,7 +128604,7 @@
     },
     "/v1/run/google.scholar": {
       "post": {
-        "description": "Search Google Scholar for academic papers with title, authors, citation count, and PDF link.\n\n**Routing:** 2 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Google Scholar pricing and uptime](https://getanyapi.com/api/google/scholar) - live USD price, lane routing, and measured 30-day uptime. [Every Google endpoint](https://getanyapi.com/api/google).",
+        "description": "Search Google Scholar for academic papers with title, authors, citation count, and PDF link.\n\n**Routing:** one lane serves this API today, so a failed attempt has nowhere to fail over to. Payment outcome follows the selected rail's settlement policy.\n\n**Catalog:** [Google Scholar pricing and uptime](https://getanyapi.com/api/google/scholar) - live USD price, lane routing, and measured 30-day uptime. [Every Google endpoint](https://getanyapi.com/api/google).",
         "operationId": "google_scholar",
         "parameters": [
           {
@@ -182427,7 +182427,7 @@
     },
     "/v1/run/linkedin.company_thin": {
       "post": {
-        "description": "Basic company: name, description, employee count, industry, logo, website, tagline, plus follower count and founded year when available. No office locations or funding data - for those use linkedin.company.\n\n**Routing:** 8 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Company (basic) pricing and uptime](https://getanyapi.com/api/linkedin/company-thin) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
+        "description": "Basic company: name, description, employee count, industry, logo, website, tagline, plus follower count and founded year when available. No office locations or funding data - for those use linkedin.company.\n\n**Routing:** 9 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Company (basic) pricing and uptime](https://getanyapi.com/api/linkedin/company-thin) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
         "operationId": "linkedin_company_thin",
         "parameters": [
           {
@@ -185766,16 +185766,14 @@
               "example": {
                 "limit": 3,
                 "location": "United States",
-                "query": "software engineer",
-                "workplaceType": "remote"
+                "query": "software engineer"
               },
               "schema": {
                 "additionalProperties": false,
                 "example": {
                   "limit": 3,
                   "location": "United States",
-                  "query": "software engineer",
-                  "workplaceType": "remote"
+                  "query": "software engineer"
                 },
                 "properties": {
                   "allowFallbacks": {
@@ -185796,7 +185794,7 @@
                     "type": "boolean"
                   },
                   "employmentType": {
-                    "description": "Filter by employment type. From December 27, 2026, 12:00 UTC, a source that applies this filter serves the request, at up to $0.0312 a call instead of $0.0195. Until then results can include jobs outside it.",
+                    "description": "Filter by employment type. This can raise your price: the cheapest source cannot apply it, so a dearer source serves, and you are quoted and charged its price. LinkedIn matches it by meaning, so a result can carry another employment type.",
                     "enum": [
                       "full-time",
                       "part-time",
@@ -185806,7 +185804,7 @@
                     "type": "string"
                   },
                   "experienceLevel": {
-                    "description": "Filter by required seniority/experience level. From December 27, 2026, 12:00 UTC, a source that applies this filter serves the request, at up to $0.0312 a call instead of $0.0195. Until then results can include jobs outside it. From that day on, internship and mid-senior go only to a source that applies them: while none can answer, the request is refused without charge.",
+                    "description": "Filter by required seniority/experience level. This can raise your price: the cheapest source cannot apply it, so a dearer source serves, and you are quoted and charged its price. internship and mid-senior go only to a source that applies them: while none can answer, the request is refused without charge. The others are matched by meaning, and many results name no level.",
                     "enum": [
                       "internship",
                       "entry",
@@ -185896,9 +185894,8 @@
                     "type": "string"
                   },
                   "sortBy": {
-                    "description": "Sort order: best match (relevance). The value date will be removed from December 27, 2026: no source applies it, so it changes nothing. A request that still sends it then runs without it. For recent jobs, set postedLimit.",
+                    "description": "Sort order: best match (relevance), the only one a source offers. For recent jobs, set postedLimit.",
                     "enum": [
-                      "date",
                       "relevance"
                     ],
                     "type": "string"
@@ -185917,7 +185914,7 @@
                     "type": "boolean"
                   },
                   "workplaceType": {
-                    "description": "Filter by workplace type (remote, hybrid, or onsite). From December 27, 2026, 12:00 UTC, a source that applies this filter serves the request, at up to $0.0312 a call instead of $0.0195. Until then results can include jobs outside it.",
+                    "description": "Filter by workplace type (remote, hybrid, or onsite). This can raise your price: the cheapest source cannot apply it, so a dearer source serves, and you are quoted and charged its price.",
                     "enum": [
                       "remote",
                       "hybrid",
@@ -185944,6 +185941,13 @@
                     "note": "experienceLevel \"associate\" had no effect on this answer, which holds jobs of every level: no source applies it, so this API no longer offers it.",
                     "values": {
                       "associate": ""
+                    }
+                  },
+                  "sortBy": {
+                    "ignore": true,
+                    "note": "sortBy \"date\" had no effect on this answer: no source sorts these jobs by date, so this API no longer offers it. For recent jobs, set postedLimit.",
+                    "values": {
+                      "date": ""
                     }
                   }
                 },
@@ -186568,16 +186572,14 @@
               "example": {
                 "limit": 3,
                 "location": "United States",
-                "query": "software engineer",
-                "workplaceType": "remote"
+                "query": "software engineer"
               },
               "schema": {
                 "additionalProperties": false,
                 "example": {
                   "limit": 3,
                   "location": "United States",
-                  "query": "software engineer",
-                  "workplaceType": "remote"
+                  "query": "software engineer"
                 },
                 "properties": {
                   "allowFallbacks": {
@@ -186594,25 +186596,9 @@
                     "type": "string"
                   },
                   "employmentType": {
-                    "description": "Filter by employment type. Until December 27, 2026, results can include jobs outside it. From that day on, full-time goes only to a source that applies it. The other values will be removed then, because no source of this API applies them: a request that still sends one then runs without it. linkedin.jobs applies all of them but temporary from that day on.",
+                    "description": "Filter by employment type. Only full-time is offered: it goes only to a source that applies it, and while none can answer, the request is refused without charge. LinkedIn matches it by meaning, so results can include other types. For those, use linkedin.jobs.",
                     "enum": [
-                      "full-time",
-                      "part-time",
-                      "contract",
-                      "internship",
-                      "temporary"
-                    ],
-                    "type": "string"
-                  },
-                  "experienceLevel": {
-                    "description": "Filter by required seniority/experience level. Will be removed from December 27, 2026: no source of this API applies it, so results can include jobs outside it. A request that still sends it then runs without it. From that day on, linkedin.jobs applies all of them but associate.",
-                    "enum": [
-                      "internship",
-                      "entry",
-                      "associate",
-                      "mid-senior",
-                      "director",
-                      "executive"
+                      "full-time"
                     ],
                     "type": "string"
                   },
@@ -186692,11 +186678,9 @@
                     "uniqueItems": true
                   },
                   "workplaceType": {
-                    "description": "Filter by workplace type (remote, hybrid, or onsite). Until December 27, 2026, results can include jobs outside it. From that day on, remote goes only to a source that applies it. hybrid and onsite will be removed then, because no source of this API applies them: a request that still sends one then runs without it. linkedin.jobs applies all three from that day on.",
+                    "description": "Only remote jobs. Served only by a source that applies it; while none can, the request is refused without charge. For hybrid or on-site jobs, use linkedin.jobs.",
                     "enum": [
-                      "remote",
-                      "hybrid",
-                      "onsite"
+                      "remote"
                     ],
                     "type": "string"
                   }
@@ -186706,6 +186690,30 @@
                 ],
                 "title": "LinkedIn Jobs (index) input",
                 "type": "object",
+                "x-anyapi-compat-inputs": {
+                  "employmentType": {
+                    "ignore": true,
+                    "note": "employmentType had no effect on this answer, which holds jobs of every type: no source of this API applies part-time, contract, internship or temporary, so they are no longer offered. linkedin.jobs applies all of them but temporary.",
+                    "values": {
+                      "contract": "",
+                      "internship": "",
+                      "part-time": "",
+                      "temporary": ""
+                    }
+                  },
+                  "experienceLevel": {
+                    "ignore": true,
+                    "note": "experienceLevel had no effect on this answer, which holds jobs of every level: no source of this API applies it, so it is no longer offered. linkedin.jobs applies all of them but associate."
+                  },
+                  "workplaceType": {
+                    "ignore": true,
+                    "note": "workplaceType had no effect on this answer, which holds remote, hybrid and on-site jobs: no source of this API applies hybrid or onsite, so they are no longer offered. linkedin.jobs applies both.",
+                    "values": {
+                      "hybrid": "",
+                      "onsite": ""
+                    }
+                  }
+                },
                 "x-anyapi-routing": [
                   "requireFields",
                   "preferLatencyUnderMs",
@@ -187127,7 +187135,7 @@
     },
     "/v1/run/linkedin.post": {
       "post": {
-        "description": "Fetch a single LinkedIn post or article by URL (title, text, author, like and comment counts, publish date).\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Post pricing and uptime](https://getanyapi.com/api/linkedin/post) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
+        "description": "Fetch a single LinkedIn post or article by URL (title, text, author, like and comment counts, publish date).\n\n**Routing:** 8 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Post pricing and uptime](https://getanyapi.com/api/linkedin/post) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
         "operationId": "linkedin_post",
         "parameters": [
           {
@@ -199339,7 +199347,7 @@
     },
     "/v1/run/linkedin.search_profiles": {
       "post": {
-        "description": "Search LinkedIn profiles by keyword with optional location and job-title filters. Each match returns a full profile record: name, headline, location, current position, work experience, education, and skills, plus the profile URL, handle, and id. For a cheaper name/headline/URL-only search use linkedin.search_profiles_thin; add emails with linkedin.search_profiles_email.\n\n**Routing:** 3 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Profile Search pricing and uptime](https://getanyapi.com/api/linkedin/search-profiles) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
+        "description": "Search LinkedIn profiles by keyword with optional location and job-title filters. Each match returns a full profile record: name, headline, location, current position, work experience, education, and skills, plus the profile URL, handle, and id. For a cheaper name/headline/URL-only search use linkedin.search_profiles_thin; add emails with linkedin.search_profiles_email.\n\n**Routing:** 2 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Profile Search pricing and uptime](https://getanyapi.com/api/linkedin/search-profiles) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
         "operationId": "linkedin_search_profiles",
         "parameters": [
           {
@@ -207083,7 +207091,7 @@
     },
     "/v1/run/maps.search": {
       "post": {
-        "description": "Search Google Maps places and local businesses by query and location: name, rating, address, and contact details, up to 20 places per call.\n\n**Routing:** 13 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Google Maps Search pricing and uptime](https://getanyapi.com/api/maps/search) - live USD price, lane routing, and measured 30-day uptime. [Every Maps endpoint](https://getanyapi.com/api/maps).",
+        "description": "Search Google Maps places and local businesses by query and location: name, rating, address, and contact details, up to 20 places per call.\n\n**Routing:** 14 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Google Maps Search pricing and uptime](https://getanyapi.com/api/maps/search) - live USD price, lane routing, and measured 30-day uptime. [Every Maps endpoint](https://getanyapi.com/api/maps).",
         "operationId": "maps_search",
         "parameters": [
           {
@@ -308983,7 +308991,7 @@
     },
     "/v1/run/tiktok.profile": {
       "post": {
-        "description": "Get a TikTok profile and user info by username: followers, following, likes, video count, bio, and verified status for any public account.\n\n**Routing:** 14 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [TikTok Profile pricing and uptime](https://getanyapi.com/api/tiktok/profile) - live USD price, lane routing, and measured 30-day uptime. [Every TikTok endpoint](https://getanyapi.com/api/tiktok).",
+        "description": "Get a TikTok profile and user info by username: followers, following, likes, video count, bio, and verified status for any public account.\n\n**Routing:** 13 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [TikTok Profile pricing and uptime](https://getanyapi.com/api/tiktok/profile) - live USD price, lane routing, and measured 30-day uptime. [Every TikTok endpoint](https://getanyapi.com/api/tiktok).",
         "operationId": "tiktok_profile",
         "parameters": [
           {
@@ -337660,7 +337668,7 @@
     },
     "/v1/run/twitter.article": {
       "post": {
-        "description": "Get a public X long-form article from its wrapper post URL, including its author, engagement, cover image, and structured content blocks.\n\n**Routing:** 5 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [X / Twitter Article pricing and uptime](https://getanyapi.com/api/x-twitter/article) - live USD price, lane routing, and measured 30-day uptime. [Every X (Twitter) endpoint](https://getanyapi.com/api/x-twitter).",
+        "description": "Get a public X long-form article from its wrapper post URL, including its author, engagement, cover image, and structured content blocks.\n\n**Routing:** 6 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [X / Twitter Article pricing and uptime](https://getanyapi.com/api/x-twitter/article) - live USD price, lane routing, and measured 30-day uptime. [Every X (Twitter) endpoint](https://getanyapi.com/api/x-twitter).",
         "operationId": "twitter_article",
         "parameters": [
           {
@@ -396245,7 +396253,7 @@
     },
     "/v1/run/youtube.video": {
       "post": {
-        "description": "Fetch a YouTube video or Short's metadata (title, channel, views, likes, duration, publish date) by URL or ID.\n\n**Routing:** 9 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [YouTube Video pricing and uptime](https://getanyapi.com/api/youtube/video) - live USD price, lane routing, and measured 30-day uptime. [Every YouTube endpoint](https://getanyapi.com/api/youtube).",
+        "description": "Fetch a YouTube video or Short's metadata (title, channel, views, likes, duration, publish date) by URL or ID.\n\n**Routing:** 10 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [YouTube Video pricing and uptime](https://getanyapi.com/api/youtube/video) - live USD price, lane routing, and measured 30-day uptime. [Every YouTube endpoint](https://getanyapi.com/api/youtube).",
         "operationId": "youtube_video",
         "parameters": [
           {
@@ -399610,7 +399618,7 @@
     },
     "/v1/run/youtube.video_transcript_full": {
       "post": {
-        "description": "Get a YouTube transcript with timestamps: timed caption segments for a video or Short, and whether they are creator-written or auto-generated.\n\n**Routing:** 9 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [YouTube Video Transcript (Provenance) pricing and uptime](https://getanyapi.com/api/youtube/video-transcript-full) - live USD price, lane routing, and measured 30-day uptime. [Every YouTube endpoint](https://getanyapi.com/api/youtube).",
+        "description": "Get a YouTube transcript with timestamps: timed caption segments for a video or Short, and whether they are creator-written or auto-generated.\n\n**Routing:** 10 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [YouTube Video Transcript (Provenance) pricing and uptime](https://getanyapi.com/api/youtube/video-transcript-full) - live USD price, lane routing, and measured 30-day uptime. [Every YouTube endpoint](https://getanyapi.com/api/youtube).",
         "operationId": "youtube_video_transcript_full",
         "parameters": [
           {
