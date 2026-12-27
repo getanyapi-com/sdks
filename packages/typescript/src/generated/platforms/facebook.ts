@@ -3807,26 +3807,6 @@ export interface FacebookSearchPostsInput {
   startDate?: string;
 }
 
-export interface FacebookSearchPostsAlbumPreview {
-  /**
-   * Numeric Facebook id of the photo, as a string.
-   */
-  id?: string;
-  /**
-   * Image URL of the photo.
-   */
-  image?: string;
-  /**
-   * Kind of attachment, e.g. "photo".
-   */
-  type?: string;
-  /**
-   * Canonical Facebook URL of the photo.
-   */
-  url?: string;
-  [extra: string]: unknown;
-}
-
 export interface FacebookSearchPostsItem {
   /**
    * Preview of the photos attached to the post.
@@ -3924,67 +3904,34 @@ export interface FacebookSearchPostsItem {
   [extra: string]: unknown;
 }
 
+export interface FacebookSearchPostsAlbumPreview {
+  /**
+   * Numeric Facebook id of the photo, as a string.
+   */
+  id?: string;
+  /**
+   * Image URL of the photo.
+   */
+  image?: string;
+  /**
+   * Kind of attachment, e.g. "photo".
+   */
+  type?: string;
+  /**
+   * Canonical Facebook URL of the photo.
+   */
+  url?: string;
+  [extra: string]: unknown;
+}
+
 /**
  * The `data` payload of Facebook Post Search (facebook.search_posts).
  */
 export interface FacebookSearchPostsData {
   /**
-   * Preview of the photos attached to the post.
-   */
-  albumPreview?: FacebookSearchPostsAlbumPreview[];
-  /**
-   * Numeric Facebook id of the page or profile that posted, as a string.
-   */
-  authorId?: string;
-  /**
-   * Profile picture URL of the page or profile that posted.
-   */
-  authorImage?: string;
-  /**
-   * Number of images attached to the post. Null when the source does not report it.
-   */
-  imagesCount?: number | null;
-  /**
    * Matching public Facebook post records for the query. Populated whenever the provider has data for the entity.
    */
   items: FacebookSearchPostsItem[];
-  /**
-   * Reaction counts on the post, broken down by reaction type.
-   */
-  reactions?: {
-    /**
-     * Angry reactions.
-     */
-    angry?: number;
-    /**
-     * Care reactions.
-     */
-    care?: number;
-    /**
-     * Haha reactions.
-     */
-    haha?: number;
-    /**
-     * Like reactions.
-     */
-    like?: number;
-    /**
-     * Love reactions.
-     */
-    love?: number;
-    /**
-     * Sad reactions.
-     */
-    sad?: number;
-    /**
-     * Wow reactions.
-     */
-    wow?: number;
-  };
-  /**
-   * Kind of record Facebook returned, e.g. "post".
-   */
-  type?: string;
 }
 
 /**

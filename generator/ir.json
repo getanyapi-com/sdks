@@ -13880,8 +13880,8 @@
       "outputTypeName": "BookingSearchData",
       "example": {
         "adults": 2,
-        "checkIn": "2027-01-25",
-        "checkOut": "2027-01-27",
+        "checkIn": "2027-01-26",
+        "checkOut": "2027-01-28",
         "limit": 3,
         "query": "New York"
       },
@@ -47586,68 +47586,6 @@
         "data": {
           "kind": "object",
           "properties": {
-            "albumPreview": {
-              "kind": "array",
-              "description": "Preview of the photos attached to the post.",
-              "items": {
-                "kind": "object",
-                "properties": {
-                  "id": {
-                    "kind": "string",
-                    "description": "Numeric Facebook id of the photo, as a string.",
-                    "enum": null,
-                    "default": null,
-                    "format": null
-                  },
-                  "image": {
-                    "kind": "string",
-                    "description": "Image URL of the photo.",
-                    "enum": null,
-                    "default": null,
-                    "format": null
-                  },
-                  "type": {
-                    "kind": "string",
-                    "description": "Kind of attachment, e.g. \"photo\".",
-                    "enum": null,
-                    "default": null,
-                    "format": null
-                  },
-                  "url": {
-                    "kind": "string",
-                    "description": "Canonical Facebook URL of the photo.",
-                    "enum": null,
-                    "default": null,
-                    "format": null
-                  }
-                },
-                "required": [],
-                "open": true
-              },
-              "mustPopulate": false
-            },
-            "authorId": {
-              "kind": "string",
-              "description": "Numeric Facebook id of the page or profile that posted, as a string.",
-              "enum": null,
-              "default": null,
-              "format": null
-            },
-            "authorImage": {
-              "kind": "string",
-              "description": "Profile picture URL of the page or profile that posted.",
-              "enum": null,
-              "default": null,
-              "format": null
-            },
-            "imagesCount": {
-              "kind": "integer",
-              "description": "Number of images attached to the post. Null when the source does not report it.",
-              "nullable": true,
-              "minimum": null,
-              "maximum": null,
-              "default": null
-            },
             "items": {
               "kind": "array",
               "description": "Matching public Facebook post records for the query. Populated whenever the provider has data for the entity.",
@@ -47864,70 +47802,6 @@
                 ]
               },
               "mustPopulate": true
-            },
-            "reactions": {
-              "kind": "object",
-              "description": "Reaction counts on the post, broken down by reaction type.",
-              "properties": {
-                "angry": {
-                  "kind": "integer",
-                  "description": "Angry reactions.",
-                  "minimum": null,
-                  "maximum": null,
-                  "default": null
-                },
-                "care": {
-                  "kind": "integer",
-                  "description": "Care reactions.",
-                  "minimum": null,
-                  "maximum": null,
-                  "default": null
-                },
-                "haha": {
-                  "kind": "integer",
-                  "description": "Haha reactions.",
-                  "minimum": null,
-                  "maximum": null,
-                  "default": null
-                },
-                "like": {
-                  "kind": "integer",
-                  "description": "Like reactions.",
-                  "minimum": null,
-                  "maximum": null,
-                  "default": null
-                },
-                "love": {
-                  "kind": "integer",
-                  "description": "Love reactions.",
-                  "minimum": null,
-                  "maximum": null,
-                  "default": null
-                },
-                "sad": {
-                  "kind": "integer",
-                  "description": "Sad reactions.",
-                  "minimum": null,
-                  "maximum": null,
-                  "default": null
-                },
-                "wow": {
-                  "kind": "integer",
-                  "description": "Wow reactions.",
-                  "minimum": null,
-                  "maximum": null,
-                  "default": null
-                }
-              },
-              "required": [],
-              "open": true
-            },
-            "type": {
-              "kind": "string",
-              "description": "Kind of record Facebook returned, e.g. \"post\".",
-              "enum": null,
-              "default": null,
-              "format": null
             }
           },
           "required": [
@@ -61088,8 +60962,8 @@
       "inputTypeName": "GoogleFlightsCalendarInput",
       "outputTypeName": "GoogleFlightsCalendarData",
       "example": {
-        "departureDateFrom": "2027-01-25",
-        "departureDateTo": "2027-02-23",
+        "departureDateFrom": "2027-01-26",
+        "departureDateTo": "2027-02-24",
         "destination": "LHR",
         "origin": "JFK"
       },
@@ -61383,7 +61257,7 @@
       "inputTypeName": "GoogleFlightsSearchInput",
       "outputTypeName": "GoogleFlightsSearchData",
       "example": {
-        "departureDate": "2027-01-25",
+        "departureDate": "2027-01-26",
         "destination": "LHR",
         "origin": "JFK"
       },
@@ -61788,8 +61662,8 @@
       "inputTypeName": "GoogleHotelsDetailsInput",
       "outputTypeName": "GoogleHotelsDetailsData",
       "example": {
-        "checkIn": "2027-01-25",
-        "checkOut": "2027-01-27",
+        "checkIn": "2027-01-26",
+        "checkOut": "2027-01-28",
         "country": "us",
         "propertyToken": "ChcImaG28Zbom8uuARoKL20vMDNncTd2NBAB"
       },
@@ -62390,8 +62264,8 @@
       "inputTypeName": "GoogleHotelsSearchInput",
       "outputTypeName": "GoogleHotelsSearchData",
       "example": {
-        "checkIn": "2027-01-25",
-        "checkOut": "2027-01-27",
+        "checkIn": "2027-01-26",
+        "checkOut": "2027-01-28",
         "country": "us",
         "query": "hotels near times square new york"
       },
@@ -63188,7 +63062,7 @@
       "inputTypeName": "GroundTravelSearchInput",
       "outputTypeName": "GroundTravelSearchData",
       "example": {
-        "date": "2027-01-25",
+        "date": "2027-01-26",
         "destination": "Prague",
         "origin": "Berlin"
       },
@@ -178311,8 +178185,8 @@
       "outputTypeName": "VrboListingData",
       "example": {
         "adults": 2,
-        "checkIn": "2027-01-25",
-        "checkOut": "2027-01-28",
+        "checkIn": "2027-01-26",
+        "checkOut": "2027-01-29",
         "propertyId": "69764328"
       },
       "input": {
@@ -179089,8 +178963,8 @@
       "outputTypeName": "VrboSearchData",
       "example": {
         "adults": 2,
-        "checkIn": "2027-01-25",
-        "checkOut": "2027-01-28",
+        "checkIn": "2027-01-26",
+        "checkOut": "2027-01-29",
         "location": "Lake Tahoe"
       },
       "input": {
