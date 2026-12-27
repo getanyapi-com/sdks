@@ -4031,6 +4031,34 @@
     "items": 1,
     "replayed": false
   },
+  "google.trends_related": {
+    "output": {
+      "found": true,
+      "data": {
+        "keyword": "sample",
+        "geo": "sample",
+        "timeframe": "sample",
+        "searchType": "sample",
+        "top": [
+          {
+            "query": "sample",
+            "score": 1,
+            "_extra": "passthrough"
+          }
+        ],
+        "rising": [
+          {
+            "query": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
   "google.videos": {
     "output": {
       "found": true,

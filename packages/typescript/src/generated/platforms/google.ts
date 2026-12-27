@@ -1922,6 +1922,112 @@ export interface GoogleTrendsRegionsData {
 }
 
 /**
+ * Input for Google Trends Related Queries (google.trends_related).
+ */
+export interface GoogleTrendsRelatedInput {
+  /**
+   * Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.
+   * Default: true.
+   */
+  allowFallbacks?: boolean;
+  /**
+   * Where the searches came from: an uppercase ISO country code (US, GB, DE) or a country subdivision (US-CA, GB-ENG). Omit it, or send worldwide, for searches from everywhere.
+   * Default: worldwide.
+   */
+  geo?: string;
+  /**
+   * Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.
+   */
+  ignoreSources?: string[];
+  /**
+   * The search term to look around, 2 to 100 characters and without commas (e.g. coffee, or running shoes).
+   */
+  keyword: string;
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
+   * Range: minimum 1.
+   */
+  preferLatencyUnderMs?: number;
+  /**
+   * Optional; omit it and routing is unchanged, with the cheapest source serving. Choose `best_value` to prefer the source with the lowest price per quality-weighted benchmark score, or `best_quality` to prefer the source with the highest published benchmark score, which may choose a dearer source even for a small score difference. This can raise your price: when a dearer source scores better, you are quoted and charged its price. Sources without a current benchmark are tried last, and the request is never refused for lacking one. Cannot be combined with `preferLatencyUnderMs`. Has no effect on an API without a benchmark, and on a paginated walk applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.
+   * One of: best_value, best_quality.
+   */
+  preferQuality?: "best_value" | "best_quality";
+  /**
+   * Which Google searches to read: web, images, news, youtube or shopping.
+   * One of: web, images, news, youtube, shopping.
+   * Default: web.
+   */
+  searchType?: "web" | "images" | "news" | "youtube" | "shopping";
+  /**
+   * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is skipped and another source serves, or, with `allowFallbacks` false, the request is refused with no charge. On a paginated walk, later pages must include the source that served page one, or omit `source`, unless no listed source is serving right now.
+   */
+  source?: string[];
+  /**
+   * The window to look at, ending now: 1h, 4h, 1d or 7d (hours and days), 1m or 3m (months), 12m, 5y, or all (back to January 2004). Rising queries compare this window with the one before it.
+   * One of: 1h, 4h, 1d, 7d, 1m, 3m, 12m, 5y, all.
+   * Default: 12m.
+   */
+  timeframe?: "1h" | "4h" | "1d" | "7d" | "1m" | "3m" | "12m" | "5y" | "all";
+}
+
+export interface GoogleTrendsRelatedRising {
+  /**
+   * How much searches for the query grew, in percent (150 means up 150%). Null when Google Trends only says Breakout, which means 5,000% or more. Populated whenever the provider has data for the entity.
+   * Present whenever the upstream returns this record.
+   */
+  growthPercent?: number | null;
+  /**
+   * The related search query. Populated whenever the provider has data for the entity.
+   */
+  query: string;
+  [extra: string]: unknown;
+}
+
+export interface GoogleTrendsRelatedTop {
+  /**
+   * The related search query. Populated whenever the provider has data for the entity.
+   */
+  query: string;
+  /**
+   * How often the query is searched compared with the most searched one in this list, which scores 100. Populated whenever the provider has data for the entity.
+   * Range: minimum 0, maximum 100.
+   */
+  score: number;
+  [extra: string]: unknown;
+}
+
+/**
+ * The `data` payload of Google Trends Related Queries (google.trends_related).
+ */
+export interface GoogleTrendsRelatedData {
+  /**
+   * The place searched from: the geo you sent, or worldwide.
+   */
+  geo: string;
+  /**
+   * The term you sent.
+   */
+  keyword: string;
+  /**
+   * The related queries whose searches grew most against the window before, fastest first, up to 25. Can be empty when none grew enough. Populated whenever the provider has data for the entity.
+   */
+  rising: GoogleTrendsRelatedRising[];
+  /**
+   * The kind of Google search read: the searchType you sent, or web when you sent none.
+   */
+  searchType: string;
+  /**
+   * The window measured: the timeframe you sent, or 12m when you sent none.
+   */
+  timeframe: string;
+  /**
+   * The queries most often searched together with the term, most searched first, up to 25. Google Trends works from a sample of searches, so two calls can list somewhat different queries. Populated whenever the provider has data for the entity.
+   */
+  top: GoogleTrendsRelatedTop[];
+}
+
+/**
  * Input for Google Videos (google.videos).
  */
 export interface GoogleVideosInput {
@@ -2335,6 +2441,21 @@ export class GoogleNamespace {
     options?: RequestOptions,
   ): Promise<RunResult<GoogleTrendsRegionsData>> {
     return this._core.run("google.trends_regions", input, options);
+  }
+
+  /**
+   * Google Trends Related Queries
+   *
+   * What people also search for around one term on Google Trends: up to 25 top related queries, scored 0-100 against the most searched one, and up to 25 rising queries with how much their searches grew in percent. Choose the country or region with geo (worldwide when omitted), the window with timeframe (the past 12 months when omitted), and Google web, image, news, YouTube or shopping searches with searchType; all are echoed in the response. Related queries only, not related topics or interest over time.
+   *
+   * @example
+   * const res = await client.google.trendsRelated({ keyword: "coffee", geo: "US", timeframe: "12m" });
+   */
+  trendsRelated(
+    input: GoogleTrendsRelatedInput,
+    options?: RequestOptions,
+  ): Promise<RunResult<GoogleTrendsRelatedData>> {
+    return this._core.run("google.trends_related", input, options);
   }
 
   /**
