@@ -203,6 +203,8 @@ import type {
   ContactEnrichmentAviatoInput,
   ContactEnrichmentCrustdataV3Data,
   ContactEnrichmentCrustdataV3Input,
+  ContactEnrichmentForagerData,
+  ContactEnrichmentForagerInput,
 } from "./platforms/contact_enrichment.js";
 import type {
   DouyinAudienceDemographicsData,
@@ -1845,6 +1847,11 @@ export interface SkuMap {
     input: ContactEnrichmentCrustdataV3Input;
     data: ContactEnrichmentCrustdataV3Data;
     result: RunResult<ContactEnrichmentCrustdataV3Data>;
+  };
+  "contact_enrichment.forager": {
+    input: ContactEnrichmentForagerInput;
+    data: ContactEnrichmentForagerData;
+    result: RunResult<ContactEnrichmentForagerData>;
   };
   "douyin.audience_demographics": {
     input: DouyinAudienceDemographicsInput;

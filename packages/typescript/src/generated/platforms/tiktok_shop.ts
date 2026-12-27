@@ -139,6 +139,35 @@ export interface TiktokShopCreatorInput {
    */
   region?: "us" | "US";
   /**
+   * Optional; omit it and a creator not collected yet may come back as the shorter record. Name the output fields this request must be able to return, for example `promotedProducts` or `audienceAge`, and it is served only by a source that returns every one of them, so you never get the shorter record and a creator not collected yet fails as before. Fields you do not name are still returned whenever the serving source has them. A named field can still be absent on a creator that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.
+   */
+  requireFields?: (
+    | "audienceAge"
+    | "audienceGender"
+    | "audienceLocations"
+    | "avgCommissionRange"
+    | "avgLiveLikes"
+    | "avgLiveViews"
+    | "avgVideoComments"
+    | "avgVideoLikes"
+    | "avgVideoViews"
+    | "brandCollaborations"
+    | "bucket"
+    | "categoryId"
+    | "gender"
+    | "gpm"
+    | "liveCount"
+    | "liveEngagementRate"
+    | "postRate"
+    | "promotedProducts"
+    | "rating"
+    | "sharePct"
+    | "state"
+    | "videoCount"
+    | "videoEngagementRate"
+    | (string & {})
+  )[];
+  /**
    * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is skipped and another source serves, or, with `allowFallbacks` false, the request is refused with no charge. On a paginated walk, later pages must include the source that served page one, or omit `source`, unless no listed source is serving right now.
    */
   source?: string[];
@@ -182,9 +211,9 @@ export interface TiktokShopCreatorAudienceLocation {
 
 export interface TiktokShopCreatorCategorie {
   /**
-   * TikTok Shop category id.
+   * TikTok Shop category id. Null on the shorter record.
    */
-  categoryId?: string;
+  categoryId?: string | null;
   /**
    * Category display name.
    */
@@ -197,51 +226,51 @@ export interface TiktokShopCreatorCategorie {
  */
 export interface TiktokShopCreatorData {
   /**
-   * Follower age distribution.
+   * Follower age distribution. Null on the shorter record.
    */
-  audienceAge?: TiktokShopCreatorAudienceAge[];
+  audienceAge?: TiktokShopCreatorAudienceAge[] | null;
   /**
-   * Follower gender distribution.
+   * Follower gender distribution. Null on the shorter record.
    */
-  audienceGender?: TiktokShopCreatorAudienceGender[];
+  audienceGender?: TiktokShopCreatorAudienceGender[] | null;
   /**
-   * Top follower locations.
+   * Top follower locations. Null on the shorter record.
    */
-  audienceLocations?: TiktokShopCreatorAudienceLocation[];
+  audienceLocations?: TiktokShopCreatorAudienceLocation[] | null;
   /**
-   * Banded average affiliate commission rate the creator earns. Empty when upstream does not publish it.
+   * Banded average affiliate commission rate the creator earns. Empty when upstream does not publish it. Null on the shorter record.
    */
-  avgCommissionRange?: string;
+  avgCommissionRange?: string | null;
   /**
-   * Average likes per live stream.
+   * Average likes per live stream. Null on the shorter record.
    */
-  avgLiveLikes?: number;
+  avgLiveLikes?: number | null;
   /**
-   * Average viewers per live stream.
+   * Average viewers per live stream. Null on the shorter record.
    */
-  avgLiveViews?: number;
+  avgLiveViews?: number | null;
   /**
-   * Average comments per video.
+   * Average comments per video. Null on the shorter record.
    */
-  avgVideoComments?: number;
+  avgVideoComments?: number | null;
   /**
-   * Average likes per video.
+   * Average likes per video. Null on the shorter record.
    */
-  avgVideoLikes?: number;
+  avgVideoLikes?: number | null;
   /**
-   * Average views per video.
+   * Average views per video. Null on the shorter record.
    */
-  avgVideoViews?: number;
+  avgVideoViews?: number | null;
   /**
    * Creator bio text.
    */
   bio?: string;
   /**
-   * Number of distinct brands the creator has collaborated with.
+   * Number of distinct brands the creator has collaborated with. Null on the shorter record.
    */
-  brandCollaborations?: number;
+  brandCollaborations?: number | null;
   /**
-   * TikTok Shop categories the creator sells in.
+   * TikTok Shop categories the creator sells in. On the shorter record, names only.
    */
   categories?: TiktokShopCreatorCategorie[];
   /**
@@ -249,11 +278,11 @@ export interface TiktokShopCreatorData {
    */
   followers?: number;
   /**
-   * Banded gross merchandise value the creator has driven, e.g. "$25K-$60K". Upstream publishes a band rather than an exact figure.
+   * Banded gross merchandise value the creator has driven, e.g. "$25K-$60K". The source publishes a band rather than an exact figure, and on the shorter record it covers the last 30 days.
    */
   gmvRange?: string;
   /**
-   * Gross merchandise value per thousand views. Null when upstream does not publish it.
+   * Gross merchandise value per thousand views. Null when upstream does not publish it. Null on the shorter record.
    */
   gpm?: number | null;
   /**
@@ -265,28 +294,28 @@ export interface TiktokShopCreatorData {
    */
   image?: string;
   /**
-   * Number of live streams in the measured window.
+   * Number of live streams in the measured window. Null on the shorter record.
    */
-  liveCount?: number;
+  liveCount?: number | null;
   /**
-   * Engagement rate on live streams, as a percentage.
+   * Engagement rate on live streams, as a percentage. Null on the shorter record.
    */
-  liveEngagementRate?: number;
+  liveEngagementRate?: number | null;
   /**
    * Display name of the creator. Populated whenever the provider has data for the entity.
    * Present whenever the upstream returns this record.
    */
   nickname?: string;
   /**
-   * Share of the creator's posts that carry a shop product, as a percentage.
+   * Share of the creator's posts that carry a shop product, as a percentage. Null on the shorter record.
    */
-  postRate?: number;
+  postRate?: number | null;
   /**
-   * Number of TikTok Shop products the creator has promoted.
+   * Number of TikTok Shop products the creator has promoted. Null on the shorter record.
    */
-  promotedProducts?: number;
+  promotedProducts?: number | null;
   /**
-   * Creator rating. Null when upstream does not publish it.
+   * Creator rating. Null when upstream does not publish it. Null on the shorter record.
    */
   rating?: number | null;
   /**
@@ -294,13 +323,13 @@ export interface TiktokShopCreatorData {
    */
   region?: string;
   /**
-   * Number of videos posted in the measured window.
+   * Number of videos posted in the measured window. Null on the shorter record.
    */
-  videoCount?: number;
+  videoCount?: number | null;
   /**
-   * Engagement rate on videos, as a percentage.
+   * Engagement rate on videos, as a percentage. Null on the shorter record.
    */
-  videoEngagementRate?: number;
+  videoEngagementRate?: number | null;
   [extra: string]: unknown;
 }
 
@@ -1876,7 +1905,7 @@ export class TiktokShopNamespace {
   /**
    * TikTok Shop Creator
    *
-   * TikTok Shop creator performance by handle: GMV range, promoted product count, brand collaborations, follower age/gender/location demographics, category GMV split, and video versus live engagement. A creator nobody has looked up before can fail while the data is still being collected; that call is charged at cost, a little less than a found creator.
+   * TikTok Shop creator performance by handle: GMV range, promoted product count, brand collaborations, follower age/gender/location demographics, category GMV split, and video versus live engagement. When the creator has not been collected yet, a second source answers with a shorter record: handle, display name, avatar, region, bio, followers, the last 30 days GMV range and category names, with every other field null. That lookup costs $12.02 per 1,000 calls. Name a field of the full record in requireFields to never get the shorter one. A creator neither source has fails while the data is still being collected; that call is charged at cost, a little less than a found creator.
    *
    * @example
    * const res = await client.tiktokShop.creator({ handle: "golinutrition" });

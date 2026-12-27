@@ -28678,6 +28678,143 @@
       }
     },
     {
+      "slug": "contact_enrichment.forager",
+      "platform": "contact_enrichment",
+      "action": "forager",
+      "operationId": "contact_enrichment_forager",
+      "name": "Contact Enrichment - Forager",
+      "category": "data",
+      "description": "Find one person's personal email addresses (Gmail, Outlook, iCloud and similar) from a LinkedIn profile URL, each with Forager's validation status. Billed only when an email is found.",
+      "tsNamespace": "contactEnrichment",
+      "tsMethod": "forager",
+      "tsIterMethod": null,
+      "pyNamespace": "contact_enrichment",
+      "pyMethod": "forager",
+      "pyIterMethod": null,
+      "inputTypeName": "ContactEnrichmentForagerInput",
+      "outputTypeName": "ContactEnrichmentForagerData",
+      "example": {
+        "linkedinUrl": "https://www.linkedin.com/in/your-contacts-profile"
+      },
+      "input": {
+        "kind": "object",
+        "properties": {
+          "allowFallbacks": {
+            "kind": "boolean",
+            "description": "Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
+            "default": true
+          },
+          "ignoreSources": {
+            "kind": "array",
+            "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
+          "linkedinUrl": {
+            "kind": "string",
+            "description": "LinkedIn profile URL, e.g. https://www.linkedin.com/in/satyanadella.",
+            "enum": null,
+            "default": null,
+            "format": null
+          },
+          "preferLatencyUnderMs": {
+            "kind": "integer",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+            "minimum": 1,
+            "maximum": null,
+            "default": null
+          },
+          "preferQuality": {
+            "kind": "string",
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Choose `best_value` to prefer the source with the lowest price per quality-weighted benchmark score, or `best_quality` to prefer the source with the highest published benchmark score, which may choose a dearer source even for a small score difference. This can raise your price: when a dearer source scores better, you are quoted and charged its price. Sources without a current benchmark are tried last, and the request is never refused for lacking one. Cannot be combined with `preferLatencyUnderMs`. Has no effect on an API without a benchmark, and on a paginated walk applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+            "enum": [
+              "best_value",
+              "best_quality"
+            ],
+            "default": null,
+            "format": null
+          },
+          "source": {
+            "kind": "array",
+            "description": "Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is skipped and another source serves, or, with `allowFallbacks` false, the request is refused with no charge. On a paginated walk, later pages must include the source that served page one, or omit `source`, unless no listed source is serving right now.",
+            "items": {
+              "kind": "string",
+              "enum": null,
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          }
+        },
+        "required": [
+          "linkedinUrl"
+        ],
+        "open": false
+      },
+      "output": {
+        "envelope": "found-data",
+        "data": {
+          "kind": "object",
+          "properties": {
+            "emails": {
+              "kind": "array",
+              "description": "Personal email addresses Forager holds for the person.",
+              "nullable": true,
+              "items": {
+                "kind": "object",
+                "properties": {
+                  "email": {
+                    "kind": "string",
+                    "description": "Email address.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "type": {
+                    "kind": "string",
+                    "description": "Kind of address. Forager labels every address here personal.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  },
+                  "validationStatus": {
+                    "kind": "string",
+                    "description": "Forager's own check of the address: valid, risky, invalid or unknown.",
+                    "nullable": true,
+                    "enum": null,
+                    "default": null,
+                    "format": null
+                  }
+                },
+                "required": [
+                  "email"
+                ],
+                "open": true
+              },
+              "mustPopulate": false
+            }
+          },
+          "required": [
+            "emails"
+          ],
+          "open": true
+        }
+      },
+      "pagination": {
+        "paginated": false,
+        "itemsField": null,
+        "cursorInputField": null,
+        "nextCursorField": null
+      }
+    },
+    {
       "slug": "douyin.audience_demographics",
       "platform": "douyin",
       "action": "audience_demographics",
@@ -159066,7 +159203,7 @@
       "operationId": "tiktok_shop_creator",
       "name": "TikTok Shop Creator",
       "category": "shop",
-      "description": "TikTok Shop creator performance by handle: GMV range, promoted product count, brand collaborations, follower age/gender/location demographics, category GMV split, and video versus live engagement. A creator nobody has looked up before can fail while the data is still being collected; that call is charged at cost, a little less than a found creator.",
+      "description": "TikTok Shop creator performance by handle: GMV range, promoted product count, brand collaborations, follower age/gender/location demographics, category GMV split, and video versus live engagement. When the creator has not been collected yet, a second source answers with a shorter record: handle, display name, avatar, region, bio, followers, the last 30 days GMV range and category names, with every other field null. That lookup costs $12.02 per 1,000 calls. Name a field of the full record in requireFields to never get the shorter one. A creator neither source has fails while the data is still being collected; that call is charged at cost, a little less than a found creator.",
       "tsNamespace": "tiktokShop",
       "tsMethod": "creator",
       "tsIterMethod": null,
@@ -159131,6 +159268,41 @@
             "default": "us",
             "format": null
           },
+          "requireFields": {
+            "kind": "array",
+            "description": "Optional; omit it and a creator not collected yet may come back as the shorter record. Name the output fields this request must be able to return, for example `promotedProducts` or `audienceAge`, and it is served only by a source that returns every one of them, so you never get the shorter record and a creator not collected yet fails as before. Fields you do not name are still returned whenever the serving source has them. A named field can still be absent on a creator that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.",
+            "items": {
+              "kind": "string",
+              "enum": [
+                "audienceAge",
+                "audienceGender",
+                "audienceLocations",
+                "avgCommissionRange",
+                "avgLiveLikes",
+                "avgLiveViews",
+                "avgVideoComments",
+                "avgVideoLikes",
+                "avgVideoViews",
+                "brandCollaborations",
+                "bucket",
+                "categoryId",
+                "gender",
+                "gpm",
+                "liveCount",
+                "liveEngagementRate",
+                "postRate",
+                "promotedProducts",
+                "rating",
+                "sharePct",
+                "state",
+                "videoCount",
+                "videoEngagementRate"
+              ],
+              "default": null,
+              "format": null
+            },
+            "mustPopulate": false
+          },
           "source": {
             "kind": "array",
             "description": "Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is skipped and another source serves, or, with `allowFallbacks` false, the request is refused with no charge. On a paginated walk, later pages must include the source that served page one, or omit `source`, unless no listed source is serving right now.",
@@ -159155,7 +159327,8 @@
           "properties": {
             "audienceAge": {
               "kind": "array",
-              "description": "Follower age distribution.",
+              "description": "Follower age distribution. Null on the shorter record.",
+              "nullable": true,
               "items": {
                 "kind": "object",
                 "properties": {
@@ -159181,7 +159354,8 @@
             },
             "audienceGender": {
               "kind": "array",
-              "description": "Follower gender distribution.",
+              "description": "Follower gender distribution. Null on the shorter record.",
+              "nullable": true,
               "items": {
                 "kind": "object",
                 "properties": {
@@ -159207,7 +159381,8 @@
             },
             "audienceLocations": {
               "kind": "array",
-              "description": "Top follower locations.",
+              "description": "Top follower locations. Null on the shorter record.",
+              "nullable": true,
               "items": {
                 "kind": "object",
                 "properties": {
@@ -159233,42 +159408,48 @@
             },
             "avgCommissionRange": {
               "kind": "string",
-              "description": "Banded average affiliate commission rate the creator earns. Empty when upstream does not publish it.",
+              "description": "Banded average affiliate commission rate the creator earns. Empty when upstream does not publish it. Null on the shorter record.",
+              "nullable": true,
               "enum": null,
               "default": null,
               "format": null
             },
             "avgLiveLikes": {
               "kind": "number",
-              "description": "Average likes per live stream.",
+              "description": "Average likes per live stream. Null on the shorter record.",
+              "nullable": true,
               "minimum": null,
               "maximum": null,
               "default": null
             },
             "avgLiveViews": {
               "kind": "number",
-              "description": "Average viewers per live stream.",
+              "description": "Average viewers per live stream. Null on the shorter record.",
+              "nullable": true,
               "minimum": null,
               "maximum": null,
               "default": null
             },
             "avgVideoComments": {
               "kind": "number",
-              "description": "Average comments per video.",
+              "description": "Average comments per video. Null on the shorter record.",
+              "nullable": true,
               "minimum": null,
               "maximum": null,
               "default": null
             },
             "avgVideoLikes": {
               "kind": "number",
-              "description": "Average likes per video.",
+              "description": "Average likes per video. Null on the shorter record.",
+              "nullable": true,
               "minimum": null,
               "maximum": null,
               "default": null
             },
             "avgVideoViews": {
               "kind": "number",
-              "description": "Average views per video.",
+              "description": "Average views per video. Null on the shorter record.",
+              "nullable": true,
               "minimum": null,
               "maximum": null,
               "default": null
@@ -159282,20 +159463,22 @@
             },
             "brandCollaborations": {
               "kind": "integer",
-              "description": "Number of distinct brands the creator has collaborated with.",
+              "description": "Number of distinct brands the creator has collaborated with. Null on the shorter record.",
+              "nullable": true,
               "minimum": null,
               "maximum": null,
               "default": null
             },
             "categories": {
               "kind": "array",
-              "description": "TikTok Shop categories the creator sells in.",
+              "description": "TikTok Shop categories the creator sells in. On the shorter record, names only.",
               "items": {
                 "kind": "object",
                 "properties": {
                   "categoryId": {
                     "kind": "string",
-                    "description": "TikTok Shop category id.",
+                    "description": "TikTok Shop category id. Null on the shorter record.",
+                    "nullable": true,
                     "enum": null,
                     "default": null,
                     "format": null
@@ -159322,14 +159505,14 @@
             },
             "gmvRange": {
               "kind": "string",
-              "description": "Banded gross merchandise value the creator has driven, e.g. \"$25K-$60K\". Upstream publishes a band rather than an exact figure.",
+              "description": "Banded gross merchandise value the creator has driven, e.g. \"$25K-$60K\". The source publishes a band rather than an exact figure, and on the shorter record it covers the last 30 days.",
               "enum": null,
               "default": null,
               "format": null
             },
             "gpm": {
               "kind": "number",
-              "description": "Gross merchandise value per thousand views. Null when upstream does not publish it.",
+              "description": "Gross merchandise value per thousand views. Null when upstream does not publish it. Null on the shorter record.",
               "nullable": true,
               "minimum": null,
               "maximum": null,
@@ -159351,14 +159534,16 @@
             },
             "liveCount": {
               "kind": "integer",
-              "description": "Number of live streams in the measured window.",
+              "description": "Number of live streams in the measured window. Null on the shorter record.",
+              "nullable": true,
               "minimum": null,
               "maximum": null,
               "default": null
             },
             "liveEngagementRate": {
               "kind": "number",
-              "description": "Engagement rate on live streams, as a percentage.",
+              "description": "Engagement rate on live streams, as a percentage. Null on the shorter record.",
+              "nullable": true,
               "minimum": null,
               "maximum": null,
               "default": null
@@ -159372,21 +159557,23 @@
             },
             "postRate": {
               "kind": "number",
-              "description": "Share of the creator's posts that carry a shop product, as a percentage.",
+              "description": "Share of the creator's posts that carry a shop product, as a percentage. Null on the shorter record.",
+              "nullable": true,
               "minimum": null,
               "maximum": null,
               "default": null
             },
             "promotedProducts": {
               "kind": "integer",
-              "description": "Number of TikTok Shop products the creator has promoted.",
+              "description": "Number of TikTok Shop products the creator has promoted. Null on the shorter record.",
+              "nullable": true,
               "minimum": null,
               "maximum": null,
               "default": null
             },
             "rating": {
               "kind": "number",
-              "description": "Creator rating. Null when upstream does not publish it.",
+              "description": "Creator rating. Null when upstream does not publish it. Null on the shorter record.",
               "nullable": true,
               "minimum": null,
               "maximum": null,
@@ -159401,14 +159588,16 @@
             },
             "videoCount": {
               "kind": "integer",
-              "description": "Number of videos posted in the measured window.",
+              "description": "Number of videos posted in the measured window. Null on the shorter record.",
+              "nullable": true,
               "minimum": null,
               "maximum": null,
               "default": null
             },
             "videoEngagementRate": {
               "kind": "number",
-              "description": "Engagement rate on videos, as a percentage.",
+              "description": "Engagement rate on videos, as a percentage. Null on the shorter record.",
+              "nullable": true,
               "minimum": null,
               "maximum": null,
               "default": null

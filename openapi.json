@@ -5492,7 +5492,7 @@
     },
     "/v1/run/airbnb.search": {
       "post": {
-        "description": "Search Airbnb listings by location and dates with optional price, beds/bedrooms/bathrooms, and guest-party filters and get results (name, total-stay price label, rating, host) as normalized JSON.\n\n**Routing:** 3 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Airbnb Search pricing and uptime](https://getanyapi.com/api/airbnb/search) - live USD price, lane routing, and measured 30-day uptime. [Every Airbnb endpoint](https://getanyapi.com/api/airbnb).",
+        "description": "Search Airbnb listings by location and dates with optional price, beds/bedrooms/bathrooms, and guest-party filters and get results (name, total-stay price label, rating, host) as normalized JSON.\n\n**Routing:** 4 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Airbnb Search pricing and uptime](https://getanyapi.com/api/airbnb/search) - live USD price, lane routing, and measured 30-day uptime. [Every Airbnb endpoint](https://getanyapi.com/api/airbnb).",
         "operationId": "airbnb_search",
         "parameters": [
           {
@@ -59936,7 +59936,7 @@
     },
     "/v1/run/contact_enrichment.forager": {
       "post": {
-        "description": "Find one person's personal email addresses (Gmail, Outlook, iCloud and similar) from a LinkedIn profile URL, each with Forager's validation status. Billed only when an email is found.\n\n**Availability:** staged and not customer-callable; no provider request or charge is made.",
+        "description": "Find one person's personal email addresses (Gmail, Outlook, iCloud and similar) from a LinkedIn profile URL, each with Forager's validation status. Billed only when an email is found.\n\n**Routing:** one lane serves this API today, so a failed attempt has nowhere to fail over to. Payment outcome follows the selected rail's settlement policy.\n\n**Catalog:** [Contact Enrichment - Forager pricing and uptime](https://getanyapi.com/api/contact-enrichment/forager) - live USD price, lane routing, and measured 30-day uptime. [Every Contact_enrichment endpoint](https://getanyapi.com/api/contact-enrichment).",
         "operationId": "contact_enrichment_forager",
         "parameters": [
           {
@@ -60243,6 +60243,18 @@
                   ],
                   "type": "string"
                 }
+              },
+              "PAYMENT-RESPONSE": {
+                "description": "Inline x402 payment receipt.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-PAYMENT-RESPONSE": {
+                "description": "Inline x402 payment receipt.",
+                "schema": {
+                  "type": "string"
+                }
               }
             }
           },
@@ -60281,7 +60293,15 @@
                 }
               }
             },
-            "description": "Insufficient wallet balance or spend cap. Agent trials receive a trial_cap_reached continuation with a live RFC 8628 device authorization."
+            "description": "Insufficient wallet balance or spend cap, or an inline-payment challenge. Agent trials receive a trial_cap_reached continuation with a live RFC 8628 device authorization.",
+            "headers": {
+              "PAYMENT-REQUIRED": {
+                "description": "Inline x402 payment challenge.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
           },
           "403": {
             "content": {
@@ -60331,7 +60351,7 @@
                 }
               }
             },
-            "description": "Rate limited. Codes: rate_limited means this account has reached its limit of new requests a minute to this API, so nothing was run or charged; retry after Retry-After seconds, when the next minute starts. provider_rate_limited means the upstream was rate limited; resend the same request, with the same cursor if one was sent, after Retry-After seconds. lane_capacity_full means the source this request needed was at capacity, so nothing was charged; resend the same request after Retry-After seconds, an estimate sent only when one is known, which holds no place for the request. Inspect `payment` when present before deciding whether to retry.",
+            "description": "Rate limited. Codes: rate_limited means this account has reached its limit of new requests a minute to this API, so nothing was run or charged; retry after Retry-After seconds, when the next minute starts. provider_rate_limited means the upstream was rate limited; resend the same request, with the same cursor if one was sent, after Retry-After seconds. lane_capacity_full means the source this request needed was at capacity, so nothing was charged; resend the same request after Retry-After seconds, an estimate sent only when one is known, which holds no place for the request. Inspect `payment` when present before deciding whether to retry. unpaid_limit_reached applies only to calls paid inline: too many such calls are still waiting for their payment to complete, so nothing was run or charged; retry after Retry-After seconds.",
             "headers": {
               "Retry-After": {
                 "description": "Seconds to wait before retrying. Absent on lane_capacity_full when no estimate is known.",
@@ -60349,7 +60369,7 @@
                 }
               }
             },
-            "description": "An internal error prevented completion."
+            "description": "An internal error prevented completion. Inspect payment when present before retrying."
           },
           "502": {
             "content": {
@@ -60362,13 +60382,62 @@
             "description": "Every provider failed with a server/transport error, or inline payment settlement could not be confirmed; inspect `payment` when present before retrying."
           }
         },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyAuth": []
+          },
+          {}
+        ],
         "summary": "Contact Enrichment - Forager",
         "tags": [
           "contact-enrichment"
         ],
-        "x-anyapi-availability": "staged",
         "x-mint": {
           "href": "/api-reference/contact-enrichment/forager"
+        },
+        "x-payment-info": {
+          "protocols": [
+            {
+              "x402": {
+                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+                "network": "eip155:8453",
+                "payTo": "0x754BD2A6799e766B1E2b9f1Ae7fBdC0CeD96ef13",
+                "scheme": "exact"
+              }
+            }
+          ],
+          "rails": [
+            {
+              "headers": {
+                "challenge": [
+                  "PAYMENT-REQUIRED"
+                ],
+                "credential": [
+                  "PAYMENT-SIGNATURE",
+                  "X-PAYMENT"
+                ],
+                "receipt": [
+                  "PAYMENT-RESPONSE",
+                  "X-PAYMENT-RESPONSE"
+                ]
+              },
+              "protocol": {
+                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+                "network": "eip155:8453",
+                "payTo": "0x754BD2A6799e766B1E2b9f1Ae7fBdC0CeD96ef13",
+                "scheme": "exact"
+              },
+              "rail": "x402",
+              "settlement": {
+                "onExecutionFailure": "released",
+                "onUnknownFinalization": "indeterminate",
+                "timing": "after_execution"
+              }
+            }
+          ]
         }
       }
     },
@@ -99340,7 +99409,7 @@
     },
     "/v1/run/facebook.profile_events": {
       "post": {
-        "description": "List upcoming and past events hosted by any public Facebook page by URL (name, schedule, venue, and host) as normalized JSON.\n\n**Routing:** 3 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Page Events pricing and uptime](https://getanyapi.com/api/facebook/profile-events) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
+        "description": "List upcoming and past events hosted by any public Facebook page by URL (name, schedule, venue, and host) as normalized JSON.\n\n**Routing:** 4 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Page Events pricing and uptime](https://getanyapi.com/api/facebook/profile-events) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
         "operationId": "facebook_profile_events",
         "parameters": [
           {
@@ -99911,7 +99980,7 @@
     },
     "/v1/run/facebook.profile_posts": {
       "post": {
-        "description": "List a Facebook page's recent posts by URL or page id with cursor pagination (text, author, publication time, permalink).\n\n**Routing:** 9 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Profile Posts pricing and uptime](https://getanyapi.com/api/facebook/profile-posts) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
+        "description": "List a Facebook page's recent posts by URL or page id with cursor pagination (text, author, publication time, permalink).\n\n**Routing:** 8 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Profile Posts pricing and uptime](https://getanyapi.com/api/facebook/profile-posts) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
         "operationId": "facebook_profile_posts",
         "parameters": [
           {
@@ -322418,9 +322487,10 @@
                               "type": "boolean"
                             },
                             "reason": {
-                              "description": "Present only when `found` is false, and says why there is no result. `not_found`: the source states the target does not exist, or returned nothing for it. A `found: false` answer is a successful call, not an error, and `costUsd` is what it actually cost.",
+                              "description": "Present only when `found` is false, and says why there is no result. `not_found`: the source states the target does not exist, or returned nothing for it. `unavailable`: the video exists, but the platform did not give the source its file. A `found: false` answer is a successful call, not an error, and `costUsd` is what it actually cost.",
                               "enum": [
-                                "not_found"
+                                "not_found",
+                                "unavailable"
                               ],
                               "type": "string"
                             }
@@ -324346,7 +324416,7 @@
     },
     "/v1/run/tiktok_shop.creator": {
       "post": {
-        "description": "TikTok Shop creator performance by handle: GMV range, promoted product count, brand collaborations, follower age/gender/location demographics, category GMV split, and video versus live engagement. A creator nobody has looked up before can fail while the data is still being collected; that call is charged at cost, a little less than a found creator.\n\n**Routing:** one lane serves this API today, so a failed attempt has nowhere to fail over to. Payment outcome follows the selected rail's settlement policy.\n\n**Catalog:** [TikTok Shop Creator pricing and uptime](https://getanyapi.com/api/tiktok-shop/creator) - live USD price, lane routing, and measured 30-day uptime. [Every TikTok Shop endpoint](https://getanyapi.com/api/tiktok-shop).",
+        "description": "TikTok Shop creator performance by handle: GMV range, promoted product count, brand collaborations, follower age/gender/location demographics, category GMV split, and video versus live engagement. When the creator has not been collected yet, a second source answers with a shorter record: handle, display name, avatar, region, bio, followers, the last 30 days GMV range and category names, with every other field null. That lookup costs $12.02 per 1,000 calls. Name a field of the full record in requireFields to never get the shorter one. A creator neither source has fails while the data is still being collected; that call is charged at cost, a little less than a found creator.\n\n**Routing:** one lane serves this API today, so a failed attempt has nowhere to fail over to. Payment outcome follows the selected rail's settlement policy.\n\n**Catalog:** [TikTok Shop Creator pricing and uptime](https://getanyapi.com/api/tiktok-shop/creator) - live USD price, lane routing, and measured 30-day uptime. [Every TikTok Shop endpoint](https://getanyapi.com/api/tiktok-shop).",
         "operationId": "tiktok_shop_creator",
         "parameters": [
           {
@@ -324459,6 +324529,39 @@
                     ],
                     "type": "string"
                   },
+                  "requireFields": {
+                    "description": "Optional; omit it and a creator not collected yet may come back as the shorter record. Name the output fields this request must be able to return, for example `promotedProducts` or `audienceAge`, and it is served only by a source that returns every one of them, so you never get the shorter record and a creator not collected yet fails as before. Fields you do not name are still returned whenever the serving source has them. A named field can still be absent on a creator that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.",
+                    "items": {
+                      "enum": [
+                        "audienceAge",
+                        "audienceGender",
+                        "audienceLocations",
+                        "avgCommissionRange",
+                        "avgLiveLikes",
+                        "avgLiveViews",
+                        "avgVideoComments",
+                        "avgVideoLikes",
+                        "avgVideoViews",
+                        "brandCollaborations",
+                        "bucket",
+                        "categoryId",
+                        "gender",
+                        "gpm",
+                        "liveCount",
+                        "liveEngagementRate",
+                        "postRate",
+                        "promotedProducts",
+                        "rating",
+                        "sharePct",
+                        "state",
+                        "videoCount",
+                        "videoEngagementRate"
+                      ],
+                      "type": "string"
+                    },
+                    "type": "array",
+                    "uniqueItems": true
+                  },
                   "source": {
                     "description": "Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is skipped and another source serves, or, with `allowFallbacks` false, the request is refused with no charge. On a paginated walk, later pages must include the source that served page one, or omit `source`, unless no listed source is serving right now.",
                     "items": {
@@ -324478,6 +324581,7 @@
                   "username": "handle"
                 },
                 "x-anyapi-routing": [
+                  "requireFields",
                   "preferLatencyUnderMs",
                   "preferQuality",
                   "source",
@@ -324524,7 +324628,7 @@
                                 {
                                   "properties": {
                                     "audienceAge": {
-                                      "description": "Follower age distribution.",
+                                      "description": "Follower age distribution. Null on the shorter record.",
                                       "items": {
                                         "properties": {
                                           "bucket": {
@@ -324538,10 +324642,13 @@
                                         },
                                         "type": "object"
                                       },
-                                      "type": "array"
+                                      "type": [
+                                        "array",
+                                        "null"
+                                      ]
                                     },
                                     "audienceGender": {
-                                      "description": "Follower gender distribution.",
+                                      "description": "Follower gender distribution. Null on the shorter record.",
                                       "items": {
                                         "properties": {
                                           "gender": {
@@ -324555,10 +324662,13 @@
                                         },
                                         "type": "object"
                                       },
-                                      "type": "array"
+                                      "type": [
+                                        "array",
+                                        "null"
+                                      ]
                                     },
                                     "audienceLocations": {
-                                      "description": "Top follower locations.",
+                                      "description": "Top follower locations. Null on the shorter record.",
                                       "items": {
                                         "properties": {
                                           "followers": {
@@ -324572,47 +324682,74 @@
                                         },
                                         "type": "object"
                                       },
-                                      "type": "array"
+                                      "type": [
+                                        "array",
+                                        "null"
+                                      ]
                                     },
                                     "avgCommissionRange": {
-                                      "description": "Banded average affiliate commission rate the creator earns. Empty when upstream does not publish it.",
-                                      "type": "string"
+                                      "description": "Banded average affiliate commission rate the creator earns. Empty when upstream does not publish it. Null on the shorter record.",
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
                                     },
                                     "avgLiveLikes": {
-                                      "description": "Average likes per live stream.",
-                                      "type": "number"
+                                      "description": "Average likes per live stream. Null on the shorter record.",
+                                      "type": [
+                                        "number",
+                                        "null"
+                                      ]
                                     },
                                     "avgLiveViews": {
-                                      "description": "Average viewers per live stream.",
-                                      "type": "number"
+                                      "description": "Average viewers per live stream. Null on the shorter record.",
+                                      "type": [
+                                        "number",
+                                        "null"
+                                      ]
                                     },
                                     "avgVideoComments": {
-                                      "description": "Average comments per video.",
-                                      "type": "number"
+                                      "description": "Average comments per video. Null on the shorter record.",
+                                      "type": [
+                                        "number",
+                                        "null"
+                                      ]
                                     },
                                     "avgVideoLikes": {
-                                      "description": "Average likes per video.",
-                                      "type": "number"
+                                      "description": "Average likes per video. Null on the shorter record.",
+                                      "type": [
+                                        "number",
+                                        "null"
+                                      ]
                                     },
                                     "avgVideoViews": {
-                                      "description": "Average views per video.",
-                                      "type": "number"
+                                      "description": "Average views per video. Null on the shorter record.",
+                                      "type": [
+                                        "number",
+                                        "null"
+                                      ]
                                     },
                                     "bio": {
                                       "description": "Creator bio text.",
                                       "type": "string"
                                     },
                                     "brandCollaborations": {
-                                      "description": "Number of distinct brands the creator has collaborated with.",
-                                      "type": "integer"
+                                      "description": "Number of distinct brands the creator has collaborated with. Null on the shorter record.",
+                                      "type": [
+                                        "integer",
+                                        "null"
+                                      ]
                                     },
                                     "categories": {
-                                      "description": "TikTok Shop categories the creator sells in.",
+                                      "description": "TikTok Shop categories the creator sells in. On the shorter record, names only.",
                                       "items": {
                                         "properties": {
                                           "categoryId": {
-                                            "description": "TikTok Shop category id.",
-                                            "type": "string"
+                                            "description": "TikTok Shop category id. Null on the shorter record.",
+                                            "type": [
+                                              "string",
+                                              "null"
+                                            ]
                                           },
                                           "name": {
                                             "description": "Category display name.",
@@ -324628,11 +324765,11 @@
                                       "type": "integer"
                                     },
                                     "gmvRange": {
-                                      "description": "Banded gross merchandise value the creator has driven, e.g. \"$25K-$60K\". Upstream publishes a band rather than an exact figure.",
+                                      "description": "Banded gross merchandise value the creator has driven, e.g. \"$25K-$60K\". The source publishes a band rather than an exact figure, and on the shorter record it covers the last 30 days.",
                                       "type": "string"
                                     },
                                     "gpm": {
-                                      "description": "Gross merchandise value per thousand views. Null when upstream does not publish it.",
+                                      "description": "Gross merchandise value per thousand views. Null when upstream does not publish it. Null on the shorter record.",
                                       "type": [
                                         "number",
                                         "null"
@@ -324648,12 +324785,18 @@
                                       "type": "string"
                                     },
                                     "liveCount": {
-                                      "description": "Number of live streams in the measured window.",
-                                      "type": "integer"
+                                      "description": "Number of live streams in the measured window. Null on the shorter record.",
+                                      "type": [
+                                        "integer",
+                                        "null"
+                                      ]
                                     },
                                     "liveEngagementRate": {
-                                      "description": "Engagement rate on live streams, as a percentage.",
-                                      "type": "number"
+                                      "description": "Engagement rate on live streams, as a percentage. Null on the shorter record.",
+                                      "type": [
+                                        "number",
+                                        "null"
+                                      ]
                                     },
                                     "nickname": {
                                       "description": "Display name of the creator. Populated whenever the provider has data for the entity.",
@@ -324661,15 +324804,21 @@
                                       "x-anyapi-must-populate": true
                                     },
                                     "postRate": {
-                                      "description": "Share of the creator's posts that carry a shop product, as a percentage.",
-                                      "type": "number"
+                                      "description": "Share of the creator's posts that carry a shop product, as a percentage. Null on the shorter record.",
+                                      "type": [
+                                        "number",
+                                        "null"
+                                      ]
                                     },
                                     "promotedProducts": {
-                                      "description": "Number of TikTok Shop products the creator has promoted.",
-                                      "type": "integer"
+                                      "description": "Number of TikTok Shop products the creator has promoted. Null on the shorter record.",
+                                      "type": [
+                                        "integer",
+                                        "null"
+                                      ]
                                     },
                                     "rating": {
-                                      "description": "Creator rating. Null when upstream does not publish it.",
+                                      "description": "Creator rating. Null when upstream does not publish it. Null on the shorter record.",
                                       "type": [
                                         "number",
                                         "null"
@@ -324680,12 +324829,18 @@
                                       "type": "string"
                                     },
                                     "videoCount": {
-                                      "description": "Number of videos posted in the measured window.",
-                                      "type": "integer"
+                                      "description": "Number of videos posted in the measured window. Null on the shorter record.",
+                                      "type": [
+                                        "integer",
+                                        "null"
+                                      ]
                                     },
                                     "videoEngagementRate": {
-                                      "description": "Engagement rate on videos, as a percentage.",
-                                      "type": "number"
+                                      "description": "Engagement rate on videos, as a percentage. Null on the shorter record.",
+                                      "type": [
+                                        "number",
+                                        "null"
+                                      ]
                                     }
                                   },
                                   "required": [
