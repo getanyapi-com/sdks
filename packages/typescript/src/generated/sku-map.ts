@@ -463,6 +463,8 @@ import type {
   GoogleSearch100Input,
   GoogleSearchData,
   GoogleSearchInput,
+  GoogleTrendingNowData,
+  GoogleTrendingNowInput,
   GoogleTrendsData,
   GoogleTrendsInput,
   GoogleTrendsRegionsData,
@@ -2417,6 +2419,11 @@ export interface SkuMap {
     input: GoogleSearch100Input;
     data: GoogleSearch100Data;
     result: RunResult<GoogleSearch100Data>;
+  };
+  "google.trending_now": {
+    input: GoogleTrendingNowInput;
+    data: GoogleTrendingNowData;
+    result: RunResult<GoogleTrendingNowData>;
   };
   "google.trends": {
     input: GoogleTrendsInput;

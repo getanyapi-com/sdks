@@ -3932,6 +3932,31 @@
     "items": 1,
     "replayed": false
   },
+  "google.trending_now": {
+    "output": {
+      "found": true,
+      "data": {
+        "geo": "sample",
+        "timeframe": "sample",
+        "trends": [
+          {
+            "query": "sample",
+            "searchVolume": 1,
+            "growthPercent": 1,
+            "startedUtc": 1.5,
+            "relatedQueries": [
+              "sample"
+            ],
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
   "google.trends": {
     "output": {
       "found": true,
