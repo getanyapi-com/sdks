@@ -250,7 +250,7 @@ export interface TiktokAdTransparencySearchInput {
    */
   ignoreSources?: string[];
   /**
-   * Maximum number of ads to return, from 1 to 50. Defaults to 50. Billing is flat per request.
+   * Maximum number of ads to return, from 1 to 50. Defaults to 50. TikTok's library gives at most 12 ads per page, so one call returns up to 12 whatever higher limit you send; pass nextCursor as cursor for the next ones. Billing is flat per request.
    * Range: minimum 1, maximum 50.
    * Default: 50.
    */

@@ -149858,7 +149858,7 @@
           },
           "limit": {
             "kind": "integer",
-            "description": "Maximum number of ads to return, from 1 to 50. Defaults to 50. Billing is flat per request.",
+            "description": "Maximum number of ads to return, from 1 to 50. Defaults to 50. TikTok's library gives at most 12 ads per page, so one call returns up to 12 whatever higher limit you send; pass nextCursor as cursor for the next ones. Billing is flat per request.",
             "minimum": 1,
             "maximum": 50,
             "default": 50
