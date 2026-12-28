@@ -421,7 +421,7 @@ export interface G2ReviewsInput {
    */
   ignoreSources?: string[];
   /**
-   * Maximum number of reviews to return. The minimum is 50 because G2 review sources will not serve a smaller page. You are billed per returned result, so a lower limit costs less.
+   * Maximum number of reviews to return. The minimum is 50 because G2 review sources will not serve a smaller page. Most sources bill per returned review, so a lower limit costs less; a backup may bill per call or per page of ten instead. When the main source is down, a backup may answer the newest reviews with at most 25; the hint then says so.
    * Range: minimum 50, maximum 100.
    * Default: 50.
    */
@@ -443,7 +443,20 @@ export interface G2ReviewsInput {
   /**
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `productSlug`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a review that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.
    */
-  requireFields?: ("productSlug" | (string & {}))[];
+  requireFields?: (
+    | "authorCountry"
+    | "helpfulVotes"
+    | "marketSegment"
+    | "productId"
+    | "productSlug"
+    | "ratings"
+    | "responseType"
+    | "reviewSource"
+    | "sourceType"
+    | "status"
+    | "switchedFrom"
+    | (string & {})
+  )[];
   /**
    * Sort order for the returned reviews: newest first, most helpful first, highest or lowest rated first, or G2's own default ordering.
    * One of: recent, helpful, highest, lowest, default.
@@ -467,7 +480,7 @@ export interface G2ReviewsItem {
    */
   authorCountry?: string;
   /**
-   * UTC epoch timestamp in seconds (Unix time) of when the review was published. On older reviews where G2 records no publication date, it is the date the review was submitted. Multiply by 1000 for a JS Date in milliseconds. Populated whenever the provider has data for the entity.
+   * UTC epoch timestamp in seconds (Unix time) of when the review was published. On older reviews where G2 records no publication date, and from some sources, it is the date the review was submitted, usually a few hours earlier. Multiply by 1000 for a JS Date in milliseconds. Populated whenever the provider has data for the entity.
    * Present whenever the upstream returns this record.
    */
   createdUtc?: number;
@@ -490,8 +503,7 @@ export interface G2ReviewsItem {
    */
   likes?: string;
   /**
-   * G2 market segment of the reviewer's company: Small-Business, Mid-Market, or Enterprise. Populated whenever the provider has data for the entity.
-   * Present whenever the upstream returns this record.
+   * G2 market segment of the reviewer's company: Small-Business, Mid-Market, or Enterprise.
    */
   marketSegment?: string;
   /**

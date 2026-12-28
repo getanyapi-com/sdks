@@ -49556,7 +49556,7 @@
           },
           "limit": {
             "kind": "integer",
-            "description": "Maximum number of reviews to return. The minimum is 50 because G2 review sources will not serve a smaller page. You are billed per returned result, so a lower limit costs less.",
+            "description": "Maximum number of reviews to return. The minimum is 50 because G2 review sources will not serve a smaller page. Most sources bill per returned review, so a lower limit costs less; a backup may bill per call or per page of ten instead. When the main source is down, a backup may answer the newest reviews with at most 25; the hint then says so.",
             "minimum": 50,
             "maximum": 100,
             "default": 50
@@ -49591,7 +49591,17 @@
             "items": {
               "kind": "string",
               "enum": [
-                "productSlug"
+                "authorCountry",
+                "helpfulVotes",
+                "marketSegment",
+                "productId",
+                "productSlug",
+                "ratings",
+                "responseType",
+                "reviewSource",
+                "sourceType",
+                "status",
+                "switchedFrom"
               ],
               "default": null,
               "format": null
@@ -49655,7 +49665,7 @@
                   },
                   "createdUtc": {
                     "kind": "number",
-                    "description": "UTC epoch timestamp in seconds (Unix time) of when the review was published. On older reviews where G2 records no publication date, it is the date the review was submitted. Multiply by 1000 for a JS Date in milliseconds. Populated whenever the provider has data for the entity.",
+                    "description": "UTC epoch timestamp in seconds (Unix time) of when the review was published. On older reviews where G2 records no publication date, and from some sources, it is the date the review was submitted, usually a few hours earlier. Multiply by 1000 for a JS Date in milliseconds. Populated whenever the provider has data for the entity.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -49690,7 +49700,7 @@
                   },
                   "marketSegment": {
                     "kind": "string",
-                    "description": "G2 market segment of the reviewer's company: Small-Business, Mid-Market, or Enterprise. Populated whenever the provider has data for the entity.",
+                    "description": "G2 market segment of the reviewer's company: Small-Business, Mid-Market, or Enterprise.",
                     "enum": null,
                     "default": null,
                     "format": null
@@ -49847,7 +49857,6 @@
                   "dislikes",
                   "id",
                   "likes",
-                  "marketSegment",
                   "nps",
                   "problemsSolved",
                   "productName",
