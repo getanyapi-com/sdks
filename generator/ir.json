@@ -14582,7 +14582,7 @@
       "operationId": "capterra_reviews",
       "name": "Capterra Reviews",
       "category": "shop",
-      "description": "Pull Capterra software reviews for any product: overall and sub-ratings, pros and cons, reviewer job title, company size, and industry as clean JSON.",
+      "description": "Pull Capterra software reviews for any product: overall and sub-ratings, pros and cons, reviewer job title, company size, and industry as clean JSON. From December 30, 2026, 12:00 UTC, a request costs $0.006 plus $0.00157 per review instead of $0.006 plus $0.00084: $163 instead of $90 per 1,000 calls of 100 reviews. From then on the newest reviews include those Capterra shows from G2.",
       "tsNamespace": "capterra",
       "tsMethod": "reviews",
       "tsIterMethod": null,
@@ -14641,7 +14641,7 @@
           },
           "product": {
             "kind": "string",
-            "description": "Capterra product URL, for example https://www.capterra.com/p/135003/Slack/. Capterra identifies a product by both its numeric id and its slug, so the full URL is required.",
+            "description": "Capterra product URL, for example https://www.capterra.com/p/135003/Slack/. Capterra identifies a product by both its numeric id and its slug, so the full URL is required. From December 30, 2026, 12:00 UTC, a request costs $0.006 plus $0.00157 per review instead of $0.006 plus $0.00084: $163 instead of $90 per 1,000 calls of 100 reviews. From then on the newest reviews include those Capterra shows from G2. A request whose `max_cost_usd` is below the new price is then refused, so raise it if you set one.",
             "enum": null,
             "default": null,
             "format": null

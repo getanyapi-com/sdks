@@ -36,7 +36,7 @@ export interface CapterraReviewsInput {
    */
   preferQuality?: "best_value" | "best_quality";
   /**
-   * Capterra product URL, for example https://www.capterra.com/p/135003/Slack/. Capterra identifies a product by both its numeric id and its slug, so the full URL is required.
+   * Capterra product URL, for example https://www.capterra.com/p/135003/Slack/. Capterra identifies a product by both its numeric id and its slug, so the full URL is required. From December 30, 2026, 12:00 UTC, a request costs $0.006 plus $0.00157 per review instead of $0.006 plus $0.00084: $163 instead of $90 per 1,000 calls of 100 reviews. From then on the newest reviews include those Capterra shows from G2. A request whose `max_cost_usd` is below the new price is then refused, so raise it if you set one.
    */
   product: string;
   /**
@@ -247,7 +247,7 @@ export class CapterraNamespace {
   /**
    * Capterra Reviews
    *
-   * Pull Capterra software reviews for any product: overall and sub-ratings, pros and cons, reviewer job title, company size, and industry as clean JSON.
+   * Pull Capterra software reviews for any product: overall and sub-ratings, pros and cons, reviewer job title, company size, and industry as clean JSON. From December 30, 2026, 12:00 UTC, a request costs $0.006 plus $0.00157 per review instead of $0.006 plus $0.00084: $163 instead of $90 per 1,000 calls of 100 reviews. From then on the newest reviews include those Capterra shows from G2.
    *
    * @example
    * const res = await client.capterra.reviews({ product: "https://www.capterra.com/p/135003/Slack/", limit: 25, sortBy: "recent" });
