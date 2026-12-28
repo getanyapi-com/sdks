@@ -87481,6 +87481,8 @@
             "items": {
               "kind": "string",
               "enum": [
+                "companyUrl",
+                "createdUtc",
                 "logoUrl"
               ],
               "default": null,
@@ -87535,14 +87537,14 @@
                   },
                   "companyUrl": {
                     "kind": "string",
-                    "description": "Canonical LinkedIn company URL.",
+                    "description": "Canonical LinkedIn company URL. One source of remote jobs does not have it.",
                     "enum": null,
                     "default": null,
                     "format": null
                   },
                   "createdUtc": {
                     "kind": "number",
-                    "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds.",
+                    "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. One source of remote jobs knows only the age LinkedIn shows, such as 3 days ago, so its time is worked out from that; name createdUtc in requireFields for a source that states it.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
