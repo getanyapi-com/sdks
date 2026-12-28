@@ -739,6 +739,8 @@ import type {
 import type {
   MobilePhoneAiArkData,
   MobilePhoneAiArkInput,
+  MobilePhoneForagerData,
+  MobilePhoneForagerInput,
   MobilePhoneLeadmagicData,
   MobilePhoneLeadmagicInput,
 } from "./platforms/mobile_phone.js";
@@ -3047,6 +3049,11 @@ export interface SkuMap {
     input: MobilePhoneAiArkInput;
     data: MobilePhoneAiArkData;
     result: RunResult<MobilePhoneAiArkData>;
+  };
+  "mobile_phone.forager": {
+    input: MobilePhoneForagerInput;
+    data: MobilePhoneForagerData;
+    result: RunResult<MobilePhoneForagerData>;
   };
   "mobile_phone.leadmagic": {
     input: MobilePhoneLeadmagicInput;

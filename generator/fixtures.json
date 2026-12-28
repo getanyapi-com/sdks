@@ -6435,6 +6435,19 @@
     "items": 1,
     "replayed": false
   },
+  "mobile_phone.forager": {
+    "output": {
+      "found": true,
+      "data": {
+        "phone": "sample",
+        "_extra": "passthrough"
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
   "mobile_phone.leadmagic": {
     "output": {
       "found": true,
