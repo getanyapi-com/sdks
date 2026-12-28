@@ -71,9 +71,9 @@ export interface ShopifyProductItem {
    */
   images?: string[];
   /**
-   * True when at least one variant can be bought now. Populated whenever the provider has data for the entity.
+   * True when at least one variant can be bought now, false when every variant is known to be sold out, or null when that isn't known, usually because the store hides its stock. Populated whenever the provider has data for the entity.
    */
-  inStock: boolean;
+  inStock: boolean | null;
   /**
    * Lowest regular (compare-at) price when the product is on sale, or null when it is not discounted.
    */
@@ -150,9 +150,9 @@ export interface ShopifyProductOption {
 
 export interface ShopifyProductVariant {
   /**
-   * True when this variant can be bought now.
+   * True when this variant can be bought now, false when it is sold out, or null when that isn't known, usually because the store hides its stock.
    */
-  inStock: boolean;
+  inStock: boolean | null;
   /**
    * Regular (compare-at) price when the variant's product is on sale, or null when it is not discounted.
    */

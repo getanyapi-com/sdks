@@ -139235,7 +139235,8 @@
                   },
                   "inStock": {
                     "kind": "boolean",
-                    "description": "True when at least one variant can be bought now. Populated whenever the provider has data for the entity.",
+                    "description": "True when at least one variant can be bought now, false when every variant is known to be sold out, or null when that isn't known, usually because the store hides its stock. Populated whenever the provider has data for the entity.",
+                    "nullable": true,
                     "default": null
                   },
                   "listPrice": {
@@ -139362,7 +139363,8 @@
                       "properties": {
                         "inStock": {
                           "kind": "boolean",
-                          "description": "True when this variant can be bought now.",
+                          "description": "True when this variant can be bought now, false when it is sold out, or null when that isn't known, usually because the store hides its stock.",
+                          "nullable": true,
                           "default": null
                         },
                         "listPrice": {

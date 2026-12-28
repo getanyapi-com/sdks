@@ -129128,7 +129128,7 @@
     },
     "/v1/run/google.search": {
       "post": {
-        "description": "Search Google and get the organic search results (SERP): title, link, snippet, and position for each result, about 10 per page.\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Google Search pricing and uptime](https://getanyapi.com/api/google/search) - live USD price, lane routing, and measured 30-day uptime. [Every Google endpoint](https://getanyapi.com/api/google).",
+        "description": "Search Google and get the organic search results (SERP): title, link, snippet, and position for each result, about 10 per page.\n\n**Routing:** 8 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Google Search pricing and uptime](https://getanyapi.com/api/google/search) - live USD price, lane routing, and measured 30-day uptime. [Every Google endpoint](https://getanyapi.com/api/google).",
         "operationId": "google_search",
         "parameters": [
           {
@@ -165526,7 +165526,7 @@
     },
     "/v1/run/instagram.similar_profiles": {
       "post": {
-        "description": "List the related profiles Instagram's website shows for a public profile, with each account's handle, display name, verified flag and avatar. This is Instagram's shorter web list: it often holds only a few accounts and can be empty even for a large profile. For the full list of accounts Instagram suggests as similar, use instagram.suggested_profiles.\n\n**Routing:** 6 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Similar Profiles pricing and uptime](https://getanyapi.com/api/instagram/similar-profiles) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
+        "description": "List the related profiles Instagram's website shows for a public profile, with each account's handle, display name, verified flag and avatar. This is Instagram's shorter web list: it often holds only a few accounts and can be empty even for a large profile. For the full list of accounts Instagram suggests as similar, use instagram.suggested_profiles.\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Similar Profiles pricing and uptime](https://getanyapi.com/api/instagram/similar-profiles) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
         "operationId": "instagram_similar_profiles",
         "parameters": [
           {
@@ -261435,7 +261435,7 @@
     },
     "/v1/run/sec.filings": {
       "post": {
-        "description": "List a public company's SEC EDGAR filings - form type, filing date, accession number, and document links - by ticker or company name, with optional form-type and date filters.\n\n**Routing:** 4 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [SEC EDGAR Filings pricing and uptime](https://getanyapi.com/api/sec/filings) - live USD price, lane routing, and measured 30-day uptime. [Every Sec endpoint](https://getanyapi.com/api/sec).",
+        "description": "List a public company's SEC EDGAR filings - form type, filing date, accession number, and document links - by ticker or company name, with optional form-type and date filters.\n\n**Routing:** 5 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [SEC EDGAR Filings pricing and uptime](https://getanyapi.com/api/sec/filings) - live USD price, lane routing, and measured 30-day uptime. [Every Sec endpoint](https://getanyapi.com/api/sec).",
         "operationId": "sec_filings",
         "parameters": [
           {
@@ -280584,8 +280584,11 @@
                                             "x-anyapi-must-populate": true
                                           },
                                           "inStock": {
-                                            "description": "True when at least one variant can be bought now. Populated whenever the provider has data for the entity.",
-                                            "type": "boolean",
+                                            "description": "True when at least one variant can be bought now, false when every variant is known to be sold out, or null when that isn't known, usually because the store hides its stock. Populated whenever the provider has data for the entity.",
+                                            "type": [
+                                              "boolean",
+                                              "null"
+                                            ],
                                             "x-anyapi-must-populate": true
                                           },
                                           "listPrice": {
@@ -280683,8 +280686,11 @@
                                             "items": {
                                               "properties": {
                                                 "inStock": {
-                                                  "description": "True when this variant can be bought now.",
-                                                  "type": "boolean"
+                                                  "description": "True when this variant can be bought now, false when it is sold out, or null when that isn't known, usually because the store hides its stock.",
+                                                  "type": [
+                                                    "boolean",
+                                                    "null"
+                                                  ]
                                                 },
                                                 "listPrice": {
                                                   "description": "Regular (compare-at) price when the variant's product is on sale, or null when it is not discounted.",
