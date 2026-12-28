@@ -2328,7 +2328,7 @@ export interface LinkedinJobsInput {
    */
   employmentType?: "full-time" | "part-time" | "contract" | "internship";
   /**
-   * Filter by required seniority/experience level. This can raise your price: the cheapest source cannot apply it, so a dearer source serves, and you are quoted and charged its price. internship and mid-senior go only to a source that applies them: while none can answer, the request is refused without charge. The others are matched by meaning, and many results name no level.
+   * Filter by required seniority/experience level. This can raise your price: the cheapest source cannot apply it, so a dearer source serves, and you are quoted and charged its price. If no source that applies the level can answer, another source answers without it, and hint says so. entry, director and executive are matched by meaning, and many results name no level.
    * One of: internship, entry, mid-senior, director, executive.
    */
   experienceLevel?:
@@ -2599,7 +2599,7 @@ export interface LinkedinJobsThinInput {
    */
   cursor?: string;
   /**
-   * Filter by employment type. Only full-time is offered: it goes only to a source that applies it, and while none can answer, the request is refused without charge. LinkedIn matches it by meaning, so results can include other types. For those, use linkedin.jobs.
+   * Filter by employment type. Only full-time is offered. Sources that apply it are asked first; if none can answer, another source answers without it, and hint says so. LinkedIn matches it by meaning, so results can include other types. For those, use linkedin.jobs.
    * One of: full-time.
    */
   employmentType?: "full-time";

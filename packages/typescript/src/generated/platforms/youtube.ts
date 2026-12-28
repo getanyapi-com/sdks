@@ -539,7 +539,7 @@ export interface YoutubeChannelSearchInput {
 
 export interface YoutubeChannelSearchVideo {
   /**
-   * The channel's YouTube channel ID. Null when the source does not report it.
+   * YouTube channel ID of the channel searched.
    */
   authorId?: string | null;
   /**
@@ -560,7 +560,7 @@ export interface YoutubeChannelSearchVideo {
    */
   image?: string | null;
   /**
-   * Video length as YouTube shows it, e.g. 3:24 or 00:03:24. Null for a live stream or when not shown.
+   * Video length as YouTube shows it, e.g. 3:24 or 1:03:24. Null for a live stream or when not shown.
    */
   lengthText?: string | null;
   /**

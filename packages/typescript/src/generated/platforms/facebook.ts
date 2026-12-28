@@ -1832,7 +1832,7 @@ export interface FacebookMarketplaceInput {
    */
   cursor?: string;
   /**
-   * Only return listings posted within this window (e.g. last_7_days).
+   * Only return listings posted within this window (e.g. last_7_days). With last_24_hours, older listings can be among the results when no source that keeps to it answers; hint then says so.
    * One of: all, last_24_hours, last_7_days, last_30_days.
    */
   dateListed?: "all" | "last_24_hours" | "last_7_days" | "last_30_days";

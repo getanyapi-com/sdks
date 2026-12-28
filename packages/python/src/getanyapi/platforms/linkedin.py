@@ -378,7 +378,7 @@ class LinkedinJobsInput(TypedDict, total=False):
     experienceLevel: NotRequired[
         Literal["internship", "entry", "mid-senior", "director", "executive"]
     ]
-    """Filter by required seniority/experience level. This can raise your price: the cheapest source cannot apply it, so a dearer source serves, and you are quoted and charged its price. internship and mid-senior go only to a source that applies them: while none can answer, the request is refused without charge. The others are matched by meaning, and many results name no level."""
+    """Filter by required seniority/experience level. This can raise your price: the cheapest source cannot apply it, so a dearer source serves, and you are quoted and charged its price. If no source that applies the level can answer, another source answers without it, and hint says so. entry, director and executive are matched by meaning, and many results name no level."""
     ignoreSources: NotRequired[list[str]]
     """Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way."""
     limit: NotRequired[int]
@@ -423,7 +423,7 @@ class LinkedinJobsThinInput(TypedDict, total=False):
     cursor: NotRequired[str]
     """Opaque pagination cursor from a previous response's nextCursor. Omit for the first page; pass it to fetch the next page of job listings."""
     employmentType: NotRequired[Literal["full-time"]]
-    """Filter by employment type. Only full-time is offered: it goes only to a source that applies it, and while none can answer, the request is refused without charge. LinkedIn matches it by meaning, so results can include other types. For those, use linkedin.jobs."""
+    """Filter by employment type. Only full-time is offered. Sources that apply it are asked first; if none can answer, another source answers without it, and hint says so. LinkedIn matches it by meaning, so results can include other types. For those, use linkedin.jobs."""
     geoId: NotRequired[str]
     """LinkedIn geo id to target a precise location (e.g. 103644278 for the United States); more exact than the free-text location."""
     ignoreSources: NotRequired[list[str]]

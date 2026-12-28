@@ -264,12 +264,12 @@ export interface EtsySearchInput {
    */
   ignoreSources?: string[];
   /**
-   * Optional maximum listing price, in USD.
+   * Optional maximum listing price, in USD. Etsy ignores cents, so they are rounded up.
    * Range: minimum 0.
    */
   maxPrice?: number;
   /**
-   * Optional minimum listing price, in USD.
+   * Optional minimum listing price, in USD. Etsy ignores cents, so they are rounded down.
    * Range: minimum 0.
    */
   minPrice?: number;
