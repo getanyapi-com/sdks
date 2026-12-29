@@ -395,7 +395,9 @@ class LinkedinJobsInput(TypedDict, total=False):
     """Optional; omit it and routing is unchanged, with the cheapest source serving. Choose `best_value` to prefer the source with the lowest price per quality-weighted benchmark score, or `best_quality` to prefer the source with the highest published benchmark score, which may choose a dearer source even for a small score difference. This can raise your price: when a dearer source scores better, you are quoted and charged its price. Sources without a current benchmark are tried last, and the request is never refused for lacking one. Cannot be combined with `preferLatencyUnderMs`. Has no effect on an API without a benchmark, and on a paginated walk applies to the first page only: later pages stay with the source that page chose, at the price it was quoted."""
     query: Required[str]
     """Job title or keywords to search. Supports LinkedIn boolean operators."""
-    requireFields: NotRequired[list[Literal["applyUrl", "workplaceType"] | str]]
+    requireFields: NotRequired[
+        list[Literal["applicantTrackingSystem", "applyUrl", "workplaceType"] | str]
+    ]
     """Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `applyUrl` or `workplaceType`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a listing that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge."""
     salary: NotRequired[
         Literal[
@@ -3795,7 +3797,7 @@ class LinkedinJobData(BaseModel):
     applicant_tracking_system: str | None = Field(
         default=None,
         alias="applicantTrackingSystem",
-        description="Applicant tracking system behind the posting (e.g. Workday, Lever, Greenhouse), when LinkedIn reports one.",
+        description="Applicant tracking system that receives the applications, as LinkedIn names it: `LinkedIn` when they stay on LinkedIn, otherwise the one behind the external apply link (e.g. Workday, Lever, Greenhouse). Left out when LinkedIn names none.",
     )
     applicants: int | None = Field(
         default=None,
@@ -3964,7 +3966,7 @@ class LinkedinJobsItem(BaseModel):
     applicant_tracking_system: str | None = Field(
         default=None,
         alias="applicantTrackingSystem",
-        description="Applicant tracking system behind the external apply link (e.g. Greenhouse).",
+        description="Applicant tracking system that receives the applications, as LinkedIn names it: `LinkedIn` when they stay on LinkedIn, otherwise the one behind the external apply link (e.g. Greenhouse). Some sources report it for few jobs only; name `applicantTrackingSystem` in requireFields to leave them out.",
     )
     applicants: int | None = Field(
         default=None,

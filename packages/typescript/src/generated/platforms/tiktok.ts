@@ -1940,6 +1940,9 @@ export interface TiktokProfileVideosVideo {
    * Populated whenever the provider has data for the entity.
    */
   caption: string;
+  /**
+   * Number of comments. Some sources round large counts (48.5K instead of 48,536); name `comments` in requireFields to be served only by a source that returns the exact count.
+   */
   comments: number;
   /**
    * UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. Populated whenever the provider has data for the entity.
@@ -1969,6 +1972,9 @@ export interface TiktokProfileVideosVideo {
    * Whether the video is pinned to the top of the creator's profile grid.
    */
   isPinned?: boolean;
+  /**
+   * Number of likes. Some sources round large counts (2.9M instead of 2,884,604); name `likes` in requireFields to be served only by a source that returns the exact count.
+   */
   likes: number;
   /**
    * Address of the place the video is tagged at, as TikTok gives it, such as 300 E Green St, Pasadena, CA 91101, USA. For a city or region tag it can be the region alone. Absent when the video has no location tag. Null when the serving source does not report it.
@@ -1996,7 +2002,7 @@ export interface TiktokProfileVideosVideo {
   region?: string | null;
   saves?: number;
   /**
-   * Share count.
+   * Number of shares. Some sources round large counts (35.9K instead of 35,923); name `shares` in requireFields to be served only by a source that returns the exact count.
    */
   shares?: number;
   /**
@@ -2024,6 +2030,9 @@ export interface TiktokProfileVideosVideo {
    * Playable video URL. Signed and short-lived, so the query string is load-bearing and kept intact.
    */
   videoUrl?: string;
+  /**
+   * Number of plays. Some sources round large counts (32.7M instead of 32,736,400); name `views` in requireFields to be served only by a source that returns the exact count.
+   */
   views: number;
   [extra: string]: unknown;
 }

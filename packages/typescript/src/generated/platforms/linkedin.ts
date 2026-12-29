@@ -2142,7 +2142,7 @@ export interface LinkedinJobHiringTeam {
  */
 export interface LinkedinJobData {
   /**
-   * Applicant tracking system behind the posting (e.g. Workday, Lever, Greenhouse), when LinkedIn reports one.
+   * Applicant tracking system that receives the applications, as LinkedIn names it: `LinkedIn` when they stay on LinkedIn, otherwise the one behind the external apply link (e.g. Workday, Lever, Greenhouse). Left out when LinkedIn names none.
    */
   applicantTrackingSystem?: string;
   /**
@@ -2373,7 +2373,9 @@ export interface LinkedinJobsInput {
   /**
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `applyUrl` or `workplaceType`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a listing that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.
    */
-  requireFields?: ("applyUrl" | "workplaceType" | (string & {}))[];
+  requireFields?: (
+    "applicantTrackingSystem" | "applyUrl" | "workplaceType" | (string & {})
+  )[];
   /**
    * Filter by minimum base salary band (US dollars).
    * One of: 40k+, 60k+, 80k+, 100k+, 120k+, 140k+, 160k+, 180k+, 200k+.
@@ -2413,7 +2415,7 @@ export interface LinkedinJobsInput {
  */
 export interface LinkedinJobsItem {
   /**
-   * Applicant tracking system behind the external apply link (e.g. Greenhouse).
+   * Applicant tracking system that receives the applications, as LinkedIn names it: `LinkedIn` when they stay on LinkedIn, otherwise the one behind the external apply link (e.g. Greenhouse). Some sources report it for few jobs only; name `applicantTrackingSystem` in requireFields to leave them out.
    */
   applicantTrackingSystem?: string;
   /**

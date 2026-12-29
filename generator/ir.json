@@ -13880,8 +13880,8 @@
       "outputTypeName": "BookingSearchData",
       "example": {
         "adults": 2,
-        "checkIn": "2027-01-27",
-        "checkOut": "2027-01-29",
+        "checkIn": "2027-01-28",
+        "checkOut": "2027-01-30",
         "limit": 3,
         "query": "New York"
       },
@@ -62034,8 +62034,8 @@
       "inputTypeName": "GoogleFlightsCalendarInput",
       "outputTypeName": "GoogleFlightsCalendarData",
       "example": {
-        "departureDateFrom": "2027-01-27",
-        "departureDateTo": "2027-02-25",
+        "departureDateFrom": "2027-01-28",
+        "departureDateTo": "2027-02-26",
         "destination": "LHR",
         "origin": "JFK"
       },
@@ -62329,7 +62329,7 @@
       "inputTypeName": "GoogleFlightsSearchInput",
       "outputTypeName": "GoogleFlightsSearchData",
       "example": {
-        "departureDate": "2027-01-27",
+        "departureDate": "2027-01-28",
         "destination": "LHR",
         "origin": "JFK"
       },
@@ -62734,8 +62734,8 @@
       "inputTypeName": "GoogleHotelsDetailsInput",
       "outputTypeName": "GoogleHotelsDetailsData",
       "example": {
-        "checkIn": "2027-01-27",
-        "checkOut": "2027-01-29",
+        "checkIn": "2027-01-28",
+        "checkOut": "2027-01-30",
         "country": "us",
         "propertyToken": "ChcImaG28Zbom8uuARoKL20vMDNncTd2NBAB"
       },
@@ -63336,8 +63336,8 @@
       "inputTypeName": "GoogleHotelsSearchInput",
       "outputTypeName": "GoogleHotelsSearchData",
       "example": {
-        "checkIn": "2027-01-27",
-        "checkOut": "2027-01-29",
+        "checkIn": "2027-01-28",
+        "checkOut": "2027-01-30",
         "country": "us",
         "query": "hotels near times square new york"
       },
@@ -64134,7 +64134,7 @@
       "inputTypeName": "GroundTravelSearchInput",
       "outputTypeName": "GroundTravelSearchData",
       "example": {
-        "date": "2027-01-27",
+        "date": "2027-01-28",
         "destination": "Prague",
         "origin": "Berlin"
       },
@@ -86494,7 +86494,7 @@
           "properties": {
             "applicantTrackingSystem": {
               "kind": "string",
-              "description": "Applicant tracking system behind the posting (e.g. Workday, Lever, Greenhouse), when LinkedIn reports one.",
+              "description": "Applicant tracking system that receives the applications, as LinkedIn names it: `LinkedIn` when they stay on LinkedIn, otherwise the one behind the external apply link (e.g. Workday, Lever, Greenhouse). Left out when LinkedIn names none.",
               "enum": null,
               "default": null,
               "format": null
@@ -86963,6 +86963,7 @@
             "items": {
               "kind": "string",
               "enum": [
+                "applicantTrackingSystem",
                 "applyUrl",
                 "workplaceType"
               ],
@@ -87044,7 +87045,7 @@
                 "properties": {
                   "applicantTrackingSystem": {
                     "kind": "string",
-                    "description": "Applicant tracking system behind the external apply link (e.g. Greenhouse).",
+                    "description": "Applicant tracking system that receives the applications, as LinkedIn names it: `LinkedIn` when they stay on LinkedIn, otherwise the one behind the external apply link (e.g. Greenhouse). Some sources report it for few jobs only; name `applicantTrackingSystem` in requireFields to leave them out.",
                     "enum": null,
                     "default": null,
                     "format": null
@@ -153656,6 +153657,7 @@
                   },
                   "comments": {
                     "kind": "integer",
+                    "description": "Number of comments. Some sources round large counts (48.5K instead of 48,536); name `comments` in requireFields to be served only by a source that returns the exact count.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -153714,6 +153716,7 @@
                   },
                   "likes": {
                     "kind": "integer",
+                    "description": "Number of likes. Some sources round large counts (2.9M instead of 2,884,604); name `likes` in requireFields to be served only by a source that returns the exact count.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -153772,7 +153775,7 @@
                   },
                   "shares": {
                     "kind": "integer",
-                    "description": "Share count.",
+                    "description": "Number of shares. Some sources round large counts (35.9K instead of 35,923); name `shares` in requireFields to be served only by a source that returns the exact count.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -153824,6 +153827,7 @@
                   },
                   "views": {
                     "kind": "integer",
+                    "description": "Number of plays. Some sources round large counts (32.7M instead of 32,736,400); name `views` in requireFields to be served only by a source that returns the exact count.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -172055,7 +172059,7 @@
           },
           "query": {
             "kind": "string",
-            "description": "Search query using X (Twitter) advanced-search syntax. IMPORTANT: bare terms are ANDed - a tweet must contain EVERY word, so a list of loosely related keywords matches nothing; use one short phrase or OR between alternatives (e.g. 'anyapi OR getanyapi'). When an operator follows an OR list, put the list in parentheses, e.g. '(anyapi OR getanyapi) -filter:replies': without them X applies the operator to the last alternative only, so such a query still runs as X reads it and the response's hint carries the corrected query. You can embed X advanced-search operators directly in the query to filter results: from:username and to:username (author or recipient), since:YYYY-MM-DD and until:YYYY-MM-DD (date range), min_faves:N, min_retweets:N, min_replies:N (engagement floors), \"exact phrase\", -term to exclude, filter:media and filter:links and -filter:replies (content filters), lang:en, near:city, and geocode:lat,long,radius. Examples: 'from:OpenAI', 'AI agents min_faves:500 -filter:replies', 'nvidia since:2026-01-01 until:2026-03-01'. Only some sources honor max_id:, until_time:, until: with a time (until:2026-01-31_12:00:00_UTC), filter:media, filter:quote and filter:nativeretweets, so a search with one of them can cost more, and is refused with no charge when those sources are busy; to page back through results, follow nextCursor instead of sending max_id:. A query with no matches returns an empty items array; prefer the fewest words that identify the topic.",
+            "description": "Search query using X (Twitter) advanced-search syntax. IMPORTANT: bare terms are ANDed - a tweet must contain EVERY word, so a list of loosely related keywords matches nothing; use one short phrase or OR between alternatives (e.g. 'anyapi OR getanyapi'). When an operator follows an OR list, put the list in parentheses, e.g. '(anyapi OR getanyapi) -filter:replies': without them X applies the operator to the last alternative only, so such a query still runs as X reads it and the response's hint carries the corrected query. You can embed X advanced-search operators directly in the query to filter results: from:username and to:username (author or recipient), since:YYYY-MM-DD and until:YYYY-MM-DD (date range), min_faves:N, min_retweets:N, min_replies:N (engagement floors), \"exact phrase\", -term to exclude, filter:media and filter:links and -filter:replies (content filters), lang:en, near:city, and geocode:lat,long,radius. Examples: 'from:OpenAI', 'AI agents min_faves:500 -filter:replies', 'nvidia since:2026-01-01 until:2026-03-01'. since:YYYY-MM-DD starts at 00:00 UTC of that day; for another time zone, send since_time: with a Unix time in seconds instead. until:YYYY-MM-DD usually includes the whole day you name, as on X, in the time zone of the searching account, so posts can reach into the next day in UTC; for an exact end, send until_time: with a Unix time in seconds. Only some sources honor max_id:, until_time:, until: with a time (until:2026-01-31_12:00:00_UTC), filter:media, filter:quote and filter:nativeretweets, so a search with one of them can cost more, and is refused with no charge when those sources are busy; to page back through results, follow nextCursor instead of sending max_id:. A query with no matches returns an empty items array; prefer the fewest words that identify the topic.",
             "enum": null,
             "default": null,
             "format": null
@@ -179379,8 +179383,8 @@
       "outputTypeName": "VrboListingData",
       "example": {
         "adults": 2,
-        "checkIn": "2027-01-27",
-        "checkOut": "2027-01-30",
+        "checkIn": "2027-01-28",
+        "checkOut": "2027-01-31",
         "propertyId": "69764328"
       },
       "input": {
@@ -180157,8 +180161,8 @@
       "outputTypeName": "VrboSearchData",
       "example": {
         "adults": 2,
-        "checkIn": "2027-01-27",
-        "checkOut": "2027-01-30",
+        "checkIn": "2027-01-28",
+        "checkOut": "2027-01-31",
         "location": "Lake Tahoe"
       },
       "input": {
