@@ -707,6 +707,8 @@ import type {
   LinkedinSearchServicesInput,
   LinkedinWebSearchPostsData,
   LinkedinWebSearchPostsInput,
+  LinkedinWebSearchProfilesData,
+  LinkedinWebSearchProfilesInput,
 } from "./platforms/linkedin.js";
 import type {
   LinktreeProfileData,
@@ -1349,6 +1351,8 @@ import type {
   WorkdayJobInput,
   WorkdayJobsData,
   WorkdayJobsInput,
+  WorkdayWebSearchJobsData,
+  WorkdayWebSearchJobsInput,
 } from "./platforms/workday.js";
 import type {
   YahooFinanceQuoteData,
@@ -2990,6 +2994,11 @@ export interface SkuMap {
     data: LinkedinWebSearchPostsData;
     result: RunResult<LinkedinWebSearchPostsData>;
   };
+  "linkedin.web_search_profiles": {
+    input: LinkedinWebSearchProfilesInput;
+    data: LinkedinWebSearchProfilesData;
+    result: RunResult<LinkedinWebSearchProfilesData>;
+  };
   "linktree.profile": {
     input: LinktreeProfileInput;
     data: LinktreeProfileData;
@@ -4359,6 +4368,11 @@ export interface SkuMap {
     input: WorkdayJobsInput;
     data: WorkdayJobsData;
     result: RunResult<WorkdayJobsData>;
+  };
+  "workday.web_search_jobs": {
+    input: WorkdayWebSearchJobsInput;
+    data: WorkdayWebSearchJobsData;
+    result: RunResult<WorkdayWebSearchJobsData>;
   };
   "yahoo_finance.quote": {
     input: YahooFinanceQuoteInput;

@@ -6211,6 +6211,24 @@
     "items": 1,
     "replayed": false
   },
+  "linkedin.web_search_profiles": {
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "name": "sample",
+            "url": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
   "linktree.profile": {
     "output": {
       "found": true,
@@ -11530,6 +11548,25 @@
     "replayed": false
   },
   "workday.jobs": {
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "id": "sample",
+            "title": "sample",
+            "url": "sample",
+            "_extra": "passthrough"
+          }
+        ]
+      }
+    },
+    "provider": "AnyAPI",
+    "costUsd": 0.001,
+    "items": 1,
+    "replayed": false
+  },
+  "workday.web_search_jobs": {
     "output": {
       "found": true,
       "data": {
