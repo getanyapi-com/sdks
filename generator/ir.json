@@ -2489,6 +2489,8 @@
               "enum": [
                 "freeShipping",
                 "returnPolicy",
+                "storeId",
+                "storeName",
                 "video",
                 "wishlistCount"
               ],
@@ -2757,7 +2759,7 @@
                   },
                   "storeId": {
                     "kind": "string",
-                    "description": "Storefront number of the store, the digits in https://www.aliexpress.com/store/<id>, or null when not reported. Populated whenever the provider has data for the entity.",
+                    "description": "Storefront number of the store, the digits in https://www.aliexpress.com/store/<id>, or null when not reported. Not every source has it for every product; name it in `requireFields` to be served by one that does.",
                     "nullable": true,
                     "enum": null,
                     "default": null,
@@ -2765,7 +2767,7 @@
                   },
                   "storeName": {
                     "kind": "string",
-                    "description": "Name of the store selling the product, or null when not reported. Populated whenever the provider has data for the entity.",
+                    "description": "Name of the store selling the product, or null when not reported. Not every source has it for every product; name it in `requireFields` to be served by one that does.",
                     "nullable": true,
                     "enum": null,
                     "default": null,
@@ -2894,8 +2896,6 @@
                   "sellerScore",
                   "shipFrom",
                   "specifications",
-                  "storeId",
-                  "storeName",
                   "title",
                   "variants"
                 ]

@@ -34,7 +34,17 @@ class AliexpressProductInput(TypedDict, total=False):
     productId: Required[str]
     """AliExpress product id, the number in the product URL (https://www.aliexpress.com/item/<id>.html), e.g. 3256807039224587. The AliExpress Search SKU returns it as productId."""
     requireFields: NotRequired[
-        list[Literal["freeShipping", "returnPolicy", "video", "wishlistCount"] | str]
+        list[
+            Literal[
+                "freeShipping",
+                "returnPolicy",
+                "storeId",
+                "storeName",
+                "video",
+                "wishlistCount",
+            ]
+            | str
+        ]
     ]
     """Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `video`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. Naming a combination that no single source returns together is refused as invalid input, with no charge."""
     source: NotRequired[list[str]]
@@ -259,12 +269,12 @@ class AliexpressProductItem(BaseModel):
     store_id: str | None = Field(
         default=None,
         alias="storeId",
-        description="Storefront number of the store, the digits in https://www.aliexpress.com/store/<id>, or null when not reported. Populated whenever the provider has data for the entity. Present whenever the upstream returns this record.",
+        description="Storefront number of the store, the digits in https://www.aliexpress.com/store/<id>, or null when not reported. Not every source has it for every product; name it in `requireFields` to be served by one that does.",
     )
     store_name: str | None = Field(
         default=None,
         alias="storeName",
-        description="Name of the store selling the product, or null when not reported. Populated whenever the provider has data for the entity. Present whenever the upstream returns this record.",
+        description="Name of the store selling the product, or null when not reported. Not every source has it for every product; name it in `requireFields` to be served by one that does.",
     )
     title: str = Field(
         description="Product title. Populated whenever the provider has data for the entity."
