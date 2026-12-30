@@ -4632,7 +4632,9 @@ class TiktokNamespace:
 
         Get TikTok comments: list the comments on a TikTok video by URL, with text,
         author, likes, and reply count. A page holds up to 50 comments, depending on
-        the source.
+        the source. TikTok can reorder comments between pages or end the list early,
+        so reading every page can repeat some comments and miss others, often ones
+        with few likes.
 
         Example:
             res = client.tiktok.video_comments(url="https://www.tiktok.com/@zachking/video/7650468599424945422?_r=1&u_code=f0hj7d780760m9&preview_pb=0&sharer_language=en&_d=f0hj7blh067h71&share_item_id=7650468599424945422&source=h5_m")
@@ -5724,7 +5726,9 @@ class AsyncTiktokNamespace:
 
         Get TikTok comments: list the comments on a TikTok video by URL, with text,
         author, likes, and reply count. A page holds up to 50 comments, depending on
-        the source.
+        the source. TikTok can reorder comments between pages or end the list early,
+        so reading every page can repeat some comments and miss others, often ones
+        with few likes.
 
         Example:
             res = client.tiktok.video_comments(url="https://www.tiktok.com/@zachking/video/7650468599424945422?_r=1&u_code=f0hj7d780760m9&preview_pb=0&sharer_language=en&_d=f0hj7blh067h71&share_item_id=7650468599424945422&source=h5_m")

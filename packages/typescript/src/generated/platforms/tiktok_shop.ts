@@ -995,7 +995,7 @@ export interface TiktokShopSearchItem {
  */
 export interface TiktokShopSearchData {
   /**
-   * Product records matching the search query: id, title, price, sales count, rating, seller, and product URL. Populated whenever the provider has data for the entity.
+   * Product records matching the search query, one per product. Populated whenever the provider has data for the entity.
    */
   items: TiktokShopSearchItem[];
 }

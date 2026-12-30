@@ -13880,8 +13880,8 @@
       "outputTypeName": "BookingSearchData",
       "example": {
         "adults": 2,
-        "checkIn": "2027-01-28",
-        "checkOut": "2027-01-30",
+        "checkIn": "2027-01-29",
+        "checkOut": "2027-01-31",
         "limit": 3,
         "query": "New York"
       },
@@ -62051,8 +62051,8 @@
       "inputTypeName": "GoogleFlightsCalendarInput",
       "outputTypeName": "GoogleFlightsCalendarData",
       "example": {
-        "departureDateFrom": "2027-01-28",
-        "departureDateTo": "2027-02-26",
+        "departureDateFrom": "2027-01-29",
+        "departureDateTo": "2027-02-27",
         "destination": "LHR",
         "origin": "JFK"
       },
@@ -62346,7 +62346,7 @@
       "inputTypeName": "GoogleFlightsSearchInput",
       "outputTypeName": "GoogleFlightsSearchData",
       "example": {
-        "departureDate": "2027-01-28",
+        "departureDate": "2027-01-29",
         "destination": "LHR",
         "origin": "JFK"
       },
@@ -62751,8 +62751,8 @@
       "inputTypeName": "GoogleHotelsDetailsInput",
       "outputTypeName": "GoogleHotelsDetailsData",
       "example": {
-        "checkIn": "2027-01-28",
-        "checkOut": "2027-01-30",
+        "checkIn": "2027-01-29",
+        "checkOut": "2027-01-31",
         "country": "us",
         "propertyToken": "ChcImaG28Zbom8uuARoKL20vMDNncTd2NBAB"
       },
@@ -63353,8 +63353,8 @@
       "inputTypeName": "GoogleHotelsSearchInput",
       "outputTypeName": "GoogleHotelsSearchData",
       "example": {
-        "checkIn": "2027-01-28",
-        "checkOut": "2027-01-30",
+        "checkIn": "2027-01-29",
+        "checkOut": "2027-01-31",
         "country": "us",
         "query": "hotels near times square new york"
       },
@@ -64151,7 +64151,7 @@
       "inputTypeName": "GroundTravelSearchInput",
       "outputTypeName": "GroundTravelSearchData",
       "example": {
-        "date": "2027-01-28",
+        "date": "2027-01-29",
         "destination": "Prague",
         "origin": "Berlin"
       },
@@ -158416,7 +158416,7 @@
       "operationId": "tiktok_video_comments",
       "name": "TikTok Video Comments",
       "category": "social",
-      "description": "Get TikTok comments: list the comments on a TikTok video by URL, with text, author, likes, and reply count. A page holds up to 50 comments, depending on the source.",
+      "description": "Get TikTok comments: list the comments on a TikTok video by URL, with text, author, likes, and reply count. A page holds up to 50 comments, depending on the source. TikTok can reorder comments between pages or end the list early, so reading every page can repeat some comments and miss others, often ones with few likes.",
       "tsNamespace": "tiktok",
       "tsMethod": "videoComments",
       "tsIterMethod": "iterVideoComments",
@@ -161301,7 +161301,7 @@
           "properties": {
             "items": {
               "kind": "array",
-              "description": "Product records matching the search query: id, title, price, sales count, rating, seller, and product URL. Populated whenever the provider has data for the entity.",
+              "description": "Product records matching the search query, one per product. Populated whenever the provider has data for the entity.",
               "items": {
                 "kind": "object",
                 "properties": {
@@ -179700,8 +179700,8 @@
       "outputTypeName": "VrboListingData",
       "example": {
         "adults": 2,
-        "checkIn": "2027-01-28",
-        "checkOut": "2027-01-31",
+        "checkIn": "2027-01-29",
+        "checkOut": "2027-02-01",
         "propertyId": "69764328"
       },
       "input": {
@@ -180478,8 +180478,8 @@
       "outputTypeName": "VrboSearchData",
       "example": {
         "adults": 2,
-        "checkIn": "2027-01-28",
-        "checkOut": "2027-01-31",
+        "checkIn": "2027-01-29",
+        "checkOut": "2027-02-01",
         "location": "Lake Tahoe"
       },
       "input": {

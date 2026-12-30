@@ -908,7 +908,7 @@ class TiktokShopProductReviewsReview(BaseModel):
 
 class TiktokShopSearchData(BaseModel):
     items: list[TiktokShopSearchItem] = Field(
-        description="Product records matching the search query: id, title, price, sales count, rating, seller, and product URL. Populated whenever the provider has data for the entity."
+        description="Product records matching the search query, one per product. Populated whenever the provider has data for the entity."
     )
 
 
