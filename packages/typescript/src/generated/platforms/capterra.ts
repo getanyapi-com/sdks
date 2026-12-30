@@ -20,7 +20,7 @@ export interface CapterraReviewsInput {
    */
   ignoreSources?: string[];
   /**
-   * Maximum number of reviews to return. The minimum is 10 because the cheapest Capterra review source will not serve a smaller page. You are billed per returned result, so a lower limit costs less.
+   * Maximum number of reviews to return. You pay a start price per request and a price per returned review, so a lower limit costs less.
    * Range: minimum 10, maximum 100.
    * Default: 25.
    */
@@ -36,13 +36,9 @@ export interface CapterraReviewsInput {
    */
   preferQuality?: "best_value" | "best_quality";
   /**
-   * Capterra product URL, for example https://www.capterra.com/p/135003/Slack/. Capterra identifies a product by both its numeric id and its slug, so the full URL is required. From December 30, 2026, 12:00 UTC, a request costs $0.006 plus $0.00157 per review instead of $0.006 plus $0.00084: $163 instead of $90 per 1,000 calls of 100 reviews. From then on the newest reviews include those Capterra shows from G2. A request whose `max_cost_usd` is below the new price is then refused, so raise it if you set one.
+   * Capterra product URL, for example https://www.capterra.com/p/135003/Slack/. Capterra identifies a product by both its numeric id and its slug, so the full URL is required.
    */
   product: string;
-  /**
-   * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `ownerResponse`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a review that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.
-   */
-  requireFields?: ("ownerResponse" | (string & {}))[];
   /**
    * Sort order for the returned reviews: newest first, most complete first, or highest or lowest rated first.
    * One of: recent, complete, highest, lowest.
@@ -70,12 +66,12 @@ export interface CapterraReviewsItem {
    */
   author?: string;
   /**
-   * Employee-count band of the reviewer's company, for example 11-50 employees. Populated whenever the provider has data for the entity.
+   * Employee-count band of the reviewer's company, for example 11-50 employees. Empty on reviews Capterra shows from G2. Populated whenever the provider has data for the entity.
    * Present whenever the upstream returns this record.
    */
   authorCompanySize?: string;
   /**
-   * Industry of the reviewer's company. Populated whenever the provider has data for the entity.
+   * Industry of the reviewer's company. Empty on reviews Capterra shows from G2. Populated whenever the provider has data for the entity.
    * Present whenever the upstream returns this record.
    */
   authorIndustry?: string;
@@ -132,7 +128,7 @@ export interface CapterraReviewsItem {
    */
   ownerResponse?: string;
   /**
-   * Canonical Capterra URL for the reviewed product. Capterra has no per-review permalink; anchor to a review with productUrl, then # and the review id. Populated whenever the provider has data for the entity.
+   * Canonical Capterra URL for the reviewed product. When the id in the requested URL is gone but Capterra has a product of the same name, the reviews are for that product, so compare this URL with the one you sent. Capterra has no per-review permalink; anchor to a review with productUrl, then # and the review id. Populated whenever the provider has data for the entity.
    * Present whenever the upstream returns this record.
    */
   productUrl?: string;
@@ -155,7 +151,7 @@ export interface CapterraReviewsItem {
    */
   reviewSource?: string;
   /**
-   * Which site in Capterra's review network the review was written on, for example Capterra, GetApp, or Software Advice. Populated whenever the provider has data for the entity.
+   * Which site in Capterra's review network the review was written on, for example Capterra, GetApp, Software Advice, or G2. Reviews from G2 often have only comments, without title, pros and cons. Populated whenever the provider has data for the entity.
    * Present whenever the upstream returns this record.
    */
   sourceSite?: string;
@@ -178,7 +174,7 @@ export interface CapterraReviewsItem {
    */
   title?: string;
   /**
-   * Whether Capterra validated the reviewer's identity. Populated whenever the provider has data for the entity.
+   * Whether Capterra validated the reviewer's identity. Left out on reviews Capterra shows from G2, where it is not known. Populated whenever the provider has data for the entity.
    * Present whenever the upstream returns this record.
    */
   validated?: boolean;
@@ -188,7 +184,7 @@ export interface CapterraReviewsItem {
    */
   valueForMoneyRating?: number;
   /**
-   * Whether the reviewer verified their identity through LinkedIn. Populated whenever the provider has data for the entity.
+   * Whether the reviewer verified their identity through LinkedIn. Left out on reviews Capterra shows from G2, where it is not known. Populated whenever the provider has data for the entity.
    * Present whenever the upstream returns this record.
    */
   verifiedLinkedIn?: boolean;
@@ -247,10 +243,10 @@ export class CapterraNamespace {
   /**
    * Capterra Reviews
    *
-   * Pull Capterra software reviews for any product: overall and sub-ratings, pros and cons, reviewer job title, company size, and industry as clean JSON. From December 30, 2026, 12:00 UTC, a request costs $0.006 plus $0.00157 per review instead of $0.006 plus $0.00084: $163 instead of $90 per 1,000 calls of 100 reviews. From then on the newest reviews include those Capterra shows from G2.
+   * Pull Capterra software reviews for any product: overall and sub-ratings, pros and cons, reviewer job title, company size, and industry as clean JSON.
    *
    * @example
-   * const res = await client.capterra.reviews({ product: "https://www.capterra.com/p/135003/Slack/", limit: 25, sortBy: "recent" });
+   * const res = await client.capterra.reviews({ product: "https://www.capterra.com/p/135003/Slack/", limit: 25, sortBy: "complete" });
    */
   reviews(
     input: CapterraReviewsInput,
