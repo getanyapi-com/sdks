@@ -1,5 +1,5 @@
 import { equal, match, ok } from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import { test } from "node:test";
 import { DEADLINE_MS, INTERVAL_MS } from "./check-registry-version.mjs";
 
@@ -97,8 +97,8 @@ test("regen defers doc-only patch refreshes on repository_dispatch to nightly sc
 test("regen checks out live main, pushes main before tagging, and requeues once if main moved", async () => {
   const workflow = await readWorkflow("regen.yml");
   const checkoutStep = workflow.slice(
-    workflow.indexOf("uses: actions/checkout@v4"),
-    workflow.indexOf("uses: pnpm/action-setup@v4"),
+    workflow.indexOf("uses: actions/checkout@"),
+    workflow.indexOf("uses: pnpm/action-setup@"),
   );
   match(checkoutStep, /ref: main\b/);
   const pushStep = workflow.slice(
@@ -109,4 +109,24 @@ test("regen checks out live main, pushes main before tagging, and requeues once 
   const tagIdx = pushStep.indexOf('git tag "v$NEXT"');
   ok(pushMainIdx > 0 && tagIdx > pushMainIdx, "must push main before tagging");
   match(pushStep, /gh workflow run regen\.yml --ref main -f requeued=true/);
+});
+
+test("every outside action is pinned to a commit", async () => {
+  const names = await readdir(new URL("../.github/workflows/", import.meta.url));
+  for (const name of names) {
+    for (const [, action] of (await readWorkflow(name)).matchAll(/uses: (\S+)/g)) {
+      if (!action.startsWith("./")) match(action, /@[0-9a-f]{40}$/, `${name}: ${action}`);
+    }
+  }
+});
+
+test("a job that may publish only publishes what verify built", async () => {
+  const workflow = await readWorkflow("release.yml");
+  const jobs = workflow.slice(workflow.indexOf("\njobs:\n")).split(/\n(?=  [a-z-]+:\n)/);
+  const publishing = jobs.filter((job) => job.includes("id-token: write"));
+  equal(publishing.length, 2);
+  for (const job of publishing) {
+    match(job, /uses: actions\/download-artifact@/);
+    ok(!/actions\/checkout@|npm install|npm ci|pnpm |pip install|run build/.test(job), job.split("\n")[1]);
+  }
 });

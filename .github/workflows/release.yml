@@ -7,7 +7,8 @@ name: release
 #   - workflow_dispatch (input: tag): how regen.yml kicks a release after auto-tagging, since
 #     a tag pushed by the default GITHUB_TOKEN does not fire the tag-`push` trigger.
 #
-# Flow: verify -> query both registries -> publish only missing sides -> wait until both
+# Flow: verify (gate, and build both packages) -> query both registries -> publish only missing
+# sides, from jobs that install and build nothing -> wait until both
 # serve the exact version -> smoke both exact versions -> GitHub Release -> report the result
 # on the regen incident. npm and PyPI both use trusted publishing (OIDC, no token): npm's
 # publisher is release.yml with no environment and adds provenance; PyPI's runs in
@@ -22,6 +23,9 @@ on:
         description: "The version tag to release (e.g. v0.1.0). Must already exist."
         required: true
         type: string
+
+permissions:
+  contents: read
 
 concurrency:
   group: release-${{ github.event.inputs.tag || github.ref_name }}
@@ -41,8 +45,9 @@ jobs:
     steps:
       - name: resolve tag
         id: resolve
+        env:
+          TAG: ${{ github.event.inputs.tag || github.ref_name }}
         run: |
-          TAG="${{ github.event.inputs.tag || github.ref_name }}"
           case "$TAG" in
             v*) ;;
             *) echo "tag '$TAG' does not start with 'v'"; exit 1 ;;
@@ -50,16 +55,16 @@ jobs:
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: ${{ steps.resolve.outputs.tag }}
 
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 20
           cache: pnpm
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.10"
 
@@ -80,14 +85,41 @@ jobs:
       # they move main or push a tag. It is read from this workflow's own commit, not from the
       # tag: an old-tag recovery dispatched from main checks out a tree that predates the
       # action, and still runs this workflow's gate against it, as it did when the steps were
-      # written inline here.
-      - name: check out the shared test gate from this workflow's commit
-        uses: actions/checkout@v4
+      # written inline here. The same goes for the pinned Python versions.
+      - name: check out the shared test gate and pins from this workflow's commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: ${{ github.workflow_sha }}
           path: .workflow
-          sparse-checkout: .github/actions
+          sparse-checkout: .github
           sparse-checkout-cone-mode: false
+
+      # What the publish jobs send. Built before the gate installs its Python dependencies,
+      # which are not pinned here.
+      - name: build and pack @getanyapi/sdk (tsup -> ESM + CJS + d.ts)
+        run: |
+          pnpm --filter @getanyapi/sdk run build
+          mkdir -p "$RUNNER_TEMP/npm-package"
+          cd packages/typescript && npm pack --pack-destination "$RUNNER_TEMP/npm-package"
+      - name: build getanyapi (sdist + wheel)
+        env:
+          PIP_CONSTRAINT: ${{ github.workspace }}/.workflow/.github/python-constraints.txt
+        run: |
+          python -m pip install --upgrade pip build
+          python -m build --outdir "$RUNNER_TEMP/python-dist" packages/python
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: npm-package
+          path: ${{ runner.temp }}/npm-package
+          if-no-files-found: error
+          overwrite: true # a re-run of the whole workflow uploads again
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: python-dist
+          path: ${{ runner.temp }}/python-dist
+          if-no-files-found: error
+          overwrite: true
+
       - name: test gate (generator, regen drift, TypeScript, Python)
         uses: ./.workflow/.github/actions/test-gate
       - name: credentialless TypeScript live discovery canary
@@ -105,10 +137,10 @@ jobs:
       npm_exists: ${{ steps.state.outputs.npm_exists }}
       pypi_exists: ${{ steps.state.outputs.pypi_exists }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: v${{ needs.verify.outputs.version }}
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 20
       - name: query npm and PyPI
@@ -126,28 +158,19 @@ jobs:
       contents: read
       id-token: write # npm trusted publishing (OIDC) and provenance
     steps:
-      - uses: actions/checkout@v4
+      # npm trusted publishing needs npm CLI >= 11.5.1. This Node brings npm 11.21.3.
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          ref: v${{ needs.verify.outputs.version }}
-      - uses: pnpm/action-setup@v4
-      # npm trusted publishing needs Node >= 22.14.0 and npm CLI >= 11.5.1.
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: pnpm
+          node-version: 24.24.0
           registry-url: "https://registry.npmjs.org"
-      - name: upgrade npm CLI for trusted publishing
-        run: npm install -g npm@latest
-      - run: pnpm install --frozen-lockfile
-      - name: build (tsup -> ESM + CJS + d.ts)
-        run: pnpm --filter @getanyapi/sdk run build
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: npm-package
+          path: npm-package
       - name: publish via trusted publishing
         # Authorized by the npm trusted publisher (getanyapi-com/sdks, release.yml) in the
         # package's settings on npmjs.com; there is no token to fall back to.
-        working-directory: packages/typescript
-        env:
-          NPM_CONFIG_PROVENANCE: "true"
-        run: npm publish --access public --provenance
+        run: npm publish ./npm-package/*.tgz --access public --provenance
 
   publish-pypi:
     name: publish getanyapi (PyPI, trusted publishing)
@@ -159,23 +182,16 @@ jobs:
       contents: read
       id-token: write # PyPI trusted publishing (OIDC)
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
-          ref: v${{ needs.verify.outputs.version }}
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.10"
-      - name: build sdist + wheel
-        working-directory: packages/python
-        run: |
-          python -m pip install --upgrade pip build
-          python -m build
+          name: python-dist
+          path: python-dist
       - name: publish via trusted publishing
         # Fails with a clear message until the PyPI trusted publisher is configured (see
         # README "Releasing"). We do NOT fall back to a token; configure the publisher instead.
-        uses: pypa/gh-action-pypi-publish@release/v1
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
         with:
-          packages-dir: packages/python/dist
+          packages-dir: python-dist
 
   verify-published:
     name: wait for exact version in both registries
@@ -188,11 +204,11 @@ jobs:
       && (needs.publish-pypi.result == 'success' || needs.publish-pypi.result == 'skipped') }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           # Keep the workflow and checker CLI version matched during old-tag recovery.
           ref: ${{ github.workflow_sha }}
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 20
       - name: poll npm and pip's PyPI index until both serve the exact version
@@ -206,10 +222,10 @@ jobs:
     if: ${{ always() && needs.verify.result == 'success' && needs.verify-published.result == 'success' }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: v${{ needs.verify.outputs.version }}
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 20
       # npm's tarball CDN edges can lag behind the version metadata JSON: verify-published
@@ -243,10 +259,10 @@ jobs:
     if: ${{ always() && needs.verify.result == 'success' && needs.verify-published.result == 'success' }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: v${{ needs.verify.outputs.version }}
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.11"
       # PyPI's CDN edges refresh pip's index independently: on v0.64.0 (run 36287381452)
@@ -283,7 +299,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: v${{ needs.verify.outputs.version }}
           fetch-depth: 0
@@ -338,11 +354,11 @@ jobs:
       contents: read
       issues: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           # Keep the workflow and issue CLI version matched during old-tag recovery.
           ref: ${{ github.workflow_sha }}
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 20
       - name: close the regen incident after a successful publish

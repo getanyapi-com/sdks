@@ -37,7 +37,8 @@ run_npm() {
     cd "$tmp" || exit 1
     npm init -y >/dev/null 2>&1 || exit 1
     # Install strictly from the registry; never link the local workspace.
-    npm install "$spec" >/dev/null 2>&1 || exit 1
+    # The version under test may be minutes old, so without the waiting time of ~/.npmrc.
+    npm install --min-release-age=0 "$spec" >/dev/null 2>&1 || exit 1
   ) || { echo "npm install failed"; rm -rf "$tmp"; return 1; }
   cp "$SMOKE_DIR/npm-smoke.mjs" "$tmp/npm-smoke.mjs"
   ( cd "$tmp" && node npm-smoke.mjs )
