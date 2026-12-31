@@ -412,7 +412,7 @@ export interface TiktokShopProductCoupon {
    */
   minimumOrder?: number | null;
   /**
-   * True when only first-time TikTok Shop customers can use it, false when everyone can.
+   * True when only first-time customers can use it, of TikTok Shop or of this shop. False when everyone can.
    */
   newCustomersOnly?: boolean | null;
   /**
@@ -420,7 +420,7 @@ export interface TiktokShopProductCoupon {
    */
   percentOff?: number | null;
   /**
-   * True when this coupon is already taken off `price`, false when it was only offered, for example because the order is below its minimum.
+   * True when this coupon is already taken off `price`. False when `price` is still without it, for example because the order is below its minimum; in the US that is the usual case. Left out when unknown.
    */
   takenOffPrice?: boolean;
   [extra: string]: unknown;
@@ -516,7 +516,7 @@ export interface TiktokShopProductData {
    */
   price: string;
   /**
-   * What the product costs without any coupon, in `currency`: the price a returning customer without a coupon pays. A running flash sale is included, because everyone gets it. Equal to `price` when no coupon was taken off. For a product with variants it is the lowest of their prices without coupons, which can be another variant than the one `price` belongs to; `variants` has each. Null means unknown, never that there is no coupon: some sources for the US, the UK and Southeast Asia do not report it. Name it in `requireFields` to be served only by a source that does.
+   * What the product costs without any coupon, in `currency`: the price a returning customer without a coupon pays. A running flash sale is included, because everyone gets it. Equal to `price` when no coupon was taken off. For a product with variants it is the lowest price without coupons among those in stock, which can be another variant than the one `price` belongs to; `variants` has each. Null means unknown, never that there is no coupon: some sources for the US, the UK and Southeast Asia do not report it. Name it in `requireFields` to be served only by a source that does.
    */
   priceBeforeCoupons?: number | null;
   /**
@@ -1057,7 +1057,7 @@ export interface TiktokShopSearchItem {
    */
   originalPrice?: number;
   /**
-   * Current sale price.
+   * The price TikTok Shop showed one visitor. It can have a coupon already taken off, often one for first-time customers, so it can be well below what others see and can change from call to call. For the price without coupons, ask `tiktok_shop.product` for the product and read `priceBeforeCoupons`.
    */
   price?: number;
   /**
@@ -1528,6 +1528,9 @@ export interface TiktokShopShopProductsProduct {
    * Pre-discount list price, or null when the product is not on sale.
    */
   originalPrice: number | null;
+  /**
+   * The price TikTok Shop showed one visitor. It can have a coupon already taken off, often one for first-time customers, so it can be well below what others see and can change from call to call. For the price without coupons, ask `tiktok_shop.product` for the product and read `priceBeforeCoupons`.
+   */
   price: number;
   /**
    * Populated whenever the provider has data for the entity.
