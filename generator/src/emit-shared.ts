@@ -34,7 +34,9 @@ export function docComment(lines: string[], indent = 0): string {
   const pad = " ".repeat(indent);
   const body = lines
     .map((line) => {
-      const clean = normalizeDashes(line);
+      // A description that ends the comment would put the rest of its text into
+      // the published package as code.
+      const clean = normalizeDashes(line).replace(/\*\//g, "*\\/");
       return clean.length > 0 ? `${pad} * ${clean}` : `${pad} *`;
     })
     .join("\n");
