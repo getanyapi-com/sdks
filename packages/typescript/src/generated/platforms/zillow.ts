@@ -766,7 +766,7 @@ export interface ZillowSearchItem {
   zestimate?: number | null;
   zipcode?: string;
   /**
-   * Zillow property id (zpid). Populated whenever the provider has data for the entity.
+   * Zillow's number for the listing (zpid). For a whole apartment building, which rent searches list, the building's own number; a source that does not have it gives the building's position instead, such as 30.12998--97.85514. The path of the building's url is the same either way, so match buildings by that. Populated whenever the provider has data for the entity.
    */
   zpid: string;
   [extra: string]: unknown;

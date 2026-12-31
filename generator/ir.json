@@ -13880,8 +13880,8 @@
       "outputTypeName": "BookingSearchData",
       "example": {
         "adults": 2,
-        "checkIn": "2027-01-29",
-        "checkOut": "2027-01-31",
+        "checkIn": "2027-01-30",
+        "checkOut": "2027-02-01",
         "limit": 3,
         "query": "New York"
       },
@@ -62038,8 +62038,8 @@
       "inputTypeName": "GoogleFlightsCalendarInput",
       "outputTypeName": "GoogleFlightsCalendarData",
       "example": {
-        "departureDateFrom": "2027-01-29",
-        "departureDateTo": "2027-02-27",
+        "departureDateFrom": "2027-01-30",
+        "departureDateTo": "2027-02-28",
         "destination": "LHR",
         "origin": "JFK"
       },
@@ -62333,7 +62333,7 @@
       "inputTypeName": "GoogleFlightsSearchInput",
       "outputTypeName": "GoogleFlightsSearchData",
       "example": {
-        "departureDate": "2027-01-29",
+        "departureDate": "2027-01-30",
         "destination": "LHR",
         "origin": "JFK"
       },
@@ -62738,8 +62738,8 @@
       "inputTypeName": "GoogleHotelsDetailsInput",
       "outputTypeName": "GoogleHotelsDetailsData",
       "example": {
-        "checkIn": "2027-01-29",
-        "checkOut": "2027-01-31",
+        "checkIn": "2027-01-30",
+        "checkOut": "2027-02-01",
         "country": "us",
         "propertyToken": "ChcImaG28Zbom8uuARoKL20vMDNncTd2NBAB"
       },
@@ -63340,8 +63340,8 @@
       "inputTypeName": "GoogleHotelsSearchInput",
       "outputTypeName": "GoogleHotelsSearchData",
       "example": {
-        "checkIn": "2027-01-29",
-        "checkOut": "2027-01-31",
+        "checkIn": "2027-01-30",
+        "checkOut": "2027-02-01",
         "country": "us",
         "query": "hotels near times square new york"
       },
@@ -64138,7 +64138,7 @@
       "inputTypeName": "GroundTravelSearchInput",
       "outputTypeName": "GroundTravelSearchData",
       "example": {
-        "date": "2027-01-29",
+        "date": "2027-01-30",
         "destination": "Prague",
         "origin": "Berlin"
       },
@@ -69224,7 +69224,7 @@
                   },
                   "likes": {
                     "kind": "integer",
-                    "description": "Like count. Absent when the account hides it.",
+                    "description": "Instagram likes on the post, excluding the Facebook likes of a post shared to Facebook, except from a source whose capabilities.fieldMeanings declares likes as includes_facebook: that source's count also includes them, because its data does not separate them. Absent when the account hides it.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -70336,7 +70336,7 @@
                   },
                   "likes": {
                     "kind": "integer",
-                    "description": "Number of likes on the post.",
+                    "description": "Instagram likes on the post, excluding the Facebook likes of a post shared to Facebook, except from a source whose capabilities.fieldMeanings declares likes as includes_facebook: that source's count also includes them, because its data does not separate them.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -71017,6 +71017,7 @@
             },
             "likes": {
               "kind": "integer",
+              "description": "Instagram likes on the post, excluding the Facebook likes of a post shared to Facebook, except from a source whose capabilities.fieldMeanings declares likes as includes_facebook: that source's count also includes them, because its data does not separate them.",
               "minimum": null,
               "maximum": null,
               "default": null
@@ -77850,6 +77851,7 @@
                   },
                   "likes": {
                     "kind": "integer",
+                    "description": "Instagram likes on the post, excluding the Facebook likes of a post shared to Facebook, except from a source whose capabilities.fieldMeanings declares likes as includes_facebook: that source's count also includes them, because its data does not separate them.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -78429,6 +78431,7 @@
                   },
                   "likes": {
                     "kind": "integer",
+                    "description": "Instagram likes on the reel, excluding the Facebook likes of a reel shared to Facebook, except from a source whose capabilities.fieldMeanings declares likes as includes_facebook: that source's count also includes them, because its data does not separate them.",
                     "minimum": null,
                     "maximum": null,
                     "default": null
@@ -86975,23 +86978,6 @@
               "format": null
             },
             "mustPopulate": false
-          },
-          "salary": {
-            "kind": "string",
-            "description": "Filter by minimum base salary band (US dollars).",
-            "enum": [
-              "40k+",
-              "60k+",
-              "80k+",
-              "100k+",
-              "120k+",
-              "140k+",
-              "160k+",
-              "180k+",
-              "200k+"
-            ],
-            "default": null,
-            "format": null
           },
           "sortBy": {
             "kind": "string",
@@ -139868,7 +139854,7 @@
           },
           "page": {
             "kind": "integer",
-            "description": "1-based page of the store's product list. Each page is billed as one request. Shopify serves only a store's first 25,000 products, so page times limit can reach at most 25,000.",
+            "description": "1-based page of the store's product list, in the store's own order, the newest published first. Each page is billed as one request. Shopify serves only a store's first 25,000 products, so page times limit can reach at most 25,000.",
             "minimum": 1,
             "maximum": null,
             "default": 1
@@ -152983,7 +152969,7 @@
                   },
                   "sourceType": {
                     "kind": "string",
-                    "description": "Where the address was read: the TikTok bio itself (tiktok_bio) or a page the profile links to (linked_page, website). An address read off a linked page may belong to a brand or a partner rather than the creator. The exact word varies with the source that served the request. Absent when the source lists the address without its origin.",
+                    "description": "Where the address was read: the TikTok bio itself (tiktok_bio), the profile's email button (tiktok_email_button), a page the profile links to (linked_page, website), or, when none of those shows one, the YouTube channel or Instagram bio the creator links to (youtube_channel, instagram_bio). An address read off a linked page may belong to a brand or a partner rather than the creator. The exact word varies with the source that served the request. Absent when the source lists the address without its origin.",
                     "enum": null,
                     "default": null,
                     "format": null
@@ -179687,8 +179673,8 @@
       "outputTypeName": "VrboListingData",
       "example": {
         "adults": 2,
-        "checkIn": "2027-01-29",
-        "checkOut": "2027-02-01",
+        "checkIn": "2027-01-30",
+        "checkOut": "2027-02-02",
         "propertyId": "69764328"
       },
       "input": {
@@ -180465,8 +180451,8 @@
       "outputTypeName": "VrboSearchData",
       "example": {
         "adults": 2,
-        "checkIn": "2027-01-29",
-        "checkOut": "2027-02-01",
+        "checkIn": "2027-01-30",
+        "checkOut": "2027-02-02",
         "location": "Lake Tahoe"
       },
       "input": {
@@ -196068,7 +196054,7 @@
                   },
                   "zpid": {
                     "kind": "string",
-                    "description": "Zillow property id (zpid). Populated whenever the provider has data for the entity.",
+                    "description": "Zillow's number for the listing (zpid). For a whole apartment building, which rent searches list, the building's own number; a source that does not have it gives the building's position instead, such as 30.12998--97.85514. The path of the building's url is the same either way, so match buildings by that. Populated whenever the provider has data for the entity.",
                     "enum": null,
                     "default": null,
                     "format": null

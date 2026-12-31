@@ -2377,20 +2377,6 @@ export interface LinkedinJobsInput {
     "applicantTrackingSystem" | "applyUrl" | "workplaceType" | (string & {})
   )[];
   /**
-   * Filter by minimum base salary band (US dollars).
-   * One of: 40k+, 60k+, 80k+, 100k+, 120k+, 140k+, 160k+, 180k+, 200k+.
-   */
-  salary?:
-    | "40k+"
-    | "60k+"
-    | "80k+"
-    | "100k+"
-    | "120k+"
-    | "140k+"
-    | "160k+"
-    | "180k+"
-    | "200k+";
-  /**
    * Sort order: best match (relevance), the only one a source offers. For recent jobs, set postedLimit.
    * One of: relevance.
    */

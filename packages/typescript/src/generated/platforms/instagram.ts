@@ -1207,7 +1207,7 @@ export interface InstagramHashtagTopPostsPost {
    */
   id: string;
   /**
-   * Like count. Absent when the account hides it.
+   * Instagram likes on the post, excluding the Facebook likes of a post shared to Facebook, except from a source whose capabilities.fieldMeanings declares likes as includes_facebook: that source's count also includes them, because its data does not separate them. Absent when the account hides it.
    */
   likes?: number;
   /**
@@ -1762,7 +1762,7 @@ export interface InstagramLocationPostsPost {
    */
   image?: string;
   /**
-   * Number of likes on the post.
+   * Instagram likes on the post, excluding the Facebook likes of a post shared to Facebook, except from a source whose capabilities.fieldMeanings declares likes as includes_facebook: that source's count also includes them, because its data does not separate them.
    */
   likes: number;
   /**
@@ -2183,6 +2183,9 @@ export interface InstagramPostData {
    * Populated whenever the provider has data for the entity.
    */
   id: string;
+  /**
+   * Instagram likes on the post, excluding the Facebook likes of a post shared to Facebook, except from a source whose capabilities.fieldMeanings declares likes as includes_facebook: that source's count also includes them, because its data does not separate them.
+   */
   likes: number;
   /**
    * Street address of the place the post is tagged at, as Instagram lists it. Absent when the place lists none. Null when the serving source does not report it.
@@ -5422,6 +5425,9 @@ export interface InstagramUserPostsPost {
    * Whether the post is pinned to the top of a profile grid. On a collaboration post this can be true because a coauthor pinned it to their own profile. Null when the serving source does not report it.
    */
   isPinned?: boolean | null;
+  /**
+   * Instagram likes on the post, excluding the Facebook likes of a post shared to Facebook, except from a source whose capabilities.fieldMeanings declares likes as includes_facebook: that source's count also includes them, because its data does not separate them.
+   */
   likes: number;
   /**
    * Street address of the place the post is tagged at, as Instagram lists it. Absent when the place lists none. Null when the serving source does not report it.
@@ -5724,6 +5730,9 @@ export interface InstagramUserReelsReel {
    * Whether the post is pinned to the top of a profile grid. On a collaboration post this can be true because a coauthor pinned it to their own profile. Null when the serving source does not report it.
    */
   isPinned?: boolean | null;
+  /**
+   * Instagram likes on the reel, excluding the Facebook likes of a reel shared to Facebook, except from a source whose capabilities.fieldMeanings declares likes as includes_facebook: that source's count also includes them, because its data does not separate them.
+   */
   likes: number;
   /**
    * Street address of the place the post is tagged at, as Instagram lists it. Absent when the place lists none. Null when the serving source does not report it.
