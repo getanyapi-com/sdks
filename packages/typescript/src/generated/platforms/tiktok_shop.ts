@@ -364,7 +364,25 @@ export interface TiktokShopProductInput {
    * Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `brand`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a product that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.
    */
   requireFields?: (
-    "brand" | "name" | "specifications" | "value" | (string & {})
+    | "amountOff"
+    | "brand"
+    | "couponId"
+    | "coupons"
+    | "flashSaleEndsUtc"
+    | "maxAmountOff"
+    | "minimumOrder"
+    | "name"
+    | "newCustomersOnly"
+    | "options"
+    | "percentOff"
+    | "priceBeforeCoupons"
+    | "specifications"
+    | "stock"
+    | "takenOffPrice"
+    | "value"
+    | "variantId"
+    | "variants"
+    | (string & {})
   )[];
   /**
    * Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing usually serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is skipped and another source serves, or, with `allowFallbacks` false, the request is refused with no charge. On a paginated walk, later pages must include the source that served page one, or omit `source`, unless no listed source is serving right now.
@@ -376,6 +394,38 @@ export interface TiktokShopProductInput {
   url: string;
 }
 
+export interface TiktokShopProductCoupon {
+  /**
+   * Fixed amount taken off, in `currency`. Null for a percentage coupon.
+   */
+  amountOff?: number | null;
+  /**
+   * TikTok Shop's id of this coupon.
+   */
+  couponId: string;
+  /**
+   * The most a percentage coupon takes off, in `currency`. Null for a coupon of a fixed amount.
+   */
+  maxAmountOff?: number | null;
+  /**
+   * Order value from which the coupon works, in `currency`. Null when there is no minimum.
+   */
+  minimumOrder?: number | null;
+  /**
+   * True when only first-time TikTok Shop customers can use it, false when everyone can.
+   */
+  newCustomersOnly?: boolean | null;
+  /**
+   * Percentage taken off, e.g. 60. Null for a coupon of a fixed amount.
+   */
+  percentOff?: number | null;
+  /**
+   * True when this coupon is already taken off `price`, false when it was only offered, for example because the order is below its minimum.
+   */
+  takenOffPrice?: boolean;
+  [extra: string]: unknown;
+}
+
 export interface TiktokShopProductSpecification {
   /**
    * Attribute name, e.g. Brand.
@@ -383,6 +433,46 @@ export interface TiktokShopProductSpecification {
   name: string;
   /**
    * Attribute value as the seller entered it.
+   */
+  value: string;
+  [extra: string]: unknown;
+}
+
+export interface TiktokShopProductVariant {
+  /**
+   * The choices that make up this variant, such as its color and size.
+   */
+  options?: TiktokShopProductOption[];
+  /**
+   * This variant's struck-through list price, in `currency`.
+   */
+  originalPrice?: number | null;
+  /**
+   * This variant's price for one visitor in `currency`, with that visitor's coupons already taken off.
+   */
+  price?: number | null;
+  /**
+   * This variant's price without any coupon, in `currency`. Equal to `price` when no coupon was taken off. Null means unknown, not that there is no coupon.
+   */
+  priceBeforeCoupons?: number | null;
+  /**
+   * Units of this variant in stock.
+   */
+  stock?: number | null;
+  /**
+   * TikTok Shop's id of this variant.
+   */
+  variantId: string;
+  [extra: string]: unknown;
+}
+
+export interface TiktokShopProductOption {
+  /**
+   * Name of the choice, e.g. Size.
+   */
+  name: string;
+  /**
+   * The value chosen, e.g. M.
    */
   value: string;
   [extra: string]: unknown;
@@ -401,22 +491,34 @@ export interface TiktokShopProductData {
    */
   category?: string;
   /**
+   * The coupons on the product's price that TikTok Shop offered the visitor `price` is for. `takenOffPrice` says which are already in `price`. Shipping coupons are left out. Empty when there are none, null when the serving source does not report them.
+   */
+  coupons?: TiktokShopProductCoupon[] | null;
+  /**
    * Populated whenever the provider has data for the entity.
    */
   currency: string;
+  /**
+   * UTC epoch timestamp in seconds (Unix time) when the running flash sale ends. Multiply by 1000 for milliseconds. Null when no flash sale is running or the serving source does not report it.
+   */
+  flashSaleEndsUtc?: number | null;
   /**
    * Product photo URLs, main photo first. Populated whenever the provider has data for the entity.
    * Present whenever the upstream returns this record.
    */
   images?: string[];
   /**
-   * Populated whenever the provider has data for the entity.
+   * The struck-through list price the seller sets, as displayed. Customers usually pay less than this even without a coupon. Populated whenever the provider has data for the entity.
    */
   originalPrice: string;
   /**
-   * Populated whenever the provider has data for the entity.
+   * The price TikTok Shop showed one visitor for the cheapest variant, as displayed, with the coupons that visitor gets already taken off. That is often a coupon for first-time customers, so it can be well below what others see and can change from call to call. For the price without coupons, read `priceBeforeCoupons`. Populated whenever the provider has data for the entity.
    */
   price: string;
+  /**
+   * What the product costs without any coupon, in `currency`: the price a returning customer without a coupon pays. A running flash sale is included, because everyone gets it. Equal to `price` when no coupon was taken off. For a product with variants it is the lowest of their prices without coupons, which can be another variant than the one `price` belongs to; `variants` has each. Null means unknown, never that there is no coupon: some sources for the US, the UK and Southeast Asia do not report it. Name it in `requireFields` to be served only by a source that does.
+   */
+  priceBeforeCoupons?: number | null;
   /**
    * Populated whenever the provider has data for the entity.
    */
@@ -450,6 +552,10 @@ export interface TiktokShopProductData {
    * Present whenever the upstream returns this record.
    */
   url?: string;
+  /**
+   * Every variant of the product, such as one per color and size, each with its own price. A product can have several hundred. Null when the serving source does not report variant prices.
+   */
+  variants?: TiktokShopProductVariant[] | null;
   [extra: string]: unknown;
 }
 
