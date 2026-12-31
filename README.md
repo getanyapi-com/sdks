@@ -198,7 +198,8 @@ Releases are automated from the live catalog. Two workflows drive it:
 
 - `.github/workflows/release.yml` (publish) runs on a `v*` tag push and on manual dispatch
   (`tag` input). `verify` re-runs the full gate suite and asserts the tag matches both
-  manifests. It queries the exact version on npm and PyPI, skips a side already present,
+  manifests. It also builds both packages; the two publish jobs only send those files, because
+  they are the ones that may publish. It queries the exact version on npm and PyPI, skips a side already present,
   publishes a missing side, then polls npm and the PyPI simple index pip installs from until
   both serve the exact version (the deadline is derived from measured propagation in
   `scripts/check-registry-version.mjs`) and smokes both exact versions. Only then does it

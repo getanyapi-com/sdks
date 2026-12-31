@@ -1,3 +1,8 @@
 packages:
   - "generator"
   - "packages/typescript"
+# A new package version is taken once it is a day old (minutes). A security fix that cannot wait:
+# pnpm update <package>@<version> --config.minimum-release-age=0
+minimumReleaseAge: 1440
+onlyBuiltDependencies:
+  - esbuild
