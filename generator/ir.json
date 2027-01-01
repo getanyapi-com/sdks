@@ -13880,8 +13880,8 @@
       "outputTypeName": "BookingSearchData",
       "example": {
         "adults": 2,
-        "checkIn": "2027-01-30",
-        "checkOut": "2027-02-01",
+        "checkIn": "2027-01-31",
+        "checkOut": "2027-02-02",
         "limit": 3,
         "query": "New York"
       },
@@ -62038,8 +62038,8 @@
       "inputTypeName": "GoogleFlightsCalendarInput",
       "outputTypeName": "GoogleFlightsCalendarData",
       "example": {
-        "departureDateFrom": "2027-01-30",
-        "departureDateTo": "2027-02-28",
+        "departureDateFrom": "2027-01-31",
+        "departureDateTo": "2027-03-01",
         "destination": "LHR",
         "origin": "JFK"
       },
@@ -62333,7 +62333,7 @@
       "inputTypeName": "GoogleFlightsSearchInput",
       "outputTypeName": "GoogleFlightsSearchData",
       "example": {
-        "departureDate": "2027-01-30",
+        "departureDate": "2027-01-31",
         "destination": "LHR",
         "origin": "JFK"
       },
@@ -62738,8 +62738,8 @@
       "inputTypeName": "GoogleHotelsDetailsInput",
       "outputTypeName": "GoogleHotelsDetailsData",
       "example": {
-        "checkIn": "2027-01-30",
-        "checkOut": "2027-02-01",
+        "checkIn": "2027-01-31",
+        "checkOut": "2027-02-02",
         "country": "us",
         "propertyToken": "ChcImaG28Zbom8uuARoKL20vMDNncTd2NBAB"
       },
@@ -63340,8 +63340,8 @@
       "inputTypeName": "GoogleHotelsSearchInput",
       "outputTypeName": "GoogleHotelsSearchData",
       "example": {
-        "checkIn": "2027-01-30",
-        "checkOut": "2027-02-01",
+        "checkIn": "2027-01-31",
+        "checkOut": "2027-02-02",
         "country": "us",
         "query": "hotels near times square new york"
       },
@@ -64138,7 +64138,7 @@
       "inputTypeName": "GroundTravelSearchInput",
       "outputTypeName": "GroundTravelSearchData",
       "example": {
-        "date": "2027-01-30",
+        "date": "2027-01-31",
         "destination": "Prague",
         "origin": "Berlin"
       },
@@ -139556,7 +139556,7 @@
                   },
                   "options": {
                     "kind": "array",
-                    "description": "Options a buyer chooses between, e.g. Size or Color, each with its values; empty when the product has none.",
+                    "description": "Options a buyer chooses between, e.g. Size or Color, each with its values. A product without a choice has an empty list, or the one option Shopify fills in by itself: \"Title\" with the value \"Default Title\", in the shop's language.",
                     "items": {
                       "kind": "object",
                       "properties": {
@@ -140033,7 +140033,7 @@
                   },
                   "options": {
                     "kind": "array",
-                    "description": "Options a buyer chooses between, e.g. Size or Color, each with its values; empty when the product has none.",
+                    "description": "Options a buyer chooses between, e.g. Size or Color, each with its values. A product without a choice has an empty list, or the one option Shopify fills in by itself: \"Title\" with the value \"Default Title\", in the shop's language.",
                     "items": {
                       "kind": "object",
                       "properties": {
@@ -179852,8 +179852,8 @@
       "outputTypeName": "VrboListingData",
       "example": {
         "adults": 2,
-        "checkIn": "2027-01-30",
-        "checkOut": "2027-02-02",
+        "checkIn": "2027-01-31",
+        "checkOut": "2027-02-03",
         "propertyId": "69764328"
       },
       "input": {
@@ -180630,8 +180630,8 @@
       "outputTypeName": "VrboSearchData",
       "example": {
         "adults": 2,
-        "checkIn": "2027-01-30",
-        "checkOut": "2027-02-02",
+        "checkIn": "2027-01-31",
+        "checkOut": "2027-02-03",
         "location": "Lake Tahoe"
       },
       "input": {

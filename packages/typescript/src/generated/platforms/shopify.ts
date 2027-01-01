@@ -83,7 +83,7 @@ export interface ShopifyProductItem {
    */
   onSale: boolean;
   /**
-   * Options a buyer chooses between, e.g. Size or Color, each with its values; empty when the product has none.
+   * Options a buyer chooses between, e.g. Size or Color, each with its values. A product without a choice has an empty list, or the one option Shopify fills in by itself: "Title" with the value "Default Title", in the shop's language.
    */
   options?: ShopifyProductOption[];
   /**
@@ -320,7 +320,7 @@ export interface ShopifyProductsItem {
    */
   onSale: boolean;
   /**
-   * Options a buyer chooses between, e.g. Size or Color, each with its values; empty when the product has none.
+   * Options a buyer chooses between, e.g. Size or Color, each with its values. A product without a choice has an empty list, or the one option Shopify fills in by itself: "Title" with the value "Default Title", in the shop's language.
    */
   options?: ShopifyProductsOption[];
   /**
