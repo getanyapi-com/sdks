@@ -5783,12 +5783,12 @@
                     "type": "string"
                   },
                   "priceMax": {
-                    "description": "Maximum search price in the selected currency (e.g. 300).",
+                    "description": "Maximum price per night in the selected currency, also for a stay of several nights (e.g. 300). Fees can come on top in the total that `price` shows.",
                     "minimum": 0,
                     "type": "integer"
                   },
                   "priceMin": {
-                    "description": "Minimum search price in the selected currency (e.g. 50).",
+                    "description": "Minimum price per night in the selected currency, also for a stay of several nights (e.g. 50).",
                     "minimum": 0,
                     "type": "integer"
                   },
@@ -8181,7 +8181,7 @@
     },
     "/v1/run/aliexpress.product": {
       "post": {
-        "description": "Look up one AliExpress product by id and get its price, original price, rating, reviews count, images, options, variants with stock, specifications, store, ship-from country and delivery estimate in one normalized response.\n\n**Routing:** 2 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [AliExpress Product pricing and uptime](https://getanyapi.com/api/aliexpress/product) - live USD price, lane routing, and measured 30-day uptime. [Every Aliexpress endpoint](https://getanyapi.com/api/aliexpress).",
+        "description": "Look up one AliExpress product by id and get its price, original price, rating, reviews count, images, options, variants with stock, specifications, store, ship-from country and delivery estimate in one normalized response.\n\n**Routing:** 3 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [AliExpress Product pricing and uptime](https://getanyapi.com/api/aliexpress/product) - live USD price, lane routing, and measured 30-day uptime. [Every Aliexpress endpoint](https://getanyapi.com/api/aliexpress).",
         "operationId": "aliexpress_product",
         "parameters": [
           {
@@ -11545,7 +11545,7 @@
     },
     "/v1/run/amazon.bestsellers": {
       "post": {
-        "description": "List the top-ranked products of any Amazon Best Sellers category (rank, title, price, and rating) in one normalized request.\n\n**Routing:** 5 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Amazon Bestsellers pricing and uptime](https://getanyapi.com/api/amazon/bestsellers) - live USD price, lane routing, and measured 30-day uptime. [Every Amazon endpoint](https://getanyapi.com/api/amazon).",
+        "description": "List the top-ranked products of any Amazon Best Sellers category (rank, title, price, and rating) in one normalized request.\n\n**Routing:** 6 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Amazon Bestsellers pricing and uptime](https://getanyapi.com/api/amazon/bestsellers) - live USD price, lane routing, and measured 30-day uptime. [Every Amazon endpoint](https://getanyapi.com/api/amazon).",
         "operationId": "amazon_bestsellers",
         "parameters": [
           {
@@ -22466,7 +22466,7 @@
     },
     "/v1/run/bestbuy.search": {
       "post": {
-        "description": "Search BestBuy.com by keyword with optional sort, price-range, and page filters and get title, price, rating, and brand for each product in one normalized response.\n\n**Routing:** 2 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Best Buy Search pricing and uptime](https://getanyapi.com/api/bestbuy/search) - live USD price, lane routing, and measured 30-day uptime. [Every Bestbuy endpoint](https://getanyapi.com/api/bestbuy).",
+        "description": "Search BestBuy.com by keyword with optional sort, price-range, and page filters and get title, price, rating, and brand for each product in one normalized response.\n\n**Routing:** one lane serves this API today, so a failed attempt has nowhere to fail over to. Payment outcome follows the selected rail's settlement policy.\n\n**Catalog:** [Best Buy Search pricing and uptime](https://getanyapi.com/api/bestbuy/search) - live USD price, lane routing, and measured 30-day uptime. [Every Bestbuy endpoint](https://getanyapi.com/api/bestbuy).",
         "operationId": "bestbuy_search",
         "parameters": [
           {
@@ -34252,8 +34252,8 @@
             "application/json": {
               "example": {
                 "adults": 2,
-                "checkIn": "2027-01-31",
-                "checkOut": "2027-02-02",
+                "checkIn": "2027-02-01",
+                "checkOut": "2027-02-03",
                 "limit": 3,
                 "query": "New York"
               },
@@ -34261,8 +34261,8 @@
                 "additionalProperties": false,
                 "example": {
                   "adults": 2,
-                  "checkIn": "2027-01-31",
-                  "checkOut": "2027-02-02",
+                  "checkIn": "2027-02-01",
+                  "checkOut": "2027-02-03",
                   "limit": 3,
                   "query": "New York"
                 },
@@ -69740,7 +69740,7 @@
     },
     "/v1/run/ebay.search": {
       "post": {
-        "description": "Search eBay active listings by keyword with optional price-range, item-condition, listing-type, and sort filters and get title, price, condition, shipping, and seller in one normalized response.\n\n**Routing:** 2 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [eBay Search pricing and uptime](https://getanyapi.com/api/ebay/search) - live USD price, lane routing, and measured 30-day uptime. [Every Ebay endpoint](https://getanyapi.com/api/ebay).",
+        "description": "Search eBay active listings by keyword with optional price-range, item-condition, listing-type, and sort filters and get title, price, condition, shipping, and seller in one normalized response.\n\n**Routing:** 3 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [eBay Search pricing and uptime](https://getanyapi.com/api/ebay/search) - live USD price, lane routing, and measured 30-day uptime. [Every Ebay endpoint](https://getanyapi.com/api/ebay).",
         "operationId": "ebay_search",
         "parameters": [
           {
@@ -74093,7 +74093,7 @@
     },
     "/v1/run/email.find": {
       "post": {
-        "description": "Find a person's work email address from their name and company domain.\n\n**Routing:** 2 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Email Finder pricing and uptime](https://getanyapi.com/api/email/find) - live USD price, lane routing, and measured 30-day uptime. [Every Email endpoint](https://getanyapi.com/api/email).\n\n**How it works:** AnyAPI runs up to three independent email finders in sequence, cheapest first. The first source that returns an address wins and the rest are never called, so most lookups are billed at the bottom of the published price range and only the harder ones reach the top. A source that holds no record of the person returns nothing rather than guessing a likely address, and the next source is tried. When none of them finds an address the response is found:false with a null data, and the call is not charged.",
+        "description": "Find a person's work email address from their name and company domain.\n\n**Routing:** 3 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Email Finder pricing and uptime](https://getanyapi.com/api/email/find) - live USD price, lane routing, and measured 30-day uptime. [Every Email endpoint](https://getanyapi.com/api/email).\n\n**How it works:** AnyAPI runs up to three independent email finders in sequence, cheapest first. The first source that returns an address wins and the rest are never called, so most lookups are billed at the bottom of the published price range and only the harder ones reach the top. A source that holds no record of the person returns nothing rather than guessing a likely address, and the next source is tried. When none of them finds an address the response is found:false with a null data, and the call is not charged.",
         "operationId": "email_find",
         "parameters": [
           {
@@ -87253,7 +87253,7 @@
     },
     "/v1/run/facebook.ad_transcript": {
       "post": {
-        "description": "Get the spoken-word transcript of a Meta Ad Library video ad by ad ID or URL, for videos of up to two minutes. A longer video can come back not found with reason too_long.\n\n**Routing:** 5 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Ad Transcript pricing and uptime](https://getanyapi.com/api/facebook/ad-transcript) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
+        "description": "Get the spoken-word transcript of a Meta Ad Library video ad by ad ID or URL, for videos of up to two minutes. A longer video can come back not found with reason too_long.\n\n**Routing:** 4 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Ad Transcript pricing and uptime](https://getanyapi.com/api/facebook/ad-transcript) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
         "operationId": "facebook_ad_transcript",
         "parameters": [
           {
@@ -97833,7 +97833,7 @@
     },
     "/v1/run/facebook.post_comments": {
       "post": {
-        "description": "List the comments on a Facebook post by URL with cursor pagination (text, author, reactions, reply count).\n\n**Routing:** 9 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Post Comments pricing and uptime](https://getanyapi.com/api/facebook/post-comments) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
+        "description": "List the comments on a Facebook post by URL with cursor pagination (text, author, reactions, reply count).\n\n**Routing:** 10 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Post Comments pricing and uptime](https://getanyapi.com/api/facebook/post-comments) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
         "operationId": "facebook_post_comments",
         "parameters": [
           {
@@ -98426,7 +98426,7 @@
     },
     "/v1/run/facebook.post_transcript": {
       "post": {
-        "description": "Get the transcript of any public Facebook video post by URL as normalized JSON: what is said in videos of up to two minutes, and for longer videos the captions Facebook shows. A longer video without captions can come back not found with reason too_long.\n\n**Routing:** 5 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Post Transcript pricing and uptime](https://getanyapi.com/api/facebook/post-transcript) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
+        "description": "Get the transcript of any public Facebook video post by URL as normalized JSON: what is said in videos of up to two minutes, and for longer videos the captions Facebook shows. A longer video without captions can come back not found with reason too_long.\n\n**Routing:** 4 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Post Transcript pricing and uptime](https://getanyapi.com/api/facebook/post-transcript) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
         "operationId": "facebook_post_transcript",
         "parameters": [
           {
@@ -101956,7 +101956,7 @@
     },
     "/v1/run/facebook.search_pages": {
       "post": {
-        "description": "Search Facebook Pages by keyword, optionally narrowed to a location, and get structured page profiles (name, category, followers, contact details). Pages are found through a web search of Facebook and each one is then read on facebook.com, so the same search can return different Pages at different times.\n\n**Routing:** 3 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Page Search pricing and uptime](https://getanyapi.com/api/facebook/search-pages) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
+        "description": "Search Facebook Pages by keyword, optionally narrowed to a location, and get structured page profiles (name, category, followers, contact details). Pages are found through a web search of Facebook and each one is then read on facebook.com, so the same search can return different Pages at different times.\n\n**Routing:** 2 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Page Search pricing and uptime](https://getanyapi.com/api/facebook/search-pages) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
         "operationId": "facebook_search_pages",
         "parameters": [
           {
@@ -102550,7 +102550,7 @@
     },
     "/v1/run/facebook.search_posts": {
       "post": {
-        "description": "Search public Facebook posts by keyword, optionally filtered by location, and get structured post records (text, author, engagement).\n\n**Routing:** 6 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Post Search pricing and uptime](https://getanyapi.com/api/facebook/search-posts) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
+        "description": "Search public Facebook posts by keyword, optionally filtered by location, and get structured post records (text, author, engagement).\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Facebook Post Search pricing and uptime](https://getanyapi.com/api/facebook/search-posts) - live USD price, lane routing, and measured 30-day uptime. [Every Facebook endpoint](https://getanyapi.com/api/facebook).",
         "operationId": "facebook_search_posts",
         "parameters": [
           {
@@ -133332,7 +133332,7 @@
     },
     "/v1/run/google_ads.ad_details": {
       "post": {
-        "description": "Look up a single Google Ads Transparency Center creative by URL and get its format, run dates, impression range, regions, and creative variations as clean JSON.\n\n**Routing:** 3 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Google Ads Ad Details pricing and uptime](https://getanyapi.com/api/google-ads/ad-details) - live USD price, lane routing, and measured 30-day uptime. [Every Google Ads endpoint](https://getanyapi.com/api/google-ads).",
+        "description": "Look up a single Google Ads Transparency Center creative by URL and get its format, run dates, impression range, regions, and creative variations as clean JSON.\n\n**Routing:** 4 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Google Ads Ad Details pricing and uptime](https://getanyapi.com/api/google-ads/ad-details) - live USD price, lane routing, and measured 30-day uptime. [Every Google Ads endpoint](https://getanyapi.com/api/google-ads).",
         "operationId": "google_ads_ad_details",
         "parameters": [
           {
@@ -136237,16 +136237,16 @@
           "content": {
             "application/json": {
               "example": {
-                "departureDateFrom": "2027-01-31",
-                "departureDateTo": "2027-03-01",
+                "departureDateFrom": "2027-02-01",
+                "departureDateTo": "2027-03-02",
                 "destination": "LHR",
                 "origin": "JFK"
               },
               "schema": {
                 "additionalProperties": false,
                 "example": {
-                  "departureDateFrom": "2027-01-31",
-                  "departureDateTo": "2027-03-01",
+                  "departureDateFrom": "2027-02-01",
+                  "departureDateTo": "2027-03-02",
                   "destination": "LHR",
                   "origin": "JFK"
                 },
@@ -136866,14 +136866,14 @@
           "content": {
             "application/json": {
               "example": {
-                "departureDate": "2027-01-31",
+                "departureDate": "2027-02-01",
                 "destination": "LHR",
                 "origin": "JFK"
               },
               "schema": {
                 "additionalProperties": false,
                 "example": {
-                  "departureDate": "2027-01-31",
+                  "departureDate": "2027-02-01",
                   "destination": "LHR",
                   "origin": "JFK"
                 },
@@ -137598,16 +137598,16 @@
           "content": {
             "application/json": {
               "example": {
-                "checkIn": "2027-01-31",
-                "checkOut": "2027-02-02",
+                "checkIn": "2027-02-01",
+                "checkOut": "2027-02-03",
                 "country": "us",
                 "propertyToken": "ChcImaG28Zbom8uuARoKL20vMDNncTd2NBAB"
               },
               "schema": {
                 "additionalProperties": false,
                 "example": {
-                  "checkIn": "2027-01-31",
-                  "checkOut": "2027-02-02",
+                  "checkIn": "2027-02-01",
+                  "checkOut": "2027-02-03",
                   "country": "us",
                   "propertyToken": "ChcImaG28Zbom8uuARoKL20vMDNncTd2NBAB"
                 },
@@ -138459,7 +138459,7 @@
     },
     "/v1/run/google_hotels.search": {
       "post": {
-        "description": "Search Google Hotels by destination and dates and get hotels with their Google property ID, nightly price, rating, review count, coordinates, star class and photos as normalized JSON.\n\n**Routing:** 8 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Google Hotels Search pricing and uptime](https://getanyapi.com/api/google-hotels/search) - live USD price, lane routing, and measured 30-day uptime. [Every Google Hotels endpoint](https://getanyapi.com/api/google-hotels).",
+        "description": "Search Google Hotels by destination and dates and get hotels with their Google property ID, nightly price, rating, review count, coordinates, star class and photos as normalized JSON.\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Google Hotels Search pricing and uptime](https://getanyapi.com/api/google-hotels/search) - live USD price, lane routing, and measured 30-day uptime. [Every Google Hotels endpoint](https://getanyapi.com/api/google-hotels).",
         "operationId": "google_hotels_search",
         "parameters": [
           {
@@ -138524,16 +138524,16 @@
           "content": {
             "application/json": {
               "example": {
-                "checkIn": "2027-01-31",
-                "checkOut": "2027-02-02",
+                "checkIn": "2027-02-01",
+                "checkOut": "2027-02-03",
                 "country": "us",
                 "query": "hotels near times square new york"
               },
               "schema": {
                 "additionalProperties": false,
                 "example": {
-                  "checkIn": "2027-01-31",
-                  "checkOut": "2027-02-02",
+                  "checkIn": "2027-02-01",
+                  "checkOut": "2027-02-03",
                   "country": "us",
                   "query": "hotels near times square new york"
                 },
@@ -139979,14 +139979,14 @@
           "content": {
             "application/json": {
               "example": {
-                "date": "2027-01-31",
+                "date": "2027-02-01",
                 "destination": "Prague",
                 "origin": "Berlin"
               },
               "schema": {
                 "additionalProperties": false,
                 "example": {
-                  "date": "2027-01-31",
+                  "date": "2027-02-01",
                   "destination": "Prague",
                   "origin": "Berlin"
                 },
@@ -145084,7 +145084,7 @@
     },
     "/v1/run/indeed.jobs": {
       "post": {
-        "description": "Search job listings on Indeed by keyword, location, and country: title, company, salary, and description, up to 100 jobs per call.\n\n**Routing:** 6 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Indeed Jobs pricing and uptime](https://getanyapi.com/api/indeed/jobs) - live USD price, lane routing, and measured 30-day uptime. [Every Indeed endpoint](https://getanyapi.com/api/indeed).",
+        "description": "Search job listings on Indeed by keyword, location, and country: title, company, salary, and description, up to 100 jobs per call.\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Indeed Jobs pricing and uptime](https://getanyapi.com/api/indeed/jobs) - live USD price, lane routing, and measured 30-day uptime. [Every Indeed endpoint](https://getanyapi.com/api/indeed).",
         "operationId": "indeed_jobs",
         "parameters": [
           {
@@ -152311,7 +152311,7 @@
     },
     "/v1/run/instagram.hashtag_top_posts": {
       "post": {
-        "description": "Instagram's own top-ranked posts for a hashtag, read from its live hashtag feed rather than a web search index, with view, like, and comment counts. Reels-heavy and engagement-ranked, so it answers what is performing on a tag right now. For older relevance-ranked results with date and media-type filters use instagram.search_hashtag; for the chronological feed use instagram.hashtag_recent_posts.\n\n**Routing:** 4 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Hashtag Top Posts pricing and uptime](https://getanyapi.com/api/instagram/hashtag-top-posts) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
+        "description": "Instagram's own top-ranked posts for a hashtag, read from its live hashtag feed rather than a web search index, with view, like, and comment counts. Reels-heavy and engagement-ranked, so it answers what is performing on a tag right now. For older relevance-ranked results with date and media-type filters use instagram.search_hashtag; for the chronological feed use instagram.hashtag_recent_posts.\n\n**Routing:** 5 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Hashtag Top Posts pricing and uptime](https://getanyapi.com/api/instagram/hashtag-top-posts) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
         "operationId": "instagram_hashtag_top_posts",
         "parameters": [
           {
@@ -155072,7 +155072,7 @@
     },
     "/v1/run/instagram.media_transcript": {
       "post": {
-        "description": "Get the spoken-audio transcript text for an Instagram post or reel by URL, for videos of up to two minutes. For longer videos, use instagram.reel_transcript.\n\n**Routing:** 6 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Media Transcript pricing and uptime](https://getanyapi.com/api/instagram/media-transcript) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
+        "description": "Get the spoken-audio transcript text for an Instagram post or reel by URL, for videos of up to two minutes. For longer videos, use instagram.reel_transcript.\n\n**Routing:** 5 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Media Transcript pricing and uptime](https://getanyapi.com/api/instagram/media-transcript) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
         "operationId": "instagram_media_transcript",
         "parameters": [
           {
@@ -156771,9 +156771,10 @@
                               "type": "boolean"
                             },
                             "reason": {
-                              "description": "Present only when `found` is false, and says why there is no result. `not_found`: the source states the target does not exist, or returned nothing for it. A `found: false` answer is a successful call, not an error, and `costUsd` is what it actually cost.",
+                              "description": "Present only when `found` is false, and says why there is no result. `not_found`: the source states the target does not exist, or returned nothing for it. `sign_in_required`: the platform shows this only to signed-in users, so the source could not read it. A `found: false` answer is a successful call, not an error, and `costUsd` is what it actually cost.",
                               "enum": [
-                                "not_found"
+                                "not_found",
+                                "sign_in_required"
                               ],
                               "type": "string"
                             }
@@ -159746,7 +159747,7 @@
     },
     "/v1/run/instagram.reels_search": {
       "post": {
-        "description": "Search Instagram Reels by keyword: matching reels with view, like, and comment counts, caption, creator, and duration, ranked by relevance. To narrow by recency, use instagram.web_reels_search.\n\n**Routing:** 4 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Reels Search pricing and uptime](https://getanyapi.com/api/instagram/reels-search) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
+        "description": "Search Instagram Reels by keyword: matching reels with view, like, and comment counts, caption, creator, and duration, ranked by relevance. To narrow by recency, use instagram.web_reels_search.\n\n**Routing:** 3 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Reels Search pricing and uptime](https://getanyapi.com/api/instagram/reels-search) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
         "operationId": "instagram_reels_search",
         "parameters": [
           {
@@ -163869,7 +163870,7 @@
     },
     "/v1/run/instagram.search_profiles": {
       "post": {
-        "description": "Search public Instagram profiles by a bio or caption keyword through a web search index rather than Instagram's own user search. Results are the profiles that index has found for the keyword, so coverage skews to accounts it has indexed. For Instagram's own user search use instagram.search.\n\n**Routing:** 5 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Profile Search pricing and uptime](https://getanyapi.com/api/instagram/search-profiles) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
+        "description": "Search public Instagram profiles by a bio or caption keyword through a web search index rather than Instagram's own user search. Results are the profiles that index has found for the keyword, so coverage skews to accounts it has indexed. For Instagram's own user search use instagram.search.\n\n**Routing:** 6 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Profile Search pricing and uptime](https://getanyapi.com/api/instagram/search-profiles) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
         "operationId": "instagram_search_profiles",
         "parameters": [
           {
@@ -165614,7 +165615,7 @@
     },
     "/v1/run/instagram.similar_profiles": {
       "post": {
-        "description": "List the related profiles Instagram's website shows for a public profile, with each account's handle, display name, verified flag and avatar. This is Instagram's shorter web list: it often holds only a few accounts and can be empty even for a large profile. For the full list of accounts Instagram suggests as similar, use instagram.suggested_profiles.\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Similar Profiles pricing and uptime](https://getanyapi.com/api/instagram/similar-profiles) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
+        "description": "List the related profiles Instagram's website shows for a public profile, with each account's handle, display name, verified flag and avatar. This is Instagram's shorter web list: it often holds only a few accounts and can be empty even for a large profile. For the full list of accounts Instagram suggests as similar, use instagram.suggested_profiles.\n\n**Routing:** 8 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Similar Profiles pricing and uptime](https://getanyapi.com/api/instagram/similar-profiles) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
         "operationId": "instagram_similar_profiles",
         "parameters": [
           {
@@ -167835,7 +167836,7 @@
     },
     "/v1/run/instagram.suggested_profiles": {
       "post": {
-        "description": "List the full set of accounts Instagram suggests as similar to a public profile, the list its app shows, with each account's handle, display name, verified flag, private flag and avatar. For the shorter related-profiles list Instagram's website shows, at a lower price, use instagram.similar_profiles.\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Suggested Profiles pricing and uptime](https://getanyapi.com/api/instagram/suggested-profiles) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
+        "description": "List the full set of accounts Instagram suggests as similar to a public profile, the list its app shows, with each account's handle, display name, verified flag, private flag and avatar. For the shorter related-profiles list Instagram's website shows, at a lower price, use instagram.similar_profiles.\n\n**Routing:** 6 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram Suggested Profiles pricing and uptime](https://getanyapi.com/api/instagram/suggested-profiles) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
         "operationId": "instagram_suggested_profiles",
         "parameters": [
           {
@@ -170337,7 +170338,7 @@
     },
     "/v1/run/instagram.user_posts": {
       "post": {
-        "description": "Get an Instagram user's posts by username: recent posts and reels with captions, like counts, and comment counts.\n\n**Routing:** 16 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram User Posts pricing and uptime](https://getanyapi.com/api/instagram/user-posts) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
+        "description": "Get an Instagram user's posts by username: recent posts and reels with captions, like counts, and comment counts.\n\n**Routing:** 15 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram User Posts pricing and uptime](https://getanyapi.com/api/instagram/user-posts) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
         "operationId": "instagram_user_posts",
         "parameters": [
           {
@@ -171217,7 +171218,7 @@
     },
     "/v1/run/instagram.user_reels": {
       "post": {
-        "description": "List an Instagram account's reels by handle with cursor pagination (caption, plays, likes, comments).\n\n**Routing:** 16 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram User Reels pricing and uptime](https://getanyapi.com/api/instagram/user-reels) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
+        "description": "List an Instagram account's reels by handle with cursor pagination (caption, plays, likes, comments).\n\n**Routing:** 15 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Instagram User Reels pricing and uptime](https://getanyapi.com/api/instagram/user-reels) - live USD price, lane routing, and measured 30-day uptime. [Every Instagram endpoint](https://getanyapi.com/api/instagram).",
         "operationId": "instagram_user_reels",
         "parameters": [
           {
@@ -186590,7 +186591,7 @@
     },
     "/v1/run/linkedin.jobs_thin": {
       "post": {
-        "description": "Cheap job index: title, company, location, posted date, URL. No description, salary, applicant counts, or seniority - for those use linkedin.jobs.\n\n**Routing:** 12 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Jobs (index) pricing and uptime](https://getanyapi.com/api/linkedin/jobs-thin) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
+        "description": "Cheap job index: title, company, location, posted date, URL. No description, salary, applicant counts, or seniority - for those use linkedin.jobs.\n\n**Routing:** 11 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Jobs (index) pricing and uptime](https://getanyapi.com/api/linkedin/jobs-thin) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
         "operationId": "linkedin_jobs_thin",
         "parameters": [
           {
@@ -187425,7 +187426,7 @@
                                       "type": "integer"
                                     },
                                     "createdUtc": {
-                                      "description": "When the post behind the link you asked for was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. For a repost this is when it was reposted, also where author names the author of the original post. Populated whenever the provider has data for the entity.",
+                                      "description": "When the post behind the link you asked for was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. For a link to a repost without added text, this is either when it was reposted or when the original post was published, depending on the source. Populated whenever the provider has data for the entity.",
                                       "type": "number",
                                       "x-anyapi-must-populate": true
                                     },
@@ -195948,7 +195949,7 @@
     },
     "/v1/run/linkedin.search_companies": {
       "post": {
-        "description": "Search LinkedIn companies by keyword with optional location filtering, returning normalized company records. Search matches keywords against company names, so for broader results try \"architecture\" instead of \"architecture firm\".\n\n**Routing:** 2 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Company Search pricing and uptime](https://getanyapi.com/api/linkedin/search-companies) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
+        "description": "Search LinkedIn companies by keyword with optional location filtering, returning normalized company records. Search matches keywords against company names, so for broader results try \"architecture\" instead of \"architecture firm\".\n\n**Routing:** 3 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Company Search pricing and uptime](https://getanyapi.com/api/linkedin/search-companies) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
         "operationId": "linkedin_search_companies",
         "parameters": [
           {
@@ -198658,7 +198659,7 @@
     },
     "/v1/run/linkedin.search_posts_full": {
       "post": {
-        "description": "Search public LinkedIn posts with rich author, engagement, attachment, and poll details. Use this when you need to filter by author, company, industry, mention or content type, sort the results, or need full author and attachment details; it is priced per post returned. For a plain keyword search at a flat price per page, use linkedin.search_posts.\n\n**Routing:** 6 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Post Search (full) pricing and uptime](https://getanyapi.com/api/linkedin/search-posts-full) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
+        "description": "Search public LinkedIn posts with rich author, engagement, attachment, and poll details. Use this when you need to filter by author, company, industry, mention or content type, sort the results, or need full author and attachment details; it is priced per post returned. For a plain keyword search at a flat price per page, use linkedin.search_posts.\n\n**Routing:** 5 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [LinkedIn Post Search (full) pricing and uptime](https://getanyapi.com/api/linkedin/search-posts-full) - live USD price, lane routing, and measured 30-day uptime. [Every Linkedin endpoint](https://getanyapi.com/api/linkedin).",
         "operationId": "linkedin_search_posts_full",
         "parameters": [
           {
@@ -205913,7 +205914,7 @@
     },
     "/v1/run/maps.place": {
       "post": {
-        "description": "Look up a place on Google Maps by name or search query (optionally scoped to a location) and get the best-matching place with available address, contact, rating, and coordinate details as normalized JSON. If no place has that name, the result can be Google's closest match, a different business: compare the returned name before you rely on it.\n\n**Routing:** 11 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Google Maps Place Lookup pricing and uptime](https://getanyapi.com/api/maps/place) - live USD price, lane routing, and measured 30-day uptime. [Every Maps endpoint](https://getanyapi.com/api/maps).",
+        "description": "Look up a place on Google Maps by name or search query (optionally scoped to a location) and get the best-matching place with available address, contact, rating, and coordinate details as normalized JSON. If no place has that name, the result can be Google's closest match, a different business: compare the returned name before you rely on it.\n\n**Routing:** 9 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Google Maps Place Lookup pricing and uptime](https://getanyapi.com/api/maps/place) - live USD price, lane routing, and measured 30-day uptime. [Every Maps endpoint](https://getanyapi.com/api/maps).",
         "operationId": "maps_place",
         "parameters": [
           {
@@ -247217,7 +247218,7 @@
     },
     "/v1/run/reddit.post": {
       "post": {
-        "description": "Fetch a single Reddit post by URL, including its full body text, score, comment count, upvote ratio, and subreddit, as normalized JSON.\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Reddit Post pricing and uptime](https://getanyapi.com/api/reddit/post) - live USD price, lane routing, and measured 30-day uptime. [Every Reddit endpoint](https://getanyapi.com/api/reddit).",
+        "description": "Fetch a single Reddit post by URL, including its full body text, score, comment count, upvote ratio, and subreddit, as normalized JSON.\n\n**Routing:** 9 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Reddit Post pricing and uptime](https://getanyapi.com/api/reddit/post) - live USD price, lane routing, and measured 30-day uptime. [Every Reddit endpoint](https://getanyapi.com/api/reddit).",
         "operationId": "reddit_post",
         "parameters": [
           {
@@ -247498,7 +247499,7 @@
                                       "type": "number"
                                     },
                                     "url": {
-                                      "description": "The post's destination link: the external URL for a link post, the media URL for an image, gallery or video post, or the thread URL for a text post. A text post that also carries an image may give either its thread URL or the image URL. Populated whenever the provider has data for the entity.",
+                                      "description": "The post's destination link: the external URL for a link post, the media URL for an image, gallery or video post, or the thread URL for a text post. On a crosspost it is the thread of the original post or the crosspost's own. A text post that also carries an image may give either its thread URL or the image URL. Populated whenever the provider has data for the entity.",
                                       "type": "string",
                                       "x-anyapi-must-populate": true
                                     }
@@ -247810,7 +247811,7 @@
     },
     "/v1/run/reddit.post_comments": {
       "post": {
-        "description": "List the comments on a Reddit post by URL (author, body, score, timestamp, parent comment), page by page. Pages go through the post's top-level comments, in the order Reddit shows for the post or by score, depending on the source, and nextCursor is null only once every top-level comment has been returned. Some replies may come inline, carrying the parentId of the comment they answer; for all replies under a comment, use reddit.comment_replies.\n\n**Routing:** 6 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Reddit Post Comments pricing and uptime](https://getanyapi.com/api/reddit/post-comments) - live USD price, lane routing, and measured 30-day uptime. [Every Reddit endpoint](https://getanyapi.com/api/reddit).",
+        "description": "List the comments on a Reddit post by URL (author, body, score, timestamp, parent comment), page by page. Pages go through the post's top-level comments, in the order Reddit shows for the post or by score, depending on the source, and nextCursor is null only once every top-level comment has been returned. Some replies may come inline, carrying the parentId of the comment they answer; for all replies under a comment, use reddit.comment_replies.\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Reddit Post Comments pricing and uptime](https://getanyapi.com/api/reddit/post-comments) - live USD price, lane routing, and measured 30-day uptime. [Every Reddit endpoint](https://getanyapi.com/api/reddit).",
         "operationId": "reddit_post_comments",
         "parameters": [
           {
@@ -249579,7 +249580,7 @@
     },
     "/v1/run/reddit.search": {
       "post": {
-        "description": "Search Reddit posts across all subreddits by query. To page through results, add nextCursor to requireFields on the first request: without it the cheapest source serves, and it may return nextCursor null, which means there is no next page to ask for.\n\n**Routing:** 4 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Reddit Search pricing and uptime](https://getanyapi.com/api/reddit/search) - live USD price, lane routing, and measured 30-day uptime. [Every Reddit endpoint](https://getanyapi.com/api/reddit).",
+        "description": "Search Reddit posts across all subreddits by query. To page through results, add nextCursor to requireFields on the first request: without it the cheapest source serves, and it may return nextCursor null, which means there is no next page to ask for.\n\n**Routing:** 5 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Reddit Search pricing and uptime](https://getanyapi.com/api/reddit/search) - live USD price, lane routing, and measured 30-day uptime. [Every Reddit endpoint](https://getanyapi.com/api/reddit).",
         "operationId": "reddit_search",
         "parameters": [
           {
@@ -250290,7 +250291,7 @@
     },
     "/v1/run/reddit.search_comments": {
       "post": {
-        "description": "Search Reddit comments across all subreddits by keyword: text, author, score, time, subreddit and the post each is on.\n\n**Routing:** one lane serves this API today, so a failed attempt has nowhere to fail over to. Payment outcome follows the selected rail's settlement policy.\n\n**Catalog:** [Reddit Comment Search pricing and uptime](https://getanyapi.com/api/reddit/search-comments) - live USD price, lane routing, and measured 30-day uptime. [Every Reddit endpoint](https://getanyapi.com/api/reddit).",
+        "description": "Search Reddit comments across all subreddits by keyword: text, author, score, time, subreddit and the post each is on.\n\n**Routing:** 4 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Reddit Comment Search pricing and uptime](https://getanyapi.com/api/reddit/search-comments) - live USD price, lane routing, and measured 30-day uptime. [Every Reddit endpoint](https://getanyapi.com/api/reddit).",
         "operationId": "reddit_search_comments",
         "parameters": [
           {
@@ -250481,7 +250482,7 @@
                                             "x-anyapi-must-populate": true
                                           },
                                           "body": {
-                                            "description": "Comment text. Populated whenever the provider has data for the entity.",
+                                            "description": "Comment text: Reddit Markdown, or plain text with the formatting lost, depending on the source. Populated whenever the provider has data for the entity.",
                                             "type": "string",
                                             "x-anyapi-must-populate": true
                                           },
@@ -251973,7 +251974,7 @@
     },
     "/v1/run/reddit.subreddit_posts": {
       "post": {
-        "description": "Fetch posts from a subreddit listing (hot, new, or top).\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Reddit Subreddit Posts pricing and uptime](https://getanyapi.com/api/reddit/subreddit-posts) - live USD price, lane routing, and measured 30-day uptime. [Every Reddit endpoint](https://getanyapi.com/api/reddit).",
+        "description": "Fetch posts from a subreddit listing (hot, new, or top).\n\n**Routing:** 8 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Reddit Subreddit Posts pricing and uptime](https://getanyapi.com/api/reddit/subreddit-posts) - live USD price, lane routing, and measured 30-day uptime. [Every Reddit endpoint](https://getanyapi.com/api/reddit).",
         "operationId": "reddit_subreddit_posts",
         "parameters": [
           {
@@ -275686,7 +275687,7 @@
     },
     "/v1/run/seo.local_pack": {
       "post": {
-        "description": "Get the Google local pack for a keyword in a city: the short list of businesses Google shows in the map box on its normal search results page, in pack order, with rating, review count, address, category, opening hours, phone, website, booking link, and Google listing ids. Sponsored listings are left out. For the full Google Maps results list, use maps.search.\n\n**Routing:** one lane serves this API today, so a failed attempt has nowhere to fail over to. Payment outcome follows the selected rail's settlement policy.\n\n**Catalog:** [Google Local Pack pricing and uptime](https://getanyapi.com/api/seo/local-pack) - live USD price, lane routing, and measured 30-day uptime. [Every Seo endpoint](https://getanyapi.com/api/seo).",
+        "description": "Get the Google local pack for a keyword in a city: the short list of businesses Google shows in the map box on its normal search results page, in pack order, with rating, review count, address, category, opening hours, phone, website, booking link, and Google listing ids. Sponsored listings are left out. For the full Google Maps results list, use maps.search.\n\n**Routing:** 2 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Google Local Pack pricing and uptime](https://getanyapi.com/api/seo/local-pack) - live USD price, lane routing, and measured 30-day uptime. [Every Seo endpoint](https://getanyapi.com/api/seo).",
         "operationId": "seo_local_pack",
         "parameters": [
           {
@@ -283687,7 +283688,7 @@
     },
     "/v1/run/similarweb.overview": {
       "post": {
-        "description": "Get the Similarweb traffic overview for any website: estimated monthly visits and a three-month history, global, country, and category rank, bounce rate, pages per visit, visit duration, traffic sources including AI chatbots, top countries, and top search keywords - as normalized JSON.\n\n**Routing:** 5 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Similarweb Website Traffic pricing and uptime](https://getanyapi.com/api/similarweb/overview) - live USD price, lane routing, and measured 30-day uptime. [Every Similarweb endpoint](https://getanyapi.com/api/similarweb).",
+        "description": "Get the Similarweb traffic overview for any website: estimated monthly visits and a three-month history, global, country, and category rank, bounce rate, pages per visit, visit duration, traffic sources including AI chatbots, top countries, and top search keywords - as normalized JSON.\n\n**Routing:** 6 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Similarweb Website Traffic pricing and uptime](https://getanyapi.com/api/similarweb/overview) - live USD price, lane routing, and measured 30-day uptime. [Every Similarweb endpoint](https://getanyapi.com/api/similarweb).",
         "operationId": "similarweb_overview",
         "parameters": [
           {
@@ -289052,7 +289053,7 @@
     },
     "/v1/run/spotify.play_count": {
       "post": {
-        "description": "Fetch stream counts and stats for a Spotify track, album, or artist URL.\n\n**Routing:** 5 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Spotify Play Count pricing and uptime](https://getanyapi.com/api/spotify/play-count) - live USD price, lane routing, and measured 30-day uptime. [Every Spotify endpoint](https://getanyapi.com/api/spotify).",
+        "description": "Fetch stream counts and stats for a Spotify track, album, or artist URL.\n\n**Routing:** 6 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Spotify Play Count pricing and uptime](https://getanyapi.com/api/spotify/play-count) - live USD price, lane routing, and measured 30-day uptime. [Every Spotify endpoint](https://getanyapi.com/api/spotify).",
         "operationId": "spotify_play_count",
         "parameters": [
           {
@@ -302991,7 +302992,7 @@
     },
     "/v1/run/threads.user_posts": {
       "post": {
-        "description": "List a Threads user's recent public posts by username, one page per call (typically 10 to 15): text, engagement counts, and post URLs. Pass nextCursor back as cursor for older posts when it is not null. There is no date filter, and an older pinned post may appear first.\n\n**Routing:** 8 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Threads User Posts pricing and uptime](https://getanyapi.com/api/threads/user-posts) - live USD price, lane routing, and measured 30-day uptime. [Every Threads endpoint](https://getanyapi.com/api/threads).",
+        "description": "List a Threads user's recent public posts by username, one page per call (typically 10 to 15): text, engagement counts, and post URLs. Pass nextCursor back as cursor for older posts when it is not null. There is no date filter, and an older pinned post may appear first.\n\n**Routing:** 9 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Threads User Posts pricing and uptime](https://getanyapi.com/api/threads/user-posts) - live USD price, lane routing, and measured 30-day uptime. [Every Threads endpoint](https://getanyapi.com/api/threads).",
         "operationId": "threads_user_posts",
         "parameters": [
           {
@@ -304788,7 +304789,7 @@
     },
     "/v1/run/tiktok.ad_transparency_search": {
       "post": {
-        "description": "Search TikTok's EU Commercial Content Library by keyword or advertiser ID.\n\n**Routing:** 2 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [TikTok Ad Transparency Search pricing and uptime](https://getanyapi.com/api/tiktok/ad-transparency-search) - live USD price, lane routing, and measured 30-day uptime. [Every TikTok endpoint](https://getanyapi.com/api/tiktok).",
+        "description": "Search TikTok's EU Commercial Content Library by keyword or advertiser ID.\n\n**Routing:** one lane serves this API today, so a failed attempt has nowhere to fail over to. Payment outcome follows the selected rail's settlement policy.\n\n**Catalog:** [TikTok Ad Transparency Search pricing and uptime](https://getanyapi.com/api/tiktok/ad-transparency-search) - live USD price, lane routing, and measured 30-day uptime. [Every TikTok endpoint](https://getanyapi.com/api/tiktok).",
         "operationId": "tiktok_ad_transparency_search",
         "parameters": [
           {
@@ -313024,7 +313025,7 @@
     },
     "/v1/run/tiktok.profile_videos": {
       "post": {
-        "description": "Get a TikTok user's videos by username: a creator's recent videos with view, like, and comment counts.\n\n**Routing:** 14 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [TikTok Profile Videos pricing and uptime](https://getanyapi.com/api/tiktok/profile-videos) - live USD price, lane routing, and measured 30-day uptime. [Every TikTok endpoint](https://getanyapi.com/api/tiktok).",
+        "description": "Get a TikTok user's videos by username: a creator's recent videos with view, like, and comment counts.\n\n**Routing:** 13 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [TikTok Profile Videos pricing and uptime](https://getanyapi.com/api/tiktok/profile-videos) - live USD price, lane routing, and measured 30-day uptime. [Every TikTok endpoint](https://getanyapi.com/api/tiktok).",
         "operationId": "tiktok_profile_videos",
         "parameters": [
           {
@@ -319993,7 +319994,7 @@
     },
     "/v1/run/tiktok.trending_hashtags": {
       "post": {
-        "description": "Rank TikTok's trending hashtags for one country and industry, with each hashtag's daily popularity curve, post count, video views, and leading creators. Ranks 15 industry categories, or omit industry for the all-industries board. Returns up to the top 100 hashtags of a board in one call. Covers 27 markets: AE, AR, AU, BR, CA, CO, DE, EG, ES, FR, GB, ID, IL, IT, JP, KR, MX, MY, PH, SA, SG, TH, TR, TW, US, VN, ZA.\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [TikTok Trending Hashtags pricing and uptime](https://getanyapi.com/api/tiktok/trending-hashtags) - live USD price, lane routing, and measured 30-day uptime. [Every TikTok endpoint](https://getanyapi.com/api/tiktok).",
+        "description": "Rank TikTok's trending hashtags for one country and industry, with each hashtag's daily popularity curve, post count, video views, and leading creators. Ranks 15 industry categories, or omit industry for the all-industries board. Returns up to the top 100 hashtags of a board in one call. Covers 27 markets: AE, AR, AU, BR, CA, CO, DE, EG, ES, FR, GB, ID, IL, IT, JP, KR, MX, MY, PH, SA, SG, TH, TR, TW, US, VN, ZA.\n\n**Routing:** 8 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [TikTok Trending Hashtags pricing and uptime](https://getanyapi.com/api/tiktok/trending-hashtags) - live USD price, lane routing, and measured 30-day uptime. [Every TikTok endpoint](https://getanyapi.com/api/tiktok).",
         "operationId": "tiktok_trending_hashtags",
         "parameters": [
           {
@@ -354918,7 +354919,7 @@
     },
     "/v1/run/twitter.search": {
       "post": {
-        "description": "Search X (Twitter) with full advanced-search syntax (operators like from:, since:, until:, min_faves: work inline in the query) and get structured tweets with text, author, engagement, and cursor pagination. Every call returns one full native page of about 20 tweets; follow nextCursor for more.\n\n**Routing:** 7 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [X / Twitter Search pricing and uptime](https://getanyapi.com/api/x-twitter/search) - live USD price, lane routing, and measured 30-day uptime. [Every X (Twitter) endpoint](https://getanyapi.com/api/x-twitter).",
+        "description": "Search X (Twitter) with full advanced-search syntax (operators like from:, since:, until:, min_faves: work inline in the query) and get structured tweets with text, author, engagement, and cursor pagination. Every call returns one full native page of about 20 tweets; follow nextCursor for more.\n\n**Routing:** 8 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [X / Twitter Search pricing and uptime](https://getanyapi.com/api/x-twitter/search) - live USD price, lane routing, and measured 30-day uptime. [Every X (Twitter) endpoint](https://getanyapi.com/api/x-twitter).",
         "operationId": "twitter_search",
         "parameters": [
           {
@@ -361443,7 +361444,7 @@
     },
     "/v1/run/twitter.tweet_transcript": {
       "post": {
-        "description": "Extract the spoken transcript from a Twitter/X video tweet by URL, for videos of up to two minutes. A longer video can come back not found with reason too_long.\n\n**Routing:** 5 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Twitter Tweet Transcript pricing and uptime](https://getanyapi.com/api/x-twitter/tweet-transcript) - live USD price, lane routing, and measured 30-day uptime. [Every X (Twitter) endpoint](https://getanyapi.com/api/x-twitter).",
+        "description": "Extract the spoken transcript from a Twitter/X video tweet by URL, for videos of up to two minutes. A longer video can come back not found with reason too_long.\n\n**Routing:** 4 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Twitter Tweet Transcript pricing and uptime](https://getanyapi.com/api/x-twitter/tweet-transcript) - live USD price, lane routing, and measured 30-day uptime. [Every X (Twitter) endpoint](https://getanyapi.com/api/x-twitter).",
         "operationId": "twitter_tweet_transcript",
         "parameters": [
           {
@@ -364492,10 +364493,11 @@
                               "type": "boolean"
                             },
                             "reason": {
-                              "description": "Present only when `found` is false, and says why there is no result. `not_found`: the source states the target does not exist, or returned nothing for it. `suspended`: the platform has suspended the account. A `found: false` answer is a successful call, not an error, and `costUsd` is what it actually cost.",
+                              "description": "Present only when `found` is false, and says why there is no result. `not_found`: the source states the target does not exist, or returned nothing for it. `suspended`: the platform has suspended the account. `sign_in_required`: the platform shows this only to signed-in users, so the source could not read it. A `found: false` answer is a successful call, not an error, and `costUsd` is what it actually cost.",
                               "enum": [
                                 "not_found",
-                                "suspended"
+                                "suspended",
+                                "sign_in_required"
                               ],
                               "type": "string"
                             }
@@ -367342,10 +367344,11 @@
                               "type": "boolean"
                             },
                             "reason": {
-                              "description": "Present only when `found` is false, and says why there is no result. `not_found`: the source states the target does not exist, or returned nothing for it. `suspended`: the platform has suspended the account. A `found: false` answer is a successful call, not an error, and `costUsd` is what it actually cost.",
+                              "description": "Present only when `found` is false, and says why there is no result. `not_found`: the source states the target does not exist, or returned nothing for it. `suspended`: the platform has suspended the account. `sign_in_required`: the platform shows this only to signed-in users, so the source could not read it. A `found: false` answer is a successful call, not an error, and `costUsd` is what it actually cost.",
                               "enum": [
                                 "not_found",
-                                "suspended"
+                                "suspended",
+                                "sign_in_required"
                               ],
                               "type": "string"
                             }
@@ -369040,16 +369043,16 @@
             "application/json": {
               "example": {
                 "adults": 2,
-                "checkIn": "2027-01-31",
-                "checkOut": "2027-02-03",
+                "checkIn": "2027-02-01",
+                "checkOut": "2027-02-04",
                 "propertyId": "69764328"
               },
               "schema": {
                 "additionalProperties": false,
                 "example": {
                   "adults": 2,
-                  "checkIn": "2027-01-31",
-                  "checkOut": "2027-02-03",
+                  "checkIn": "2027-02-01",
+                  "checkOut": "2027-02-04",
                   "propertyId": "69764328"
                 },
                 "properties": {
@@ -370068,16 +370071,16 @@
             "application/json": {
               "example": {
                 "adults": 2,
-                "checkIn": "2027-01-31",
-                "checkOut": "2027-02-03",
+                "checkIn": "2027-02-01",
+                "checkOut": "2027-02-04",
                 "location": "Lake Tahoe"
               },
               "schema": {
                 "additionalProperties": false,
                 "example": {
                   "adults": 2,
-                  "checkIn": "2027-01-31",
-                  "checkOut": "2027-02-03",
+                  "checkIn": "2027-02-01",
+                  "checkOut": "2027-02-04",
                   "location": "Lake Tahoe"
                 },
                 "properties": {
@@ -374360,7 +374363,7 @@
     },
     "/v1/run/web.crawl": {
       "post": {
-        "description": "Crawl a website and get up to 10 of its pages as separate items, each with its URL, title, description, language, HTTP status, clean Markdown text and page metadata such as headings and structured data, ideal for feeding sites into LLMs and search indexes. Pages that failed or were skipped are listed separately and never billed.\n\n**Routing:** one lane serves this API today, so a failed attempt has nowhere to fail over to. Payment outcome follows the selected rail's settlement policy.\n\n**Catalog:** [Website Crawl pricing and uptime](https://getanyapi.com/api/web/crawl) - live USD price, lane routing, and measured 30-day uptime. [Every Web endpoint](https://getanyapi.com/api/web).",
+        "description": "Crawl a website and get up to 10 of its pages as separate items, each with its URL, title, description, language, HTTP status, clean Markdown text and page metadata such as headings and structured data, ideal for feeding sites into LLMs and search indexes. Pages that failed or were skipped are listed separately and never billed.\n\n**Routing:** 3 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Website Crawl pricing and uptime](https://getanyapi.com/api/web/crawl) - live USD price, lane routing, and measured 30-day uptime. [Every Web endpoint](https://getanyapi.com/api/web).",
         "operationId": "web_crawl",
         "parameters": [
           {
@@ -386247,7 +386250,7 @@
     },
     "/v1/run/yelp.search": {
       "post": {
-        "description": "Search Yelp for businesses by keyword and location: up to 20 listings with ratings, categories, and core business info per request.\n\n**Routing:** 2 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Yelp Search pricing and uptime](https://getanyapi.com/api/yelp/search) - live USD price, lane routing, and measured 30-day uptime. [Every Yelp endpoint](https://getanyapi.com/api/yelp).",
+        "description": "Search Yelp for businesses by keyword and location: up to 20 listings with ratings, categories, and core business info per request.\n\n**Routing:** 3 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [Yelp Search pricing and uptime](https://getanyapi.com/api/yelp/search) - live USD price, lane routing, and measured 30-day uptime. [Every Yelp endpoint](https://getanyapi.com/api/yelp).",
         "operationId": "yelp_search",
         "parameters": [
           {
@@ -390862,7 +390865,7 @@
     },
     "/v1/run/youtube.channel_shorts": {
       "post": {
-        "description": "List a YouTube channel's Shorts by handle or channel ID with cursor pagination, views, and publish timestamps.\n\n**Routing:** 8 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [YouTube Channel Shorts pricing and uptime](https://getanyapi.com/api/youtube/channel-shorts) - live USD price, lane routing, and measured 30-day uptime. [Every YouTube endpoint](https://getanyapi.com/api/youtube).",
+        "description": "List a YouTube channel's Shorts by handle or channel ID with cursor pagination, views, and publish timestamps.\n\n**Routing:** 10 independent lanes are available in execution order. A failed attempt uses the next lane only when the request's payment authorizes that lane's price; the normalized schema stays the same.\n\n**Catalog:** [YouTube Channel Shorts pricing and uptime](https://getanyapi.com/api/youtube/channel-shorts) - live USD price, lane routing, and measured 30-day uptime. [Every YouTube endpoint](https://getanyapi.com/api/youtube).",
         "operationId": "youtube_channel_shorts",
         "parameters": [
           {

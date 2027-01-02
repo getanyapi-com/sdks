@@ -248,7 +248,7 @@ export class GroundTravelNamespace {
    * Search trains and buses between two European cities on a date and get each trip's operator, local departure and arrival time and station, duration, changes, legs and total price for your party, as normalized JSON. Send city names; no station codes are needed. Prices are what a ticket seller charges for that exact date, which can be higher than on the operator's own site. Buses and trains are covered in most of Europe, but in Germany, Great Britain, Sweden, Denmark and Poland only part of the day's trains is listed, mostly morning departures. One way only, up to 364 days ahead, without booking links. Shared private cars are left out. For trains in Ireland send mode train.
    *
    * @example
-   * const res = await client.groundTravel.search({ date: "2027-01-31", destination: "Prague", origin: "Berlin" });
+   * const res = await client.groundTravel.search({ date: "2027-02-01", destination: "Prague", origin: "Berlin" });
    */
   search(
     input: GroundTravelSearchInput,

@@ -497,7 +497,7 @@ export interface RedditPostData {
    */
   upvoteRatio?: number;
   /**
-   * The post's destination link: the external URL for a link post, the media URL for an image, gallery or video post, or the thread URL for a text post. A text post that also carries an image may give either its thread URL or the image URL. Populated whenever the provider has data for the entity.
+   * The post's destination link: the external URL for a link post, the media URL for an image, gallery or video post, or the thread URL for a text post. On a crosspost it is the thread of the original post or the crosspost's own. A text post that also carries an image may give either its thread URL or the image URL. Populated whenever the provider has data for the entity.
    */
   url: string;
   [extra: string]: unknown;
@@ -1105,7 +1105,7 @@ export interface RedditSearchCommentsComment {
    */
   author?: string | null;
   /**
-   * Comment text. Populated whenever the provider has data for the entity.
+   * Comment text: Reddit Markdown, or plain text with the formatting lost, depending on the source. Populated whenever the provider has data for the entity.
    */
   body: string;
   /**

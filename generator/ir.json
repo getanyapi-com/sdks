@@ -1292,14 +1292,14 @@
           },
           "priceMax": {
             "kind": "integer",
-            "description": "Maximum search price in the selected currency (e.g. 300).",
+            "description": "Maximum price per night in the selected currency, also for a stay of several nights (e.g. 300). Fees can come on top in the total that `price` shows.",
             "minimum": 0,
             "maximum": null,
             "default": null
           },
           "priceMin": {
             "kind": "integer",
-            "description": "Minimum search price in the selected currency (e.g. 50).",
+            "description": "Minimum price per night in the selected currency, also for a stay of several nights (e.g. 50).",
             "minimum": 0,
             "maximum": null,
             "default": null
@@ -13880,8 +13880,8 @@
       "outputTypeName": "BookingSearchData",
       "example": {
         "adults": 2,
-        "checkIn": "2027-01-31",
-        "checkOut": "2027-02-02",
+        "checkIn": "2027-02-01",
+        "checkOut": "2027-02-03",
         "limit": 3,
         "query": "New York"
       },
@@ -62038,8 +62038,8 @@
       "inputTypeName": "GoogleFlightsCalendarInput",
       "outputTypeName": "GoogleFlightsCalendarData",
       "example": {
-        "departureDateFrom": "2027-01-31",
-        "departureDateTo": "2027-03-01",
+        "departureDateFrom": "2027-02-01",
+        "departureDateTo": "2027-03-02",
         "destination": "LHR",
         "origin": "JFK"
       },
@@ -62333,7 +62333,7 @@
       "inputTypeName": "GoogleFlightsSearchInput",
       "outputTypeName": "GoogleFlightsSearchData",
       "example": {
-        "departureDate": "2027-01-31",
+        "departureDate": "2027-02-01",
         "destination": "LHR",
         "origin": "JFK"
       },
@@ -62738,8 +62738,8 @@
       "inputTypeName": "GoogleHotelsDetailsInput",
       "outputTypeName": "GoogleHotelsDetailsData",
       "example": {
-        "checkIn": "2027-01-31",
-        "checkOut": "2027-02-02",
+        "checkIn": "2027-02-01",
+        "checkOut": "2027-02-03",
         "country": "us",
         "propertyToken": "ChcImaG28Zbom8uuARoKL20vMDNncTd2NBAB"
       },
@@ -63340,8 +63340,8 @@
       "inputTypeName": "GoogleHotelsSearchInput",
       "outputTypeName": "GoogleHotelsSearchData",
       "example": {
-        "checkIn": "2027-01-31",
-        "checkOut": "2027-02-02",
+        "checkIn": "2027-02-01",
+        "checkOut": "2027-02-03",
         "country": "us",
         "query": "hotels near times square new york"
       },
@@ -64138,7 +64138,7 @@
       "inputTypeName": "GroundTravelSearchInput",
       "outputTypeName": "GroundTravelSearchData",
       "example": {
-        "date": "2027-01-31",
+        "date": "2027-02-01",
         "destination": "Prague",
         "origin": "Berlin"
       },
@@ -87744,7 +87744,7 @@
             },
             "createdUtc": {
               "kind": "number",
-              "description": "When the post behind the link you asked for was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. For a repost this is when it was reposted, also where author names the author of the original post. Populated whenever the provider has data for the entity.",
+              "description": "When the post behind the link you asked for was published, as a UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds. For a link to a repost without added text, this is either when it was reposted or when the original post was published, depending on the source. Populated whenever the provider has data for the entity.",
               "minimum": null,
               "maximum": null,
               "default": null
@@ -123259,7 +123259,7 @@
             },
             "url": {
               "kind": "string",
-              "description": "The post's destination link: the external URL for a link post, the media URL for an image, gallery or video post, or the thread URL for a text post. A text post that also carries an image may give either its thread URL or the image URL. Populated whenever the provider has data for the entity.",
+              "description": "The post's destination link: the external URL for a link post, the media URL for an image, gallery or video post, or the thread URL for a text post. On a crosspost it is the thread of the original post or the crosspost's own. A text post that also carries an image may give either its thread URL or the image URL. Populated whenever the provider has data for the entity.",
               "enum": null,
               "default": null,
               "format": null
@@ -124532,7 +124532,7 @@
                   },
                   "body": {
                     "kind": "string",
-                    "description": "Comment text. Populated whenever the provider has data for the entity.",
+                    "description": "Comment text: Reddit Markdown, or plain text with the formatting lost, depending on the source. Populated whenever the provider has data for the entity.",
                     "enum": null,
                     "default": null,
                     "format": null
@@ -179852,8 +179852,8 @@
       "outputTypeName": "VrboListingData",
       "example": {
         "adults": 2,
-        "checkIn": "2027-01-31",
-        "checkOut": "2027-02-03",
+        "checkIn": "2027-02-01",
+        "checkOut": "2027-02-04",
         "propertyId": "69764328"
       },
       "input": {
@@ -180630,8 +180630,8 @@
       "outputTypeName": "VrboSearchData",
       "example": {
         "adults": 2,
-        "checkIn": "2027-01-31",
-        "checkOut": "2027-02-03",
+        "checkIn": "2027-02-01",
+        "checkOut": "2027-02-04",
         "location": "Lake Tahoe"
       },
       "input": {

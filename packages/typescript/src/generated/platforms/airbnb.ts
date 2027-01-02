@@ -138,12 +138,12 @@ export interface AirbnbSearchInput {
    */
   preferQuality?: "best_value" | "best_quality";
   /**
-   * Maximum search price in the selected currency (e.g. 300).
+   * Maximum price per night in the selected currency, also for a stay of several nights (e.g. 300). Fees can come on top in the total that `price` shows.
    * Range: minimum 0.
    */
   priceMax?: number;
   /**
-   * Minimum search price in the selected currency (e.g. 50).
+   * Minimum price per night in the selected currency, also for a stay of several nights (e.g. 50).
    * Range: minimum 0.
    */
   priceMin?: number;
